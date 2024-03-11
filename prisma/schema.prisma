@@ -45,123 +45,125 @@ enum OrderStatus {
 }
 
 model Location {
-  id         Int       @id @default(autoincrement())
-  description String
-  city        String
-  postCode    Int
-  state       State
-  street      String
-  lat         Float
-  lng         Float
+  id           Int      @id @default(autoincrement())
+  description  String
+  city         String
+  postCode     Int
+  state        State
+  street       String
+  lat          Float
+  lng          Float
   lastModified DateTime @updatedAt
-  events      Event[]   // Add this line
+  events       Event[]
 }
 
 model Notification {
-  id         Int       @id @default(autoincrement())
-  message    String
-  to         User      @relation(fields: [toId], references: [id])
-  toId       Int
+  id           Int      @id @default(autoincrement())
+  message      String
+  to           User     @relation(fields: [toId], references: [id])
+  toId         Int
   lastModified DateTime @updatedAt
 }
 
 model Request {
-  id           Int       @id @default(autoincrement())
-  lastModified DateTime  @updatedAt
+  id           Int      @id @default(autoincrement())
+  lastModified DateTime @updatedAt
   status       Status
   orders       Order[]
   shifts       Shift[]
-  menus        Menu[]    // Add this line
+  menus        Menu[]
 }
 
 model Customer {
-  id            Int         @id @default(autoincrement())
-  email         String
-  name          String
-  lastModified  DateTime    @updatedAt
-  orders        Order[]     // Add this line
+  id           Int      @id @default(autoincrement())
+  email        String
+  name         String
+  lastModified DateTime @updatedAt
+  orders       Order[]
 }
 
-
 model User {
-  id                Int          @id @default(autoincrement())
-  firstName         String
-  lastName          String
-  email             String
+  id                 Int            @id @default(autoincrement())
+  firstName          String
+  lastName           String
+  email              String
   internationalPhone String
-  notifications    Notification[]
-  role              Role
-  lastModified      DateTime @updatedAt
+  notifications      Notification[]
+  role               Role
+  lastModified       DateTime       @updatedAt
 }
 
 model Event {
-  id           Int       @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   end          DateTime
-  location     Location  @relation(fields: [locationId], references: [id])
+  location     Location @relation(fields: [locationId], references: [id])
   locationId   Int
   start        DateTime
   orders       Order[]
-  lastModified DateTime  @updatedAt
-  shifts       Shift[]   // Add this line
-}
-
-model Menu {
-  id            Int      @id @default(autoincrement())
-  description   String
-  items         Meal[]
-  name          String
-  request       Request? @relation(fields: [requestId], references: [id])
-  lowPrice      Float
-  highPrice     Float
-  price         Float
-  requestId     Int?
   lastModified DateTime @updatedAt
-  orders        Order[]  @relation("MenuOptions")
+  shifts       Shift[]
 }
 
 model Meal {
-  id         Int          @id @default(autoincrement())
-  description String
-  mealArtists MealArtist[]
-  menus       Menu[]
-  name        String
-  quantity    Int
-  lastModified DateTime @updatedAt
-  picture     String
+  id           Int          @id @default(autoincrement())
+  description  String
+  mealArtists  MealArtist[]
+  menus        Menu[]
+  name         String
+  quantity     Int
+  lastModified DateTime     @updatedAt
+  picture      String
 }
 
 model MealArtist {
-  id        Int      @id @default(autoincrement())
-  meals     Meal[]
-  picture   String
-  shifts    Shift[]
-  specialty String
+  id           Int      @id @default(autoincrement())
+  meals        Meal[]
+  picture      String
+  shifts       Shift[]
+  specialty    String
   lastModified DateTime @updatedAt
 }
 
 model Shift {
-  id              Int       @id @default(autoincrement())
-  event           Event     @relation(fields: [eventId], references: [id])
+  id              Int        @id @default(autoincrement())
+  event           Event      @relation(fields: [eventId], references: [id])
   maxResponseTime Int
   mealArtist      MealArtist @relation(fields: [mealArtistId], references: [id]) // Add these lines
   orders          Order[]
-  request         Request   @relation(fields: [requestId], references: [id])
+  request         Request    @relation(fields: [requestId], references: [id])
   eventId         Int
-  mealArtistId    Int       // Add this line
+  mealArtistId    Int
   requestId       Int
-  lastModified    DateTime  @updatedAt
+  lastModified    DateTime   @updatedAt
 }
 
 model Order {
-  id             Int        @id @default(autoincrement())
-  customer       Customer   @relation(fields: [customerId], references: [id])
-  event          Event      @relation(fields: [eventId], references: [id])
-  menuOptions    Menu[]     @relation("MenuOptions")
+  id             Int      @id @default(autoincrement())
+  customer       Customer @relation(fields: [customerId], references: [id])
+  event          Event    @relation(fields: [eventId], references: [id])
   numberOfPeople Int
-  request        Request?   @relation(fields: [requestId], references: [id])
+  request        Request? @relation(fields: [requestId], references: [id])
   shifts         Shift[]
+  selectedMenu   Menu?    @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
+  selectedMenuId Int?
   requestId      Int?
-  customerId     Int        // Add this line
-  eventId        Int        // Add this line
-  lastModified   DateTime   @updatedAt
+  customerId     Int
+  eventId        Int
+  lastModified   DateTime @updatedAt
+  menuOptions    Menu[]   @relation("OrderMenuOptions")
+}
+
+model Menu {
+  id               Int      @id @default(autoincrement())
+  description      String
+  items            Meal[]
+  name             String
+  request          Request? @relation(fields: [requestId], references: [id])
+  lowPrice         Float
+  highPrice        Float
+  price            Float
+  requestId        Int?
+  lastModified     DateTime @updatedAt
+  orders           Order[] // A menu can be selected by many orders
+  ordersProposedIn Order[]  @relation("OrderMenuOptions")
 }

@@ -18,9 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
-        <body className={inter.className}>{children}</body>
-      </LocalizationProvider>
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }

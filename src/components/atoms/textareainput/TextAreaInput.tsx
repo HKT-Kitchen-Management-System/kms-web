@@ -19,7 +19,7 @@ const TextAreaInput: FC<TextAreaInputProps> = ({ label, name, placeholder, regis
         </label>
       }
       <textarea
-        className="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 "
+        className="block p-2.5 w-full appearance-none rounded text-sm text-gray-900 bg-gray-50 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 "
         placeholder={placeholder ?? label}
         {...register(name, { required: true, maxLength: 80 })}
       />

@@ -18,7 +18,7 @@ const TextInput: FC<TextInputProps> = ({ label, name, register, placeholder }) =
         </label>
       }
       <input
-        className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        className="appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
         type="text"
         placeholder={placeholder ?? label}
         {...register(name, { required: true, maxLength: 80 })}

@@ -1,0 +1,32 @@
+import { FC } from "react";
+import { UseFormRegister } from "react-hook-form";
+
+interface TextAreaInputProps {
+  label: string;
+  placeholder: string;
+  name: string;
+  register: UseFormRegister<any>;
+}
+
+const TextAreaInput: FC<TextAreaInputProps> = ({ label, name, placeholder, register }) => {
+  return (
+
+    <div>
+      {
+        label &&
+        <label className="block mb-2 text-sm font-medium text-gray-900">
+          {label}
+        </label>
+      }
+      <textarea
+        className="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 "
+        placeholder={placeholder ?? label}
+        {...register(name, { required: true, maxLength: 80 })}
+      />
+
+    </div>
+  );
+};
+
+export default TextAreaInput;
+

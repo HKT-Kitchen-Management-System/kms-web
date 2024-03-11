@@ -8,6 +8,10 @@ generator client {
   provider = "prisma-client-js"
 }
 
+generator erd {
+  provider = "prisma-erd-generator"
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
@@ -29,10 +33,6 @@ enum UserType {
 enum State {
   ACT
   NSW
-}
-
-enum Currency {
-  AUD
 }
 
 enum Status {
@@ -125,6 +125,7 @@ model Event {
   orders       Order[]
   lastModified DateTime  @updatedAt
   shifts       Shift[]
+  type         EventType
 }
 
 model Meal {

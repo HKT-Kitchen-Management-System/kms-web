@@ -83,3 +83,8 @@ Utilize TypeScript's strict mode ("strict": true in tsconfig.json) for enhanced 
 Take advantage of TypeScript's type inference to minimize explicit type declarations where possible.
 
 # kms-web
+
+
+# Entity Relationship Diagram (ERD)
+
+![ERD](./prisma/ERD.svg)

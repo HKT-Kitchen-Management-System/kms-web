@@ -20,6 +20,12 @@ enum Role {
   GUEST
 }
 
+enum UserType {
+  USER
+  SYSTEM
+  MEAL_ARTIST
+}
+
 enum State {
   ACT
   NSW
@@ -91,6 +97,11 @@ model User {
   notifications      Notification[]
   role               Role
   lastModified       DateTime       @updatedAt
+  meals              Meal[]
+  picture            String?
+  shifts             Shift[]
+  specialty          String?
+  type               UserType
 }
 
 model Event {
@@ -105,36 +116,27 @@ model Event {
 }
 
 model Meal {
-  id           Int          @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   description  String
-  mealArtists  MealArtist[]
+  mealArtists  User[]
   menus        Menu[]
   name         String
   quantity     Int
-  lastModified DateTime     @updatedAt
-  picture      String
-}
-
-model MealArtist {
-  id           Int      @id @default(autoincrement())
-  meals        Meal[]
-  picture      String
-  shifts       Shift[]
-  specialty    String
   lastModified DateTime @updatedAt
+  picture      String
 }
 
 model Shift {
-  id              Int        @id @default(autoincrement())
-  event           Event      @relation(fields: [eventId], references: [id])
+  id              Int      @id @default(autoincrement())
+  event           Event    @relation(fields: [eventId], references: [id])
   maxResponseTime Int
-  mealArtist      MealArtist @relation(fields: [mealArtistId], references: [id]) // Add these lines
+  mealArtist      User     @relation(fields: [mealArtistId], references: [id]) // Add these lines
   orders          Order[]
-  request         Request    @relation(fields: [requestId], references: [id])
+  request         Request  @relation(fields: [requestId], references: [id])
   eventId         Int
   mealArtistId    Int
   requestId       Int
-  lastModified    DateTime   @updatedAt
+  lastModified    DateTime @updatedAt
 }
 
 model Order {

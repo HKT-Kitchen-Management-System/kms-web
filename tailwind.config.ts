@@ -14,6 +14,10 @@ const config: Config = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       colors: {
+        background: "#08211F",
+        card: "#EAEBEB",
+        jungleGreen: "#014D45",
+        teal: "#07A991",
         primary: {
           50: "#effef7",
           100: "#dafeef",

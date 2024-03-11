@@ -50,6 +50,17 @@ enum OrderStatus {
   TERMINATED
 }
 
+enum RequestType {
+  ORDER
+  SHIFT
+  MENU
+}
+
+enum EventType {
+  ORDER
+  SHIFT
+}
+
 model Location {
   id           Int      @id @default(autoincrement())
   description  String
@@ -72,12 +83,13 @@ model Notification {
 }
 
 model Request {
-  id           Int      @id @default(autoincrement())
-  lastModified DateTime @updatedAt
+  id           Int         @id @default(autoincrement())
+  lastModified DateTime    @updatedAt
   status       Status
   orders       Order[]
   shifts       Shift[]
   menus        Menu[]
+  type         RequestType
 }
 
 model Customer {
@@ -105,13 +117,13 @@ model User {
 }
 
 model Event {
-  id           Int      @id @default(autoincrement())
-  end          DateTime
-  location     Location @relation(fields: [locationId], references: [id])
-  locationId   Int
+  id           Int       @id @default(autoincrement())
+  end          DateTime?
+  location     Location? @relation(fields: [locationId], references: [id])
+  locationId   Int?
   start        DateTime
   orders       Order[]
-  lastModified DateTime @updatedAt
+  lastModified DateTime  @updatedAt
   shifts       Shift[]
 }
 
@@ -140,19 +152,20 @@ model Shift {
 }
 
 model Order {
-  id             Int      @id @default(autoincrement())
-  customer       Customer @relation(fields: [customerId], references: [id])
-  event          Event    @relation(fields: [eventId], references: [id])
+  id             Int         @id @default(autoincrement())
+  customer       Customer    @relation(fields: [customerId], references: [id])
+  event          Event       @relation(fields: [eventId], references: [id])
   numberOfPeople Int
-  request        Request? @relation(fields: [requestId], references: [id])
+  request        Request?    @relation(fields: [requestId], references: [id])
   shifts         Shift[]
-  selectedMenu   Menu?    @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
+  selectedMenu   Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
   selectedMenuId Int?
   requestId      Int?
   customerId     Int
   eventId        Int
-  lastModified   DateTime @updatedAt
-  menuOptions    Menu[]   @relation("OrderMenuOptions")
+  lastModified   DateTime    @updatedAt
+  menuOptions    Menu[]      @relation("OrderMenuOptions")
+  status         OrderStatus
 }
 
 model Menu {

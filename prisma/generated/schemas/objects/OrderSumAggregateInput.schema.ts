@@ -1,0 +1,16 @@
+import { z } from 'zod';
+
+import type { Prisma } from '@prisma/client';
+
+const Schema: z.ZodType<Prisma.OrderSumAggregateInputType> = z
+  .object({
+    id: z.literal(true).optional(),
+    numberOfPeople: z.literal(true).optional(),
+    selectedMenuId: z.literal(true).optional(),
+    requestId: z.literal(true).optional(),
+    customerId: z.literal(true).optional(),
+    eventId: z.literal(true).optional(),
+  })
+  .strict();
+
+export const OrderSumAggregateInputObjectSchema = Schema;

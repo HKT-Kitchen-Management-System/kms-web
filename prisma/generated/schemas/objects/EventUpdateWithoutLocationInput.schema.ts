@@ -1,0 +1,47 @@
+import { z } from 'zod';
+import { NullableDateTimeFieldUpdateOperationsInputObjectSchema } from './NullableDateTimeFieldUpdateOperationsInput.schema';
+import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
+import { EventTypeSchema } from '../enums/EventType.schema';
+import { EnumEventTypeFieldUpdateOperationsInputObjectSchema } from './EnumEventTypeFieldUpdateOperationsInput.schema';
+import { OrderUpdateManyWithoutEventNestedInputObjectSchema } from './OrderUpdateManyWithoutEventNestedInput.schema';
+import { ShiftUpdateManyWithoutEventNestedInputObjectSchema } from './ShiftUpdateManyWithoutEventNestedInput.schema';
+
+import type { Prisma } from '@prisma/client';
+
+const Schema: z.ZodType<Prisma.EventUpdateWithoutLocationInput> = z
+  .object({
+    end: z
+      .union([
+        z.coerce.date(),
+        z.lazy(() => NullableDateTimeFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional()
+      .nullable(),
+    start: z
+      .union([
+        z.coerce.date(),
+        z.lazy(() => DateTimeFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    lastModified: z
+      .union([
+        z.coerce.date(),
+        z.lazy(() => DateTimeFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    type: z
+      .union([
+        z.lazy(() => EventTypeSchema),
+        z.lazy(() => EnumEventTypeFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    orders: z
+      .lazy(() => OrderUpdateManyWithoutEventNestedInputObjectSchema)
+      .optional(),
+    shifts: z
+      .lazy(() => ShiftUpdateManyWithoutEventNestedInputObjectSchema)
+      .optional(),
+  })
+  .strict();
+
+export const EventUpdateWithoutLocationInputObjectSchema = Schema;

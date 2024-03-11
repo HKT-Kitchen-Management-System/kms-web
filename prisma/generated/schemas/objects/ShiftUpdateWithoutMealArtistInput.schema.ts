@@ -1,0 +1,36 @@
+import { z } from 'zod';
+import { IntFieldUpdateOperationsInputObjectSchema } from './IntFieldUpdateOperationsInput.schema';
+import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
+import { EventUpdateOneRequiredWithoutShiftsNestedInputObjectSchema } from './EventUpdateOneRequiredWithoutShiftsNestedInput.schema';
+import { OrderUpdateManyWithoutShiftsNestedInputObjectSchema } from './OrderUpdateManyWithoutShiftsNestedInput.schema';
+import { RequestUpdateOneRequiredWithoutShiftsNestedInputObjectSchema } from './RequestUpdateOneRequiredWithoutShiftsNestedInput.schema';
+
+import type { Prisma } from '@prisma/client';
+
+const Schema: z.ZodType<Prisma.ShiftUpdateWithoutMealArtistInput> = z
+  .object({
+    maxResponseTime: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    lastModified: z
+      .union([
+        z.coerce.date(),
+        z.lazy(() => DateTimeFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    event: z
+      .lazy(() => EventUpdateOneRequiredWithoutShiftsNestedInputObjectSchema)
+      .optional(),
+    orders: z
+      .lazy(() => OrderUpdateManyWithoutShiftsNestedInputObjectSchema)
+      .optional(),
+    request: z
+      .lazy(() => RequestUpdateOneRequiredWithoutShiftsNestedInputObjectSchema)
+      .optional(),
+  })
+  .strict();
+
+export const ShiftUpdateWithoutMealArtistInputObjectSchema = Schema;

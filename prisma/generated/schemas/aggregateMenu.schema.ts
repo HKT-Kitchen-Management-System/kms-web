@@ -1,0 +1,29 @@
+import { z } from 'zod';
+import { MenuOrderByWithRelationInputObjectSchema } from './objects/MenuOrderByWithRelationInput.schema';
+import { MenuWhereInputObjectSchema } from './objects/MenuWhereInput.schema';
+import { MenuWhereUniqueInputObjectSchema } from './objects/MenuWhereUniqueInput.schema';
+import { MenuCountAggregateInputObjectSchema } from './objects/MenuCountAggregateInput.schema';
+import { MenuMinAggregateInputObjectSchema } from './objects/MenuMinAggregateInput.schema';
+import { MenuMaxAggregateInputObjectSchema } from './objects/MenuMaxAggregateInput.schema';
+import { MenuAvgAggregateInputObjectSchema } from './objects/MenuAvgAggregateInput.schema';
+import { MenuSumAggregateInputObjectSchema } from './objects/MenuSumAggregateInput.schema';
+
+export const MenuAggregateSchema = z.object({
+  orderBy: z
+    .union([
+      MenuOrderByWithRelationInputObjectSchema,
+      MenuOrderByWithRelationInputObjectSchema.array(),
+    ])
+    .optional(),
+  where: MenuWhereInputObjectSchema.optional(),
+  cursor: MenuWhereUniqueInputObjectSchema.optional(),
+  take: z.number().optional(),
+  skip: z.number().optional(),
+  _count: z
+    .union([z.literal(true), MenuCountAggregateInputObjectSchema])
+    .optional(),
+  _min: MenuMinAggregateInputObjectSchema.optional(),
+  _max: MenuMaxAggregateInputObjectSchema.optional(),
+  _avg: MenuAvgAggregateInputObjectSchema.optional(),
+  _sum: MenuSumAggregateInputObjectSchema.optional(),
+});

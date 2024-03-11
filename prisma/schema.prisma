@@ -164,6 +164,6 @@ model Menu {
   price            Float
   requestId        Int?
   lastModified     DateTime @updatedAt
-  orders           Order[] // A menu can be selected by many orders
+  ordersSelectedIn Order[] // A menu can be selected by many orders
   ordersProposedIn Order[]  @relation("OrderMenuOptions")
 }

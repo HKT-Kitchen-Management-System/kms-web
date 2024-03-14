@@ -1,28 +1,25 @@
+import { TextField } from "@mui/material";
 import { FC } from "react";
-import { UseFormRegister } from "react-hook-form";
 
 export interface TextInputProps {
   label: string;
   placeholder: string;
-  name: string;
-  register: UseFormRegister<any>;
+  value: string;
+  setValue: (value: string) => void;
+  variant: 'outlined' | 'standard' | 'filled';
+  isValid: boolean;
+  rows?: number;
+  maxRows?: number;
+  multiline?: boolean;
 }
 
-const TextInput: FC<TextInputProps> = ({ label, name, register, placeholder }) => {
+const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    props.setValue(event.target.value);
+  }
   return (
     <div>
-      {
-        label &&
-        <label className="block text-gray-700 text-sm font-bold mb-2">
-          {label}
-        </label>
-      }
-      <input
-        className="appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-        type="text"
-        placeholder={placeholder ?? label}
-        {...register(name, { required: true, maxLength: 80 })}
-      />
+      <TextField multiline={props.multiline} rows={props.rows} maxRows={props.maxRows} error={props.isValid} value={props.value} onChange={handleChange} id="outlined-basic" label={props.label} variant={props.variant} placeholder={props.placeholder} />
     </div>
   );
 };

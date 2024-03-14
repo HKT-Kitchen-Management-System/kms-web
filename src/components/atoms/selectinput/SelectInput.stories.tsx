@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import SelectInput from './SelectInput';
+import type { Meta, StoryFn } from '@storybook/react';
+import SelectInput, { SelectInputProps } from './SelectInput';
+import React from 'react';
 
 const meta = {
   title: 'Atoms/SelectInput',
@@ -12,14 +13,16 @@ const meta = {
 } as Meta<typeof SelectInput>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    options: ['Option 1', 'Option 2', 'Option 3'],
-    name: 'selectInput',
-    //@ts-ignore
-    register: () => { },
-  },
+
+const Template: StoryFn<SelectInputProps> = (args) => {
+  const [value, setValue] = React.useState('1');
+  return <SelectInput {...args} value={value} setValue={setValue} />;
+}
+
+
+export const Outlined = Template.bind({});
+Outlined.args = {
+  label: 'Text Input',
+  options: [{ label: 'Option 1', value: '1' }, { label: 'Option 2', value: '2' }],
 };
-

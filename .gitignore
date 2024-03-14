@@ -35,4 +35,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 data
+
+# Storybook
 build-storybook.log
+
+# Prisma
+prisma/migrations
+
+# VSCode
+.vscode/

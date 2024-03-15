@@ -36,6 +36,26 @@ function validateMessage(input: string): boolean {
   return input.length <= 1000;
 }
 
+interface HandleResizeParams {
+  setTitleVariant: (variant: TextProps['variant']) => void;
+  setIsMobile: (isMobile: boolean) => void;
+  setImageSize: (size: ImageProps['size']) => void;
+}
+function handleResize(params: HandleResizeParams) {
+  params.setIsMobile(window.innerWidth <= 1312); // Adjust breakpoint according to your needs
+  if (window.innerWidth <= 728) {
+    params.setTitleVariant('h3');
+  }
+
+  if (window.innerWidth < 622) {
+    params.setTitleVariant('h4');
+    params.setImageSize('normal')
+  }
+  if (window.innerWidth < 431) {
+    params.setTitleVariant('h5');
+  }
+}
+
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");

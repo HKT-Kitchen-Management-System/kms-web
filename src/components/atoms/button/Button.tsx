@@ -4,6 +4,10 @@ import { useStyles } from "./styles";
 export interface ButtonProps {
   text: string;
   onClick: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+  spinnerColor?: string
+  fullWidth?: boolean
 }
 export function Button(props: ButtonProps) {
   const $styles = useStyles()

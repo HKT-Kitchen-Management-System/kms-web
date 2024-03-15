@@ -1,6 +1,6 @@
 import { colors } from "@/theme";
 
-export function useStyles() {
+export function useStyles(props: ButtonProps) {
   return {
     button: {
       backgroundColor: colors.teal,

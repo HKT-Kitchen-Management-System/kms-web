@@ -10,7 +10,7 @@ export interface ButtonProps {
   fullWidth?: boolean
 }
 export function Button(props: ButtonProps) {
-  const $styles = useStyles()
+  const $styles = useStyles(props)
 
   return (
     <button onClick={props.onClick} style={$styles.button} className="hover:opacity-70">

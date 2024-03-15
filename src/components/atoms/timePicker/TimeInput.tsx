@@ -1,3 +1,4 @@
+"use client"
 import * as React from 'react';
 import dayjs, { Dayjs } from 'dayjs';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';

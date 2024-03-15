@@ -1,3 +1,4 @@
+"use client"
 import { FC } from "react";
 import { UseFormRegister } from "react-hook-form";
 import * as React from 'react';

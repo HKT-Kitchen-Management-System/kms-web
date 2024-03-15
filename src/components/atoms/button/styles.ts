@@ -7,6 +7,9 @@ export function useStyles(props: ButtonProps) {
       width: props.fullWidth ? '100%' : 'fit-content',
     } as React.CSSProperties,
     button: {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
       opacity: props.disabled ? 0.5 : 1,
       backgroundColor: colors.teal,
       width: props.fullWidth ? '100%' : 'auto',

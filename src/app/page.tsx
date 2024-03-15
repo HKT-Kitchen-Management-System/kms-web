@@ -1,13 +1,12 @@
 "use client"
-import TextInput from "@/components/atoms/textinput/TextInput";
-import { useStyles } from "./styles";
-import { useOrder } from "./useOrder";
-import { Image } from "@/components/atoms/image/Image";
-import { Text, TextProps } from "@/components/atoms/text";
 import { Button } from "@/components/atoms/button";
 import Calendar from "@/components/atoms/calendar/Calendar";
+import { Image } from "@/components/atoms/image/Image";
+import { Text } from "@/components/atoms/text";
+import TextInput from "@/components/atoms/textinput/TextInput";
 import TimeInput from "@/components/atoms/timePicker/TimeInput";
-import { useState, useEffect } from "react";
+import { useStyles } from "./styles";
+import { useOrder } from "./useOrder";
 
 export default function Home() {
   const order = useOrder()

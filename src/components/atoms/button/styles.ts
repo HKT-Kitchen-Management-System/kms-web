@@ -1,5 +1,5 @@
 import { colors } from "@/theme";
-import { ButtonProps } from "@mui/material";
+import { ButtonProps } from ".";
 
 export function useStyles(props: ButtonProps) {
   return {

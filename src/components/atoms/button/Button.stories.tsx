@@ -3,8 +3,12 @@ import { Meta, StoryFn } from '@storybook/react';
 import { Button, ButtonProps } from './Button';
 
 export default {
-  title: 'Components/Button',
+  title: 'Atoms/Button',
   component: Button,
+  parameters: {
+    layout: 'centered',
+  },
+  tags: ['autodocs'],
 } as Meta;
 
 const Template: StoryFn<ButtonProps> = (args) => <Button {...args} />;

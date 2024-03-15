@@ -1,0 +1,23 @@
+import * as Location from './LocationService';
+import * as Notification from './NotificationService';
+import * as Request from './RequestService';
+import * as Customer from './CustomerService';
+import * as User from './UserService';
+import * as Event from './EventService';
+import * as Meal from './MealService';
+import * as Shift from './ShiftService';
+import * as Order from './OrderService';
+import * as Menu from './MenuService';
+
+export const Services = {
+  Location,
+  Notification,
+  Request,
+  Customer,
+  User,
+  Event,
+  Meal,
+  Shift,
+  Order,
+  Menu,
+};

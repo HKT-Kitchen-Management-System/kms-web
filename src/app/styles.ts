@@ -1,19 +1,9 @@
 "use client"
+import { WindowSize } from "@/hooks";
 import { colors } from "@/theme";
 import { sizing } from "@/theme/sizing";
-import { useState, useEffect } from "react";
 
-export function useStyles(isMobile: boolean) {
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    function handleResize() {
-      setWindowWidth(window.innerWidth);
-    }
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
+export function useStyles(isMobile: boolean, windowSize: WindowSize) {
   return {
     root: {
       display: 'flex',
@@ -23,11 +13,12 @@ export function useStyles(isMobile: boolean) {
       height: '100%',
       width: '100%',
       backgroundColor: colors.background,
-      paddingTop: sizing.images.lg.height + 40,
+      paddingTop: 40,
+      paddingBottom: sizing.images.lg.height + 40,
     } as React.CSSProperties,
     formContainer: {
       backgroundColor: colors.card,
-      width: windowWidth > 952 ? '50%' : '90%',
+      width: windowSize.width > 952 ? '50%' : '90%',
       display: 'flex',
       flexDirection: 'column',
       gap: 20,
@@ -35,9 +26,19 @@ export function useStyles(isMobile: boolean) {
       borderRadius: 40,
     } as React.CSSProperties,
     headerContainer: {
+      display: windowSize.width > 977 ? 'flex' : 'none',
       position: 'absolute',
       top: 40,
       left: 40,
+    } as React.CSSProperties,
+    titleWrapper: {
+      display: 'flex',
+      gap: 20,
+    } as React.CSSProperties,
+    titleImageContainer: {
+      display: windowSize.width < 977 ? 'flex' : 'none',
+      justifyContent: 'center',
+      alignItems: 'center',
     } as React.CSSProperties,
     titleContainer: {
       width: '100%',

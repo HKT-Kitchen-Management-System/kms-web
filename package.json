@@ -16,6 +16,7 @@
     "chromatic": "npx chromatic --project-token=chpt_8c7bdbc84f3242f"
   },
   "dependencies": {
+    "@clerk/nextjs": "^4.29.9",
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.0",
     "@fontsource/roboto": "^5.0.12",

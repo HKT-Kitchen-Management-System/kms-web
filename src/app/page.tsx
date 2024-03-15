@@ -10,29 +10,10 @@ import { useOrder } from "./useOrder";
 
 export default function Home() {
   const order = useOrder()
-  const [isMobile, setIsMobile] = useState(false);
-  const $styles = useStyles(isMobile)
+  const $styles = useStyles(order.isMobile, order.windowSize)
 
-  const [titleVariant, setTitleVariant] = useState<TextProps['variant']>('h2');
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 1312); // Adjust breakpoint according to your needs
-      if (window.innerWidth <= 728) {
-        setTitleVariant('h3')
-      }
 
-      if (window.innerWidth < 537) {
-        setTitleVariant('h4')
-      }
-    };
-
-    handleResize(); // Check on initial render
-    window.addEventListener('resize', handleResize);
-
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   return (
     <div style={$styles.root}>

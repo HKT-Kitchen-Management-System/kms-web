@@ -4,6 +4,7 @@ import { IntNullableWithAggregatesFilterObjectSchema } from './IntNullableWithAg
 import { DateTimeWithAggregatesFilterObjectSchema } from './DateTimeWithAggregatesFilter.schema';
 import { EnumOrderStatusWithAggregatesFilterObjectSchema } from './EnumOrderStatusWithAggregatesFilter.schema';
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
+import { StringWithAggregatesFilterObjectSchema } from './StringWithAggregatesFilter.schema';
 
 import type { Prisma } from '@prisma/client';
 
@@ -62,6 +63,12 @@ const Schema: z.ZodType<Prisma.OrderScalarWhereWithAggregatesInput> = z
         z.lazy(() => EnumOrderStatusWithAggregatesFilterObjectSchema),
         z.lazy(() => OrderStatusSchema),
       ])
+      .optional(),
+    message: z
+      .union([z.lazy(() => StringWithAggregatesFilterObjectSchema), z.string()])
+      .optional(),
+    dietaryRequirements: z
+      .union([z.lazy(() => StringWithAggregatesFilterObjectSchema), z.string()])
       .optional(),
   })
   .strict();

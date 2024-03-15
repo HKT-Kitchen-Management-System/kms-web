@@ -158,6 +158,8 @@ export function fakeOrder() {
     numberOfPeople: faker.number.int(),
     lastModified: faker.date.anytime(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
+    message: faker.lorem.words(5),
+    dietaryRequirements: faker.lorem.words(5),
   };
 }
 export function fakeOrderComplete() {
@@ -170,6 +172,8 @@ export function fakeOrderComplete() {
     eventId: faker.number.int(),
     lastModified: faker.date.anytime(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
+    message: faker.lorem.words(5),
+    dietaryRequirements: faker.lorem.words(5),
   };
 }
 export function fakeMenu() {

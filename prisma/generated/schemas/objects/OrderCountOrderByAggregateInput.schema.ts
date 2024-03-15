@@ -13,6 +13,8 @@ const Schema: z.ZodType<Prisma.OrderCountOrderByAggregateInput> = z
     eventId: z.lazy(() => SortOrderSchema).optional(),
     lastModified: z.lazy(() => SortOrderSchema).optional(),
     status: z.lazy(() => SortOrderSchema).optional(),
+    message: z.lazy(() => SortOrderSchema).optional(),
+    dietaryRequirements: z.lazy(() => SortOrderSchema).optional(),
   })
   .strict();
 

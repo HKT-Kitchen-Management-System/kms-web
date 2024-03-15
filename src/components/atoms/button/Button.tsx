@@ -1,52 +1,23 @@
-import React from 'react';
-import './button.css';
+import { Text } from "../text";
+import { useStyles } from "./styles";
+import ReactLoading from 'react-loading';
 
-interface ButtonProps {
-  /**
-   * Is this the principal call to action on the page?
-   */
-  primary?: boolean;
-  /**
-   * What background color to use
-   */
-  backgroundColor?: string;
-  /**
-   * How large should the button be?
-   */
-  size?: 'small' | 'medium' | 'large';
-  /**
-   * Button contents
-   */
-  label: string;
-  /**
-   * Optional click handler
-   */
-  onClick?: () => void;
+export interface ButtonProps {
+  text: string;
+  onClick: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+  spinnerColor?: string
+  fullWidth?: boolean
 }
+export function Button(props: ButtonProps) {
+  const $styles = useStyles(props)
 
-/**
- * Primary UI component for user interaction
- */
-export const Button = ({
-  primary = false,
-  size = 'medium',
-  backgroundColor,
-  label,
-  ...props
-}: ButtonProps) => {
-  const mode = primary ? 'storybook-button--primary' : 'storybook-button--secondary';
   return (
-    <button
-      type="button"
-      className={['storybook-button', `storybook-button--${size}`, mode].join(' ')}
-      {...props}
-    >
-      {label}
-      <style jsx>{`
-        button {
-          background-color: ${backgroundColor};
-        }
-      `}</style>
-    </button>
+    <div className={props.disabled ? " cursor-default" : "transition duration-300 ease-in-out hover:opacity-40"} style={$styles.buttonContainer}>
+      <button onClick={props.onClick} style={$styles.button} className={props.disabled ? "cursor-default" : "transform active:scale-75 transition-transform"}>
+        {props.loading ? <ReactLoading type={'spin'} color={props.spinnerColor ?? 'white'} height={20} width={20} /> : <Text text={props.text} color={'white'} variant='body1' />}
+      </button>
+    </div>
   );
-};
+}

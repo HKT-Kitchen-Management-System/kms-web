@@ -182,6 +182,8 @@ model Order {
   lastModified   DateTime    @updatedAt
   menuOptions    Menu[]      @relation("OrderMenuOptions")
   status         OrderStatus
+  message        String
+  dietaryRequirements String
 }
 
 model Menu {

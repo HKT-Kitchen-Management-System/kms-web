@@ -15,6 +15,8 @@ const Schema: z.ZodType<Prisma.OrderUncheckedCreateInput> = z
     eventId: z.number(),
     lastModified: z.coerce.date().optional(),
     status: z.lazy(() => OrderStatusSchema),
+    message: z.string(),
+    dietaryRequirements: z.string(),
     shifts: z
       .lazy(() => ShiftUncheckedCreateNestedManyWithoutOrdersInputObjectSchema)
       .optional(),

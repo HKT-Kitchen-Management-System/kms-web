@@ -1,23 +1,45 @@
 import { z } from "zod";
 import {
-  UserCreateOneSchema,
-  MealCreateOneSchema,
-  UserDeleteOneSchema,
-  UserUpdateOneSchema
+  OrderCreateInputObjectSchema,
+  CustomerCreateInputObjectSchema,
+  RequestCreateOneSchema,
+  EventCreateInputObjectSchema,
+
+  /**
+  * @description Enum Schemas 
+   **/
+  StateSchema,
+  StatusSchema,
+  RoleSchema,
+  RequestTypeSchema,
+  UserTypeSchema,
+  EventTypeSchema,
+  OrderStatusSchema,
 } from "../prisma/generated/schemas"
-import ApplicationError from "./error";
 
+export type RequestCreateOneInput = z.infer<typeof RequestCreateOneSchema>;
+export type EventCreateInputObject = z.infer<typeof EventCreateInputObjectSchema>
+export type OrderCreateInputObject = z.infer<typeof OrderCreateInputObjectSchema>
+export type CustomerCreateInputObject = z.infer<typeof CustomerCreateInputObjectSchema>
 
-export type UserCreateOneInput = z.infer<typeof UserCreateOneSchema>;
-export type CreateUserData = UserCreateOneInput['data'];
-export type MealArtistData = Pick<CreateUserData, 'firstName' | 'lastName' | 'specialty' | 'picture' | 'internationalPhone' | 'email'>;
-export type UserDeleteOneInput = z.infer<typeof UserDeleteOneSchema>;
-export type UserUpdateOneInput = z.infer<typeof UserUpdateOneSchema>;
-export type UserUpdateOneData = UserUpdateOneInput['data'];
+export type State = z.infer<typeof StateSchema>
+export type Status = z.infer<typeof StatusSchema>
+export type RequestType = z.infer<typeof RequestTypeSchema>
+export type Role = z.infer<typeof RoleSchema>
+export type UserType = z.infer<typeof UserTypeSchema>
+export type EventType = z.infer<typeof EventTypeSchema>
+export type OrderStatus = z.infer<typeof OrderStatusSchema>
 
-export {
-  UserDeleteOneSchema,
-  MealCreateOneSchema,
-  UserUpdateOneSchema,
-  UserCreateOneSchema
+export const Schemas = {
+  RequestCreateOneSchema,
+  EventTypeSchema,
+  UserTypeSchema,
+  StatusSchema,
+  StateSchema,
+  CustomerCreateInputObjectSchema,
+  RoleSchema,
+  RequestTypeSchema,
+  OrderStatusSchema,
+  EventCreateInputObjectSchema,
+  OrderCreateInputObjectSchema
 }

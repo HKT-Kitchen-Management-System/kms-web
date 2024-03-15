@@ -9,4 +9,6 @@ export const OrderScalarFieldEnumSchema = z.enum([
   'eventId',
   'lastModified',
   'status',
+  'message',
+  'dietaryRequirements',
 ]);

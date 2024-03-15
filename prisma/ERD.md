@@ -80,6 +80,8 @@ erDiagram
   Int eventId FK
   DateTime lastModified
   OrderStatus status
+  String message
+  String dietaryRequirements
 }
 "Menu" {
   Int id PK
@@ -219,6 +221,8 @@ erDiagram
   - `eventId`: 
   - `lastModified`: 
   - `status`: 
+  - `message`: 
+  - `dietaryRequirements`: 
 
 ### `Menu`
 

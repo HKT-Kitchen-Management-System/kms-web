@@ -74,10 +74,12 @@ export function useOrder() {
   const [isMobile, setIsMobile] = useState(false);
   const windowSize = useWindowSize({ onResize: (width, height) => handleResize({ setTitleVariant, setIsMobile, setImageSize }) });
   const [titleVariant, setTitleVariant] = useState<TextProps['variant']>('h2');
+
   const dateTime: Dayjs | null = useMemo(() => {
     if (!date) return null;
     return time ? date.add(time.hour(), 'hour').add(time.minute(), 'minute') : date;
   }, [date, time])
+
 
   function submit() {
     (async () => {

@@ -12,6 +12,8 @@ const Schema: z.ZodType<Prisma.OrderCountAggregateInputType> = z
     eventId: z.literal(true).optional(),
     lastModified: z.literal(true).optional(),
     status: z.literal(true).optional(),
+    message: z.literal(true).optional(),
+    dietaryRequirements: z.literal(true).optional(),
     _all: z.literal(true).optional(),
   })
   .strict();

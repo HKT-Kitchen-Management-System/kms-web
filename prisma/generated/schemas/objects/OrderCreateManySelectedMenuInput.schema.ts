@@ -12,6 +12,8 @@ const Schema: z.ZodType<Prisma.OrderCreateManySelectedMenuInput> = z
     eventId: z.number(),
     lastModified: z.coerce.date().optional(),
     status: z.lazy(() => OrderStatusSchema),
+    message: z.string(),
+    dietaryRequirements: z.string(),
   })
   .strict();
 

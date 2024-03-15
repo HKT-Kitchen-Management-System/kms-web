@@ -2,16 +2,22 @@
 CREATE TYPE "Role" AS ENUM ('ADMINISTRATOR', 'MANAGER', 'MEMBER', 'GUEST');
 
 -- CreateEnum
-CREATE TYPE "State" AS ENUM ('ACT', 'NSW');
+CREATE TYPE "UserType" AS ENUM ('USER', 'SYSTEM', 'MEAL_ARTIST');
 
 -- CreateEnum
-CREATE TYPE "Currency" AS ENUM ('AUD');
+CREATE TYPE "State" AS ENUM ('ACT', 'NSW');
 
 -- CreateEnum
 CREATE TYPE "Status" AS ENUM ('PENDING', 'APPROVED', 'REJECTED', 'WITHDRAWN');
 
 -- CreateEnum
 CREATE TYPE "OrderStatus" AS ENUM ('NEW', 'WAITING', 'IN_PROGRESS', 'COMPLETED', 'TERMINATED');
+
+-- CreateEnum
+CREATE TYPE "RequestType" AS ENUM ('ORDER', 'SHIFT', 'MENU');
+
+-- CreateEnum
+CREATE TYPE "EventType" AS ENUM ('ORDER', 'SHIFT');
 
 -- CreateTable
 CREATE TABLE "Location" (
@@ -43,6 +49,7 @@ CREATE TABLE "Request" (
     "id" SERIAL NOT NULL,
     "lastModified" TIMESTAMP(3) NOT NULL,
     "status" "Status" NOT NULL,
+    "type" "RequestType" NOT NULL,
 
     CONSTRAINT "Request_pkey" PRIMARY KEY ("id")
 );
@@ -66,6 +73,9 @@ CREATE TABLE "User" (
     "internationalPhone" TEXT NOT NULL,
     "role" "Role" NOT NULL,
     "lastModified" TIMESTAMP(3) NOT NULL,
+    "picture" TEXT,
+    "specialty" TEXT,
+    "type" "UserType" NOT NULL,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
@@ -73,26 +83,13 @@ CREATE TABLE "User" (
 -- CreateTable
 CREATE TABLE "Event" (
     "id" SERIAL NOT NULL,
-    "end" TIMESTAMP(3) NOT NULL,
-    "locationId" INTEGER NOT NULL,
+    "end" TIMESTAMP(3),
+    "locationId" INTEGER,
     "start" TIMESTAMP(3) NOT NULL,
     "lastModified" TIMESTAMP(3) NOT NULL,
+    "type" "EventType" NOT NULL,
 
     CONSTRAINT "Event_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Menu" (
-    "id" SERIAL NOT NULL,
-    "description" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "lowPrice" DOUBLE PRECISION NOT NULL,
-    "highPrice" DOUBLE PRECISION NOT NULL,
-    "price" DOUBLE PRECISION NOT NULL,
-    "requestId" INTEGER,
-    "lastModified" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Menu_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -105,16 +102,6 @@ CREATE TABLE "Meal" (
     "picture" TEXT NOT NULL,
 
     CONSTRAINT "Meal_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "MealArtist" (
-    "id" SERIAL NOT NULL,
-    "picture" TEXT NOT NULL,
-    "specialty" TEXT NOT NULL,
-    "lastModified" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "MealArtist_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -133,22 +120,34 @@ CREATE TABLE "Shift" (
 CREATE TABLE "Order" (
     "id" SERIAL NOT NULL,
     "numberOfPeople" INTEGER NOT NULL,
+    "selectedMenuId" INTEGER,
     "requestId" INTEGER,
     "customerId" INTEGER NOT NULL,
     "eventId" INTEGER NOT NULL,
     "lastModified" TIMESTAMP(3) NOT NULL,
+    "status" "OrderStatus" NOT NULL,
+    "message" TEXT,
+    "dietaryRequirements" TEXT,
 
     CONSTRAINT "Order_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "_MenuOptions" (
-    "A" INTEGER NOT NULL,
-    "B" INTEGER NOT NULL
+CREATE TABLE "Menu" (
+    "id" SERIAL NOT NULL,
+    "description" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "lowPrice" DOUBLE PRECISION NOT NULL,
+    "highPrice" DOUBLE PRECISION NOT NULL,
+    "price" DOUBLE PRECISION NOT NULL,
+    "requestId" INTEGER,
+    "lastModified" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Menu_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "_MealToMealArtist" (
+CREATE TABLE "_MealToUser" (
     "A" INTEGER NOT NULL,
     "B" INTEGER NOT NULL
 );
@@ -165,17 +164,17 @@ CREATE TABLE "_OrderToShift" (
     "B" INTEGER NOT NULL
 );
 
--- CreateIndex
-CREATE UNIQUE INDEX "_MenuOptions_AB_unique" ON "_MenuOptions"("A", "B");
+-- CreateTable
+CREATE TABLE "_OrderMenuOptions" (
+    "A" INTEGER NOT NULL,
+    "B" INTEGER NOT NULL
+);
 
 -- CreateIndex
-CREATE INDEX "_MenuOptions_B_index" ON "_MenuOptions"("B");
+CREATE UNIQUE INDEX "_MealToUser_AB_unique" ON "_MealToUser"("A", "B");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "_MealToMealArtist_AB_unique" ON "_MealToMealArtist"("A", "B");
-
--- CreateIndex
-CREATE INDEX "_MealToMealArtist_B_index" ON "_MealToMealArtist"("B");
+CREATE INDEX "_MealToUser_B_index" ON "_MealToUser"("B");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "_MealToMenu_AB_unique" ON "_MealToMenu"("A", "B");
@@ -189,20 +188,23 @@ CREATE UNIQUE INDEX "_OrderToShift_AB_unique" ON "_OrderToShift"("A", "B");
 -- CreateIndex
 CREATE INDEX "_OrderToShift_B_index" ON "_OrderToShift"("B");
 
+-- CreateIndex
+CREATE UNIQUE INDEX "_OrderMenuOptions_AB_unique" ON "_OrderMenuOptions"("A", "B");
+
+-- CreateIndex
+CREATE INDEX "_OrderMenuOptions_B_index" ON "_OrderMenuOptions"("B");
+
 -- AddForeignKey
 ALTER TABLE "Notification" ADD CONSTRAINT "Notification_toId_fkey" FOREIGN KEY ("toId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Event" ADD CONSTRAINT "Event_locationId_fkey" FOREIGN KEY ("locationId") REFERENCES "Location"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Menu" ADD CONSTRAINT "Menu_requestId_fkey" FOREIGN KEY ("requestId") REFERENCES "Request"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Event" ADD CONSTRAINT "Event_locationId_fkey" FOREIGN KEY ("locationId") REFERENCES "Location"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Shift" ADD CONSTRAINT "Shift_eventId_fkey" FOREIGN KEY ("eventId") REFERENCES "Event"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Shift" ADD CONSTRAINT "Shift_mealArtistId_fkey" FOREIGN KEY ("mealArtistId") REFERENCES "MealArtist"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Shift" ADD CONSTRAINT "Shift_mealArtistId_fkey" FOREIGN KEY ("mealArtistId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Shift" ADD CONSTRAINT "Shift_requestId_fkey" FOREIGN KEY ("requestId") REFERENCES "Request"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -217,16 +219,16 @@ ALTER TABLE "Order" ADD CONSTRAINT "Order_eventId_fkey" FOREIGN KEY ("eventId") 
 ALTER TABLE "Order" ADD CONSTRAINT "Order_requestId_fkey" FOREIGN KEY ("requestId") REFERENCES "Request"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "_MenuOptions" ADD CONSTRAINT "_MenuOptions_A_fkey" FOREIGN KEY ("A") REFERENCES "Menu"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Order" ADD CONSTRAINT "Order_selectedMenuId_fkey" FOREIGN KEY ("selectedMenuId") REFERENCES "Menu"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "_MenuOptions" ADD CONSTRAINT "_MenuOptions_B_fkey" FOREIGN KEY ("B") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Menu" ADD CONSTRAINT "Menu_requestId_fkey" FOREIGN KEY ("requestId") REFERENCES "Request"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "_MealToMealArtist" ADD CONSTRAINT "_MealToMealArtist_A_fkey" FOREIGN KEY ("A") REFERENCES "Meal"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "_MealToUser" ADD CONSTRAINT "_MealToUser_A_fkey" FOREIGN KEY ("A") REFERENCES "Meal"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "_MealToMealArtist" ADD CONSTRAINT "_MealToMealArtist_B_fkey" FOREIGN KEY ("B") REFERENCES "MealArtist"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "_MealToUser" ADD CONSTRAINT "_MealToUser_B_fkey" FOREIGN KEY ("B") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "_MealToMenu" ADD CONSTRAINT "_MealToMenu_A_fkey" FOREIGN KEY ("A") REFERENCES "Meal"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -239,3 +241,9 @@ ALTER TABLE "_OrderToShift" ADD CONSTRAINT "_OrderToShift_A_fkey" FOREIGN KEY ("
 
 -- AddForeignKey
 ALTER TABLE "_OrderToShift" ADD CONSTRAINT "_OrderToShift_B_fkey" FOREIGN KEY ("B") REFERENCES "Shift"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "_OrderMenuOptions" ADD CONSTRAINT "_OrderMenuOptions_A_fkey" FOREIGN KEY ("A") REFERENCES "Menu"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "_OrderMenuOptions" ADD CONSTRAINT "_OrderMenuOptions_B_fkey" FOREIGN KEY ("B") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE;

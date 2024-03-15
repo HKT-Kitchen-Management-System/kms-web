@@ -13,6 +13,8 @@ const Schema: z.ZodType<Prisma.OrderCreateWithoutCustomerInput> = z
     numberOfPeople: z.number(),
     lastModified: z.coerce.date().optional(),
     status: z.lazy(() => OrderStatusSchema),
+    message: z.string(),
+    dietaryRequirements: z.string(),
     event: z.lazy(() => EventCreateNestedOneWithoutOrdersInputObjectSchema),
     request: z
       .lazy(() => RequestCreateNestedOneWithoutOrdersInputObjectSchema)

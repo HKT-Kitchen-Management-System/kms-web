@@ -4,6 +4,7 @@ import { NullableIntFieldUpdateOperationsInputObjectSchema } from './NullableInt
 import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { EnumOrderStatusFieldUpdateOperationsInputObjectSchema } from './EnumOrderStatusFieldUpdateOperationsInput.schema';
+import { StringFieldUpdateOperationsInputObjectSchema } from './StringFieldUpdateOperationsInput.schema';
 import { ShiftUncheckedUpdateManyWithoutOrdersNestedInputObjectSchema } from './ShiftUncheckedUpdateManyWithoutOrdersNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -58,6 +59,18 @@ const Schema: z.ZodType<Prisma.OrderUncheckedUpdateWithoutMenuOptionsInput> = z
       .union([
         z.lazy(() => OrderStatusSchema),
         z.lazy(() => EnumOrderStatusFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    message: z
+      .union([
+        z.string(),
+        z.lazy(() => StringFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    dietaryRequirements: z
+      .union([
+        z.string(),
+        z.lazy(() => StringFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
     shifts: z

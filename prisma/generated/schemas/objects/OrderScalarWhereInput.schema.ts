@@ -4,6 +4,7 @@ import { IntNullableFilterObjectSchema } from './IntNullableFilter.schema';
 import { DateTimeFilterObjectSchema } from './DateTimeFilter.schema';
 import { EnumOrderStatusFilterObjectSchema } from './EnumOrderStatusFilter.schema';
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
+import { StringFilterObjectSchema } from './StringFilter.schema';
 
 import type { Prisma } from '@prisma/client';
 
@@ -51,6 +52,12 @@ const Schema: z.ZodType<Prisma.OrderScalarWhereInput> = z
         z.lazy(() => EnumOrderStatusFilterObjectSchema),
         z.lazy(() => OrderStatusSchema),
       ])
+      .optional(),
+    message: z
+      .union([z.lazy(() => StringFilterObjectSchema), z.string()])
+      .optional(),
+    dietaryRequirements: z
+      .union([z.lazy(() => StringFilterObjectSchema), z.string()])
       .optional(),
   })
   .strict();

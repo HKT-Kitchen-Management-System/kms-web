@@ -1,5 +1,6 @@
 import { Text } from "../text";
 import { useStyles } from "./styles";
+import ReactLoading from 'react-loading';
 
 export interface ButtonProps {
   text: string;

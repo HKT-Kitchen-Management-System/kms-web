@@ -8,6 +8,7 @@
     "start": "next start",
     "start:db": "docker-compose up -d",
     "stop:db": "docker-compose down",
+    "db:reset": "docker-compose down -v && docker-compose up -d",
     "lint": "next lint",
     "db:migrate": "prisma migrate dev",
     "storybook": "storybook dev -p 6006",

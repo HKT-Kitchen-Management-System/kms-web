@@ -14,15 +14,19 @@ export default function Home() {
 
 
 
-
   return (
     <div style={$styles.root}>
       <div style={$styles.headerContainer}>
         <Image image='hktLogo' size='lg' />
       </div>
-      <div style={$styles.titleContainer}>
-        <Text color={'white'} fontWeight={600} text="Book Catering" variant={titleVariant} />
-        <Text color={'white'} text="with Her Kitchen Table" variant={titleVariant} />
+      <div style={$styles.titleWrapper}>
+        <div style={$styles.titleImageContainer}>
+          <Image image='hktLogo' size={order.imageSize} />
+        </div>
+        <div style={$styles.titleContainer}>
+          <Text color={'white'} fontWeight={600} text="Book Catering" variant={order.titleVariant} />
+          <Text color={'white'} text="with Her Kitchen Table" variant={order.titleVariant} />
+        </div>
       </div>
       <div style={$styles.formContainer}>
         <div style={$styles.topContainer}>

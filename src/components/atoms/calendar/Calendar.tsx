@@ -17,7 +17,7 @@ export default function Calendar(props: CalendarProps) {
       <DateCalendar
         value={props.value}
         onChange={props.setValue}
-        className={props.fullWidth ? 'w-full' : ''}
+        className={props.fullWidth ? 'w-full' : 'flex w-fit'}
       />
     </LocalizationProvider>
   );

@@ -128,6 +128,13 @@ export function useOrder() {
     isDateValid: true,
     isTimeValid: true,
     time,
-    setTime
+    setTime,
+    isMobile,
+    setTitleVariant,
+    titleVariant,
+    setLoading,
+    setIsMobile,
+    windowSize,
+    imageSize,
   }
 }

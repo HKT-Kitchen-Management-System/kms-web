@@ -1,4 +1,7 @@
 "use client"
+import { ImageProps } from "@/components/atoms/image/Image";
+import { TextProps } from "@/components/atoms/text";
+import { useWindowSize } from "@/hooks";
 import { Services } from "@/services";
 import { Dayjs } from "dayjs";
 import { useMemo, useState } from "react";

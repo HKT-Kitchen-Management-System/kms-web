@@ -1,4 +1,6 @@
 "use client"
+import { Schemas } from '@/types';
+import type * as Types from '@/types'
 import { ImageProps } from "@/components/atoms/image/Image";
 import { TextProps } from "@/components/atoms/text";
 import { useWindowSize } from "@/hooks";
@@ -72,8 +74,12 @@ export function useOrder() {
   const isMessageValid = useMemo(() => { return validateMessage(message) }, [message])
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const windowSize = useWindowSize({ onResize: (width, height) => handleResize({ setTitleVariant, setIsMobile, setImageSize }) });
+  const windowSize = useWindowSize({ onResize: (_width, _height) => handleResize({ setTitleVariant, setIsMobile, setImageSize }) });
   const [titleVariant, setTitleVariant] = useState<TextProps['variant']>('h2');
+
+  const request: Types.RequestCreateOneInput['data'] = useMemo(() => {
+    return { type: 'ORDER', status: 'PENDING' }
+  }, [])
 
   const dateTime: Dayjs | null = useMemo(() => {
     if (!date) return null;
@@ -81,23 +87,52 @@ export function useOrder() {
   }, [date, time])
 
 
+  const event: Types.EventCreateInputObject | null = useMemo(() => {
+    if (!dateTime) return null;
+    return { type: 'ORDER', start: dateTime.toDate() }
+  }, [])
+
+  const customer: Types.CustomerCreateInputObject | null = useMemo(() => {
+    if (!isNameValid || !isEmailValid) return null;
+    if (!name || !email) return null;
+    return { name, email }
+  }, [])
+
+
+  const order: Types.OrderCreateInputObject | null = useMemo(() => {
+    if (!customer) return null
+    if (!event) return null
+    const order: Types.OrderCreateInputObject = {
+      numberOfPeople: parseInt(quantity),
+      status: 'NEW',
+      customer: { create: customer },
+      event: { create: event },
+      message: message,
+      dietaryRequirements,
+      request: { create: request },
+    }
+    return order;
+  }, [customer, event, message, dietaryRequirements, request, quantity])
+
+  const orderValid = useMemo(() => {
+    const result = Schemas.OrderCreateInputObjectSchema.safeParse(order);
+    if (result.success) return true;
+  }, [order])
+
+  const canSubmit = useMemo(() => {
+    if (!dateTime) return false;
+    if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid) return false;
+    return true;
+  }, [name, email, quantity, dietaryRequirements, message, dateTime])
+
   function submit() {
     (async () => {
       try {
-        if (!dateTime) return;
-        if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid) return;
         setLoading(true);
-        console.log("Submitting order");
-        const customer = await Services.Customer.addCustomer(email, name)
-        const request = await Services.Request.addRequest('PENDING', 'ORDER')
-        const event = await Services.Event.addEvent(dateTime.toDate(), null, null, 'ORDER')
-        const order = await Services.Order.addOrder(customer.id, event.id, parseInt(quantity), null, request.id, 'NEW')
-
-        console.log("SUCCESS!")
-        console.log("Request", request);
-        console.log("Customer", customer);
-        console.log("Event", event);
-        console.log("Order", order);
+        if (!orderValid) return
+        if (!canSubmit) return
+        if (!order) return;
+        await Services.Order.addOrder(order)
       } catch (error) {
         console.log("Failed to submit order", error);
         alert("Failed to submit order");
@@ -138,5 +173,8 @@ export function useOrder() {
     setIsMobile,
     windowSize,
     imageSize,
+    loading,
+    canSubmit
   }
 }
+

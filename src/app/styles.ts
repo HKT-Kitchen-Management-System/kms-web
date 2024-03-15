@@ -77,5 +77,14 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       flexDirection: 'column',
       gap: 20,
     } as React.CSSProperties,
+    submitButtonContainer: {
+      width: '100%',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+    } as React.CSSProperties,
+    submitButton: {
+      width: '50%',
+    } as React.CSSProperties,
   };
 }

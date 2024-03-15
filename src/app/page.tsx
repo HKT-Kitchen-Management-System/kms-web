@@ -12,8 +12,6 @@ export default function Home() {
   const order = useOrder()
   const $styles = useStyles(order.isMobile, order.windowSize)
 
-
-
   return (
     <div style={$styles.root}>
       <div style={$styles.headerContainer}>
@@ -30,7 +28,6 @@ export default function Home() {
       </div>
       <div style={$styles.formContainer}>
         <div style={$styles.topContainer}>
-          {/* make this go into one column on mobile */}
           <div style={$styles.topLeftContainer}>
             <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." />
             <TextInput fullWidth type="email" label="Email" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} placeholder="Enter your email." />
@@ -44,8 +41,10 @@ export default function Home() {
         </div>
         <div style={$styles.bottomContainer}>
           <TextInput fullWidth multiline rows={3} maxRows={3} type="Message" label="Message" value={order.message} setValue={order.setMessage} variant="outlined" isValid={order.isMessageValid} placeholder="Enter your message." />
-          <div>
-            <Button text="Submit" onClick={order.submit} />
+          <div style={$styles.submitButtonContainer}>
+            <div style={$styles.submitButton}>
+              <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={order.submit} />
+            </div>
           </div>
         </div>
       </div>

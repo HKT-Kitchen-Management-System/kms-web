@@ -37,6 +37,7 @@ function validateMessage(input: string): boolean {
 }
 
 export function useOrder() {
+  const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [quantity, setQuantity] = useState('1');
@@ -50,6 +51,9 @@ export function useOrder() {
   const isDietaryRequirementsValid = useMemo(() => { return validateDietaryRequirements(dietaryRequirements) }, [dietaryRequirements])
   const isMessageValid = useMemo(() => { return validateMessage(message) }, [message])
   const [loading, setLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const windowSize = useWindowSize({ onResize: (width, height) => handleResize({ setTitleVariant, setIsMobile, setImageSize }) });
+  const [titleVariant, setTitleVariant] = useState<TextProps['variant']>('h2');
   const dateTime: Dayjs | null = useMemo(() => {
     if (!date) return null;
     return time ? date.add(time.hour(), 'hour').add(time.minute(), 'minute') : date;

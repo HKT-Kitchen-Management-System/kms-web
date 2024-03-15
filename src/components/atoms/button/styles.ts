@@ -1,9 +1,15 @@
 import { colors } from "@/theme";
+import { ButtonProps } from "@mui/material";
 
 export function useStyles(props: ButtonProps) {
   return {
+    buttonContainer: {
+      width: props.fullWidth ? '100%' : 'fit-content',
+    } as React.CSSProperties,
     button: {
+      opacity: props.disabled ? 0.5 : 1,
       backgroundColor: colors.teal,
+      width: props.fullWidth ? '100%' : 'auto',
       padding: '10px 30px',
       borderRadius: 10,
     } as React.CSSProperties,

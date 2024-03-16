@@ -1,0 +1,95 @@
+'use client'
+import { useRouter } from 'next/navigation'
+import { Button } from "@/components/atoms/button";
+import { Text } from "@/components/atoms/text";
+import { Customer, Order, Event } from "@prisma/client";
+import { useState, useEffect } from "react";
+import { useStyles } from "./styles";
+
+function getRelativeTimeString(date: Date): string {
+  const now = new Date()
+  const diff = date.getTime() - now.getTime()
+  const seconds = Math.floor(diff / 1000)
+  const minutes = Math.floor(seconds / 60)
+  const hours = Math.floor(minutes / 60)
+  const days = Math.floor(hours / 24)
+  const weeks = Math.floor(days / 7)
+  const months = Math.floor(weeks / 4)
+  const years = Math.floor(months / 12)
+
+  if (years > 0) {
+    return `in ${years} years`
+  }
+  if (months > 0) {
+    return `in ${months} months`
+  }
+  if (weeks > 0) {
+    return `in ${weeks} weeks`
+  }
+  if (days > 0) {
+    return `in ${days} days`
+  }
+  if (hours > 0) {
+    return `in ${hours} hours`
+  }
+  if (minutes > 0) {
+    return `in ${minutes} minutes`
+  }
+  if (seconds > 0) {
+    return `in ${seconds} seconds`
+  }
+  return 'now'
+}
+
+export interface OrderViewProps {
+  order: Order
+  customer: Customer
+  event: Event
+}
+export function OrderView({ order, customer, event }: OrderViewProps) {
+  const [dateString, setDateString] = useState<string>('')
+  const $styles = useStyles()
+  const router = useRouter()
+  useEffect(() => {
+    setDateString(`Due date: ${event.start.toLocaleDateString()}  -  ${getRelativeTimeString(event.start)}`)
+  }, [])
+  if (!order || !customer || !event) return <div>Loading...</div>
+  return (
+    <div style={$styles.root}>
+      <div style={$styles.content}>
+        <div>
+          <Text text={`Order: #${order.id}`} variant='h3' />
+          <Text text={`${customer.name}`} variant='subtitle1' />
+          <Text text={`Qty: ${order.numberOfPeople}`} variant='subtitle1' />
+          <Text text={dateString} variant='subtitle1' />
+        </div>
+        <div>
+          <div>
+            <Text text='Status:' variant='overline' />
+            <div>
+              <Text text={order.status} variant='overline' />
+            </div>
+          </div>
+          <Button text='See menu options' onClick={() => { router.push(`/orders/${order.id}/menus`) }} />
+          <div>
+            <Text text='Dietary requirements' variant='overline' />
+            <div>
+              <Text text={order.dietaryRequirements} variant='overline' />
+            </div>
+          </div>
+          <div>
+            <Text text='Message from client:' variant='overline' />
+            <div>
+              <Text text={order.message} variant='overline' />
+            </div>
+          </div>
+          <div>
+            <Button text='Accept' onClick={() => { }} />
+            <Button text='Reject' onClick={() => { }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+
+}

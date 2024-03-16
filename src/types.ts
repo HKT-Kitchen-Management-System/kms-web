@@ -4,6 +4,7 @@ import {
   CustomerCreateInputObjectSchema,
   RequestCreateOneSchema,
   EventCreateInputObjectSchema,
+  UserCreateInputObjectSchema,
 
   /**
   * @description Enum Schemas 
@@ -16,10 +17,14 @@ import {
   EventTypeSchema,
   OrderStatusSchema,
 } from "../prisma/generated/schemas"
+import ApplicationError from "./error";
+import { User } from "@prisma/client";
+import { Dispatch } from "react";
 
 export type RequestCreateOneInput = z.infer<typeof RequestCreateOneSchema>;
 export type EventCreateInputObject = z.infer<typeof EventCreateInputObjectSchema>
 export type OrderCreateInputObject = z.infer<typeof OrderCreateInputObjectSchema>
+export type UserCreateInputObject = z.infer<typeof UserCreateInputObjectSchema>
 export type CustomerCreateInputObject = z.infer<typeof CustomerCreateInputObjectSchema>
 
 export type State = z.infer<typeof StateSchema>
@@ -30,7 +35,45 @@ export type UserType = z.infer<typeof UserTypeSchema>
 export type EventType = z.infer<typeof EventTypeSchema>
 export type OrderStatus = z.infer<typeof OrderStatusSchema>
 
+export interface StateObject<T> extends Object {
+  data: T | null
+  error: ApplicationError | null
+  loading: boolean
+}
+
+export interface AppState {
+  currentUser: StateObject<User>
+}
+
+export const actions = {
+  currentUser: {
+    loading: 'SET_CURRENT_USER_LOADING',
+    error: 'SET_CURRENT_USER_ERROR',
+    data: 'SET_CURRENT_USER_DATA'
+  },
+}
+export type Action =
+  | { type: typeof actions.currentUser.loading; payload: boolean }
+  | { type: typeof actions.currentUser.error; payload: ApplicationError | null }
+  | { type: typeof actions.currentUser.data; payload: User }
+
+export type AppContextType = {
+  state: AppState;
+  dispatch: Dispatch<Action>;
+};
+
+export const emptyState = {
+  data: null,
+  error: null,
+  loading: false,
+};
+export const initialState: AppState = {
+  currentUser: emptyState,
+};
+export type ReducerState = typeof initialState;
+
 export const Schemas = {
+  UserCreateInputObjectSchema,
   RequestCreateOneSchema,
   EventTypeSchema,
   UserTypeSchema,

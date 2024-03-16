@@ -12,3 +12,9 @@ export async function addOrder(params: Types.OrderCreateInputObject) {
 export async function getOrders() {
   return await prisma.order.findMany();
 }
+
+export async function getById(id: number) {
+  return await prisma.order.findUnique({
+    where: { id }
+  });
+}

@@ -8,11 +8,15 @@ import type { Prisma } from '@prisma/client';
 
 const Schema: z.ZodType<Prisma.UserCreateWithoutMealsInput> = z
   .object({
-    firstName: z.string(),
-    lastName: z.string(),
-    email: z.string(),
-    internationalPhone: z.string(),
-    role: z.lazy(() => RoleSchema),
+    clerkId: z.string(),
+    firstName: z.string().optional().nullable(),
+    lastName: z.string().optional().nullable(),
+    email: z.string().optional().nullable(),
+    internationalPhone: z.string().optional().nullable(),
+    role: z
+      .lazy(() => RoleSchema)
+      .optional()
+      .nullable(),
     lastModified: z.coerce.date().optional(),
     picture: z.string().optional().nullable(),
     specialty: z.string().optional().nullable(),

@@ -37,11 +37,12 @@ erDiagram
 }
 "User" {
   Int id PK
-  String firstName
-  String lastName
-  String email
-  String internationalPhone
-  Role role
+  String clerkId UK
+  String firstName "nullable"
+  String lastName "nullable"
+  String email "nullable"
+  String internationalPhone "nullable"
+  Role role "nullable"
   DateTime lastModified
   String picture "nullable"
   String specialty "nullable"
@@ -170,6 +171,7 @@ erDiagram
 
 **Properties**
   - `id`: 
+  - `clerkId`: 
   - `firstName`: 
   - `lastName`: 
   - `email`: 

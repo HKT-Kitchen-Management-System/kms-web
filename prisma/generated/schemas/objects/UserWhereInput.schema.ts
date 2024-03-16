@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { IntFilterObjectSchema } from './IntFilter.schema';
 import { StringFilterObjectSchema } from './StringFilter.schema';
-import { EnumRoleFilterObjectSchema } from './EnumRoleFilter.schema';
+import { StringNullableFilterObjectSchema } from './StringNullableFilter.schema';
+import { EnumRoleNullableFilterObjectSchema } from './EnumRoleNullableFilter.schema';
 import { RoleSchema } from '../enums/Role.schema';
 import { DateTimeFilterObjectSchema } from './DateTimeFilter.schema';
-import { StringNullableFilterObjectSchema } from './StringNullableFilter.schema';
 import { EnumUserTypeFilterObjectSchema } from './EnumUserTypeFilter.schema';
 import { UserTypeSchema } from '../enums/UserType.schema';
 import { NotificationListRelationFilterObjectSchema } from './NotificationListRelationFilter.schema';
@@ -32,24 +32,32 @@ const Schema: z.ZodType<Prisma.UserWhereInput> = z
       ])
       .optional(),
     id: z.union([z.lazy(() => IntFilterObjectSchema), z.number()]).optional(),
+    clerkId: z
+      .union([z.lazy(() => StringFilterObjectSchema), z.string()])
+      .optional(),
     firstName: z
-      .union([z.lazy(() => StringFilterObjectSchema), z.string()])
-      .optional(),
+      .union([z.lazy(() => StringNullableFilterObjectSchema), z.string()])
+      .optional()
+      .nullable(),
     lastName: z
-      .union([z.lazy(() => StringFilterObjectSchema), z.string()])
-      .optional(),
+      .union([z.lazy(() => StringNullableFilterObjectSchema), z.string()])
+      .optional()
+      .nullable(),
     email: z
-      .union([z.lazy(() => StringFilterObjectSchema), z.string()])
-      .optional(),
+      .union([z.lazy(() => StringNullableFilterObjectSchema), z.string()])
+      .optional()
+      .nullable(),
     internationalPhone: z
-      .union([z.lazy(() => StringFilterObjectSchema), z.string()])
-      .optional(),
+      .union([z.lazy(() => StringNullableFilterObjectSchema), z.string()])
+      .optional()
+      .nullable(),
     role: z
       .union([
-        z.lazy(() => EnumRoleFilterObjectSchema),
+        z.lazy(() => EnumRoleNullableFilterObjectSchema),
         z.lazy(() => RoleSchema),
       ])
-      .optional(),
+      .optional()
+      .nullable(),
     lastModified: z
       .union([z.lazy(() => DateTimeFilterObjectSchema), z.coerce.date()])
       .optional(),

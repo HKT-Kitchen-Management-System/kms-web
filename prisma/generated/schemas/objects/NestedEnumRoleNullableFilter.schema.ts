@@ -3,22 +3,28 @@ import { RoleSchema } from '../enums/Role.schema';
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.NestedEnumRoleFilter> = z
+const Schema: z.ZodType<Prisma.NestedEnumRoleNullableFilter> = z
   .object({
-    equals: z.lazy(() => RoleSchema).optional(),
+    equals: z
+      .lazy(() => RoleSchema)
+      .optional()
+      .nullable(),
     in: z
       .union([z.lazy(() => RoleSchema).array(), z.lazy(() => RoleSchema)])
-      .optional(),
+      .optional()
+      .nullable(),
     notIn: z
       .union([z.lazy(() => RoleSchema).array(), z.lazy(() => RoleSchema)])
-      .optional(),
+      .optional()
+      .nullable(),
     not: z
       .union([
         z.lazy(() => RoleSchema),
-        z.lazy(() => NestedEnumRoleFilterObjectSchema),
+        z.lazy(() => NestedEnumRoleNullableFilterObjectSchema),
       ])
-      .optional(),
+      .optional()
+      .nullable(),
   })
   .strict();
 
-export const NestedEnumRoleFilterObjectSchema = Schema;
+export const NestedEnumRoleNullableFilterObjectSchema = Schema;

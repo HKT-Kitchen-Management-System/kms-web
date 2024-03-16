@@ -5,6 +5,7 @@ import type { Prisma } from '@prisma/client';
 const Schema: z.ZodType<Prisma.UserWhereUniqueInput> = z
   .object({
     id: z.number().optional(),
+    clerkId: z.string().optional(),
   })
   .strict();
 

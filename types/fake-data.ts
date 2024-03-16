@@ -75,11 +75,12 @@ export function fakeCustomerComplete() {
 }
 export function fakeUser() {
   return {
-    firstName: faker.person.firstName(),
-    lastName: faker.person.lastName(),
-    email: faker.internet.email(),
-    internationalPhone: faker.lorem.words(5),
-    role: faker.helpers.arrayElement([Role.ADMINISTRATOR, Role.MANAGER, Role.MEMBER, Role.GUEST] as const),
+    clerkId: faker.lorem.words(5),
+    firstName: undefined,
+    lastName: undefined,
+    email: undefined,
+    internationalPhone: undefined,
+    role: undefined,
     lastModified: faker.date.anytime(),
     picture: undefined,
     specialty: undefined,
@@ -89,11 +90,12 @@ export function fakeUser() {
 export function fakeUserComplete() {
   return {
     id: faker.number.int(),
-    firstName: faker.person.firstName(),
-    lastName: faker.person.lastName(),
-    email: faker.internet.email(),
-    internationalPhone: faker.lorem.words(5),
-    role: faker.helpers.arrayElement([Role.ADMINISTRATOR, Role.MANAGER, Role.MEMBER, Role.GUEST] as const),
+    clerkId: faker.lorem.words(5),
+    firstName: undefined,
+    lastName: undefined,
+    email: undefined,
+    internationalPhone: undefined,
+    role: undefined,
     lastModified: faker.date.anytime(),
     picture: undefined,
     specialty: undefined,

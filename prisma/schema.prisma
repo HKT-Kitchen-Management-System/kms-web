@@ -117,12 +117,13 @@ model Customer {
 
 model User {
   id                 Int            @id @default(autoincrement())
-  firstName          String
-  lastName           String
-  email              String
-  internationalPhone String
+  clerkId            String        @unique
+  firstName          String?
+  lastName           String?
+  email              String?
+  internationalPhone String?
   notifications      Notification[]
-  role               Role
+  role               Role?
   lastModified       DateTime       @updatedAt
   meals              Meal[]
   picture            String?

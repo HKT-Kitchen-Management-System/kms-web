@@ -1,3 +1,4 @@
+"use client"
 import { FC } from "react";
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import InputLabel from '@mui/material/InputLabel';

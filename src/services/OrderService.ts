@@ -8,3 +8,7 @@ export async function addOrder(params: Types.OrderCreateInputObject) {
     data: { ...params }
   });
 }
+
+export async function getOrders() {
+  return await prisma.order.findMany();
+}

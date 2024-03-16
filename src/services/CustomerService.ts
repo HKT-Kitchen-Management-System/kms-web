@@ -9,3 +9,8 @@ export async function addCustomer(params: Types.CustomerCreateInputObject) {
   });
 }
 
+export async function getById(id: number) {
+  return await prisma.customer.findUnique({
+    where: { id }
+  });
+}

@@ -8,3 +8,9 @@ export async function addEvent(params: Types.EventCreateInputObject) {
     data: { ...params }
   });
 }
+
+export async function getById(id: number) {
+  return await prisma.event.findUnique({
+    where: { id }
+  });
+}

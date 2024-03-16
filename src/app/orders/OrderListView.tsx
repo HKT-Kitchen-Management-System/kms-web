@@ -1,16 +1,16 @@
 "use client"
-import { Order } from "@prisma/client";
-import { useEffect } from "react";
+import { OrderListItemProps } from "@/components/molecules/orderListItem";
+import { OrderList } from "@/components/organisms/orderList/OrderList";
 
 export interface OrderListViewProps {
-  orders: Order[];
+  orders: Pick<OrderListItemProps, 'event' | 'customer' | 'order'>[];
 }
 export function OrderListView(props: OrderListViewProps) {
-  useEffect(() => {
-    console.log('props', props)
-  }, [])
   return (
-    <div>
+    <div className="w-full h-screen flex justify-center items-center">
+      <div className="w-2/3 h-100 flex justify-center items-center">
+        <OrderList orders={props.orders} onOrderClick={(order) => { alert(`Order ${order.id} clicked`) }} />
+      </div>
     </div>
   )
 }

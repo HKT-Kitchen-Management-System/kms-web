@@ -129,9 +129,9 @@ export function useOrder() {
     (async () => {
       try {
         setLoading(true);
-        if (!orderValid) return
-        if (!canSubmit) return
-        if (!order) return;
+        if (!orderValid) throw new Error("Order is not valid");
+        if (!canSubmit) throw new Error("canSubmit is false");
+        if (!order) throw new Error("Order is null or undefined");
         await Services.Order.addOrder(order)
       } catch (error) {
         console.log("Failed to submit order", error);

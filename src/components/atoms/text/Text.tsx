@@ -1,3 +1,4 @@
+"use client"
 import Typography, { TypographyProps } from '@mui/material/Typography';
 
 export interface TextProps {

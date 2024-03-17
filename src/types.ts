@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Meal, Menu } from "@prisma/client";
 import {
   OrderCreateInputObjectSchema,
   CustomerCreateInputObjectSchema,
@@ -16,6 +17,7 @@ import {
   UserTypeSchema,
   EventTypeSchema,
   OrderStatusSchema,
+  MenuCreateInputObjectSchema,
 } from "../prisma/generated/schemas"
 import ApplicationError from "./error";
 import { User } from "@prisma/client";
@@ -26,6 +28,11 @@ export type EventCreateInputObject = z.infer<typeof EventCreateInputObjectSchema
 export type OrderCreateInputObject = z.infer<typeof OrderCreateInputObjectSchema>
 export type UserCreateInputObject = z.infer<typeof UserCreateInputObjectSchema>
 export type CustomerCreateInputObject = z.infer<typeof CustomerCreateInputObjectSchema>
+export type MenuCreateInputObject = z.infer<typeof MenuCreateInputObjectSchema>
+
+export interface MenuWithItems extends Menu {
+  items: Meal[]
+}
 
 export type State = z.infer<typeof StateSchema>
 export type Status = z.infer<typeof StatusSchema>

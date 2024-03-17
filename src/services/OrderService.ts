@@ -1,7 +1,6 @@
 "use server"
-import { Order, PrismaClient } from '@prisma/client';
 import type * as Types from '@/types'
-const prisma = new PrismaClient();
+import { prisma } from '@/prisma'
 
 export async function addOrder(params: Types.OrderCreateInputObject) {
   return await prisma.order.create({

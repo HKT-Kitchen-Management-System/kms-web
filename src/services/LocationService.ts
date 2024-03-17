@@ -1,7 +1,7 @@
 "use server"
 import { PrismaClient } from '@prisma/client';
 import type * as Types from '@/types'
-const prisma = new PrismaClient();
+import { prisma } from '@/prisma'
 
 export async function addLocation(description: string, city: string, postCode: number, state: Types.State, street: string, lat: number, lng: number) {
   return await prisma.location.create({

@@ -12,6 +12,10 @@ import orderSeed from "./data/order-seeder";
 const prisma = new PrismaClient();
 
 const main = async () => {
+  // Ensure node environment is development so production data is not accidently deleted
+  if (process.env.NODE_ENV !== "development") {
+    return;
+  }
     try {
       deleteAll();
       const customers = new customerSeed();

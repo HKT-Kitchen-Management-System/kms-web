@@ -3,7 +3,7 @@ import { faker } from "@faker-js/faker";
 import range from "lodash/range";
 import { Role, UserType } from "@prisma/client";
 
-class UserSeed extends Seeder {
+class customerSeed extends Seeder {
   constructor(count: number = 10) {
     super(count);
     this.count = count;
@@ -26,4 +26,4 @@ class UserSeed extends Seeder {
     }
 }
 
-export default UserSeed;
+export default customerSeed;

@@ -7,6 +7,7 @@ const Schema: z.ZodType<Prisma.RequestMaxAggregateInputType> = z
     id: z.literal(true).optional(),
     lastModified: z.literal(true).optional(),
     status: z.literal(true).optional(),
+    orderId: z.literal(true).optional(),
     type: z.literal(true).optional(),
   })
   .strict();

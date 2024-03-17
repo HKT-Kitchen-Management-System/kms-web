@@ -49,6 +49,9 @@ const Schema: z.ZodType<Prisma.EventScalarWhereWithAggregatesInput> = z
         z.coerce.date(),
       ])
       .optional(),
+    orderId: z
+      .union([z.lazy(() => IntWithAggregatesFilterObjectSchema), z.number()])
+      .optional(),
     lastModified: z
       .union([
         z.lazy(() => DateTimeWithAggregatesFilterObjectSchema),

@@ -25,6 +25,7 @@ const Schema: z.ZodType<Prisma.EventOrderByWithAggregationInput> = z
       ])
       .optional(),
     start: z.lazy(() => SortOrderSchema).optional(),
+    orderId: z.lazy(() => SortOrderSchema).optional(),
     lastModified: z.lazy(() => SortOrderSchema).optional(),
     type: z.lazy(() => SortOrderSchema).optional(),
     _count: z

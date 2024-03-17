@@ -5,6 +5,7 @@ export const EventScalarFieldEnumSchema = z.enum([
   'end',
   'locationId',
   'start',
+  'orderId',
   'lastModified',
   'type',
 ]);

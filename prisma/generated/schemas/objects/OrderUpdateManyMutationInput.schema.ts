@@ -15,6 +15,12 @@ const Schema: z.ZodType<Prisma.OrderUpdateManyMutationInput> = z
         z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
+    eventId: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
     lastModified: z
       .union([
         z.coerce.date(),

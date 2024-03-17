@@ -5,7 +5,6 @@ import { NullableIntFieldUpdateOperationsInputObjectSchema } from './NullableInt
 import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
 import { EventTypeSchema } from '../enums/EventType.schema';
 import { EnumEventTypeFieldUpdateOperationsInputObjectSchema } from './EnumEventTypeFieldUpdateOperationsInput.schema';
-import { OrderUncheckedUpdateManyWithoutEventNestedInputObjectSchema } from './OrderUncheckedUpdateManyWithoutEventNestedInput.schema';
 import { ShiftUncheckedUpdateManyWithoutEventNestedInputObjectSchema } from './ShiftUncheckedUpdateManyWithoutEventNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -38,6 +37,12 @@ const Schema: z.ZodType<Prisma.EventUncheckedUpdateInput> = z
         z.lazy(() => DateTimeFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
+    orderId: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
     lastModified: z
       .union([
         z.coerce.date(),
@@ -49,9 +54,6 @@ const Schema: z.ZodType<Prisma.EventUncheckedUpdateInput> = z
         z.lazy(() => EventTypeSchema),
         z.lazy(() => EnumEventTypeFieldUpdateOperationsInputObjectSchema),
       ])
-      .optional(),
-    orders: z
-      .lazy(() => OrderUncheckedUpdateManyWithoutEventNestedInputObjectSchema)
       .optional(),
     shifts: z
       .lazy(() => ShiftUncheckedUpdateManyWithoutEventNestedInputObjectSchema)

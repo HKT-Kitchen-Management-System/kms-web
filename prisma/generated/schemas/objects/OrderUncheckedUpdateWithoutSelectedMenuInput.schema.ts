@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { IntFieldUpdateOperationsInputObjectSchema } from './IntFieldUpdateOperationsInput.schema';
-import { NullableIntFieldUpdateOperationsInputObjectSchema } from './NullableIntFieldUpdateOperationsInput.schema';
 import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { EnumOrderStatusFieldUpdateOperationsInputObjectSchema } from './EnumOrderStatusFieldUpdateOperationsInput.schema';
 import { StringFieldUpdateOperationsInputObjectSchema } from './StringFieldUpdateOperationsInput.schema';
+import { EventUncheckedUpdateManyWithoutOrderNestedInputObjectSchema } from './EventUncheckedUpdateManyWithoutOrderNestedInput.schema';
+import { RequestUncheckedUpdateManyWithoutOrderNestedInputObjectSchema } from './RequestUncheckedUpdateManyWithoutOrderNestedInput.schema';
 import { ShiftUncheckedUpdateManyWithoutOrdersNestedInputObjectSchema } from './ShiftUncheckedUpdateManyWithoutOrdersNestedInput.schema';
 import { MenuUncheckedUpdateManyWithoutOrdersProposedInNestedInputObjectSchema } from './MenuUncheckedUpdateManyWithoutOrdersProposedInNestedInput.schema';
 
@@ -24,13 +25,6 @@ const Schema: z.ZodType<Prisma.OrderUncheckedUpdateWithoutSelectedMenuInput> = z
         z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
-    requestId: z
-      .union([
-        z.number(),
-        z.lazy(() => NullableIntFieldUpdateOperationsInputObjectSchema),
-      ])
-      .optional()
-      .nullable(),
     customerId: z
       .union([
         z.number(),
@@ -66,6 +60,12 @@ const Schema: z.ZodType<Prisma.OrderUncheckedUpdateWithoutSelectedMenuInput> = z
         z.string(),
         z.lazy(() => StringFieldUpdateOperationsInputObjectSchema),
       ])
+      .optional(),
+    events: z
+      .lazy(() => EventUncheckedUpdateManyWithoutOrderNestedInputObjectSchema)
+      .optional(),
+    requests: z
+      .lazy(() => RequestUncheckedUpdateManyWithoutOrderNestedInputObjectSchema)
       .optional(),
     shifts: z
       .lazy(() => ShiftUncheckedUpdateManyWithoutOrdersNestedInputObjectSchema)

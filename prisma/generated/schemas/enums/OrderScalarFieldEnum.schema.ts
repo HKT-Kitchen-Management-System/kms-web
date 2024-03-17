@@ -4,7 +4,6 @@ export const OrderScalarFieldEnumSchema = z.enum([
   'id',
   'numberOfPeople',
   'selectedMenuId',
-  'requestId',
   'customerId',
   'eventId',
   'lastModified',

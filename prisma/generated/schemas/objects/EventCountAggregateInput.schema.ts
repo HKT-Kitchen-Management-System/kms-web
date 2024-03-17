@@ -8,6 +8,7 @@ const Schema: z.ZodType<Prisma.EventCountAggregateInputType> = z
     end: z.literal(true).optional(),
     locationId: z.literal(true).optional(),
     start: z.literal(true).optional(),
+    orderId: z.literal(true).optional(),
     lastModified: z.literal(true).optional(),
     type: z.literal(true).optional(),
     _all: z.literal(true).optional(),

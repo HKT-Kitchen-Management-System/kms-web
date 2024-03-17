@@ -7,10 +7,8 @@ import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { StringFilterObjectSchema } from './StringFilter.schema';
 import { CustomerRelationFilterObjectSchema } from './CustomerRelationFilter.schema';
 import { CustomerWhereInputObjectSchema } from './CustomerWhereInput.schema';
-import { EventRelationFilterObjectSchema } from './EventRelationFilter.schema';
-import { EventWhereInputObjectSchema } from './EventWhereInput.schema';
-import { RequestRelationFilterObjectSchema } from './RequestRelationFilter.schema';
-import { RequestWhereInputObjectSchema } from './RequestWhereInput.schema';
+import { EventListRelationFilterObjectSchema } from './EventListRelationFilter.schema';
+import { RequestListRelationFilterObjectSchema } from './RequestListRelationFilter.schema';
 import { ShiftListRelationFilterObjectSchema } from './ShiftListRelationFilter.schema';
 import { MenuRelationFilterObjectSchema } from './MenuRelationFilter.schema';
 import { MenuWhereInputObjectSchema } from './MenuWhereInput.schema';
@@ -44,10 +42,6 @@ const Schema: z.ZodType<Prisma.OrderWhereInput> = z
       .union([z.lazy(() => IntNullableFilterObjectSchema), z.number()])
       .optional()
       .nullable(),
-    requestId: z
-      .union([z.lazy(() => IntNullableFilterObjectSchema), z.number()])
-      .optional()
-      .nullable(),
     customerId: z
       .union([z.lazy(() => IntFilterObjectSchema), z.number()])
       .optional(),
@@ -75,19 +69,8 @@ const Schema: z.ZodType<Prisma.OrderWhereInput> = z
         z.lazy(() => CustomerWhereInputObjectSchema),
       ])
       .optional(),
-    event: z
-      .union([
-        z.lazy(() => EventRelationFilterObjectSchema),
-        z.lazy(() => EventWhereInputObjectSchema),
-      ])
-      .optional(),
-    request: z
-      .union([
-        z.lazy(() => RequestRelationFilterObjectSchema),
-        z.lazy(() => RequestWhereInputObjectSchema),
-      ])
-      .optional()
-      .nullable(),
+    events: z.lazy(() => EventListRelationFilterObjectSchema).optional(),
+    requests: z.lazy(() => RequestListRelationFilterObjectSchema).optional(),
     shifts: z.lazy(() => ShiftListRelationFilterObjectSchema).optional(),
     selectedMenu: z
       .union([

@@ -27,6 +27,7 @@ erDiagram
   Int id PK
   DateTime lastModified
   Status status
+  Int orderId FK
   RequestType type
 }
 "Customer" {
@@ -53,6 +54,7 @@ erDiagram
   DateTime end "nullable"
   Int locationId FK "nullable"
   DateTime start
+  Int orderId FK
   DateTime lastModified
   EventType type
 }
@@ -76,9 +78,8 @@ erDiagram
   Int id PK
   Int numberOfPeople
   Int selectedMenuId FK "nullable"
-  Int requestId FK "nullable"
   Int customerId FK
-  Int eventId FK
+  Int eventId
   DateTime lastModified
   OrderStatus status
   String message
@@ -111,13 +112,13 @@ erDiagram
   String B FK
 }
 "Notification" }o--|| "User" : to
+"Request" }o--|| "Order" : order
 "Event" }o--o| "Location" : location
+"Event" }o--|| "Order" : order
 "Shift" }o--|| "Event" : event
 "Shift" }o--|| "User" : mealArtist
 "Shift" }o--|| "Request" : request
 "Order" }o--|| "Customer" : customer
-"Order" }o--|| "Event" : event
-"Order" }o--o| "Request" : request
 "Order" }o--o| "Menu" : selectedMenu
 "Menu" }o--o| "Request" : request
 "_MealToUser" }o--|| "Meal" : Meal
@@ -157,6 +158,7 @@ erDiagram
   - `id`: 
   - `lastModified`: 
   - `status`: 
+  - `orderId`: 
   - `type`: 
 
 ### `Customer`
@@ -189,6 +191,7 @@ erDiagram
   - `end`: 
   - `locationId`: 
   - `start`: 
+  - `orderId`: 
   - `lastModified`: 
   - `type`: 
 
@@ -218,7 +221,6 @@ erDiagram
   - `id`: 
   - `numberOfPeople`: 
   - `selectedMenuId`: 
-  - `requestId`: 
   - `customerId`: 
   - `eventId`: 
   - `lastModified`: 

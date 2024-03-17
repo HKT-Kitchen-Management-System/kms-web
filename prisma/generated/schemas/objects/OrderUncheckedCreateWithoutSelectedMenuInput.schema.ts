@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
+import { EventUncheckedCreateNestedManyWithoutOrderInputObjectSchema } from './EventUncheckedCreateNestedManyWithoutOrderInput.schema';
+import { RequestUncheckedCreateNestedManyWithoutOrderInputObjectSchema } from './RequestUncheckedCreateNestedManyWithoutOrderInput.schema';
 import { ShiftUncheckedCreateNestedManyWithoutOrdersInputObjectSchema } from './ShiftUncheckedCreateNestedManyWithoutOrdersInput.schema';
 import { MenuUncheckedCreateNestedManyWithoutOrdersProposedInInputObjectSchema } from './MenuUncheckedCreateNestedManyWithoutOrdersProposedInInput.schema';
 
@@ -9,13 +11,18 @@ const Schema: z.ZodType<Prisma.OrderUncheckedCreateWithoutSelectedMenuInput> = z
   .object({
     id: z.number().optional(),
     numberOfPeople: z.number(),
-    requestId: z.number().optional().nullable(),
     customerId: z.number(),
     eventId: z.number(),
     lastModified: z.coerce.date().optional(),
     status: z.lazy(() => OrderStatusSchema),
     message: z.string(),
     dietaryRequirements: z.string(),
+    events: z
+      .lazy(() => EventUncheckedCreateNestedManyWithoutOrderInputObjectSchema)
+      .optional(),
+    requests: z
+      .lazy(() => RequestUncheckedCreateNestedManyWithoutOrderInputObjectSchema)
+      .optional(),
     shifts: z
       .lazy(() => ShiftUncheckedCreateNestedManyWithoutOrdersInputObjectSchema)
       .optional(),

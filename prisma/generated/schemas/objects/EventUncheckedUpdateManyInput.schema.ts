@@ -36,6 +36,12 @@ const Schema: z.ZodType<Prisma.EventUncheckedUpdateManyInput> = z
         z.lazy(() => DateTimeFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
+    orderId: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
     lastModified: z
       .union([
         z.coerce.date(),

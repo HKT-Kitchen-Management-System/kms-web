@@ -1,14 +1,12 @@
 export function useStyles() {
   return {
     children: {
-      paddingTop: '20px',
-      height: '100%',
+      height: '95vh',
       width: '100%',
       backgroundColor: 'white',
     } as React.CSSProperties,
     island: {
-      maxHeight: '100vh',
-      paddingRight: '1vh,'
+      height: '5vh',
     } as React.CSSProperties,
     content: {
       flex: '1',
@@ -26,4 +24,3 @@ export function useStyles() {
     } as React.CSSProperties,
   }
 }
-

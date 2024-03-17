@@ -2,9 +2,30 @@
 import React from 'react'
 import { useStyles } from "./styles";
 import { Text, TextProps } from '../text';
-import { ButtonWrapper } from '../buttonWrapper';
+import MuiTabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
 
-// a tab content is a mappping of a tab label to the content of the tab as a react node
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
+function CustomTabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      style={{ width: '100%', height: '100%' }}
+      {...other}
+    >
+      {children}
+    </div>
+  );
+}
 export interface TabsProps {
   textColor?: TextProps['color'];
   tabs: Record<string, React.ReactNode>;
@@ -12,23 +33,30 @@ export interface TabsProps {
 }
 
 export function Tabs(props: TabsProps) {
-  const [activeTab, setActiveTab] = React.useState<string>(Object.keys(props.tabs)[0]);
   const $styles = useStyles(props)
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
 
   return (
     <div style={$styles.root}>
-      <div style={$styles.labelsContainer}>
+      <MuiTabs value={value} onChange={handleChange} aria-label="basic tabs example">
         {Object.keys(props.tabs).map((tab, index) => (
-          <div style={index == 0 ? $styles.leftLabelContainer : index == Object.keys(props.tabs).length - 1 ? $styles.rightLabelContainer : $styles.middleLabelContainer}>
-            <ButtonWrapper onClick={() => setActiveTab(tab)} key={tab} disabled={activeTab === tab}>
-              <Text key={`${index} ${tab}`} text={`${tab}`} variant={props.labelSize} color={props.textColor} />
-            </ButtonWrapper>
-          </div>
+          <Tab label={tab} />
         ))}
-      </div>
-      <div style={$styles.contentContainer}>
-        {props.tabs[activeTab]}
-      </div>
+      </MuiTabs>
+      {
+        Object.keys(props.tabs).map((tab, index) => (
+          // <Tab label={tab} />
+          <CustomTabPanel value={value} index={index}>
+            <div style={$styles.contentContainer}>
+              {props.tabs[tab]}
+            </div>
+          </CustomTabPanel>
+        ))
+      }
     </div>
-  );
+  )
 }

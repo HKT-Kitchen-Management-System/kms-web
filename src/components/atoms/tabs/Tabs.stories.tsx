@@ -17,8 +17,6 @@ export const Primary = Template.bind({});
 Primary.args = {
   tabs: {
     "Left": <div>Left</div>,
-    "Middle1": <div>Middle1</div>,
-    "Middle2": <div>Middle2</div>,
     "Right": <div>Right</div>
   }
 };

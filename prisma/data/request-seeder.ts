@@ -5,7 +5,7 @@ import Seeder from "./seeder";
 
 
 class requestSeed extends Seeder {
-    constructor(count: number = 10) {
+    constructor(count: number = 1) {
       super(count);
       this.count = count;
       this.createData();

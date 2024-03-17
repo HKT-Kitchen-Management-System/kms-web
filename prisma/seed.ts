@@ -4,7 +4,7 @@ import deleteAll from "./operations/delete-all"
 
 import customerSeed from "./data/customer-seeder";
 import orderSeed from "./data/order-seeder";
-import eventSeed from "./data/event-seeder";
+import eventOrderSeed from "./data/event-order-seeder";
 import shiftsSeed from "./data/shift-seeder";
 import requestSeed from "./data/request-seeder";
 import { request } from "http";
@@ -22,7 +22,7 @@ const main = async () => {
 
       const customers = new customerSeed();
       const orders = new orderSeed();
-      const events = new eventSeed();
+      const orderEvent = new eventOrderSeed();
       const shifts = new shiftsSeed();
       const requests = new requestSeed();
 
@@ -34,8 +34,7 @@ const main = async () => {
             orders: {
               create: orders.data,
               events: {
-                create: events.data,
-                // TODO: Ensure shifts are either an event, or a shift
+                create: orderEvent.data,
                 shifts: {
                   create: shifts.data,
                 },

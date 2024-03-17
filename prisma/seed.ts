@@ -4,10 +4,10 @@ import deleteAll from "./operations/delete-all"
 
 import customerSeed from "./data/customer-seeder";
 import orderSeed from "./data/order-seeder";
-// import customerSeed from "./data/customer-seeder";
-// import customerSeed from "./data/customer-seeder";
-// import customerSeed from "./data/customer-seeder";
-// import customerSeed from "./data/customer-seeder";
+import eventSeed from "./data/event-seeder";
+import shiftsSeed from "./data/shift-seeder";
+import requestSeed from "./data/request-seeder";
+import { request } from "http";
 
 const prisma = new PrismaClient();
 
@@ -17,18 +17,38 @@ const main = async () => {
     return;
   }
     try {
+      // WARNING, deletes ALL data on DB
       deleteAll();
+
       const customers = new customerSeed();
-      const order = new orderSeed();
+      const orders = new orderSeed();
+      const events = new eventSeed();
+      const shifts = new shiftsSeed();
+      const requests = new requestSeed();
+
       // Request customer data and commit it on the database
       for (const customer of customers.data) {
-        await prisma.user.create({
+        await prisma.customer.create({
           data: {
             ...(customer as any),
+            orders: {
+              create: orders.data,
+              events: {
+                create: events.data,
+                // TODO: Ensure shifts are either an event, or a shift
+                shifts: {
+                  create: shifts.data,
+                },
+              },
+              requests: {
+                create: requests.data,
+                // TODO: Ensure shifts belong to orders
+              },
+            },
           },
         });
-  
       }
+
     }
     catch(e) {
       console.error(e);

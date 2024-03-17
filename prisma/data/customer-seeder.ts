@@ -1,7 +1,6 @@
 import Seeder from "./seeder";
 import { faker } from "@faker-js/faker";
 import range from "lodash/range";
-import { Role, UserType } from "@prisma/client";
 
 class customerSeed extends Seeder {
   constructor(count: number = 10) {
@@ -13,13 +12,8 @@ class customerSeed extends Seeder {
         range(this.count).forEach(() => {
             this._data.push({
                 email: faker.internet.email(),
-                firstName: faker.person.firstName(),
-                lastName: faker.person.lastName(),
+                name: faker.person.fullName(),
                 lastModified: faker.date.anytime(),
-                clerkId: faker.string.uuid(),
-                type: faker.helpers.arrayElement([UserType.USER] as const),
-                role: faker.helpers.arrayElement([Role.GUEST] as const),
-                internationalPhone: faker.phone.number(),
             });
         });
     }

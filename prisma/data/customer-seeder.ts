@@ -20,7 +20,6 @@ class customerSeed extends Seeder {
                 type: faker.helpers.arrayElement([UserType.USER] as const),
                 role: faker.helpers.arrayElement([Role.GUEST] as const),
                 internationalPhone: faker.phone.number(),
-                specialty: faker.word.noun(),
             });
         });
     }

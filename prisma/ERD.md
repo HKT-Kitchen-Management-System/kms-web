@@ -69,6 +69,7 @@ erDiagram
 "Shift" {
   Int id PK
   Int maxResponseTime
+  Int orderId FK
   Int eventId FK
   Int mealArtistId FK
   Int requestId FK
@@ -103,10 +104,6 @@ erDiagram
   String A FK
   String B FK
 }
-"_OrderToShift" {
-  String A FK
-  String B FK
-}
 "_MenuToOrder" {
   String A FK
   String B FK
@@ -117,6 +114,7 @@ erDiagram
 "Event" }o--|| "Order" : order
 "Shift" }o--|| "Event" : event
 "Shift" }o--|| "User" : mealArtist
+"Shift" }o--|| "Order" : order
 "Shift" }o--|| "Request" : request
 "Order" }o--|| "Customer" : customer
 "Order" }o--o| "Menu" : selectedMenu
@@ -125,8 +123,6 @@ erDiagram
 "_MealToUser" }o--|| "User" : User
 "_MealToMenu" }o--|| "Meal" : Meal
 "_MealToMenu" }o--|| "Menu" : Menu
-"_OrderToShift" }o--|| "Order" : Order
-"_OrderToShift" }o--|| "Shift" : Shift
 "_MenuToOrder" }o--|| "Menu" : Menu
 "_MenuToOrder" }o--|| "Order" : Order
 ```
@@ -210,6 +206,7 @@ erDiagram
 **Properties**
   - `id`: 
   - `maxResponseTime`: 
+  - `orderId`: 
   - `eventId`: 
   - `mealArtistId`: 
   - `requestId`: 
@@ -249,13 +246,6 @@ Pair relationship table between [Meal](#Meal) and [User](#User)
 
 ### `_MealToMenu`
 Pair relationship table between [Meal](#Meal) and [Menu](#Menu)
-
-**Properties**
-  - `A`: 
-  - `B`: 
-
-### `_OrderToShift`
-Pair relationship table between [Order](#Order) and [Shift](#Shift)
 
 **Properties**
   - `A`: 

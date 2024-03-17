@@ -5,7 +5,7 @@ import { ShiftUncheckedUpdateManyWithoutShiftsInputObjectSchema } from './ShiftU
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.ShiftUpdateManyWithWhereWithoutOrdersInput> = z
+const Schema: z.ZodType<Prisma.ShiftUpdateManyWithWhereWithoutOrderInput> = z
   .object({
     where: z.lazy(() => ShiftScalarWhereInputObjectSchema),
     data: z.union([
@@ -15,4 +15,4 @@ const Schema: z.ZodType<Prisma.ShiftUpdateManyWithWhereWithoutOrdersInput> = z
   })
   .strict();
 
-export const ShiftUpdateManyWithWhereWithoutOrdersInputObjectSchema = Schema;
+export const ShiftUpdateManyWithWhereWithoutOrderInputObjectSchema = Schema;

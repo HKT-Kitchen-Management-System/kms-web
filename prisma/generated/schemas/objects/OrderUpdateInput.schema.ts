@@ -7,7 +7,7 @@ import { StringFieldUpdateOperationsInputObjectSchema } from './StringFieldUpdat
 import { CustomerUpdateOneRequiredWithoutOrdersNestedInputObjectSchema } from './CustomerUpdateOneRequiredWithoutOrdersNestedInput.schema';
 import { EventUpdateManyWithoutOrderNestedInputObjectSchema } from './EventUpdateManyWithoutOrderNestedInput.schema';
 import { RequestUpdateManyWithoutOrderNestedInputObjectSchema } from './RequestUpdateManyWithoutOrderNestedInput.schema';
-import { ShiftUpdateManyWithoutOrdersNestedInputObjectSchema } from './ShiftUpdateManyWithoutOrdersNestedInput.schema';
+import { ShiftUpdateManyWithoutOrderNestedInputObjectSchema } from './ShiftUpdateManyWithoutOrderNestedInput.schema';
 import { MenuUpdateOneWithoutOrdersSelectedInNestedInputObjectSchema } from './MenuUpdateOneWithoutOrdersSelectedInNestedInput.schema';
 import { MenuUpdateManyWithoutOrdersProposedInNestedInputObjectSchema } from './MenuUpdateManyWithoutOrdersProposedInNestedInput.schema';
 
@@ -61,7 +61,7 @@ const Schema: z.ZodType<Prisma.OrderUpdateInput> = z
       .lazy(() => RequestUpdateManyWithoutOrderNestedInputObjectSchema)
       .optional(),
     shifts: z
-      .lazy(() => ShiftUpdateManyWithoutOrdersNestedInputObjectSchema)
+      .lazy(() => ShiftUpdateManyWithoutOrderNestedInputObjectSchema)
       .optional(),
     selectedMenu: z
       .lazy(() => MenuUpdateOneWithoutOrdersSelectedInNestedInputObjectSchema)

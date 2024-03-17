@@ -7,7 +7,7 @@ import { RequestUpdateOneRequiredWithoutShiftsNestedInputObjectSchema } from './
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.ShiftUpdateWithoutOrdersInput> = z
+const Schema: z.ZodType<Prisma.ShiftUpdateWithoutOrderInput> = z
   .object({
     maxResponseTime: z
       .union([
@@ -33,4 +33,4 @@ const Schema: z.ZodType<Prisma.ShiftUpdateWithoutOrdersInput> = z
   })
   .strict();
 
-export const ShiftUpdateWithoutOrdersInputObjectSchema = Schema;
+export const ShiftUpdateWithoutOrderInputObjectSchema = Schema;

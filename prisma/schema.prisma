@@ -162,7 +162,8 @@ model Shift {
   event           Event    @relation(fields: [eventId], references: [id])
   maxResponseTime Int
   mealArtist      User     @relation(fields: [mealArtistId], references: [id]) // Add these lines
-  orders          Order[]
+  order           Order    @relation(fields: [orderId], references: [id])
+  orderId         Int
   request         Request  @relation(fields: [requestId], references: [id])
   eventId         Int
   mealArtistId    Int

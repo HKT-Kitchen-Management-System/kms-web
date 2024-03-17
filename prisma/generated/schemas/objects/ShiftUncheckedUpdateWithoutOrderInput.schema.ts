@@ -4,7 +4,7 @@ import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldU
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.ShiftUncheckedUpdateWithoutOrdersInput> = z
+const Schema: z.ZodType<Prisma.ShiftUncheckedUpdateWithoutOrderInput> = z
   .object({
     id: z
       .union([
@@ -45,4 +45,4 @@ const Schema: z.ZodType<Prisma.ShiftUncheckedUpdateWithoutOrdersInput> = z
   })
   .strict();
 
-export const ShiftUncheckedUpdateWithoutOrdersInputObjectSchema = Schema;
+export const ShiftUncheckedUpdateWithoutOrderInputObjectSchema = Schema;

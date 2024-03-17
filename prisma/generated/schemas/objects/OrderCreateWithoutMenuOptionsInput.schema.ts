@@ -3,7 +3,7 @@ import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { CustomerCreateNestedOneWithoutOrdersInputObjectSchema } from './CustomerCreateNestedOneWithoutOrdersInput.schema';
 import { EventCreateNestedManyWithoutOrderInputObjectSchema } from './EventCreateNestedManyWithoutOrderInput.schema';
 import { RequestCreateNestedManyWithoutOrderInputObjectSchema } from './RequestCreateNestedManyWithoutOrderInput.schema';
-import { ShiftCreateNestedManyWithoutOrdersInputObjectSchema } from './ShiftCreateNestedManyWithoutOrdersInput.schema';
+import { ShiftCreateNestedManyWithoutOrderInputObjectSchema } from './ShiftCreateNestedManyWithoutOrderInput.schema';
 import { MenuCreateNestedOneWithoutOrdersSelectedInInputObjectSchema } from './MenuCreateNestedOneWithoutOrdersSelectedInInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -26,7 +26,7 @@ const Schema: z.ZodType<Prisma.OrderCreateWithoutMenuOptionsInput> = z
       .lazy(() => RequestCreateNestedManyWithoutOrderInputObjectSchema)
       .optional(),
     shifts: z
-      .lazy(() => ShiftCreateNestedManyWithoutOrdersInputObjectSchema)
+      .lazy(() => ShiftCreateNestedManyWithoutOrderInputObjectSchema)
       .optional(),
     selectedMenu: z
       .lazy(() => MenuCreateNestedOneWithoutOrdersSelectedInInputObjectSchema)

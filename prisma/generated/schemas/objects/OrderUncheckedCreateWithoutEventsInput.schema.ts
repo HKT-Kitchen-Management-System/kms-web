@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { RequestUncheckedCreateNestedManyWithoutOrderInputObjectSchema } from './RequestUncheckedCreateNestedManyWithoutOrderInput.schema';
-import { ShiftUncheckedCreateNestedManyWithoutOrdersInputObjectSchema } from './ShiftUncheckedCreateNestedManyWithoutOrdersInput.schema';
+import { ShiftUncheckedCreateNestedManyWithoutOrderInputObjectSchema } from './ShiftUncheckedCreateNestedManyWithoutOrderInput.schema';
 import { MenuUncheckedCreateNestedManyWithoutOrdersProposedInInputObjectSchema } from './MenuUncheckedCreateNestedManyWithoutOrdersProposedInInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -21,7 +21,7 @@ const Schema: z.ZodType<Prisma.OrderUncheckedCreateWithoutEventsInput> = z
       .lazy(() => RequestUncheckedCreateNestedManyWithoutOrderInputObjectSchema)
       .optional(),
     shifts: z
-      .lazy(() => ShiftUncheckedCreateNestedManyWithoutOrdersInputObjectSchema)
+      .lazy(() => ShiftUncheckedCreateNestedManyWithoutOrderInputObjectSchema)
       .optional(),
     menuOptions: z
       .lazy(

@@ -151,6 +151,7 @@ export function fakeShiftComplete() {
   return {
     id: faker.number.int(),
     maxResponseTime: faker.number.int(),
+    orderId: faker.number.int(),
     eventId: faker.number.int(),
     mealArtistId: faker.number.int(),
     requestId: faker.number.int(),

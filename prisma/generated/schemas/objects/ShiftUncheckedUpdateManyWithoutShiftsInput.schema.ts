@@ -18,6 +18,12 @@ const Schema: z.ZodType<Prisma.ShiftUncheckedUpdateManyWithoutShiftsInput> = z
         z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
+    orderId: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
     eventId: z
       .union([
         z.number(),

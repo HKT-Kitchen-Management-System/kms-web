@@ -5,7 +5,7 @@ import { RequestCreateNestedOneWithoutShiftsInputObjectSchema } from './RequestC
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.ShiftCreateWithoutOrdersInput> = z
+const Schema: z.ZodType<Prisma.ShiftCreateWithoutOrderInput> = z
   .object({
     maxResponseTime: z.number(),
     lastModified: z.coerce.date().optional(),
@@ -15,4 +15,4 @@ const Schema: z.ZodType<Prisma.ShiftCreateWithoutOrdersInput> = z
   })
   .strict();
 
-export const ShiftCreateWithoutOrdersInputObjectSchema = Schema;
+export const ShiftCreateWithoutOrderInputObjectSchema = Schema;

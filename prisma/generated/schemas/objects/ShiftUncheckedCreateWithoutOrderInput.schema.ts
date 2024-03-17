@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.ShiftUncheckedCreateWithoutOrdersInput> = z
+const Schema: z.ZodType<Prisma.ShiftUncheckedCreateWithoutOrderInput> = z
   .object({
     id: z.number().optional(),
     maxResponseTime: z.number(),
@@ -13,4 +13,4 @@ const Schema: z.ZodType<Prisma.ShiftUncheckedCreateWithoutOrdersInput> = z
   })
   .strict();
 
-export const ShiftUncheckedCreateWithoutOrdersInputObjectSchema = Schema;
+export const ShiftUncheckedCreateWithoutOrderInputObjectSchema = Schema;

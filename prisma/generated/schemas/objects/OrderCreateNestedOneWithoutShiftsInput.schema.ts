@@ -6,33 +6,19 @@ import { OrderWhereUniqueInputObjectSchema } from './OrderWhereUniqueInput.schem
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.OrderCreateNestedManyWithoutShiftsInput> = z
+const Schema: z.ZodType<Prisma.OrderCreateNestedOneWithoutShiftsInput> = z
   .object({
     create: z
       .union([
         z.lazy(() => OrderCreateWithoutShiftsInputObjectSchema),
-        z.lazy(() => OrderCreateWithoutShiftsInputObjectSchema).array(),
         z.lazy(() => OrderUncheckedCreateWithoutShiftsInputObjectSchema),
-        z
-          .lazy(() => OrderUncheckedCreateWithoutShiftsInputObjectSchema)
-          .array(),
       ])
       .optional(),
     connectOrCreate: z
-      .union([
-        z.lazy(() => OrderCreateOrConnectWithoutShiftsInputObjectSchema),
-        z
-          .lazy(() => OrderCreateOrConnectWithoutShiftsInputObjectSchema)
-          .array(),
-      ])
+      .lazy(() => OrderCreateOrConnectWithoutShiftsInputObjectSchema)
       .optional(),
-    connect: z
-      .union([
-        z.lazy(() => OrderWhereUniqueInputObjectSchema),
-        z.lazy(() => OrderWhereUniqueInputObjectSchema).array(),
-      ])
-      .optional(),
+    connect: z.lazy(() => OrderWhereUniqueInputObjectSchema).optional(),
   })
   .strict();
 
-export const OrderCreateNestedManyWithoutShiftsInputObjectSchema = Schema;
+export const OrderCreateNestedOneWithoutShiftsInputObjectSchema = Schema;

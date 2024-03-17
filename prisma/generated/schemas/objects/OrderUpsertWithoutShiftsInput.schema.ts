@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { OrderWhereUniqueInputObjectSchema } from './OrderWhereUniqueInput.schema';
 import { OrderUpdateWithoutShiftsInputObjectSchema } from './OrderUpdateWithoutShiftsInput.schema';
 import { OrderUncheckedUpdateWithoutShiftsInputObjectSchema } from './OrderUncheckedUpdateWithoutShiftsInput.schema';
 import { OrderCreateWithoutShiftsInputObjectSchema } from './OrderCreateWithoutShiftsInput.schema';
@@ -7,9 +6,8 @@ import { OrderUncheckedCreateWithoutShiftsInputObjectSchema } from './OrderUnche
 
 import type { Prisma } from '@prisma/client';
 
-const Schema: z.ZodType<Prisma.OrderUpsertWithWhereUniqueWithoutShiftsInput> = z
+const Schema: z.ZodType<Prisma.OrderUpsertWithoutShiftsInput> = z
   .object({
-    where: z.lazy(() => OrderWhereUniqueInputObjectSchema),
     update: z.union([
       z.lazy(() => OrderUpdateWithoutShiftsInputObjectSchema),
       z.lazy(() => OrderUncheckedUpdateWithoutShiftsInputObjectSchema),
@@ -21,4 +19,4 @@ const Schema: z.ZodType<Prisma.OrderUpsertWithWhereUniqueWithoutShiftsInput> = z
   })
   .strict();
 
-export const OrderUpsertWithWhereUniqueWithoutShiftsInputObjectSchema = Schema;
+export const OrderUpsertWithoutShiftsInputObjectSchema = Schema;

@@ -19,13 +19,13 @@ const main = async () => {
         await prisma.request.deleteMany();
         await prisma.shift.deleteMany();
     
-        const users = new customerSeed();
+        const customers = new customerSeed();
         const order = new orderSeed();
     
-        for (const user of users.data) {
+        for (const customer of customers.data) {
           await prisma.user.create({
             data: {
-              ...(user as any),
+              ...(customer as any),
             },
           });
     

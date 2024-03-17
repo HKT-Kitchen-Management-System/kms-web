@@ -1,8 +1,11 @@
 import ApplicationError from "@/error";
+import * as fakeData from '@/../types/fake-data';
+import { fakeMenusWithItems } from '@/../types/customFakeData';
 import { Services } from "@/services";
 import { auth } from "@clerk/nextjs";
-import { User } from "@prisma/client";
+import { Menu, User } from "@prisma/client";
 import { MenuListView } from "./MenuListView";
+import { MenuWithItems } from "@/types";
 
 export default async function Page({ params }: { params: { orderId: string } }) {
   const { userId } = auth()
@@ -37,6 +40,8 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const orderId = parseInt(params.orderId)
 
   const order = await Services.Order.getById(orderId)
+  const menus: MenuWithItems[] = fakeMenusWithItems() as any
+
 
   if (!order) {
     return (
@@ -46,7 +51,18 @@ export default async function Page({ params }: { params: { orderId: string } }) 
     )
   }
 
+  const customer = await Services.Customer.getById(order.customerId)
+  const event = await Services.Event.getById(order.eventId)
+
+  if (!customer || !event) {
+    return (
+      <div>
+        No customer or event found
+      </div>
+    )
+  }
+
   return (
-    <MenuListView order={order} />
+    <MenuListView customer={customer} order={order} menus={menus} event={event} />
   )
 }

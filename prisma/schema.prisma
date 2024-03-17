@@ -15,8 +15,8 @@ generator markdown {
 }
 
 generator custom_generator {
-    provider = "prisma-generator-fake-data"
-    output   = "../types/fake-data.ts"
+  provider = "prisma-generator-fake-data"
+  output   = "../types/fake-data.ts"
 }
 
 generator zod {
@@ -118,7 +118,7 @@ model Customer {
 
 model User {
   id                 Int            @id @default(autoincrement())
-  clerkId            String        @unique
+  clerkId            String         @unique
   firstName          String?
   lastName           String?
   email              String?
@@ -171,20 +171,20 @@ model Shift {
 }
 
 model Order {
-  id             Int         @id @default(autoincrement())
-  customer       Customer    @relation(fields: [customerId], references: [id])
-  events         Event[]
-  numberOfPeople Int
-  requests       Request[]
-  shifts         Shift[]
-  selectedMenu   Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
-  selectedMenuId Int?
-  customerId     Int
-  eventId        Int
-  lastModified   DateTime    @updatedAt
-  menuOptions    Menu[]      @relation("OrderMenuOptions")
-  status         OrderStatus
-  message        String
+  id                  Int         @id @default(autoincrement())
+  customer            Customer    @relation(fields: [customerId], references: [id])
+  events              Event[]
+  numberOfPeople      Int
+  requests            Request[]
+  shifts              Shift[]
+  selectedMenu        Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
+  selectedMenuId      Int?
+  customerId          Int
+  eventId             Int
+  lastModified        DateTime    @updatedAt
+  menuOptions         Menu[]      @relation("OrderMenuOptions")
+  status              OrderStatus
+  message             String
   dietaryRequirements String
 }
 

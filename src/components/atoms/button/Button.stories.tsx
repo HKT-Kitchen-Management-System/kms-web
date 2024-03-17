@@ -19,6 +19,21 @@ Primary.args = {
   onClick: () => { },
 };
 
+export const Icon = Template.bind({});
+Icon.args = {
+  text: "Click Me!",
+  onClick: () => { },
+  iconLeft: 'Edit',
+  iconRight: 'Edit'
+};
+
+export const Floating = Template.bind({});
+Floating.args = {
+  text: "Click Me!",
+  onClick: () => { },
+  floating: true
+};
+
 export const Loading = Template.bind({});
 Loading.args = {
   text: "Click Me!",

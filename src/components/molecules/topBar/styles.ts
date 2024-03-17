@@ -10,7 +10,7 @@ export function useStyles() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
-      height: 40,
+      height: 50,
     } as React.CSSProperties,
   }
 }

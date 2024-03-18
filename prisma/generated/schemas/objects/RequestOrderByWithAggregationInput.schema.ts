@@ -13,6 +13,7 @@ const Schema: z.ZodType<Prisma.RequestOrderByWithAggregationInput> = z
     id: z.lazy(() => SortOrderSchema).optional(),
     lastModified: z.lazy(() => SortOrderSchema).optional(),
     status: z.lazy(() => SortOrderSchema).optional(),
+    orderId: z.lazy(() => SortOrderSchema).optional(),
     type: z.lazy(() => SortOrderSchema).optional(),
     _count: z
       .lazy(() => RequestCountOrderByAggregateInputObjectSchema)

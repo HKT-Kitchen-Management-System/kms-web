@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { StatusSchema } from '../enums/Status.schema';
 import { RequestTypeSchema } from '../enums/RequestType.schema';
-import { OrderUncheckedCreateNestedManyWithoutRequestInputObjectSchema } from './OrderUncheckedCreateNestedManyWithoutRequestInput.schema';
 import { ShiftUncheckedCreateNestedManyWithoutRequestInputObjectSchema } from './ShiftUncheckedCreateNestedManyWithoutRequestInput.schema';
 import { MenuUncheckedCreateNestedManyWithoutRequestInputObjectSchema } from './MenuUncheckedCreateNestedManyWithoutRequestInput.schema';
 
@@ -12,10 +11,8 @@ const Schema: z.ZodType<Prisma.RequestUncheckedCreateInput> = z
     id: z.number().optional(),
     lastModified: z.coerce.date().optional(),
     status: z.lazy(() => StatusSchema),
+    orderId: z.number(),
     type: z.lazy(() => RequestTypeSchema),
-    orders: z
-      .lazy(() => OrderUncheckedCreateNestedManyWithoutRequestInputObjectSchema)
-      .optional(),
     shifts: z
       .lazy(() => ShiftUncheckedCreateNestedManyWithoutRequestInputObjectSchema)
       .optional(),

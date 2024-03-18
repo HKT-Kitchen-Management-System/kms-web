@@ -7,6 +7,7 @@ const Schema: z.ZodType<Prisma.EventAvgOrderByAggregateInput> = z
   .object({
     id: z.lazy(() => SortOrderSchema).optional(),
     locationId: z.lazy(() => SortOrderSchema).optional(),
+    orderId: z.lazy(() => SortOrderSchema).optional(),
   })
   .strict();
 

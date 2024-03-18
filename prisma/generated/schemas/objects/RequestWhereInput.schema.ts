@@ -5,7 +5,8 @@ import { EnumStatusFilterObjectSchema } from './EnumStatusFilter.schema';
 import { StatusSchema } from '../enums/Status.schema';
 import { EnumRequestTypeFilterObjectSchema } from './EnumRequestTypeFilter.schema';
 import { RequestTypeSchema } from '../enums/RequestType.schema';
-import { OrderListRelationFilterObjectSchema } from './OrderListRelationFilter.schema';
+import { OrderRelationFilterObjectSchema } from './OrderRelationFilter.schema';
+import { OrderWhereInputObjectSchema } from './OrderWhereInput.schema';
 import { ShiftListRelationFilterObjectSchema } from './ShiftListRelationFilter.schema';
 import { MenuListRelationFilterObjectSchema } from './MenuListRelationFilter.schema';
 
@@ -39,13 +40,21 @@ const Schema: z.ZodType<Prisma.RequestWhereInput> = z
         z.lazy(() => StatusSchema),
       ])
       .optional(),
+    orderId: z
+      .union([z.lazy(() => IntFilterObjectSchema), z.number()])
+      .optional(),
     type: z
       .union([
         z.lazy(() => EnumRequestTypeFilterObjectSchema),
         z.lazy(() => RequestTypeSchema),
       ])
       .optional(),
-    orders: z.lazy(() => OrderListRelationFilterObjectSchema).optional(),
+    order: z
+      .union([
+        z.lazy(() => OrderRelationFilterObjectSchema),
+        z.lazy(() => OrderWhereInputObjectSchema),
+      ])
+      .optional(),
     shifts: z.lazy(() => ShiftListRelationFilterObjectSchema).optional(),
     menus: z.lazy(() => MenuListRelationFilterObjectSchema).optional(),
   })

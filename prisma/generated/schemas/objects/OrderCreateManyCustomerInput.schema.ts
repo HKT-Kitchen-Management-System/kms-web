@@ -8,7 +8,6 @@ const Schema: z.ZodType<Prisma.OrderCreateManyCustomerInput> = z
     id: z.number().optional(),
     numberOfPeople: z.number(),
     selectedMenuId: z.number().optional().nullable(),
-    requestId: z.number().optional().nullable(),
     eventId: z.number(),
     lastModified: z.coerce.date().optional(),
     status: z.lazy(() => OrderStatusSchema),

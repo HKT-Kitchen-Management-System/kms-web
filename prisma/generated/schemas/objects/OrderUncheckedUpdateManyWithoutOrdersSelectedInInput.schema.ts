@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { IntFieldUpdateOperationsInputObjectSchema } from './IntFieldUpdateOperationsInput.schema';
-import { NullableIntFieldUpdateOperationsInputObjectSchema } from './NullableIntFieldUpdateOperationsInput.schema';
 import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { EnumOrderStatusFieldUpdateOperationsInputObjectSchema } from './EnumOrderStatusFieldUpdateOperationsInput.schema';
@@ -23,13 +22,6 @@ const Schema: z.ZodType<Prisma.OrderUncheckedUpdateManyWithoutOrdersSelectedInIn
           z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
         ])
         .optional(),
-      requestId: z
-        .union([
-          z.number(),
-          z.lazy(() => NullableIntFieldUpdateOperationsInputObjectSchema),
-        ])
-        .optional()
-        .nullable(),
       customerId: z
         .union([
           z.number(),

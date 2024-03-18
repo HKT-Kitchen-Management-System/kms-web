@@ -28,6 +28,12 @@ const Schema: z.ZodType<Prisma.RequestUncheckedUpdateManyInput> = z
         z.lazy(() => EnumStatusFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
+    orderId: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
     type: z
       .union([
         z.lazy(() => RequestTypeSchema),

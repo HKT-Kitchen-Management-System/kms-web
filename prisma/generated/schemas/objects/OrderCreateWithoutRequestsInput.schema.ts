@@ -1,0 +1,37 @@
+import { z } from 'zod';
+import { OrderStatusSchema } from '../enums/OrderStatus.schema';
+import { CustomerCreateNestedOneWithoutOrdersInputObjectSchema } from './CustomerCreateNestedOneWithoutOrdersInput.schema';
+import { EventCreateNestedManyWithoutOrderInputObjectSchema } from './EventCreateNestedManyWithoutOrderInput.schema';
+import { ShiftCreateNestedManyWithoutOrderInputObjectSchema } from './ShiftCreateNestedManyWithoutOrderInput.schema';
+import { MenuCreateNestedOneWithoutOrdersSelectedInInputObjectSchema } from './MenuCreateNestedOneWithoutOrdersSelectedInInput.schema';
+import { MenuCreateNestedManyWithoutOrdersProposedInInputObjectSchema } from './MenuCreateNestedManyWithoutOrdersProposedInInput.schema';
+
+import type { Prisma } from '@prisma/client';
+
+const Schema: z.ZodType<Prisma.OrderCreateWithoutRequestsInput> = z
+  .object({
+    numberOfPeople: z.number(),
+    eventId: z.number(),
+    lastModified: z.coerce.date().optional(),
+    status: z.lazy(() => OrderStatusSchema),
+    message: z.string(),
+    dietaryRequirements: z.string(),
+    customer: z.lazy(
+      () => CustomerCreateNestedOneWithoutOrdersInputObjectSchema,
+    ),
+    events: z
+      .lazy(() => EventCreateNestedManyWithoutOrderInputObjectSchema)
+      .optional(),
+    shifts: z
+      .lazy(() => ShiftCreateNestedManyWithoutOrderInputObjectSchema)
+      .optional(),
+    selectedMenu: z
+      .lazy(() => MenuCreateNestedOneWithoutOrdersSelectedInInputObjectSchema)
+      .optional(),
+    menuOptions: z
+      .lazy(() => MenuCreateNestedManyWithoutOrdersProposedInInputObjectSchema)
+      .optional(),
+  })
+  .strict();
+
+export const OrderCreateWithoutRequestsInputObjectSchema = Schema;

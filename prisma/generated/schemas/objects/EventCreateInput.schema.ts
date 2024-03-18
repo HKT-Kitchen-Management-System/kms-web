@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { EventTypeSchema } from '../enums/EventType.schema';
 import { LocationCreateNestedOneWithoutEventsInputObjectSchema } from './LocationCreateNestedOneWithoutEventsInput.schema';
-import { OrderCreateNestedManyWithoutEventInputObjectSchema } from './OrderCreateNestedManyWithoutEventInput.schema';
+import { OrderCreateNestedOneWithoutEventsInputObjectSchema } from './OrderCreateNestedOneWithoutEventsInput.schema';
 import { ShiftCreateNestedManyWithoutEventInputObjectSchema } from './ShiftCreateNestedManyWithoutEventInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -15,9 +15,7 @@ const Schema: z.ZodType<Prisma.EventCreateInput> = z
     location: z
       .lazy(() => LocationCreateNestedOneWithoutEventsInputObjectSchema)
       .optional(),
-    orders: z
-      .lazy(() => OrderCreateNestedManyWithoutEventInputObjectSchema)
-      .optional(),
+    order: z.lazy(() => OrderCreateNestedOneWithoutEventsInputObjectSchema),
     shifts: z
       .lazy(() => ShiftCreateNestedManyWithoutEventInputObjectSchema)
       .optional(),

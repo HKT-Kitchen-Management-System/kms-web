@@ -3,7 +3,7 @@ import { NullableDateTimeFieldUpdateOperationsInputObjectSchema } from './Nullab
 import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
 import { EventTypeSchema } from '../enums/EventType.schema';
 import { EnumEventTypeFieldUpdateOperationsInputObjectSchema } from './EnumEventTypeFieldUpdateOperationsInput.schema';
-import { OrderUpdateManyWithoutEventNestedInputObjectSchema } from './OrderUpdateManyWithoutEventNestedInput.schema';
+import { OrderUpdateOneRequiredWithoutEventsNestedInputObjectSchema } from './OrderUpdateOneRequiredWithoutEventsNestedInput.schema';
 import { ShiftUpdateManyWithoutEventNestedInputObjectSchema } from './ShiftUpdateManyWithoutEventNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -35,8 +35,8 @@ const Schema: z.ZodType<Prisma.EventUpdateWithoutLocationInput> = z
         z.lazy(() => EnumEventTypeFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
-    orders: z
-      .lazy(() => OrderUpdateManyWithoutEventNestedInputObjectSchema)
+    order: z
+      .lazy(() => OrderUpdateOneRequiredWithoutEventsNestedInputObjectSchema)
       .optional(),
     shifts: z
       .lazy(() => ShiftUpdateManyWithoutEventNestedInputObjectSchema)

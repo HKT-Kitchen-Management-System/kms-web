@@ -7,6 +7,7 @@ const Schema: z.ZodType<Prisma.ShiftSumOrderByAggregateInput> = z
   .object({
     id: z.lazy(() => SortOrderSchema).optional(),
     maxResponseTime: z.lazy(() => SortOrderSchema).optional(),
+    orderId: z.lazy(() => SortOrderSchema).optional(),
     eventId: z.lazy(() => SortOrderSchema).optional(),
     mealArtistId: z.lazy(() => SortOrderSchema).optional(),
     requestId: z.lazy(() => SortOrderSchema).optional(),

@@ -28,6 +28,9 @@ const Schema: z.ZodType<Prisma.ShiftScalarWhereWithAggregatesInput> = z
     maxResponseTime: z
       .union([z.lazy(() => IntWithAggregatesFilterObjectSchema), z.number()])
       .optional(),
+    orderId: z
+      .union([z.lazy(() => IntWithAggregatesFilterObjectSchema), z.number()])
+      .optional(),
     eventId: z
       .union([z.lazy(() => IntWithAggregatesFilterObjectSchema), z.number()])
       .optional(),

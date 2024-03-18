@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { SortOrderSchema } from '../enums/SortOrder.schema';
 import { SortOrderInputObjectSchema } from './SortOrderInput.schema';
 import { CustomerOrderByWithRelationInputObjectSchema } from './CustomerOrderByWithRelationInput.schema';
-import { EventOrderByWithRelationInputObjectSchema } from './EventOrderByWithRelationInput.schema';
-import { RequestOrderByWithRelationInputObjectSchema } from './RequestOrderByWithRelationInput.schema';
+import { EventOrderByRelationAggregateInputObjectSchema } from './EventOrderByRelationAggregateInput.schema';
+import { RequestOrderByRelationAggregateInputObjectSchema } from './RequestOrderByRelationAggregateInput.schema';
 import { ShiftOrderByRelationAggregateInputObjectSchema } from './ShiftOrderByRelationAggregateInput.schema';
 import { MenuOrderByWithRelationInputObjectSchema } from './MenuOrderByWithRelationInput.schema';
 import { MenuOrderByRelationAggregateInputObjectSchema } from './MenuOrderByRelationAggregateInput.schema';
@@ -20,12 +20,6 @@ const Schema: z.ZodType<Prisma.OrderOrderByWithRelationInput> = z
         z.lazy(() => SortOrderInputObjectSchema),
       ])
       .optional(),
-    requestId: z
-      .union([
-        z.lazy(() => SortOrderSchema),
-        z.lazy(() => SortOrderInputObjectSchema),
-      ])
-      .optional(),
     customerId: z.lazy(() => SortOrderSchema).optional(),
     eventId: z.lazy(() => SortOrderSchema).optional(),
     lastModified: z.lazy(() => SortOrderSchema).optional(),
@@ -35,9 +29,11 @@ const Schema: z.ZodType<Prisma.OrderOrderByWithRelationInput> = z
     customer: z
       .lazy(() => CustomerOrderByWithRelationInputObjectSchema)
       .optional(),
-    event: z.lazy(() => EventOrderByWithRelationInputObjectSchema).optional(),
-    request: z
-      .lazy(() => RequestOrderByWithRelationInputObjectSchema)
+    events: z
+      .lazy(() => EventOrderByRelationAggregateInputObjectSchema)
+      .optional(),
+    requests: z
+      .lazy(() => RequestOrderByRelationAggregateInputObjectSchema)
       .optional(),
     shifts: z
       .lazy(() => ShiftOrderByRelationAggregateInputObjectSchema)

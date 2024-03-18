@@ -6,6 +6,7 @@ const Schema: z.ZodType<Prisma.ShiftCreateManyInput> = z
   .object({
     id: z.number().optional(),
     maxResponseTime: z.number(),
+    orderId: z.number(),
     eventId: z.number(),
     mealArtistId: z.number(),
     requestId: z.number(),

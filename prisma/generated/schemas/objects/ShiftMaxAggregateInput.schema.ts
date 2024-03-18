@@ -6,6 +6,7 @@ const Schema: z.ZodType<Prisma.ShiftMaxAggregateInputType> = z
   .object({
     id: z.literal(true).optional(),
     maxResponseTime: z.literal(true).optional(),
+    orderId: z.literal(true).optional(),
     eventId: z.literal(true).optional(),
     mealArtistId: z.literal(true).optional(),
     requestId: z.literal(true).optional(),

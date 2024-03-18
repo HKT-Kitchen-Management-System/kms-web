@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { IntFieldUpdateOperationsInputObjectSchema } from './IntFieldUpdateOperationsInput.schema';
 import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
-import { OrderUncheckedUpdateManyWithoutShiftsNestedInputObjectSchema } from './OrderUncheckedUpdateManyWithoutShiftsNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
 
@@ -14,6 +13,12 @@ const Schema: z.ZodType<Prisma.ShiftUncheckedUpdateWithoutMealArtistInput> = z
       ])
       .optional(),
     maxResponseTime: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    orderId: z
       .union([
         z.number(),
         z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
@@ -36,9 +41,6 @@ const Schema: z.ZodType<Prisma.ShiftUncheckedUpdateWithoutMealArtistInput> = z
         z.coerce.date(),
         z.lazy(() => DateTimeFieldUpdateOperationsInputObjectSchema),
       ])
-      .optional(),
-    orders: z
-      .lazy(() => OrderUncheckedUpdateManyWithoutShiftsNestedInputObjectSchema)
       .optional(),
   })
   .strict();

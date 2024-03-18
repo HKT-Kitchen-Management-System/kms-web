@@ -27,6 +27,7 @@ erDiagram
   Int id PK
   DateTime lastModified
   Status status
+  Int orderId FK
   RequestType type
 }
 "Customer" {
@@ -53,6 +54,7 @@ erDiagram
   DateTime end "nullable"
   Int locationId FK "nullable"
   DateTime start
+  Int orderId FK
   DateTime lastModified
   EventType type
 }
@@ -67,6 +69,7 @@ erDiagram
 "Shift" {
   Int id PK
   Int maxResponseTime
+  Int orderId FK
   Int eventId FK
   Int mealArtistId FK
   Int requestId FK
@@ -76,9 +79,8 @@ erDiagram
   Int id PK
   Int numberOfPeople
   Int selectedMenuId FK "nullable"
-  Int requestId FK "nullable"
   Int customerId FK
-  Int eventId FK
+  Int eventId
   DateTime lastModified
   OrderStatus status
   String message
@@ -102,30 +104,25 @@ erDiagram
   String A FK
   String B FK
 }
-"_OrderToShift" {
-  String A FK
-  String B FK
-}
 "_MenuToOrder" {
   String A FK
   String B FK
 }
 "Notification" }o--|| "User" : to
+"Request" }o--|| "Order" : order
 "Event" }o--o| "Location" : location
+"Event" }o--|| "Order" : order
 "Shift" }o--|| "Event" : event
 "Shift" }o--|| "User" : mealArtist
+"Shift" }o--|| "Order" : order
 "Shift" }o--|| "Request" : request
 "Order" }o--|| "Customer" : customer
-"Order" }o--|| "Event" : event
-"Order" }o--o| "Request" : request
 "Order" }o--o| "Menu" : selectedMenu
 "Menu" }o--o| "Request" : request
 "_MealToUser" }o--|| "Meal" : Meal
 "_MealToUser" }o--|| "User" : User
 "_MealToMenu" }o--|| "Meal" : Meal
 "_MealToMenu" }o--|| "Menu" : Menu
-"_OrderToShift" }o--|| "Order" : Order
-"_OrderToShift" }o--|| "Shift" : Shift
 "_MenuToOrder" }o--|| "Menu" : Menu
 "_MenuToOrder" }o--|| "Order" : Order
 ```
@@ -157,6 +154,7 @@ erDiagram
   - `id`: 
   - `lastModified`: 
   - `status`: 
+  - `orderId`: 
   - `type`: 
 
 ### `Customer`
@@ -189,6 +187,7 @@ erDiagram
   - `end`: 
   - `locationId`: 
   - `start`: 
+  - `orderId`: 
   - `lastModified`: 
   - `type`: 
 
@@ -207,6 +206,7 @@ erDiagram
 **Properties**
   - `id`: 
   - `maxResponseTime`: 
+  - `orderId`: 
   - `eventId`: 
   - `mealArtistId`: 
   - `requestId`: 
@@ -218,7 +218,6 @@ erDiagram
   - `id`: 
   - `numberOfPeople`: 
   - `selectedMenuId`: 
-  - `requestId`: 
   - `customerId`: 
   - `eventId`: 
   - `lastModified`: 
@@ -247,13 +246,6 @@ Pair relationship table between [Meal](#Meal) and [User](#User)
 
 ### `_MealToMenu`
 Pair relationship table between [Meal](#Meal) and [Menu](#Menu)
-
-**Properties**
-  - `A`: 
-  - `B`: 
-
-### `_OrderToShift`
-Pair relationship table between [Order](#Order) and [Shift](#Shift)
 
 **Properties**
   - `A`: 

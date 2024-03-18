@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { SortOrderSchema } from '../enums/SortOrder.schema';
-import { OrderOrderByRelationAggregateInputObjectSchema } from './OrderOrderByRelationAggregateInput.schema';
+import { OrderOrderByWithRelationInputObjectSchema } from './OrderOrderByWithRelationInput.schema';
 import { ShiftOrderByRelationAggregateInputObjectSchema } from './ShiftOrderByRelationAggregateInput.schema';
 import { MenuOrderByRelationAggregateInputObjectSchema } from './MenuOrderByRelationAggregateInput.schema';
 
@@ -11,10 +11,9 @@ const Schema: z.ZodType<Prisma.RequestOrderByWithRelationInput> = z
     id: z.lazy(() => SortOrderSchema).optional(),
     lastModified: z.lazy(() => SortOrderSchema).optional(),
     status: z.lazy(() => SortOrderSchema).optional(),
+    orderId: z.lazy(() => SortOrderSchema).optional(),
     type: z.lazy(() => SortOrderSchema).optional(),
-    orders: z
-      .lazy(() => OrderOrderByRelationAggregateInputObjectSchema)
-      .optional(),
+    order: z.lazy(() => OrderOrderByWithRelationInputObjectSchema).optional(),
     shifts: z
       .lazy(() => ShiftOrderByRelationAggregateInputObjectSchema)
       .optional(),

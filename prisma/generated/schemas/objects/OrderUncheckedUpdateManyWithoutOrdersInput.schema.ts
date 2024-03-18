@@ -29,12 +29,6 @@ const Schema: z.ZodType<Prisma.OrderUncheckedUpdateManyWithoutOrdersInput> = z
       ])
       .optional()
       .nullable(),
-    customerId: z
-      .union([
-        z.number(),
-        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
-      ])
-      .optional(),
     eventId: z
       .union([
         z.number(),

@@ -41,6 +41,9 @@ const Schema: z.ZodType<Prisma.EventScalarWhereInput> = z
     start: z
       .union([z.lazy(() => DateTimeFilterObjectSchema), z.coerce.date()])
       .optional(),
+    orderId: z
+      .union([z.lazy(() => IntFilterObjectSchema), z.number()])
+      .optional(),
     lastModified: z
       .union([z.lazy(() => DateTimeFilterObjectSchema), z.coerce.date()])
       .optional(),

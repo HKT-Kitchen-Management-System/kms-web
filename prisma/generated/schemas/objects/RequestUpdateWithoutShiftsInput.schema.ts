@@ -4,7 +4,7 @@ import { StatusSchema } from '../enums/Status.schema';
 import { EnumStatusFieldUpdateOperationsInputObjectSchema } from './EnumStatusFieldUpdateOperationsInput.schema';
 import { RequestTypeSchema } from '../enums/RequestType.schema';
 import { EnumRequestTypeFieldUpdateOperationsInputObjectSchema } from './EnumRequestTypeFieldUpdateOperationsInput.schema';
-import { OrderUpdateManyWithoutRequestNestedInputObjectSchema } from './OrderUpdateManyWithoutRequestNestedInput.schema';
+import { OrderUpdateOneRequiredWithoutRequestsNestedInputObjectSchema } from './OrderUpdateOneRequiredWithoutRequestsNestedInput.schema';
 import { MenuUpdateManyWithoutRequestNestedInputObjectSchema } from './MenuUpdateManyWithoutRequestNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -29,8 +29,8 @@ const Schema: z.ZodType<Prisma.RequestUpdateWithoutShiftsInput> = z
         z.lazy(() => EnumRequestTypeFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
-    orders: z
-      .lazy(() => OrderUpdateManyWithoutRequestNestedInputObjectSchema)
+    order: z
+      .lazy(() => OrderUpdateOneRequiredWithoutRequestsNestedInputObjectSchema)
       .optional(),
     menus: z
       .lazy(() => MenuUpdateManyWithoutRequestNestedInputObjectSchema)

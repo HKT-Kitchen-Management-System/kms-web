@@ -7,7 +7,8 @@ import { EnumEventTypeFilterObjectSchema } from './EnumEventTypeFilter.schema';
 import { EventTypeSchema } from '../enums/EventType.schema';
 import { LocationRelationFilterObjectSchema } from './LocationRelationFilter.schema';
 import { LocationWhereInputObjectSchema } from './LocationWhereInput.schema';
-import { OrderListRelationFilterObjectSchema } from './OrderListRelationFilter.schema';
+import { OrderRelationFilterObjectSchema } from './OrderRelationFilter.schema';
+import { OrderWhereInputObjectSchema } from './OrderWhereInput.schema';
 import { ShiftListRelationFilterObjectSchema } from './ShiftListRelationFilter.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -45,6 +46,9 @@ const Schema: z.ZodType<Prisma.EventWhereInput> = z
     start: z
       .union([z.lazy(() => DateTimeFilterObjectSchema), z.coerce.date()])
       .optional(),
+    orderId: z
+      .union([z.lazy(() => IntFilterObjectSchema), z.number()])
+      .optional(),
     lastModified: z
       .union([z.lazy(() => DateTimeFilterObjectSchema), z.coerce.date()])
       .optional(),
@@ -61,7 +65,12 @@ const Schema: z.ZodType<Prisma.EventWhereInput> = z
       ])
       .optional()
       .nullable(),
-    orders: z.lazy(() => OrderListRelationFilterObjectSchema).optional(),
+    order: z
+      .union([
+        z.lazy(() => OrderRelationFilterObjectSchema),
+        z.lazy(() => OrderWhereInputObjectSchema),
+      ])
+      .optional(),
     shifts: z.lazy(() => ShiftListRelationFilterObjectSchema).optional(),
   })
   .strict();

@@ -5,6 +5,8 @@ import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldU
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { EnumOrderStatusFieldUpdateOperationsInputObjectSchema } from './EnumOrderStatusFieldUpdateOperationsInput.schema';
 import { StringFieldUpdateOperationsInputObjectSchema } from './StringFieldUpdateOperationsInput.schema';
+import { EventUncheckedUpdateManyWithoutOrderNestedInputObjectSchema } from './EventUncheckedUpdateManyWithoutOrderNestedInput.schema';
+import { RequestUncheckedUpdateManyWithoutOrderNestedInputObjectSchema } from './RequestUncheckedUpdateManyWithoutOrderNestedInput.schema';
 import { MenuUncheckedUpdateManyWithoutOrdersProposedInNestedInputObjectSchema } from './MenuUncheckedUpdateManyWithoutOrdersProposedInNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -24,13 +26,6 @@ const Schema: z.ZodType<Prisma.OrderUncheckedUpdateWithoutShiftsInput> = z
       ])
       .optional(),
     selectedMenuId: z
-      .union([
-        z.number(),
-        z.lazy(() => NullableIntFieldUpdateOperationsInputObjectSchema),
-      ])
-      .optional()
-      .nullable(),
-    requestId: z
       .union([
         z.number(),
         z.lazy(() => NullableIntFieldUpdateOperationsInputObjectSchema),
@@ -72,6 +67,12 @@ const Schema: z.ZodType<Prisma.OrderUncheckedUpdateWithoutShiftsInput> = z
         z.string(),
         z.lazy(() => StringFieldUpdateOperationsInputObjectSchema),
       ])
+      .optional(),
+    events: z
+      .lazy(() => EventUncheckedUpdateManyWithoutOrderNestedInputObjectSchema)
+      .optional(),
+    requests: z
+      .lazy(() => RequestUncheckedUpdateManyWithoutOrderNestedInputObjectSchema)
       .optional(),
     menuOptions: z
       .lazy(

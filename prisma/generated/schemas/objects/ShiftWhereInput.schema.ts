@@ -5,7 +5,8 @@ import { EventRelationFilterObjectSchema } from './EventRelationFilter.schema';
 import { EventWhereInputObjectSchema } from './EventWhereInput.schema';
 import { UserRelationFilterObjectSchema } from './UserRelationFilter.schema';
 import { UserWhereInputObjectSchema } from './UserWhereInput.schema';
-import { OrderListRelationFilterObjectSchema } from './OrderListRelationFilter.schema';
+import { OrderRelationFilterObjectSchema } from './OrderRelationFilter.schema';
+import { OrderWhereInputObjectSchema } from './OrderWhereInput.schema';
 import { RequestRelationFilterObjectSchema } from './RequestRelationFilter.schema';
 import { RequestWhereInputObjectSchema } from './RequestWhereInput.schema';
 
@@ -33,6 +34,9 @@ const Schema: z.ZodType<Prisma.ShiftWhereInput> = z
     maxResponseTime: z
       .union([z.lazy(() => IntFilterObjectSchema), z.number()])
       .optional(),
+    orderId: z
+      .union([z.lazy(() => IntFilterObjectSchema), z.number()])
+      .optional(),
     eventId: z
       .union([z.lazy(() => IntFilterObjectSchema), z.number()])
       .optional(),
@@ -57,7 +61,12 @@ const Schema: z.ZodType<Prisma.ShiftWhereInput> = z
         z.lazy(() => UserWhereInputObjectSchema),
       ])
       .optional(),
-    orders: z.lazy(() => OrderListRelationFilterObjectSchema).optional(),
+    order: z
+      .union([
+        z.lazy(() => OrderRelationFilterObjectSchema),
+        z.lazy(() => OrderWhereInputObjectSchema),
+      ])
+      .optional(),
     request: z
       .union([
         z.lazy(() => RequestRelationFilterObjectSchema),

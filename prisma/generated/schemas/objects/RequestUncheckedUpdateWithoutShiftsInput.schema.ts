@@ -5,7 +5,6 @@ import { StatusSchema } from '../enums/Status.schema';
 import { EnumStatusFieldUpdateOperationsInputObjectSchema } from './EnumStatusFieldUpdateOperationsInput.schema';
 import { RequestTypeSchema } from '../enums/RequestType.schema';
 import { EnumRequestTypeFieldUpdateOperationsInputObjectSchema } from './EnumRequestTypeFieldUpdateOperationsInput.schema';
-import { OrderUncheckedUpdateManyWithoutRequestNestedInputObjectSchema } from './OrderUncheckedUpdateManyWithoutRequestNestedInput.schema';
 import { MenuUncheckedUpdateManyWithoutRequestNestedInputObjectSchema } from './MenuUncheckedUpdateManyWithoutRequestNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -30,14 +29,17 @@ const Schema: z.ZodType<Prisma.RequestUncheckedUpdateWithoutShiftsInput> = z
         z.lazy(() => EnumStatusFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
+    orderId: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
     type: z
       .union([
         z.lazy(() => RequestTypeSchema),
         z.lazy(() => EnumRequestTypeFieldUpdateOperationsInputObjectSchema),
       ])
-      .optional(),
-    orders: z
-      .lazy(() => OrderUncheckedUpdateManyWithoutRequestNestedInputObjectSchema)
       .optional(),
     menus: z
       .lazy(() => MenuUncheckedUpdateManyWithoutRequestNestedInputObjectSchema)

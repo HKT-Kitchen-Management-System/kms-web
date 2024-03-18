@@ -15,8 +15,8 @@ generator markdown {
 }
 
 generator custom_generator {
-    provider = "prisma-generator-fake-data"
-    output   = "../types/fake-data.ts"
+  provider = "prisma-generator-fake-data"
+  output   = "../types/fake-data.ts"
 }
 
 generator zod {
@@ -101,7 +101,8 @@ model Request {
   id           Int         @id @default(autoincrement())
   lastModified DateTime    @updatedAt
   status       Status
-  orders       Order[]
+  order        Order       @relation(fields: [orderId], references: [id])
+  orderId      Int
   shifts       Shift[]
   menus        Menu[]
   type         RequestType
@@ -117,7 +118,7 @@ model Customer {
 
 model User {
   id                 Int            @id @default(autoincrement())
-  clerkId            String        @unique
+  clerkId            String         @unique
   firstName          String?
   lastName           String?
   email              String?
@@ -138,7 +139,8 @@ model Event {
   location     Location? @relation(fields: [locationId], references: [id])
   locationId   Int?
   start        DateTime
-  orders       Order[]
+  order        Order     @relation(fields: [orderId], references: [id])
+  orderId      Int
   lastModified DateTime  @updatedAt
   shifts       Shift[]
   type         EventType
@@ -160,7 +162,8 @@ model Shift {
   event           Event    @relation(fields: [eventId], references: [id])
   maxResponseTime Int
   mealArtist      User     @relation(fields: [mealArtistId], references: [id]) // Add these lines
-  orders          Order[]
+  order           Order    @relation(fields: [orderId], references: [id])
+  orderId         Int
   request         Request  @relation(fields: [requestId], references: [id])
   eventId         Int
   mealArtistId    Int
@@ -169,21 +172,20 @@ model Shift {
 }
 
 model Order {
-  id             Int         @id @default(autoincrement())
-  customer       Customer    @relation(fields: [customerId], references: [id])
-  event          Event       @relation(fields: [eventId], references: [id])
-  numberOfPeople Int
-  request        Request?    @relation(fields: [requestId], references: [id])
-  shifts         Shift[]
-  selectedMenu   Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
-  selectedMenuId Int?
-  requestId      Int?
-  customerId     Int
-  eventId        Int
-  lastModified   DateTime    @updatedAt
-  menuOptions    Menu[]      @relation("OrderMenuOptions")
-  status         OrderStatus
-  message        String
+  id                  Int         @id @default(autoincrement())
+  customer            Customer    @relation(fields: [customerId], references: [id])
+  events              Event[]
+  numberOfPeople      Int
+  requests            Request[]
+  shifts              Shift[]
+  selectedMenu        Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
+  selectedMenuId      Int?
+  customerId          Int
+  eventId             Int
+  lastModified        DateTime    @updatedAt
+  menuOptions         Menu[]      @relation("OrderMenuOptions")
+  status              OrderStatus
+  message             String
   dietaryRequirements String
 }
 

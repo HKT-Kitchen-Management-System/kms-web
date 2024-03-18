@@ -7,7 +7,6 @@ const Schema: z.ZodType<Prisma.OrderCreateManySelectedMenuInput> = z
   .object({
     id: z.number().optional(),
     numberOfPeople: z.number(),
-    requestId: z.number().optional().nullable(),
     customerId: z.number(),
     eventId: z.number(),
     lastModified: z.coerce.date().optional(),

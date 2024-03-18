@@ -13,6 +13,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
+import OpenInNew from '@mui/icons-material/OpenInNew';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
 export interface IconProps {
@@ -27,6 +28,7 @@ export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
     Save: <SaveIcon sx={{ color }} />,
     RadioButtonChecked: <RadioButtonChecked sx={{ color }} />,
     RadioButtonUnchecked: <RadioButtonUnchecked sx={{ color }} />,
+    OpenInNew: <OpenInNew sx={{ color }} />,
   };
 
   const selectedIcon = iconComponents[icon];
@@ -40,5 +42,7 @@ export const iconRegistry = [
   'Edit',
   'Save',
   'RadioButtonChecked',
-  'RadioButtonUnchecked'
+  'RadioButtonUnchecked',
+  'OpenInNew',
+
 ] as const;

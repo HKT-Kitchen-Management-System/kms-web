@@ -16,6 +16,7 @@ export interface MenuListViewProps {
   menus: MenuWithItems[]
   customer: Customer
   event: Event
+  possibleMeals: Meal[]
 }
 export function MenuListView(props: MenuListViewProps) {
   const [value, setValue] = React.useState<number>(0);

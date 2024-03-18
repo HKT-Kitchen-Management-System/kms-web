@@ -3,7 +3,7 @@ import * as fakeData from '@/../types/fake-data';
 import { fakeMenusWithItems } from '@/../types/customFakeData';
 import { Services } from "@/services";
 import { auth } from "@clerk/nextjs";
-import { Menu, User } from "@prisma/client";
+import { Meal, Menu, User } from "@prisma/client";
 import { MenuListView } from "./MenuListView";
 import { MenuWithItems } from "@/types";
 
@@ -40,7 +40,16 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const orderId = parseInt(params.orderId)
 
   const order = await Services.Order.getById(orderId)
-  const menus: MenuWithItems[] = fakeMenusWithItems() as any
+  const menus: MenuWithItems[] = order?.menuOptions.map((menuOption) => {
+    const menuWithItems = {
+      items: menuOption.items as Meal[],
+    }
+    return menuWithItems
+  }) as MenuWithItems[]
+
+  const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
+
+  const possibleMeals: Meal[] = availableMealArtists?.map((mealArtist) => mealArtist.meals).flat() as Meal[]
 
 
   if (!order) {
@@ -63,6 +72,6 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   }
 
   return (
-    <MenuListView customer={customer} order={order} menus={menus} event={event} />
+    <MenuListView possibleMeals={possibleMeals} customer={customer} order={order} menus={menus} event={event} />
   )
 }

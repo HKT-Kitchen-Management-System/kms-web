@@ -24,7 +24,7 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
   }
 
   return (
-    <div>
+    <div className={`${props.fullWidth ? 'w-full' : ''}`}>
       <TextField
         fullWidth={props.fullWidth}
         style={{ ...theme[props.theme ?? 'default'], ...props.style }}

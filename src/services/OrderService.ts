@@ -21,6 +21,23 @@ export async function getById(id: number) {
     where: { id },
     include: {
       event: true,
+      menuOptions: {
+        include: {
+          items: true,
+          request: true
+        }
+      },
+      shifts: {
+        include: {
+          request: true,
+          mealArtist: {
+            include: {
+              meals: true
+            }
+          },
+        }
+      },
+
     }
   });
 }

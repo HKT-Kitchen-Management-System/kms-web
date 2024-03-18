@@ -1,7 +1,7 @@
 "use server"
 import { auth } from "@clerk/nextjs";
 import type * as Types from '@/types'
-import { EmailAddress, PhoneNumber } from "@clerk/nextjs/server";
+import { EmailAddress, PhoneNumber, currentUser } from "@clerk/nextjs/server";
 import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 import ApplicationError from "@/error";
 import { prisma } from '@/prisma'
@@ -20,8 +20,9 @@ export async function getUserById(clerkId: string) {
 
 
 export async function getOrCreateOrUpdateUser() {
-  const { userId, user: clerkUser } = auth()
+  const { userId } = auth()
   if (userId) {
+    const clerkUser: any = await currentUser()
     let user
     user = await getUserById(userId)
     const clerkUserTypeFromMetadata = clerkUser?.publicMetadata['UserType']

@@ -1,8 +1,5 @@
 import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
 import { faker } from '@faker-js/faker';
-import Decimal from 'decimal.js';
-
-
 
 export function fakeLocation() {
   return {

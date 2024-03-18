@@ -1,7 +1,7 @@
 "use client"
 import { Icon } from '@/components/atoms/icon';
 import { useStyles } from './styles'
-import React from 'react';
+import React, { useEffect } from 'react';
 import ReactModal from 'react-modal';
 import { colors } from '@/theme';
 
@@ -16,6 +16,9 @@ export interface ModalProps {
 
 export function Modal(props: ModalProps) {
   const $styles = useStyles()
+  useEffect(() => {
+    ReactModal.setAppElement('body');
+  }, [])
   return (
     <ReactModal
       shouldCloseOnEsc={true}

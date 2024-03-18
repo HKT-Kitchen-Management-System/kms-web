@@ -14,6 +14,7 @@ import SaveIcon from '@mui/icons-material/Save';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
 import OpenInNew from '@mui/icons-material/OpenInNew';
+import Cancel from '@mui/icons-material/Cancel';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
 export interface IconProps {
@@ -24,11 +25,12 @@ export interface IconProps {
 export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
   const iconComponents: Record<IconType, JSX.Element> = {
     SaveAlt: <SaveAltIcon sx={{ color }} fontSize={size} />,
-    Edit: <EditIcon sx={{ color }} />,
-    Save: <SaveIcon sx={{ color }} />,
-    RadioButtonChecked: <RadioButtonChecked sx={{ color }} />,
-    RadioButtonUnchecked: <RadioButtonUnchecked sx={{ color }} />,
-    OpenInNew: <OpenInNew sx={{ color }} />,
+    Edit: <EditIcon sx={{ color }} fontSize={size} />,
+    Save: <SaveIcon sx={{ color }} fontSize={size} />,
+    RadioButtonChecked: <RadioButtonChecked sx={{ color }} fontSize={size} />,
+    RadioButtonUnchecked: <RadioButtonUnchecked sx={{ color }} fontSize={size} />,
+    OpenInNew: <OpenInNew sx={{ color }} fontSize={size} />,
+    Cancel: <Cancel sx={{ color }} fontSize={size} />,
   };
 
   const selectedIcon = iconComponents[icon];
@@ -43,6 +45,7 @@ export const iconRegistry = [
   'Save',
   'RadioButtonChecked',
   'RadioButtonUnchecked',
+  'Cancel',
   'OpenInNew',
 
 ] as const;

@@ -34,10 +34,6 @@ const Schema: z.ZodType<Prisma.OrderScalarWhereInput> = z
       .union([z.lazy(() => IntNullableFilterObjectSchema), z.number()])
       .optional()
       .nullable(),
-    requestId: z
-      .union([z.lazy(() => IntNullableFilterObjectSchema), z.number()])
-      .optional()
-      .nullable(),
     customerId: z
       .union([z.lazy(() => IntFilterObjectSchema), z.number()])
       .optional(),

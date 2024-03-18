@@ -41,6 +41,9 @@ const Schema: z.ZodType<Prisma.RequestScalarWhereWithAggregatesInput> = z
         z.lazy(() => StatusSchema),
       ])
       .optional(),
+    orderId: z
+      .union([z.lazy(() => IntWithAggregatesFilterObjectSchema), z.number()])
+      .optional(),
     type: z
       .union([
         z.lazy(() => EnumRequestTypeWithAggregatesFilterObjectSchema),

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { IntFieldUpdateOperationsInputObjectSchema } from './IntFieldUpdateOperationsInput.schema';
 import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldUpdateOperationsInput.schema';
 import { EventUpdateOneRequiredWithoutShiftsNestedInputObjectSchema } from './EventUpdateOneRequiredWithoutShiftsNestedInput.schema';
-import { OrderUpdateManyWithoutShiftsNestedInputObjectSchema } from './OrderUpdateManyWithoutShiftsNestedInput.schema';
+import { OrderUpdateOneRequiredWithoutShiftsNestedInputObjectSchema } from './OrderUpdateOneRequiredWithoutShiftsNestedInput.schema';
 import { RequestUpdateOneRequiredWithoutShiftsNestedInputObjectSchema } from './RequestUpdateOneRequiredWithoutShiftsNestedInput.schema';
 
 import type { Prisma } from '@prisma/client';
@@ -24,8 +24,8 @@ const Schema: z.ZodType<Prisma.ShiftUpdateWithoutMealArtistInput> = z
     event: z
       .lazy(() => EventUpdateOneRequiredWithoutShiftsNestedInputObjectSchema)
       .optional(),
-    orders: z
-      .lazy(() => OrderUpdateManyWithoutShiftsNestedInputObjectSchema)
+    order: z
+      .lazy(() => OrderUpdateOneRequiredWithoutShiftsNestedInputObjectSchema)
       .optional(),
     request: z
       .lazy(() => RequestUpdateOneRequiredWithoutShiftsNestedInputObjectSchema)

@@ -9,6 +9,7 @@ const Schema: z.ZodType<Prisma.EventMinOrderByAggregateInput> = z
     end: z.lazy(() => SortOrderSchema).optional(),
     locationId: z.lazy(() => SortOrderSchema).optional(),
     start: z.lazy(() => SortOrderSchema).optional(),
+    orderId: z.lazy(() => SortOrderSchema).optional(),
     lastModified: z.lazy(() => SortOrderSchema).optional(),
     type: z.lazy(() => SortOrderSchema).optional(),
   })

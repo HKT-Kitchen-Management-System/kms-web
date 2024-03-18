@@ -55,6 +55,7 @@ export function fakeRequestComplete() {
     id: faker.number.int(),
     lastModified: faker.date.anytime(),
     status: faker.helpers.arrayElement([Status.PENDING, Status.APPROVED, Status.REJECTED, Status.WITHDRAWN] as const),
+    orderId: faker.number.int(),
     type: faker.helpers.arrayElement([RequestType.ORDER, RequestType.SHIFT, RequestType.MENU] as const),
   };
 }
@@ -116,6 +117,7 @@ export function fakeEventComplete() {
     end: undefined,
     locationId: undefined,
     start: faker.date.anytime(),
+    orderId: faker.number.int(),
     lastModified: faker.date.anytime(),
     type: faker.helpers.arrayElement([EventType.ORDER, EventType.SHIFT] as const),
   };
@@ -149,6 +151,7 @@ export function fakeShiftComplete() {
   return {
     id: faker.number.int(),
     maxResponseTime: faker.number.int(),
+    orderId: faker.number.int(),
     eventId: faker.number.int(),
     mealArtistId: faker.number.int(),
     requestId: faker.number.int(),
@@ -158,6 +161,7 @@ export function fakeShiftComplete() {
 export function fakeOrder() {
   return {
     numberOfPeople: faker.number.int(),
+    eventId: faker.number.int(),
     lastModified: faker.date.anytime(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
@@ -169,7 +173,6 @@ export function fakeOrderComplete() {
     id: faker.number.int(),
     numberOfPeople: faker.number.int(),
     selectedMenuId: undefined,
-    requestId: undefined,
     customerId: faker.number.int(),
     eventId: faker.number.int(),
     lastModified: faker.date.anytime(),

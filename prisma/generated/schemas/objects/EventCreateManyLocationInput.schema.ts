@@ -8,6 +8,7 @@ const Schema: z.ZodType<Prisma.EventCreateManyLocationInput> = z
     id: z.number().optional(),
     end: z.coerce.date().optional().nullable(),
     start: z.coerce.date(),
+    orderId: z.number(),
     lastModified: z.coerce.date().optional(),
     type: z.lazy(() => EventTypeSchema),
   })

@@ -4,9 +4,9 @@ import { DateTimeFieldUpdateOperationsInputObjectSchema } from './DateTimeFieldU
 import { OrderStatusSchema } from '../enums/OrderStatus.schema';
 import { EnumOrderStatusFieldUpdateOperationsInputObjectSchema } from './EnumOrderStatusFieldUpdateOperationsInput.schema';
 import { StringFieldUpdateOperationsInputObjectSchema } from './StringFieldUpdateOperationsInput.schema';
-import { EventUpdateOneRequiredWithoutOrdersNestedInputObjectSchema } from './EventUpdateOneRequiredWithoutOrdersNestedInput.schema';
-import { RequestUpdateOneWithoutOrdersNestedInputObjectSchema } from './RequestUpdateOneWithoutOrdersNestedInput.schema';
-import { ShiftUpdateManyWithoutOrdersNestedInputObjectSchema } from './ShiftUpdateManyWithoutOrdersNestedInput.schema';
+import { EventUpdateManyWithoutOrderNestedInputObjectSchema } from './EventUpdateManyWithoutOrderNestedInput.schema';
+import { RequestUpdateManyWithoutOrderNestedInputObjectSchema } from './RequestUpdateManyWithoutOrderNestedInput.schema';
+import { ShiftUpdateManyWithoutOrderNestedInputObjectSchema } from './ShiftUpdateManyWithoutOrderNestedInput.schema';
 import { MenuUpdateOneWithoutOrdersSelectedInNestedInputObjectSchema } from './MenuUpdateOneWithoutOrdersSelectedInNestedInput.schema';
 import { MenuUpdateManyWithoutOrdersProposedInNestedInputObjectSchema } from './MenuUpdateManyWithoutOrdersProposedInNestedInput.schema';
 
@@ -15,6 +15,12 @@ import type { Prisma } from '@prisma/client';
 const Schema: z.ZodType<Prisma.OrderUpdateWithoutCustomerInput> = z
   .object({
     numberOfPeople: z
+      .union([
+        z.number(),
+        z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
+      ])
+      .optional(),
+    eventId: z
       .union([
         z.number(),
         z.lazy(() => IntFieldUpdateOperationsInputObjectSchema),
@@ -44,14 +50,14 @@ const Schema: z.ZodType<Prisma.OrderUpdateWithoutCustomerInput> = z
         z.lazy(() => StringFieldUpdateOperationsInputObjectSchema),
       ])
       .optional(),
-    event: z
-      .lazy(() => EventUpdateOneRequiredWithoutOrdersNestedInputObjectSchema)
+    events: z
+      .lazy(() => EventUpdateManyWithoutOrderNestedInputObjectSchema)
       .optional(),
-    request: z
-      .lazy(() => RequestUpdateOneWithoutOrdersNestedInputObjectSchema)
+    requests: z
+      .lazy(() => RequestUpdateManyWithoutOrderNestedInputObjectSchema)
       .optional(),
     shifts: z
-      .lazy(() => ShiftUpdateManyWithoutOrdersNestedInputObjectSchema)
+      .lazy(() => ShiftUpdateManyWithoutOrderNestedInputObjectSchema)
       .optional(),
     selectedMenu: z
       .lazy(() => MenuUpdateOneWithoutOrdersSelectedInNestedInputObjectSchema)

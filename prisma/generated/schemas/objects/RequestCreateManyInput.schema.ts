@@ -9,6 +9,7 @@ const Schema: z.ZodType<Prisma.RequestCreateManyInput> = z
     id: z.number().optional(),
     lastModified: z.coerce.date().optional(),
     status: z.lazy(() => StatusSchema),
+    orderId: z.number(),
     type: z.lazy(() => RequestTypeSchema),
   })
   .strict();

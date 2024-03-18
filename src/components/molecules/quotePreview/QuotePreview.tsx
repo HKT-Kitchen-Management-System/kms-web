@@ -1,11 +1,11 @@
 'use client'
-import { Order, Event, Customer, Menu } from "@prisma/client";
-import { Page, Text as PdfText, View, Document, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
-import { useStyles } from "./styles";
 import { QuotePdf } from "@/components/atoms/quotePdf";
-import { Button } from "@/components/atoms/button";
-import { MenuWithItems } from "@/types";
 import { Text } from "@/components/atoms/text";
+import { MenuWithItems } from "@/types";
+import { Customer, Event, Order } from "@prisma/client";
+import { PDFViewer } from '@react-pdf/renderer';
+import React, { useEffect } from 'react';
+import { useStyles } from "./styles";
 
 export interface QuotePreviewProps {
   order: Order
@@ -15,6 +15,11 @@ export interface QuotePreviewProps {
 }
 export function QuotePreview(props: QuotePreviewProps) {
   const $styles = useStyles()
+  const [showPdf, setShowPdf] = React.useState<boolean>(false)
+  useEffect(() => {
+    setShowPdf(true)
+  }, [])
+  if (!showPdf) return null
   return (
     <div style={$styles.root}>
       <div style={$styles.title}>
@@ -25,13 +30,6 @@ export function QuotePreview(props: QuotePreviewProps) {
           <QuotePdf order={props.order} event={props.event} menus={props.menus} customer={props.customer} />
         </PDFViewer>
       </div>
-      {/* <div style={$styles.button}> */}
-      {/*   <PDFDownloadLink className="w-2/3 shadow-card shadow-2xl" document={<QuotePdf order={props.order} event={props.event} menus={props.menus} customer={props.customer} />} fileName="quote.pdf"> */}
-      {/*     {({ blob, url, loading, error }) => */}
-      {/*       !loading && <Button iconLeft="SaveAlt" floating fullWidth loading={loading} text="Download" onClick={() => { }} /> */}
-      {/*     } */}
-      {/*   </PDFDownloadLink> */}
-      {/* </div> */}
     </div>
   )
 }

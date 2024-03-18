@@ -1,31 +1,59 @@
+import { Prisma, User } from "@prisma/client";
+import { Dispatch } from "react";
 import { z } from "zod";
 import {
-  OrderCreateInputObjectSchema,
   CustomerCreateInputObjectSchema,
-  RequestCreateOneSchema,
   EventCreateInputObjectSchema,
-  UserCreateInputObjectSchema,
+  EventTypeSchema,
+  MealCreateInputObjectSchema,
+  MenuCreateInputObjectSchema,
+  OrderCreateInputObjectSchema,
+  OrderStatusSchema,
+  RequestCreateOneSchema,
+  RequestTypeSchema,
+  RoleSchema,
+  ShiftCreateOneSchema,
 
   /**
-  * @description Enum Schemas 
+  * @description Enum Schemas
    **/
   StateSchema,
   StatusSchema,
-  RoleSchema,
-  RequestTypeSchema,
+  UserCreateInputObjectSchema,
   UserTypeSchema,
-  EventTypeSchema,
-  OrderStatusSchema,
-} from "../prisma/generated/schemas"
+} from "../prisma/generated/schemas";
 import ApplicationError from "./error";
-import { User } from "@prisma/client";
-import { Dispatch } from "react";
 
 export type RequestCreateOneInput = z.infer<typeof RequestCreateOneSchema>;
 export type EventCreateInputObject = z.infer<typeof EventCreateInputObjectSchema>
 export type OrderCreateInputObject = z.infer<typeof OrderCreateInputObjectSchema>
 export type UserCreateInputObject = z.infer<typeof UserCreateInputObjectSchema>
 export type CustomerCreateInputObject = z.infer<typeof CustomerCreateInputObjectSchema>
+export type MenuCreateInputObject = z.infer<typeof MenuCreateInputObjectSchema>
+export type MealCreateInputObject = z.infer<typeof MealCreateInputObjectSchema>
+export type ShiftCreateOneInput = z.infer<typeof ShiftCreateOneSchema>
+export type PossibleMeals = OrderWithMenuOptionsAndShifts['shifts']['0']['mealArtist']['meals']
+export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
+  include: {
+    event: true,
+    menuOptions: {
+      include: {
+        items: true,
+        request: true
+      }
+    },
+    shifts: {
+      include: {
+        request: true,
+        mealArtist: {
+          include: {
+            meals: true
+          }
+        },
+      }
+    },
+  }
+}>
 
 export type State = z.infer<typeof StateSchema>
 export type Status = z.infer<typeof StatusSchema>
@@ -84,5 +112,7 @@ export const Schemas = {
   RequestTypeSchema,
   OrderStatusSchema,
   EventCreateInputObjectSchema,
-  OrderCreateInputObjectSchema
+  OrderCreateInputObjectSchema,
+  MenuCreateInputObjectSchema,
+  ShiftCreateOneSchema,
 }

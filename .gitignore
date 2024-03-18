@@ -45,3 +45,10 @@ prisma/migrations
 
 # VSCode
 .vscode/
+prisma/migrations
+prisma/generated/schemas/objects
+prisma/generated/schemas/index.ts
+prisma/generated/schemas
+prisma/migrations
+prisma/ERD.md
+prisma/ERD.svg

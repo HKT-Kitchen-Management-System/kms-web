@@ -40,12 +40,12 @@ export default async function Page() {
   const orderListItems: Pick<OrderListItemProps, 'event' | 'customer' | 'order'>[] = []
   for (let i = 0; i < orders.length; i++) {
     const customer = await Services.Customer.getById(orders[i].customerId)
-    const event = await Services.Event.getById(orders[i].eventId)
+    const event = orders[i].event
     if (!customer || !event) continue
     orderListItems.push({
       order: orders[i],
       customer,
-      event,
+      event: event
     })
   }
 

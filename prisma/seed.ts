@@ -49,6 +49,16 @@ async function createOrdersWithShifts(users: User[]): Promise<Order[]> {
     orders.push(order);
     // Create shifts for the order
     await createShiftsForOrder(users[i], order);
+    // Update the order with the eventId
+    const event = await prisma.event.findFirst({
+      where: { orderId: order.id },
+    });
+    if (event) {
+      await prisma.order.update({
+        where: { id: order.id },
+        data: { event: { connect: { id: event.id } } },
+      });
+    }
   }
   return orders;
 }
@@ -59,9 +69,18 @@ async function createOrdersWithShifts(users: User[]): Promise<Order[]> {
  * @param order Order associated with the shifts
  */
 async function createShiftsForOrder(user: User, order: Order): Promise<void> {
+  // Create one event for the order
+  const eventRes = await prisma.event.create({
+    data: {
+      start: fakeEvent().start,
+      end: fakeEvent().end,
+      type: 'SHIFT',
+      order: { connect: { id: order.id } },
+    },
+  });
+
+  // Create shifts for the order
   const shiftRequests: Request[] = [];
-  const shiftEvents: Event[] = [];
-  // Create 3 approved shifts, 4 pending shifts, and 3 rejected shifts
   for (let i = 0; i < 3; i++) {
     const shiftRes = await prisma.request.create({
       data: {
@@ -71,15 +90,6 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
       },
     });
     shiftRequests.push(shiftRes);
-    const eventRes = await prisma.event.create({
-      data: {
-        start: fakeEvent().start,
-        end: fakeEvent().end,
-        type: 'SHIFT',
-        order: { connect: { id: order.id } },
-      },
-    });
-    shiftEvents.push(eventRes);
   }
   for (let i = 0; i < 3; i++) {
     const shiftRes = await prisma.request.create({
@@ -90,17 +100,8 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
       },
     });
     shiftRequests.push(shiftRes);
-    const eventRes = await prisma.event.create({
-      data: {
-        start: fakeEvent().start,
-        end: fakeEvent().end,
-        type: 'SHIFT',
-        order: { connect: { id: order.id } },
-      },
-    });
-    shiftEvents.push(eventRes);
   }
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 3; i++) {
     const shiftRes = await prisma.request.create({
       data: {
         status: 'REJECTED',
@@ -109,21 +110,13 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
       },
     });
     shiftRequests.push(shiftRes);
-    const eventRes = await prisma.event.create({
-      data: {
-        start: fakeEvent().start,
-        end: fakeEvent().end,
-        type: 'SHIFT',
-        order: { connect: { id: order.id } },
-      },
-    });
-    shiftEvents.push(eventRes);
   }
-  // Connect shifts to events and create shift records
+
+  // Connect shifts to the single event and create shift records
   for (let i = 0; i < shiftRequests.length; i++) {
     await prisma.shift.create({
       data: {
-        event: { connect: { id: shiftEvents[i].id } },
+        event: { connect: { id: eventRes.id } },
         request: { connect: { id: shiftRequests[i].id } },
         order: { connect: { id: order.id } },
         mealArtist: { connect: { id: user.id } },

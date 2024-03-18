@@ -85,7 +85,7 @@ model Location {
   street       String
   lat          Float
   lng          Float
-  lastModified DateTime @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
   events       Event[]
 }
 
@@ -94,12 +94,12 @@ model Notification {
   message      String
   to           User     @relation(fields: [toId], references: [id])
   toId         Int
-  lastModified DateTime @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
 }
 
 model Request {
   id           Int         @id @default(autoincrement())
-  lastModified DateTime    @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
   status       Status
   order        Order       @relation(fields: [orderId], references: [id])
   orderId      Int
@@ -112,7 +112,7 @@ model Customer {
   id           Int      @id @default(autoincrement())
   email        String
   name         String
-  lastModified DateTime @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
   orders       Order[]
 }
 
@@ -141,7 +141,7 @@ model Event {
   start        DateTime
   order        Order     @relation(fields: [orderId], references: [id])
   orderId      Int @unique
-  lastModified DateTime  @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
   shifts       Shift[]
   type         EventType
 }
@@ -153,7 +153,7 @@ model Meal {
   menus        Menu[]
   name         String
   quantity     Int
-  lastModified DateTime @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
   picture      String
 }
 
@@ -168,7 +168,7 @@ model Shift {
   eventId         Int
   mealArtistId    Int
   requestId       Int
-  lastModified    DateTime @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
 }
 
 model Order {
@@ -182,7 +182,7 @@ model Order {
   selectedMenuId      Int?
   customerId          Int
   eventId             Int @unique
-  lastModified        DateTime    @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
   menuOptions         Menu[]      @relation("OrderMenuOptions")
   status              OrderStatus
   message             String
@@ -199,7 +199,7 @@ model Menu {
   highPrice        Float
   price            Float
   requestId        Int?
-  lastModified     DateTime @updatedAt
+  lastModified DateTime @default(now()) @updatedAt
   ordersSelectedIn Order[] // A menu can be selected by many orders
   ordersProposedIn Order[]  @relation("OrderMenuOptions")
 }

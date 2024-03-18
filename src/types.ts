@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Meal, Menu } from "@prisma/client";
+import { Meal, Menu, Prisma } from "@prisma/client";
 import {
   OrderCreateInputObjectSchema,
   CustomerCreateInputObjectSchema,
@@ -33,10 +33,28 @@ export type CustomerCreateInputObject = z.infer<typeof CustomerCreateInputObject
 export type MenuCreateInputObject = z.infer<typeof MenuCreateInputObjectSchema>
 export type MealCreateInputObject = z.infer<typeof MealCreateInputObjectSchema>
 export type ShiftCreateOneInput = z.infer<typeof ShiftCreateOneSchema>
-
-export interface MenuWithItems extends Menu {
-  items: Meal[]
-}
+export type PossibleMeals = OrderWithMenuOptionsAndShifts['shifts']['0']['mealArtist']['meals']
+export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
+  include: {
+    event: true,
+    menuOptions: {
+      include: {
+        items: true,
+        request: true
+      }
+    },
+    shifts: {
+      include: {
+        request: true,
+        mealArtist: {
+          include: {
+            meals: true
+          }
+        },
+      }
+    },
+  }
+}>
 
 export type State = z.infer<typeof StateSchema>
 export type Status = z.infer<typeof StatusSchema>

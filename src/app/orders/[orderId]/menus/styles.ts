@@ -47,6 +47,7 @@ export function useStyles(ws: WindowSize) {
       height: '90%',
       flex: 1,
       backgroundColor: colors.primary['100'],
+      width: '100%',
       paddingLeft: 20,
       paddingRight: 20,
       borderRadius: 20,

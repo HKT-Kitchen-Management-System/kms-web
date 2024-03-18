@@ -51,7 +51,14 @@ export function useStyles(ws: WindowSize) {
       paddingRight: 20,
       borderRadius: 20,
     } as React.CSSProperties,
+    buttonOverlayContainer: {
+      position: 'absolute',
+      bottom: 20,
+      left: '50%',
+      transform: 'translateX(-50%)',
+    } as React.CSSProperties,
     listWrapper: {
+      position: 'relative',
       backgroundColor: colors.primary['100'],
       flex: 1,
       display: 'flex',

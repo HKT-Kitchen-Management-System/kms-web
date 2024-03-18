@@ -9,6 +9,7 @@ import { MenuList } from '@/components/organisms/menuList/MenuList'
 import { useWindowSize } from '@/hooks'
 import { useStyles } from './styles'
 import { MenuWithItems } from '@/types'
+import { Button } from '@/components/atoms/button'
 
 export interface MenuListViewProps {
   order: Order
@@ -20,6 +21,7 @@ export function MenuListView(props: MenuListViewProps) {
   const [value, setValue] = React.useState<number>(0);
   const [layout, setLayout] = React.useState<'mobile' | 'desktop'>('mobile');
   const [selectedMenuIds, setSelectedMenuIds] = React.useState<number[]>([])
+  const [editing, setEditing] = React.useState<boolean>(false)
   const ws = useWindowSize({
     onResize: (w: number, h: number) => {
     }
@@ -38,6 +40,20 @@ export function MenuListView(props: MenuListViewProps) {
       }
       return prev.filter((id) => id !== menu.id)
     })
+  }
+
+  function handleEditClick() { }
+  function handleSaveClick() { }
+
+  function handleButtonClick() {
+    if (editing) {
+      handleSaveClick()
+      setEditing(false)
+    }
+    if (!editing) {
+      handleEditClick()
+      setEditing(true)
+    }
   }
 
   if (!props.order) return (<div>Order not found</div>)
@@ -60,7 +76,7 @@ export function MenuListView(props: MenuListViewProps) {
                   <QuotePreview order={props.order} menus={props.menus.filter(menu => selectedMenuIds.includes(menu.id))} event={props.event} customer={props.customer} />
                 </div>,
               "Edit":
-                <MenuList selectedMenuIds={selectedMenuIds} menus={props.menus} onMenuClick={handleMenuClick} />,
+                <MenuList editing={editing} selectedMenuIds={selectedMenuIds} menus={props.menus} onMenuClick={handleMenuClick} />,
             }}
           />
         </div>
@@ -70,11 +86,14 @@ export function MenuListView(props: MenuListViewProps) {
         ws.width > 1099 &&
         <div style={$styles.desktopLayout}>
           <div style={$styles.listWrapper}>
+            <div style={$styles.buttonOverlayContainer}>
+              <Button onClick={handleButtonClick} text={editing ? 'Save' : "Edit Menu List"} iconLeft={editing ? 'Save' : 'Edit'} />
+            </div>
             <div style={$styles.editListHeader}>
               <Text text={'Edit'} color={'snow'} variant="h4" />
             </div>
             <div style={$styles.listContainer}>
-              <MenuList selectedMenuIds={selectedMenuIds} menus={props.menus} onMenuClick={handleMenuClick} />
+              <MenuList editing={editing} selectedMenuIds={selectedMenuIds} menus={props.menus} onMenuClick={handleMenuClick} />
             </div>
           </div>
           <div style={$styles.quoteContainer}>

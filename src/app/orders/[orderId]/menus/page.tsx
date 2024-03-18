@@ -1,11 +1,9 @@
 import ApplicationError from "@/error";
-import * as fakeData from '@/../types/fake-data';
-import { fakeMenusWithItems } from '@/../types/customFakeData';
 import { Services } from "@/services";
 import { auth } from "@clerk/nextjs";
-import { Meal, Menu, User } from "@prisma/client";
+import { Meal, User } from "@prisma/client";
 import { MenuListView } from "./MenuListView";
-import { MenuWithItems } from "@/types";
+import { PossibleMeals } from "@/types";
 
 export default async function Page({ params }: { params: { orderId: string } }) {
   const { userId } = auth()
@@ -40,17 +38,16 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const orderId = parseInt(params.orderId)
 
   const order = await Services.Order.getById(orderId)
-  const menus: MenuWithItems[] = order?.menuOptions.map((menuOption) => {
-    const menuWithItems = {
-      items: menuOption.items as Meal[],
-    }
-    return menuWithItems
-  }) as MenuWithItems[]
-
+  const menus = order?.menuOptions ?? []
   const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
-
-  const possibleMeals: Meal[] = availableMealArtists?.map((mealArtist) => mealArtist.meals).flat() as Meal[]
-
+  const possibleMeals: PossibleMeals = []
+  if (availableMealArtists) {
+    for (let mealArtist of availableMealArtists) {
+      for (let meal of mealArtist.meals) {
+        possibleMeals.push(meal)
+      }
+    }
+  }
 
   if (!order) {
     return (
@@ -72,6 +69,12 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   }
 
   return (
-    <MenuListView possibleMeals={possibleMeals} customer={customer} order={order} menus={menus} event={event} />
+    <MenuListView
+      possibleMeals={possibleMeals}
+      customer={customer}
+      order={order}
+      menus={menus}
+      event={event}
+    />
   )
 }

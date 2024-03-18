@@ -1,30 +1,30 @@
 "use client"
 import React from 'react'
 import { Text } from "@/components/atoms/text"
-import { Customer, Event, Meal, Menu, Order } from "@prisma/client"
+import { Customer, Event, Meal, Menu, Order, Prisma } from "@prisma/client"
 import { useRouter } from 'next/navigation'
 import { QuotePreview } from '@/components/molecules/quotePreview'
 import { Tabs } from '@/components/atoms/tabs'
 import { MenuList } from '@/components/organisms/menuList/MenuList'
 import { useWindowSize } from '@/hooks'
 import { useStyles } from './styles'
-import { MenuWithItems } from '@/types'
 import { Button } from '@/components/atoms/button'
 import { CreateMenuModal, SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
 import { Services } from '@/services'
+import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 
 export interface MenuListViewProps {
-  order: Order
-  menus: MenuWithItems[]
+  order: OrderWithMenuOptionsAndShifts
+  menus: OrderWithMenuOptionsAndShifts['menuOptions']
   customer: Customer
   event: Event
-  possibleMeals: Meal[]
+  possibleMeals: PossibleMeals
 }
 export function MenuListView(props: MenuListViewProps) {
-  const [order, setOrder] = React.useState<Order>(props.order)
+  const [order, setOrder] = React.useState<OrderWithMenuOptionsAndShifts>(props.order)
   const [value, setValue] = React.useState<number>(0);
   const [layout, setLayout] = React.useState<'mobile' | 'desktop'>('mobile');
-  const [menus, setMenus] = React.useState<MenuWithItems[]>(props.menus)
+  const [menus, setMenus] = React.useState<OrderWithMenuOptionsAndShifts['menuOptions']>(props.menus)
   const [selectedMenuIds, setSelectedMenuIds] = React.useState<number[]>([])
   const [editing, setEditing] = React.useState<boolean>(false)
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
@@ -72,29 +72,33 @@ export function MenuListView(props: MenuListViewProps) {
         setLoading(true)
         const newOrder = await Services.Order.addMenuToOrder(params, order.id)
         console.log(newOrder)
-        const fullOrder = await Services.Order.getById(order.id)
-        const menus: MenuWithItems[] = fullOrder?.menuOptions.map((menuOption) => {
-          const menuWithItems = {
-            items: menuOption.items as Meal[],
-          }
-          return menuWithItems
-        }) as MenuWithItems[]
+        const fullOrder: OrderWithMenuOptionsAndShifts | null = await Services.Order.getById(order.id)
+        if (!fullOrder) return
+        const menus = fullOrder?.menuOptions
         console.log("New Menus", menus)
         setMenus(menus)
         console.log("fullOrder", fullOrder)
-        setOrder(fullOrder as Order)
+        setOrder(fullOrder)
         setShowCreateMealModal(false)
 
       } catch (error) { console.log(error) } finally { setLoading(false) }
     })()
   }
 
+  console.log("Menus", menus)
+
   if (!props.order) return (<div>Order not found</div>)
   if (!props.menus || !menus) return (<div>Menus not found</div>)
 
   return (
     <>
-      <CreateMenuModal meals={props.possibleMeals} open={showCreateMealModal} setOpen={setShowCreateMealModal} loading={loading} onSubmit={handleSubmitMenu} />
+      <CreateMenuModal
+        meals={props.possibleMeals}
+        open={showCreateMealModal}
+        setOpen={setShowCreateMealModal}
+        loading={loading}
+        onSubmit={handleSubmitMenu}
+      />
       <div style={$styles.root}>
         <div style={$styles.titleContainer}>
           <Text text={`Selected Menus for order ${props.order.id}`} variant="h3" />

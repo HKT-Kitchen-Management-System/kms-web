@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: { orderId: string } }) 
 
   const order = await Services.Order.getById(orderId)
   const customer = await Services.Customer.getById(orderId)
-  const event = await Services.Event.getById(orderId)
+  const event = order?.event
 
   if (!order || !customer || !event) {
     return (

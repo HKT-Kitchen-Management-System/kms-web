@@ -1,4 +1,4 @@
-import { PrismaClient, Order, User, Request, Event, Shift } from "@prisma/client";
+import { PrismaClient, Order, User, Request, Event } from "@prisma/client";
 import deleteAll from "./operations/delete-all";
 import { MealCreateInputObject, UserCreateInputObject } from "@/types";
 import { fakeCustomer, fakeMeal, fakeOrder, fakeUser, fakeEvent } from "../types/fake-data";

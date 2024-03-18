@@ -49,7 +49,7 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
         </div>
         <div className="flex flex-col w-1/2 flex-1 overflow-scroll mt-4 rounded-2xl gap-2 p-2">
           {
-            props.meals.filter((meal: Meal) => meal.name.toLowerCase().includes(search.toLowerCase()) || meal.description.toLowerCase().includes(search.toLowerCase())).map((meal: Meal) => <MealListItem checked={selectedMeals.includes(meal.id)} editing={true} meal={meal} onClick={() => { setSelectedMeals(prev => [...prev, meal.id]) }} />)
+            props.meals && props.meals.filter((meal: Meal) => meal.name.toLowerCase().includes(search.toLowerCase()) || meal.description.toLowerCase().includes(search.toLowerCase())).map((meal: Meal) => <MealListItem checked={selectedMeals.includes(meal.id)} editing={true} meal={meal} onClick={() => { setSelectedMeals(prev => [...prev, meal.id]) }} />)
           }
         </div>
         <div className="w-1/2 p-8">

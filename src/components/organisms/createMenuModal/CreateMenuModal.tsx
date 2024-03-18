@@ -1,0 +1,61 @@
+'use client'
+import { Modal } from "@/components/molecules/modal";
+import React from 'react'
+import { useStyles } from "./styles";
+import { Text } from "@/components/atoms/text";
+import { Meal } from "@prisma/client";
+import { MealListItem } from "@/components/molecules/mealListItem";
+import { Button } from "@/components/atoms/button";
+import TextInput from "@/components/atoms/textinput/TextInput";
+export type SubmitMenuParams = {
+  name: string;
+  description: string;
+  mealIds: number[];
+}
+export interface CreateMenuModalProps {
+  open: boolean
+  setOpen: (open: boolean) => void
+  onSubmit: (params: SubmitMenuParams) => void
+  loading: boolean
+  meals: Meal[]
+}
+export function CreateMenuModal(props: CreateMenuModalProps) {
+  const [name, setName] = React.useState<string>('')
+  const [description, setDescription] = React.useState<string>('')
+  const [selectedMeals, setSelectedMeals] = React.useState<number[]>([])
+  const [search, setSearch] = React.useState<string>('')
+  const $styles = useStyles()
+
+  function handleSubmit() {
+    props.onSubmit({ name, description, mealIds: selectedMeals })
+  }
+
+  return (
+    <Modal
+      open={props.open}
+      setOpen={props.setOpen}
+    >
+      <div className="w-full flex flex-col items-center flex-4 h-full">
+        <div className="flex justify-center">
+          <Text text='Add New Menu' variant="h3" />
+        </div>
+        <div className="w-1/2 items-center flex flex-col gap-4 justify-center">
+          <TextInput placeholder="Enter menu name" setValue={setName} value={name} variant="outlined" isValid={true} fullWidth label="Name" />
+          <TextInput variant="outlined" setValue={setDescription} placeholder="Enter menu description" value={description} isValid={true} multiline rows={3} fullWidth label="description" />
+        </div>
+        <div className="flex flex-col pt-8 w-1/2 gap-2">
+          <Text text='Meals' variant="h5" />
+          <TextInput placeholder="Search meals" setValue={setSearch} value={search} variant="outlined" isValid={true} fullWidth label="Search" />
+        </div>
+        <div className="flex flex-col w-1/2 flex-1 overflow-scroll mt-4 rounded-2xl gap-2 p-2">
+          {
+            props.meals.filter((meal: Meal) => meal.name.toLowerCase().includes(search.toLowerCase()) || meal.description.toLowerCase().includes(search.toLowerCase())).map((meal: Meal) => <MealListItem checked={selectedMeals.includes(meal.id)} editing={true} meal={meal} onClick={() => { setSelectedMeals(prev => [...prev, meal.id]) }} />)
+          }
+        </div>
+        <div className="w-1/2 p-8">
+          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+        </div>
+      </div>
+    </Modal>
+  )
+}

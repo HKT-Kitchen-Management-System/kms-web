@@ -27,10 +27,21 @@ const menu = {
   description: 'Handmade roti flatbread stuffed with Hyderabadi style turmeric laced mixed vegetables, fragrant spices and yoghurt and mint sauce. (V)'
 } as any
 
+export const Primary = Template.bind({});
+Primary.args = {
+  menu,
+  checked: false,
+  editing: false,
+  onClick: (order) => {
+    alert(`Order ${order.id} clicked`)
+  },
+};
+
 export const Checked = Template.bind({});
 Checked.args = {
   menu,
   checked: true,
+  editing: true,
   onClick: (order) => {
     alert(`Order ${order.id} clicked`)
   },
@@ -39,6 +50,7 @@ Checked.args = {
 export const UnChecked = Template.bind({});
 UnChecked.args = {
   menu,
+  editing: true,
   checked: false,
   onClick: (order) => {
     alert(`Order ${order.id} clicked`)

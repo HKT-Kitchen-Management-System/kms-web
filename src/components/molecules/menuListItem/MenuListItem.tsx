@@ -10,6 +10,7 @@ export interface MenuListItemProps {
   menu: Menu
   checked: boolean
   onClick: (order: Menu) => void
+  editing: boolean
 }
 export function MenuListItem(props: MenuListItemProps) {
   const $styles = useStyles()
@@ -25,8 +26,9 @@ export function MenuListItem(props: MenuListItemProps) {
       </div>
       <div style={$styles.right}>
         <ButtonWrapper fullWidth onClick={handleClick}>
-          {props.checked && (<Icon icon="RadioButtonChecked" size="large" color={colors.background} />)}
-          {!props.checked && (<Icon icon="RadioButtonUnchecked" size="large" color={colors.background} />)}
+          {!props.editing && (<Icon icon="OpenInNew" size="large" color={colors.background} />)}
+          {props.editing && props.checked && (<Icon icon="RadioButtonChecked" size="large" color={colors.background} />)}
+          {props.editing && !props.checked && (<Icon icon="RadioButtonUnchecked" size="large" color={colors.background} />)}
         </ButtonWrapper>
       </div>
     </div>

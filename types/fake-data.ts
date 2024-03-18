@@ -124,9 +124,9 @@ export function fakeEventComplete() {
 }
 export function fakeMeal() {
   return {
-    description: faker.lorem.words(5),
-    name: faker.person.fullName(),
-    quantity: faker.number.int(),
+    description: faker.lorem.words({ min: 1, max: 20 }),
+    name: faker.lorem.words({ min: 1, max: 5 }),
+    quantity: faker.number.int({ min: 1, max: 100 }),
     lastModified: faker.date.anytime(),
     picture: faker.lorem.words(5),
   };
@@ -160,8 +160,8 @@ export function fakeShiftComplete() {
 }
 export function fakeOrder() {
   return {
-    numberOfPeople: faker.number.int(),
-    eventId: faker.number.int(),
+    numberOfPeople: faker.number.int({ min: 1, max: 100 }),
+    eventId: faker.number.int({ min: 1, max: 100 }),
     lastModified: faker.date.anytime(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),

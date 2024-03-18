@@ -44,13 +44,13 @@ export function Tabs(props: TabsProps) {
     <div style={$styles.root}>
       <MuiTabs value={value} onChange={handleChange} aria-label="basic tabs example">
         {Object.keys(props.tabs).map((tab, index) => (
-          <Tab label={tab} />
+          <Tab key={`${tab} ${index}`} label={tab} />
         ))}
       </MuiTabs>
       {
         Object.keys(props.tabs).map((tab, index) => (
           // <Tab label={tab} />
-          <CustomTabPanel value={value} index={index}>
+          <CustomTabPanel key={`${index}`} value={value} index={index}>
             <div style={$styles.contentContainer}>
               {props.tabs[tab]}
             </div>

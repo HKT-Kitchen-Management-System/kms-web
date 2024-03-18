@@ -1,7 +1,7 @@
-import { PrismaClient, Order, User, Request, Event } from "@prisma/client";
-import deleteAll from "./operations/delete-all";
 import { MealCreateInputObject, UserCreateInputObject } from "@/types";
-import { fakeCustomer, fakeMeal, fakeOrder, fakeUser, fakeEvent } from "../types/fake-data";
+import { Event, Order, PrismaClient, Request, User } from "@prisma/client";
+import { fakeCustomer, fakeEvent, fakeMeal, fakeOrder, fakeUser } from "../types/fake-data";
+import deleteAll from "./operations/delete-all";
 
 // Initialize Prisma client
 const prisma = new PrismaClient();

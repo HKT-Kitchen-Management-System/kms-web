@@ -1,6 +1,7 @@
 "use server"
 import type * as Types from '@/types'
 import { prisma } from '@/prisma'
+import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
 
 export async function addOrder(params: Types.OrderCreateInputObject) {
   return await prisma.order.create({
@@ -38,6 +39,24 @@ export async function getById(id: number) {
         }
       },
 
+    }
+  });
+}
+
+export async function addMenuToOrder(params: SubmitMenuParams, orderId: number) {
+  return await prisma.menu.create({
+    data: {
+      name: params.name,
+      ordersProposedIn: {
+        connect: [{ id: orderId }]
+      },
+      description: params.description,
+      price: 0,
+      lowPrice: 0,
+      highPrice: 0,
+      items: {
+        connect: params.mealIds.map((id) => ({ id }))
+      }
     }
   });
 }

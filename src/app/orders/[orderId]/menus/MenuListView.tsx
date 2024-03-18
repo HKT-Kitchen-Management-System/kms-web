@@ -11,6 +11,7 @@ import { useStyles } from './styles'
 import { MenuWithItems } from '@/types'
 import { Button } from '@/components/atoms/button'
 import { CreateMenuModal, SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
+import { Services } from '@/services'
 
 export interface MenuListViewProps {
   order: Order
@@ -20,8 +21,10 @@ export interface MenuListViewProps {
   possibleMeals: Meal[]
 }
 export function MenuListView(props: MenuListViewProps) {
+  const [order, setOrder] = React.useState<Order>(props.order)
   const [value, setValue] = React.useState<number>(0);
   const [layout, setLayout] = React.useState<'mobile' | 'desktop'>('mobile');
+  const [menus, setMenus] = React.useState<MenuWithItems[]>(props.menus)
   const [selectedMenuIds, setSelectedMenuIds] = React.useState<number[]>([])
   const [editing, setEditing] = React.useState<boolean>(false)
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
@@ -63,10 +66,31 @@ export function MenuListView(props: MenuListViewProps) {
   function handleCreateNewClick() {
     setShowCreateMealModal(true)
   }
-  function handleSubmitMenu(params: SubmitMenuParams) { }
+  function handleSubmitMenu(params: SubmitMenuParams) {
+    (async () => {
+      try {
+        setLoading(true)
+        const newOrder = await Services.Order.addMenuToOrder(params, order.id)
+        console.log(newOrder)
+        const fullOrder = await Services.Order.getById(order.id)
+        const menus: MenuWithItems[] = fullOrder?.menuOptions.map((menuOption) => {
+          const menuWithItems = {
+            items: menuOption.items as Meal[],
+          }
+          return menuWithItems
+        }) as MenuWithItems[]
+        console.log("New Menus", menus)
+        setMenus(menus)
+        console.log("fullOrder", fullOrder)
+        setOrder(fullOrder as Order)
+        setShowCreateMealModal(false)
+
+      } catch (error) { console.log(error) } finally { setLoading(false) }
+    })()
+  }
 
   if (!props.order) return (<div>Order not found</div>)
-  if (!props.menus) return (<div>Menus not found</div>)
+  if (!props.menus || !menus) return (<div>Menus not found</div>)
 
   return (
     <>
@@ -84,10 +108,10 @@ export function MenuListView(props: MenuListViewProps) {
               tabs={{
                 "Preview":
                   <div style={$styles.mobileQuoteContainer}>
-                    <QuotePreview order={props.order} menus={props.menus.filter(menu => selectedMenuIds.includes(menu.id))} event={props.event} customer={props.customer} />
+                    <QuotePreview order={props.order} menus={menus.filter(menu => selectedMenuIds.includes(menu.id))} event={props.event} customer={props.customer} />
                   </div>,
                 "Edit":
-                  <MenuList onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={props.menus} onMenuClick={handleMenuClick} />,
+                  <MenuList onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
               }}
             />
           </div>
@@ -104,11 +128,11 @@ export function MenuListView(props: MenuListViewProps) {
                 <Text text={'Edit'} color={'snow'} variant="h4" />
               </div>
               <div style={$styles.listContainer}>
-                <MenuList onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={props.menus} onMenuClick={handleMenuClick} />
+                <MenuList onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />
               </div>
             </div>
             <div style={$styles.quoteContainer}>
-              <QuotePreview order={props.order} menus={props.menus.filter(menu => selectedMenuIds.includes(menu.id)) ?? []} event={props.event} customer={props.customer} />
+              <QuotePreview order={order} menus={menus.filter(menu => selectedMenuIds.includes(menu.id)) ?? []} event={props.event} customer={props.customer} />
             </div>
           </div>
         }

@@ -1,5 +1,4 @@
 "use server"
-import { PrismaClient } from '@prisma/client';
 import { prisma } from '@/prisma'
 
 export async function addMenu(description: string, name: string, lowPrice: number, highPrice: number, price: number, requestId: number | null) {
@@ -27,3 +26,5 @@ export async function getById(id: number) {
     }
   });
 }
+
+

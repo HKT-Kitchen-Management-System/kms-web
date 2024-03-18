@@ -6,6 +6,8 @@ import {
   RequestCreateOneSchema,
   EventCreateInputObjectSchema,
   UserCreateInputObjectSchema,
+  MealCreateInputObjectSchema,
+  ShiftCreateOneSchema,
 
   /**
   * @description Enum Schemas 
@@ -29,6 +31,8 @@ export type OrderCreateInputObject = z.infer<typeof OrderCreateInputObjectSchema
 export type UserCreateInputObject = z.infer<typeof UserCreateInputObjectSchema>
 export type CustomerCreateInputObject = z.infer<typeof CustomerCreateInputObjectSchema>
 export type MenuCreateInputObject = z.infer<typeof MenuCreateInputObjectSchema>
+export type MealCreateInputObject = z.infer<typeof MealCreateInputObjectSchema>
+export type ShiftCreateOneInput = z.infer<typeof ShiftCreateOneSchema>
 
 export interface MenuWithItems extends Menu {
   items: Meal[]
@@ -91,5 +95,7 @@ export const Schemas = {
   RequestTypeSchema,
   OrderStatusSchema,
   EventCreateInputObjectSchema,
-  OrderCreateInputObjectSchema
+  OrderCreateInputObjectSchema,
+  MenuCreateInputObjectSchema,
+  ShiftCreateOneSchema,
 }

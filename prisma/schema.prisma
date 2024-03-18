@@ -140,7 +140,7 @@ model Event {
   locationId   Int?
   start        DateTime
   order        Order     @relation(fields: [orderId], references: [id])
-  orderId      Int
+  orderId      Int @unique
   lastModified DateTime  @updatedAt
   shifts       Shift[]
   type         EventType
@@ -174,14 +174,14 @@ model Shift {
 model Order {
   id                  Int         @id @default(autoincrement())
   customer            Customer    @relation(fields: [customerId], references: [id])
-  events              Event[]
+  event              Event?
   numberOfPeople      Int
   requests            Request[]
   shifts              Shift[]
   selectedMenu        Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
   selectedMenuId      Int?
   customerId          Int
-  eventId             Int
+  eventId             Int @unique
   lastModified        DateTime    @updatedAt
   menuOptions         Menu[]      @relation("OrderMenuOptions")
   status              OrderStatus

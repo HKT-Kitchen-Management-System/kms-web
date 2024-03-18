@@ -8,6 +8,7 @@ export interface MenuListProps {
   menus: Menu[]
   selectedMenuIds: number[]
   onMenuClick: (order: Menu) => void;
+  editing: boolean
 }
 export function MenuList(props: MenuListProps) {
   const $styles = useStyles()
@@ -16,7 +17,7 @@ export function MenuList(props: MenuListProps) {
     <div style={$styles.listContainer}>
       {
         props.menus.map((menu) => (
-          <MenuListItem onClick={props.onMenuClick} menu={menu} key={menu.id} checked={props.selectedMenuIds.includes(menu.id)} />
+          <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} key={menu.id} checked={props.selectedMenuIds.includes(menu.id)} />
         ))
       }
     </div>

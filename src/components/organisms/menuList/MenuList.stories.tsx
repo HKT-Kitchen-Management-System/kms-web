@@ -39,8 +39,15 @@ for (let i = 0; i < 5; i++) {
   menus.push(fakeData.fakeMenuComplete() as any)
 }
 
-export const Primary = Template.bind({});
-Primary.args = {
+export const Editing = Template.bind({});
+Editing.args = {
   menus,
+  editing: true,
+};
+
+export const Viewing = Template.bind({});
+Viewing.args = {
+  menus,
+  editing: false,
 };
 

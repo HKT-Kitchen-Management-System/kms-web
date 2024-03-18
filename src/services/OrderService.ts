@@ -2,6 +2,8 @@
 import type * as Types from '@/types'
 import { prisma } from '@/prisma'
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
+import { Prisma } from '@prisma/client';
+import { DefaultArgs } from '@prisma/client/runtime/library';
 
 export async function addOrder(params: Types.OrderCreateInputObject) {
   return await prisma.order.create({
@@ -17,7 +19,7 @@ export async function getOrders() {
   });
 }
 
-export async function getById(id: number) {
+export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAndShifts | null> {
   return await prisma.order.findUnique({
     where: { id },
     include: {

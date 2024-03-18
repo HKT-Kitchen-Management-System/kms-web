@@ -1,17 +1,17 @@
 "use client"
-import React from 'react'
-import { Text } from "@/components/atoms/text"
-import { Customer, Event, Meal, Menu, Order, Prisma } from "@prisma/client"
-import { useRouter } from 'next/navigation'
-import { QuotePreview } from '@/components/molecules/quotePreview'
+import { Button } from '@/components/atoms/button'
 import { Tabs } from '@/components/atoms/tabs'
+import { Text } from "@/components/atoms/text"
+import { QuotePreview } from '@/components/molecules/quotePreview'
+import { CreateMenuModal, SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
 import { MenuList } from '@/components/organisms/menuList/MenuList'
 import { useWindowSize } from '@/hooks'
-import { useStyles } from './styles'
-import { Button } from '@/components/atoms/button'
-import { CreateMenuModal, SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
 import { Services } from '@/services'
 import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
+import { Customer, Event, Menu } from "@prisma/client"
+import { useRouter } from 'next/navigation'
+import React from 'react'
+import { useStyles } from './styles'
 
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts

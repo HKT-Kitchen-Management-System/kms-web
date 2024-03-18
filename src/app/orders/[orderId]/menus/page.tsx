@@ -1,9 +1,9 @@
 import ApplicationError from "@/error";
 import { Services } from "@/services";
-import { auth } from "@clerk/nextjs";
-import { Meal, User } from "@prisma/client";
-import { MenuListView } from "./MenuListView";
 import { PossibleMeals } from "@/types";
+import { auth } from "@clerk/nextjs";
+import { User } from "@prisma/client";
+import { MenuListView } from "./MenuListView";
 
 export default async function Page({ params }: { params: { orderId: string } }) {
   const { userId } = auth()

@@ -1,9 +1,7 @@
 "use server"
-import type * as Types from '@/types'
-import { prisma } from '@/prisma'
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
-import { Prisma } from '@prisma/client';
-import { DefaultArgs } from '@prisma/client/runtime/library';
+import { prisma } from '@/prisma';
+import type * as Types from '@/types';
 
 export async function addOrder(params: Types.OrderCreateInputObject) {
   return await prisma.order.create({

@@ -1,14 +1,14 @@
 'use client'
-import { Modal } from "@/components/molecules/modal";
-import React from 'react'
-import { useStyles } from "./styles";
-import { Text } from "@/components/atoms/text";
-import { Meal } from "@prisma/client";
-import { MealListItem } from "@/components/molecules/mealListItem";
 import { Button } from "@/components/atoms/button";
+import { Text } from "@/components/atoms/text";
 import TextInput from "@/components/atoms/textinput/TextInput";
+import { MealListItem } from "@/components/molecules/mealListItem";
+import { Modal } from "@/components/molecules/modal";
 import { useWindowSize } from "@/hooks";
 import { PossibleMeals } from "@/types";
+import { Meal } from "@prisma/client";
+import React from 'react';
+import { useStyles } from "./styles";
 export type SubmitMenuParams = {
   name: string;
   description: string;

@@ -1,29 +1,28 @@
+import { Prisma, User } from "@prisma/client";
+import { Dispatch } from "react";
 import { z } from "zod";
-import { Meal, Menu, Prisma } from "@prisma/client";
 import {
-  OrderCreateInputObjectSchema,
   CustomerCreateInputObjectSchema,
-  RequestCreateOneSchema,
   EventCreateInputObjectSchema,
-  UserCreateInputObjectSchema,
+  EventTypeSchema,
   MealCreateInputObjectSchema,
+  MenuCreateInputObjectSchema,
+  OrderCreateInputObjectSchema,
+  OrderStatusSchema,
+  RequestCreateOneSchema,
+  RequestTypeSchema,
+  RoleSchema,
   ShiftCreateOneSchema,
 
   /**
-  * @description Enum Schemas 
+  * @description Enum Schemas
    **/
   StateSchema,
   StatusSchema,
-  RoleSchema,
-  RequestTypeSchema,
+  UserCreateInputObjectSchema,
   UserTypeSchema,
-  EventTypeSchema,
-  OrderStatusSchema,
-  MenuCreateInputObjectSchema,
-} from "../prisma/generated/schemas"
+} from "../prisma/generated/schemas";
 import ApplicationError from "./error";
-import { User } from "@prisma/client";
-import { Dispatch } from "react";
 
 export type RequestCreateOneInput = z.infer<typeof RequestCreateOneSchema>;
 export type EventCreateInputObject = z.infer<typeof EventCreateInputObjectSchema>

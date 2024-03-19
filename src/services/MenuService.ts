@@ -1,5 +1,6 @@
 "use server"
 import { prisma } from '@/prisma'
+import { MenuWithItems } from '@/types';
 
 export async function addMenu(description: string, name: string, lowPrice: number, highPrice: number, price: number, requestId: number | null) {
   return await prisma.menu.create({
@@ -16,7 +17,7 @@ export async function addMenu(description: string, name: string, lowPrice: numbe
 
 
 
-export async function getById(id: number) {
+export async function getById(id: number): Promise<MenuWithItems | null> {
   return await prisma.menu.findUnique({
     where: {
       id

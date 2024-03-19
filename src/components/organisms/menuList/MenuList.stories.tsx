@@ -3,6 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import * as fakeData from '@/../types/fake-data';
 import { MenuList, MenuListProps } from './MenuList';
 import { Menu } from '@prisma/client';
+import { OrderWithMenuOptionsAndShifts } from '@/types';
 
 export default {
   title: 'Organisms/MenuList',
@@ -31,7 +32,7 @@ const Template: StoryFn<MenuListProps> = (args) => {
   )
 }
 
-const menus: Menu[] = []
+const menus: OrderWithMenuOptionsAndShifts['menuOptions'] = []
 for (let i = 0; i < 5; i++) {
   menus.push(fakeData.fakeMenuComplete() as any)
 }

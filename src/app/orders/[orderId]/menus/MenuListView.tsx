@@ -10,7 +10,7 @@ import { Services } from '@/services'
 import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 import { Customer, Event, Menu } from "@prisma/client"
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useStyles } from './styles'
 
 export interface MenuListViewProps {
@@ -29,6 +29,11 @@ export function MenuListView(props: MenuListViewProps) {
   const [editing, setEditing] = React.useState<boolean>(false)
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
+
+  useEffect(() => {
+
+  }, [menus])
+
   const ws = useWindowSize({
     onResize: (w: number, h: number) => {
     }
@@ -116,7 +121,7 @@ export function MenuListView(props: MenuListViewProps) {
                     <QuotePreview order={props.order} menus={menus.filter(menu => selectedMenuIds.includes(menu?.id))} event={props.event} customer={props.customer} />
                   </div>,
                 "Edit":
-                  <MenuList setMenus={() => { }} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
+                  <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
               }}
             />
           </div>
@@ -133,7 +138,7 @@ export function MenuListView(props: MenuListViewProps) {
                 <Text text={'Edit'} color={'snow'} variant="h4" />
               </div>
               <div style={$styles.listContainer}>
-                <MenuList setMenus={setMenus as any} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />
+                <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />
               </div>
             </div>
             <div style={$styles.quoteContainer}>

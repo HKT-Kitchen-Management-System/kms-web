@@ -5,15 +5,15 @@ import { useStyles } from "./styles";
 import { MenuListItem } from "@/components/molecules/menuListItem";
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
 import { DndItem, DndList } from '@/components/atoms/dndList/DndList';
-import { colors } from '@/theme';
+import { OrderWithMenuOptionsAndShifts } from '@/types';
 
 export interface MenuListProps {
-  menus: Menu[]
+  menus: OrderWithMenuOptionsAndShifts['menuOptions']
   selectedMenuIds: number[]
-  onMenuClick: (order: Menu) => void;
+  onMenuClick: (menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void;
   editing: boolean
   onCreateNewClick: () => void
-  setMenus: (menus: Menu[]) => void
+  setMenus: (menus: OrderWithMenuOptionsAndShifts['menuOptions']['0'][]) => void
 }
 export function MenuList(props: MenuListProps) {
   const $styles = useStyles()
@@ -30,7 +30,7 @@ export function MenuList(props: MenuListProps) {
     })))
   }, [props.editing, props.menus, props.selectedMenuIds])
 
-  function handleMenuClick(menu: Menu) {
+  function handleMenuClick(menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
     setItems(props.menus.map((menu) => ({
       id: menu.id.toString(),
       content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
@@ -51,7 +51,7 @@ export function MenuList(props: MenuListProps) {
             id: menu.id.toString(),
             content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
           })))
-          props.setMenus(items.map((item) => props.menus.find((menu) => `${menu.id}` === item.id)) as Menu[])
+          props.setMenus(items.map((item) => props.menus.find((menu) => `${menu.id}` === item.id)) as OrderWithMenuOptionsAndShifts['menuOptions'])
         }}
         items={items}
         getListItemStyle={(isDragging: boolean) => ({

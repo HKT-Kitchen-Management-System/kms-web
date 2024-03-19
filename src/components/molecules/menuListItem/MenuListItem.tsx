@@ -5,11 +5,12 @@ import { Text } from "@/components/atoms/text";
 import { ButtonWrapper } from "@/components/atoms/buttonWrapper";
 import { Icon } from "@/components/atoms/icon";
 import { colors } from "@/theme";
+import { OrderWithMenuOptionsAndShifts } from "@/types";
 
 export interface MenuListItemProps {
-  menu: Menu
+  menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']
   checked: boolean
-  onClick: (order: Menu) => void
+  onClick: (order: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
   editing: boolean
 }
 export function MenuListItem(props: MenuListItemProps) {

@@ -41,11 +41,11 @@ export function MenuListView(props: MenuListViewProps) {
   }
   function handleMenuClick(menu: Menu) {
     setSelectedMenuIds((prev) => {
-      const index = prev.indexOf(menu.id)
+      const index = prev.indexOf(menu?.id)
       if (index === -1) {
-        return [...prev, menu.id]
+        return [...prev, menu?.id]
       }
-      return prev.filter((id) => id !== menu.id)
+      return prev.filter((id) => id !== menu?.id)
     })
   }
 
@@ -90,6 +90,7 @@ export function MenuListView(props: MenuListViewProps) {
   if (!props.order) return (<div>Order not found</div>)
   if (!props.menus || !menus) return (<div>Menus not found</div>)
 
+  if (!menus) return (<div>No menus found</div>)
   return (
     <>
       <CreateMenuModal
@@ -112,10 +113,10 @@ export function MenuListView(props: MenuListViewProps) {
               tabs={{
                 "Preview":
                   <div style={$styles.mobileQuoteContainer}>
-                    <QuotePreview order={props.order} menus={menus.filter(menu => selectedMenuIds.includes(menu.id))} event={props.event} customer={props.customer} />
+                    <QuotePreview order={props.order} menus={menus.filter(menu => selectedMenuIds.includes(menu?.id))} event={props.event} customer={props.customer} />
                   </div>,
                 "Edit":
-                  <MenuList onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
+                  <MenuList setMenus={() => { }} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
               }}
             />
           </div>
@@ -132,11 +133,11 @@ export function MenuListView(props: MenuListViewProps) {
                 <Text text={'Edit'} color={'snow'} variant="h4" />
               </div>
               <div style={$styles.listContainer}>
-                <MenuList onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />
+                <MenuList setMenus={setMenus as any} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />
               </div>
             </div>
             <div style={$styles.quoteContainer}>
-              <QuotePreview order={order} menus={menus.filter(menu => selectedMenuIds.includes(menu.id)) ?? []} event={props.event} customer={props.customer} />
+              <QuotePreview order={order} menus={menus.filter(menu => selectedMenuIds.includes(menu?.id)) ?? []} event={props.event} customer={props.customer} />
             </div>
           </div>
         }

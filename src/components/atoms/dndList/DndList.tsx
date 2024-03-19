@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, ReactNode } from 'react';
 import { DragDropContext, Droppable, Draggable, DropResult } from "react-beautiful-dnd";
+import { StrictModeDroppable } from './StrictModeDroppable';
 
+export type DndItem = { id: string, content: React.ReactNode }
 export interface DndListProps {
-  items: { id: string, content: React.ReactNode }[];
-  setItems: React.Dispatch<React.SetStateAction<{ id: string; content: React.ReactNode; }[]>>;
+  setItems: (items: DndItem[]) => void;
+  items: DndItem[];
   getListItemStyle: (isDragging: boolean) => React.CSSProperties;
   getListContainerStyle: (isDraggingOver: boolean) => React.CSSProperties;
+  children: React.ReactNode;
 }
 
 export function DndList(props: DndListProps) {
-
-  const [items, setItems] = useState(props.items);
+  const [children, setChildren] = useState<ReactNode[]>(props.children as ReactNode[]);
 
   const onDragEnd = (result: DropResult) => {
     if (!result.destination) {
@@ -18,13 +20,12 @@ export function DndList(props: DndListProps) {
     }
 
     const reorderedItems = reorder(
-      items,
+      props.items,
       result.source.index,
       result.destination.index
     );
 
     // Update the items order
-    setItems(reorderedItems);
     props.setItems(reorderedItems);
   };
 
@@ -37,15 +38,15 @@ export function DndList(props: DndListProps) {
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <Droppable droppableId="droppable">
+      <StrictModeDroppable droppableId="droppable">
         {(provided, snapshot) => (
           <div
             {...provided.droppableProps}
             ref={provided.innerRef}
             style={props.getListContainerStyle(snapshot.isDraggingOver)}
           >
-            {items.map((item, index) => (
-              <Draggable key={item.id} draggableId={item.id} index={index}>
+            {props.items.map((item, index) => (
+              <Draggable shouldRespectForcePress={true} key={item.id} draggableId={item.id} index={index}>
                 {(provided, snapshot) => (
                   <div
                     ref={provided.innerRef}
@@ -53,7 +54,11 @@ export function DndList(props: DndListProps) {
                     {...provided.dragHandleProps}
                     style={{
                       ...provided.draggableProps.style,
-                      ...props.getListItemStyle(snapshot.isDragging)
+                      ...props.getListItemStyle(snapshot.isDragging),
+                      // position: 'static',
+                      left: "auto !important",
+                      top: "auto !important",
+
                     }}
                   >
                     {item.content}
@@ -64,7 +69,7 @@ export function DndList(props: DndListProps) {
             {provided.placeholder}
           </div>
         )}
-      </Droppable>
+      </StrictModeDroppable>
     </DragDropContext>
   );
 }

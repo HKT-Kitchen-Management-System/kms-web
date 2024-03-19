@@ -143,7 +143,7 @@ export function MealListView(props: MealListViewProps) {
                   onCreateNewClick={handleCreateNewClick}
                   editing={editing}
                   selectedMealIds={selectedMealIds}
-                  meals={meals.filter(meal => selectedMealIds.includes(meal.id))}
+                  meals={meals}
                   onMealClick={handleMealClick}
                 />
               </div>

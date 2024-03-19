@@ -7,9 +7,6 @@ import { Menu } from '@prisma/client';
 export default {
   title: 'Organisms/MenuList',
   component: MenuList,
-  parameters: {
-    layout: 'centered'
-  },
   tags: ['autodocs'],
 } as Meta;
 

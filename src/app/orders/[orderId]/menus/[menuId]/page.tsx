@@ -4,8 +4,10 @@ import { Services } from "@/services";
 import { auth } from "@clerk/nextjs";
 import { Menu, User } from "@prisma/client";
 import { MenuView } from "./MenuView";
+import { MenuWithItems, PossibleMeals } from "@/types";
+import { MealListView } from "./MealListView";
 
-export default async function Page({ params }: { params: { orderId: string } }) {
+export default async function Page({ params }: { params: { orderId: string, menuId: string } }) {
   const { userId } = auth()
   let user: User | null = null
   if (userId) {
@@ -38,19 +40,47 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const orderId = parseInt(params.orderId)
 
   const order = await Services.Order.getById(orderId)
-  const menu: Menu = fakeData.fakeMenuComplete() as any
+  const menu: MenuWithItems | null = await Services.Menu.getById(parseInt(params.menuId))
+  const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
+  const possibleMeals: PossibleMeals = []
+  if (availableMealArtists) {
+    for (let mealArtist of availableMealArtists) {
+      for (let meal of mealArtist.meals) {
+        possibleMeals.push(meal)
+      }
+    }
+  }
 
-
-  if (!order) {
+  if (!order || !menu) {
     return (
       <div>
-        No order found
+        No order or menu found
+      </div>
+    )
+  }
+  const customer = await Services.Customer.getById(order.customerId)
+  const event = order.event
+
+  if (!customer || !event) {
+    return (
+      <div>
+        No customer or event found
       </div>
     )
   }
 
   return (
-    <MenuView menu={menu} />
+    <MealListView
+      possibleMeals={possibleMeals}
+      customer={customer}
+      order={order}
+      menu={menu}
+      event={event}
+    />
   )
+  //
+  // return (
+  //   <MenuView menu={menu} />
+  // )
 }
 

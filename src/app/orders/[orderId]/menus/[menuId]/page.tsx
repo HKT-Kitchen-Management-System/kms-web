@@ -51,6 +51,7 @@ export default async function Page({ params }: { params: { orderId: string, menu
     }
   }
 
+
   if (!order || !menu) {
     return (
       <div>
@@ -78,9 +79,5 @@ export default async function Page({ params }: { params: { orderId: string, menu
       event={event}
     />
   )
-  //
-  // return (
-  //   <MenuView menu={menu} />
-  // )
 }
 

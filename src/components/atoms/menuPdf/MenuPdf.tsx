@@ -1,0 +1,41 @@
+'use client'
+import { Order, Event, Customer } from "@prisma/client";
+import { Page, Text, View } from '@react-pdf/renderer';
+import { useStyles } from "./styles";
+import { MenuWithItems } from "@/types";
+
+export interface MenuPdfProps {
+  order: Order
+  event: Event
+  customer: Customer
+  menu: MenuWithItems
+}
+
+export function MenuPdf(props: MenuPdfProps) {
+  const $styles = useStyles()
+  if (typeof window === 'undefined') return null
+  console.log(props)
+  return (
+    <Page size="A4" style={$styles.page}>
+      <View style={$styles.section}>
+        <View style={$styles.sectionTitleContainer}>
+          <Text style={$styles.menuTitle}>{props.menu.name.toUpperCase()} - ${props.menu.price.toFixed(2)} PP</Text>
+        </View>
+        <View>
+          {
+            props.menu.items.map((meal) => (
+              <View style={$styles.mealContainer}>
+                <View style={$styles.mealTitleContainer}>
+                  <Text style={$styles.title}>{meal.name.toUpperCase()}</Text>
+                </View>
+                <View style={$styles.mealDescriptionContainer}>
+                  <Text style={$styles.body}>{meal.description}</Text>
+                </View>
+              </View>
+            ))
+          }
+        </View>
+      </View>
+    </Page>
+  )
+}

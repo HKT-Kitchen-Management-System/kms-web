@@ -55,6 +55,7 @@ export function MenuList(props: MenuListProps) {
         }}
         items={items}
         getListItemStyle={(isDragging: boolean) => ({
+          marginBottom: '8px',
         })}
         getListContainerStyle={(isDraggingOver: boolean) => ({
           width: '100%',

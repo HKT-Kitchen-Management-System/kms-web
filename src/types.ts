@@ -54,6 +54,11 @@ export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
     },
   }
 }>
+export type MenuWithItems = Prisma.MenuGetPayload<{
+  include: {
+    items: true
+  }
+}>
 
 export type State = z.infer<typeof StateSchema>
 export type Status = z.infer<typeof StatusSchema>

@@ -3,10 +3,12 @@ import { colors } from "@/theme";
 export function useStyles() {
   return {
     root: {
+      // marginTop: '1rem',
+      // // marginBottom: '1rem',
       borderWidth: 1,
       borderColor: colors.background,
       display: 'flex',
-      backgroundColor: colors.card,
+      backgroundColor: 'white',
       padding: '1rem',
       borderRadius: '1rem',
       justifyContent: 'space-between',

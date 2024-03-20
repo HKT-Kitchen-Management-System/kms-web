@@ -5,11 +5,12 @@ import { Text } from "@/components/atoms/text";
 import { ButtonWrapper } from "@/components/atoms/buttonWrapper";
 import { Icon } from "@/components/atoms/icon";
 import { colors } from "@/theme";
+import { MenuWithItems } from "@/types";
 
 export interface MealListItemProps {
-  meal: Meal
+  meal: MenuWithItems['items'][0]
   checked: boolean
-  onClick: (meal: Meal) => void
+  onClick: (meal: MenuWithItems['items']['0']) => void;
   editing: boolean
 }
 export function MealListItem(props: MealListItemProps) {

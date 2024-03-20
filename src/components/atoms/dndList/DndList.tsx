@@ -8,11 +8,9 @@ export interface DndListProps {
   items: DndItem[];
   getListItemStyle: (isDragging: boolean) => React.CSSProperties;
   getListContainerStyle: (isDraggingOver: boolean) => React.CSSProperties;
-  children: React.ReactNode;
 }
 
 export function DndList(props: DndListProps) {
-  const [children, setChildren] = useState<ReactNode[]>(props.children as ReactNode[]);
 
   const onDragEnd = (result: DropResult) => {
     if (!result.destination) {

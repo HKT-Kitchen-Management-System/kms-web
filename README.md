@@ -44,12 +44,14 @@ Open [http://localhost:6006](http://localhost:6006) with your browser to see the
 
 ![ERD](./prisma/ERD.svg)
 
-## Seeding the Database
+## Starting the database
 
 1. Ensure the .env has NODE_ENV=development.
 
 2. Run:
 
 ```bash
-npm run db:dev:seed
+npm run init:db
 ```
+
+This will intilise a new database in a docker container.

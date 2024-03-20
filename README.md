@@ -32,9 +32,9 @@ npm run storybook
 
 ## Coding Practices for Next.js TypeScript Project
 
-## TypeScript Typing
+### TypeScript Typing
 
-### Function Parameters and Return Values
+#### Function Parameters and Return Values
 
 - All functions must have TypeScript types specified for parameters and return values.
 - Use TypeScript interfaces or types to define complex data structures.
@@ -60,7 +60,7 @@ function getUser(id) {
 }
 ```
 
-## Variable and Function Documentation
+### Variable and Function Documentation
 
 Use TypeScript doc comments (/** */) to explain variables, functions, and their purpose.
 Follow JSDoc conventions for documenting parameters, return types, and descriptions.

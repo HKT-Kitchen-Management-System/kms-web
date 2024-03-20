@@ -61,13 +61,7 @@ export function MenuList(props: MenuListProps) {
           width: '100%',
           height: '100%',
         })}
-      >
-        {
-          props.menus.map((menu, index: number) => (
-            <MenuListItem editing={props.editing} onClick={handleMenuClick} menu={menu} key={`${menu?.id} ${index}`} checked={props.selectedMenuIds.includes(menu?.id)} />
-          ))
-        }
-      </DndList>
+      />
     </div>
   )
 }

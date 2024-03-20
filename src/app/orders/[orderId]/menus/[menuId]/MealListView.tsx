@@ -14,6 +14,9 @@ import { CreateMealModal } from '@/components/organisms/createMealModal'
 import { MealList } from '@/components/organisms/mealList/MealList'
 import { MenuPreview } from '@/components/molecules/menuPreview'
 import { Services } from '@/services'
+import { Image } from '@/components/atoms/image/Image'
+import TextInput from '@/components/atoms/textinput/TextInput'
+import NumberInput from '@/components/atoms/numberinput/NumberInput'
 
 export interface MealListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -30,6 +33,9 @@ export function MealListView(props: MealListViewProps) {
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
   const [meals, setMeals] = React.useState<MenuWithItems['items']>([...menu.items, ...props.possibleMeals].filter((meal, index, self) => self.findIndex((m) => m.id === meal.id) === index))
+  const [menuName, setMenuName] = React.useState<string>(menu.name)
+  const [menuDescription, setMenuDescription] = React.useState<string>(menu.description)
+  const [menuPrice, setMenuPrice] = React.useState<number>(menu.price)
 
   const ws = useWindowSize({
     onResize: (_w: number, _h: number) => {
@@ -112,7 +118,7 @@ export function MealListView(props: MealListViewProps) {
       />
       <div style={$styles.root}>
         <div style={$styles.titleContainer}>
-          <Text text={`Menu #${menu.id}: ${menu.name}`} variant="h3" />
+          <Text text={`ORD_${props.order.id} Menu Option: ${menu.name}`} variant="h4" />
         </div>
         {
           ws.width < 1100 &&
@@ -147,9 +153,23 @@ export function MealListView(props: MealListViewProps) {
                 <Button onClick={handleButtonClick} text={editing ? 'Save' : "Edit Menu List"} iconLeft={editing ? 'Save' : 'Edit'} />
               </div>
               <div style={$styles.editListHeader}>
-                <Text text={'Details'} color={'snow'} variant="h4" />
+                <Text text={'Details'} color={'snow'} variant="h5" />
               </div>
               <div style={$styles.listContainer}>
+                <div className='w-full px-12 flex flex-col justify-center'>
+                  <div className='flex justify-center w-full px-12 py-8'>
+                    <Image objectFit='cover' height={'150px'} width={'80%'} image='graphic6' />
+                  </div>
+                  <div className='flex flex-col justify-center w-full gap-4 mb-4'>
+                    <TextInput fullWidth label="Name" value={menuName} setValue={setMenuName} variant="outlined" isValid={true} placeholder="Enter menu name." />
+                    <TextInput fullWidth label="Description" value={menuDescription} setValue={setMenuDescription} variant="outlined" isValid={true} placeholder="Enter menu description." />
+                    <TextInput fullWidth type='number' label="Price" value={`${menuPrice}`} setValue={(v) => setMenuPrice(parseFloat(v))} variant="outlined" isValid={true} placeholder="Enter menu price." />
+                  </div>
+                  <div>
+                    <Text text={'Meals'} variant="h4" />
+                  </div>
+                </div>
+
                 <MealList
                   setMeals={setMeals}
                   onCreateNewClick={handleCreateNewClick}
@@ -165,6 +185,9 @@ export function MealListView(props: MealListViewProps) {
             </div>
           </div>
         }
+        <div className='flex justify-center items-center my-8 w-1/2'>
+          <Button fullWidth iconLeft='Save' text="Save" onClick={() => { }} />
+        </div>
 
       </div>
     </>

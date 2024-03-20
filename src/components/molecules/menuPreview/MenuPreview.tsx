@@ -23,7 +23,7 @@ export function MenuPreview(props: MenuPreviewProps) {
   return (
     <div style={$styles.root}>
       <div style={$styles.title}>
-        <Text text="Preview" variant="h4" color={'snow'} />
+        <Text text="Preview" variant="h5" color={'snow'} />
       </div>
       <div style={$styles.pdf}>
         <PDFViewer showToolbar={false} className="w-full h-full">

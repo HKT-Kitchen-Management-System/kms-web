@@ -45,6 +45,10 @@ export function MenuListView(props: MenuListViewProps) {
     setValue(newValue)
   }
   function handleMenuClick(menu: Menu) {
+    if (!editing) {
+      router.push(`/orders/${order.id}/menus/${menu.id}`)
+      return
+    }
     setSelectedMenuIds((prev) => {
       const index = prev.indexOf(menu?.id)
       if (index === -1) {

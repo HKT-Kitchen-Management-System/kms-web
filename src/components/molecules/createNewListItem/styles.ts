@@ -1,10 +1,11 @@
-import { colors } from "@/theme";
 
 export function useStyles() {
   return {
     root: {
       display: 'flex',
-      backgroundColor: colors.card,
+      backgroundColor: "white",
+      marginTop: '1rem',
+      marginBottom: '1rem',
       padding: '1rem',
       borderRadius: '1rem',
       width: '100%',

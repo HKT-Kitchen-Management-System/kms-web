@@ -1,8 +1,9 @@
 'use client'
+import { MenuWithItems } from "@/types"
 import { Menu } from "@prisma/client"
 
 export interface MenuViewProps {
-  menu: Menu
+  menu: MenuWithItems
 }
 export function MenuView(props: MenuViewProps) {
   return (

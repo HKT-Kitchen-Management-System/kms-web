@@ -27,7 +27,7 @@ export function MealListItem(props: MealListItemProps) {
       </div>
       <div style={$styles.right}>
         <ButtonWrapper fullWidth onClick={handleClick}>
-          {!props.editing && (<Icon icon="OpenInNew" size="large" color={colors.background} />)}
+          {!props.editing && (<Icon icon="Edit" size="large" color={colors.background} />)}
           {props.editing && props.checked && (<Icon icon="RadioButtonChecked" size="large" color={colors.background} />)}
           {props.editing && !props.checked && (<Icon icon="RadioButtonUnchecked" size="large" color={colors.background} />)}
         </ButtonWrapper>

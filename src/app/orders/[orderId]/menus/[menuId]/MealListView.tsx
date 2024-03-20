@@ -125,7 +125,7 @@ export function MealListView(props: MealListViewProps) {
                   <div style={$styles.mobileQuoteContainer}>
                     <MenuPreview order={props.order} menu={menu} event={props.event} customer={props.customer} />
                   </div>,
-                "Edit":
+                "Details":
                   <MealList
                     setMeals={setMeals}
                     onCreateNewClick={handleCreateNewClick}
@@ -147,7 +147,7 @@ export function MealListView(props: MealListViewProps) {
                 <Button onClick={handleButtonClick} text={editing ? 'Save' : "Edit Menu List"} iconLeft={editing ? 'Save' : 'Edit'} />
               </div>
               <div style={$styles.editListHeader}>
-                <Text text={'Edit'} color={'snow'} variant="h4" />
+                <Text text={'Details'} color={'snow'} variant="h4" />
               </div>
               <div style={$styles.listContainer}>
                 <MealList

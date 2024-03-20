@@ -44,7 +44,7 @@ export function MenuList(props: MenuListProps) {
 
   return (
     <div style={$styles.listContainer}>
-      <CreateNewListItem onClick={props.onCreateNewClick} />
+      {!props.editing && <CreateNewListItem onClick={props.onCreateNewClick} />}
       <DndList
         setItems={(items: DndItem[]) => {
           setItems(props.menus.map((menu) => ({

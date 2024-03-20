@@ -27,6 +27,7 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
 
 # vercel
 .vercel
@@ -35,4 +36,19 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 data
+
+# Storybook
 build-storybook.log
+
+# Prisma
+prisma/migrations
+
+# VSCode
+.vscode/
+prisma/migrations
+prisma/generated/schemas/objects
+prisma/generated/schemas/index.ts
+prisma/generated/schemas
+prisma/migrations
+prisma/ERD.md
+prisma/ERD.svg

@@ -94,3 +94,13 @@ Take advantage of TypeScript's type inference to minimize explicit type declarat
 ## Entity Relationship Diagram (ERD)
 
 ![ERD](./prisma/ERD.svg)
+
+# Seeding the Database
+
+1. Ensure the .env has NODE_ENV=development.
+
+2. Run:
+
+```bash
+npm run db:dev:seed
+```

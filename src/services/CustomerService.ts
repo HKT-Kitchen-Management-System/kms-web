@@ -1,7 +1,7 @@
 "use server"
 import { PrismaClient } from '@prisma/client';
 import type * as Types from '@/types'
-const prisma = new PrismaClient();
+import { prisma } from '@/prisma'
 
 export async function addCustomer(params: Types.CustomerCreateInputObject) {
   return await prisma.customer.create({

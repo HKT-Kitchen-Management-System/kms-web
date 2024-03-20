@@ -1,5 +1,6 @@
 import ApplicationError from "@/error";
 import { Services } from "@/services";
+import { PossibleMeals } from "@/types";
 import { auth } from "@clerk/nextjs";
 import { User } from "@prisma/client";
 import { MenuListView } from "./MenuListView";
@@ -37,6 +38,16 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const orderId = parseInt(params.orderId)
 
   const order = await Services.Order.getById(orderId)
+  const menus = order?.menuOptions ?? []
+  const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
+  const possibleMeals: PossibleMeals = []
+  if (availableMealArtists) {
+    for (let mealArtist of availableMealArtists) {
+      for (let meal of mealArtist.meals) {
+        possibleMeals.push(meal)
+      }
+    }
+  }
 
   if (!order) {
     return (
@@ -46,7 +57,24 @@ export default async function Page({ params }: { params: { orderId: string } }) 
     )
   }
 
+  const customer = await Services.Customer.getById(order.customerId)
+  const event = order.event
+
+  if (!customer || !event) {
+    return (
+      <div>
+        No customer or event found
+      </div>
+    )
+  }
+
   return (
-    <MenuListView order={order} />
+    <MenuListView
+      possibleMeals={possibleMeals}
+      customer={customer}
+      order={order}
+      menus={menus}
+      event={event}
+    />
   )
 }

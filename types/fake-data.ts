@@ -1,8 +1,5 @@
 import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
 import { faker } from '@faker-js/faker';
-import Decimal from 'decimal.js';
-
-
 
 export function fakeLocation() {
   return {
@@ -13,7 +10,6 @@ export function fakeLocation() {
     street: faker.lorem.words(5),
     lat: faker.number.float(),
     lng: faker.number.float(),
-    lastModified: faker.date.anytime(),
   };
 }
 export function fakeLocationComplete() {
@@ -26,13 +22,12 @@ export function fakeLocationComplete() {
     street: faker.lorem.words(5),
     lat: faker.number.float(),
     lng: faker.number.float(),
-    lastModified: faker.date.anytime(),
+    lastModified: new Date(),
   };
 }
 export function fakeNotification() {
   return {
     message: faker.lorem.words(5),
-    lastModified: faker.date.anytime(),
   };
 }
 export function fakeNotificationComplete() {
@@ -40,12 +35,11 @@ export function fakeNotificationComplete() {
     id: faker.number.int(),
     message: faker.lorem.words(5),
     toId: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    lastModified: new Date(),
   };
 }
 export function fakeRequest() {
   return {
-    lastModified: faker.date.anytime(),
     status: faker.helpers.arrayElement([Status.PENDING, Status.APPROVED, Status.REJECTED, Status.WITHDRAWN] as const),
     type: faker.helpers.arrayElement([RequestType.ORDER, RequestType.SHIFT, RequestType.MENU] as const),
   };
@@ -53,8 +47,9 @@ export function fakeRequest() {
 export function fakeRequestComplete() {
   return {
     id: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    lastModified: new Date(),
     status: faker.helpers.arrayElement([Status.PENDING, Status.APPROVED, Status.REJECTED, Status.WITHDRAWN] as const),
+    orderId: faker.number.int(),
     type: faker.helpers.arrayElement([RequestType.ORDER, RequestType.SHIFT, RequestType.MENU] as const),
   };
 }
@@ -62,7 +57,6 @@ export function fakeCustomer() {
   return {
     email: faker.internet.email(),
     name: faker.person.fullName(),
-    lastModified: faker.date.anytime(),
   };
 }
 export function fakeCustomerComplete() {
@@ -70,7 +64,7 @@ export function fakeCustomerComplete() {
     id: faker.number.int(),
     email: faker.internet.email(),
     name: faker.person.fullName(),
-    lastModified: faker.date.anytime(),
+    lastModified: new Date(),
   };
 }
 export function fakeUser() {
@@ -106,7 +100,6 @@ export function fakeEvent() {
   return {
     end: undefined,
     start: faker.date.anytime(),
-    lastModified: faker.date.anytime(),
     type: faker.helpers.arrayElement([EventType.ORDER, EventType.SHIFT] as const),
   };
 }
@@ -116,7 +109,8 @@ export function fakeEventComplete() {
     end: undefined,
     locationId: undefined,
     start: faker.date.anytime(),
-    lastModified: faker.date.anytime(),
+    orderId: faker.number.int(),
+    lastModified: new Date(),
     type: faker.helpers.arrayElement([EventType.ORDER, EventType.SHIFT] as const),
   };
 }
@@ -124,8 +118,7 @@ export function fakeMeal() {
   return {
     description: faker.lorem.words(5),
     name: faker.person.fullName(),
-    quantity: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    quantity: faker.number.int({ max: 1000 }),
     picture: faker.lorem.words(5),
   };
 }
@@ -135,30 +128,30 @@ export function fakeMealComplete() {
     description: faker.lorem.words(5),
     name: faker.person.fullName(),
     quantity: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    lastModified: new Date(),
     picture: faker.lorem.words(5),
   };
 }
 export function fakeShift() {
   return {
-    maxResponseTime: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    maxResponseTime: faker.number.int({ max: 1000 }),
   };
 }
 export function fakeShiftComplete() {
   return {
     id: faker.number.int(),
     maxResponseTime: faker.number.int(),
+    orderId: faker.number.int(),
     eventId: faker.number.int(),
     mealArtistId: faker.number.int(),
     requestId: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    lastModified: new Date(),
   };
 }
 export function fakeOrder() {
   return {
-    numberOfPeople: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    numberOfPeople: faker.number.int({ max: 1000 }),
+    eventId: faker.number.int({ max: 1000 }),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),
@@ -166,13 +159,12 @@ export function fakeOrder() {
 }
 export function fakeOrderComplete() {
   return {
-    id: faker.number.int(),
-    numberOfPeople: faker.number.int(),
+    id: faker.number.int({ max: 1000 }),
+    numberOfPeople: faker.number.int({ max: 1000 }),
     selectedMenuId: undefined,
-    requestId: undefined,
-    customerId: faker.number.int(),
-    eventId: faker.number.int(),
-    lastModified: faker.date.anytime(),
+    customerId: faker.number.int({ max: 1000 }),
+    eventId: faker.number.int({ max: 1000 }),
+    lastModified: new Date(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),
@@ -185,7 +177,6 @@ export function fakeMenu() {
     lowPrice: faker.number.float(),
     highPrice: faker.number.float(),
     price: faker.number.float(),
-    lastModified: faker.date.anytime(),
   };
 }
 export function fakeMenuComplete() {
@@ -197,6 +188,6 @@ export function fakeMenuComplete() {
     highPrice: faker.number.float(),
     price: faker.number.float(),
     requestId: undefined,
-    lastModified: faker.date.anytime(),
+    lastModified: new Date(),
   };
 }

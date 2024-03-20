@@ -1,5 +1,6 @@
 export const colors = {
   background: "#08211F",
+  lightBackground: '#014D45',
   card: "#EAEBEB",
   jungleGreen: "#014D45",
   teal: "#07A991",

@@ -1,7 +1,5 @@
 "use server"
-import { PrismaClient } from '@prisma/client';
-import type * as Types from '@/types'
-const prisma = new PrismaClient();
+import { prisma } from '@/prisma'
 
 export async function addNotification(message: string, toId: number) {
   return await prisma.notification.create({

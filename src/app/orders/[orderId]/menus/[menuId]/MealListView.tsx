@@ -12,6 +12,8 @@ import React from 'react'
 import { useStyles } from './styles'
 import { CreateMealModal } from '@/components/organisms/createMealModal'
 import { MealList } from '@/components/organisms/mealList/MealList'
+import { MenuPreview } from '@/components/molecules/menuPreview'
+import { Services } from '@/services'
 
 export interface MealListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -22,7 +24,7 @@ export interface MealListViewProps {
 }
 export function MealListView(props: MealListViewProps) {
   const [, setValue] = React.useState<number>(0);
-  const [menu,] = React.useState<MenuWithItems>(props.menu)
+  const [menu, setMenu] = React.useState<MenuWithItems>(props.menu)
   const [selectedMealIds, setSelectedMealIds] = React.useState<number[]>(props.menu.items.map((item) => item.id))
   const [editing, setEditing] = React.useState<boolean>(false)
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
@@ -30,27 +32,37 @@ export function MealListView(props: MealListViewProps) {
   const [meals, setMeals] = React.useState<MenuWithItems['items']>([...menu.items, ...props.possibleMeals].filter((meal, index, self) => self.findIndex((m) => m.id === meal.id) === index))
 
   const ws = useWindowSize({
-    onResize: (w: number, h: number) => {
+    onResize: (_w: number, _h: number) => {
     }
   })
   const $styles = useStyles(ws)
   const router = useRouter()
 
-  function handleChange(event: React.SyntheticEvent, newValue: number) {
+  function handleChange(_event: React.SyntheticEvent, newValue: number) {
     setValue(newValue)
   }
+
   function handleMealClick(meal: MenuWithItems['items']['0']) {
-    // setSelectedMealIds((prev) => {
-    //   const index = prev.indexOf(menu?.id)
-    //   if (index === -1) {
-    //     return [...prev, menu?.id]
-    //   }
-    //   return prev.filter((id) => id !== menu?.id)
-    // })
+    if (!editing) return
+    const newSelectedMealIds = selectedMealIds
+    if (!newSelectedMealIds.includes(meal.id)) newSelectedMealIds.push(meal.id)
+    else newSelectedMealIds.splice(newSelectedMealIds.indexOf(meal.id), 1)
+    setSelectedMealIds(newSelectedMealIds.filter((meal, index, self) => self.findIndex((m) => m === meal) === index))
   }
 
   function handleEditClick() { }
-  function handleSaveClick() { }
+  function handleSaveClick() {
+    (async () => {
+      try {
+        setLoading(true)
+        const newMenu = { ...menu, items: meals.filter((meal) => selectedMealIds.includes(meal.id)) }
+        setMenu(newMenu)
+        await Services.Menu.updateMenu(newMenu)
+        console.log(newMenu)
+        setMenu(newMenu)
+      } catch (error) { console.log(error) } finally { setLoading(false) }
+    })()
+  }
 
   function handleButtonClick() {
     if (editing) {
@@ -66,7 +78,7 @@ export function MealListView(props: MealListViewProps) {
   function handleCreateNewClick() {
     setShowCreateMealModal(true)
   }
-  function handleSubmitMenu(params: SubmitMenuParams) {
+  function handleSubmitMenu(_params: SubmitMenuParams) {
     (async () => {
       try {
         // setLoading(true)
@@ -111,7 +123,7 @@ export function MealListView(props: MealListViewProps) {
               tabs={{
                 "Preview":
                   <div style={$styles.mobileQuoteContainer}>
-                    <QuotePreview order={props.order} menus={[menu]} event={props.event} customer={props.customer} />
+                    <MenuPreview order={props.order} menu={menu} event={props.event} customer={props.customer} />
                   </div>,
                 "Edit":
                   <MealList
@@ -149,7 +161,7 @@ export function MealListView(props: MealListViewProps) {
               </div>
             </div>
             <div style={$styles.quoteContainer}>
-              <QuotePreview order={props.order} menus={[menu]} event={props.event} customer={props.customer} />
+              <MenuPreview order={props.order} menu={menu} event={props.event} customer={props.customer} />
             </div>
           </div>
         }

@@ -23,18 +23,26 @@ export interface ImageProps {
   alt?: string;
   keepAspectRatio?: boolean;
   fill?: boolean;
+  width?: string;
+  height?: string;
+  objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
 }
 
-export function Image({ image, size = 'normal', alt, fill = false }: ImageProps) {
+export function Image({ image, size = 'normal', alt, fill = false, width, height, objectFit }: ImageProps) {
   return (
-    <NextImage
-      width={sizing.images[size].width}
-      height={sizing.images[size].height}
-      alt={alt ?? image}
-      src={imageRegistry[image]}
-      fill={fill}
-      style={{ objectFit: 'contain', backgroundRepeat: 'no-repeat' }}
-    />
+    <div style={{
+      position: 'relative',
+      width: width ?? sizing['images'][size].width,
+      height: height ?? sizing['images'][size].height,
+    }}>
+      <NextImage
+        alt={alt ?? image}
+        src={imageRegistry[image]}
+        layout='fill'
+        style={{ objectFit: objectFit ?? 'contain', backgroundRepeat: 'no-repeat' }}
+
+      />
+    </div>
   );
 }
 

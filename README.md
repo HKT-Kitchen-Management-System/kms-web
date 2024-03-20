@@ -22,6 +22,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Chromatic
+
+Chromatic is a software tool that tests UI components in a browser environment. It gives the ability to review changes in UI components, catch UI bugs early, and ensure consistency across different platforms and browsers.
+
+```bash
+npm run chromatic
+```
+
 ## Storybook
 
 Storybook holds showcases our components for the project, it provides an easy way to find components with documentation, then reuse them throughout the website.

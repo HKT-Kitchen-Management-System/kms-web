@@ -24,6 +24,8 @@ This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-opti
 
 ## Storybook
 
+Storybook holds showcases our components for the project, it provides an easy way to find components with documentation, then reuse them throughout the website.
+
 ```bash
 npm run storybook
 ```

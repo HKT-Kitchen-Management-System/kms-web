@@ -103,7 +103,7 @@ Take advantage of TypeScript's type inference to minimize explicit type declarat
 
 ![ERD](./prisma/ERD.svg)
 
-# Seeding the Database
+## Seeding the Database
 
 1. Ensure the .env has NODE_ENV=development.
 

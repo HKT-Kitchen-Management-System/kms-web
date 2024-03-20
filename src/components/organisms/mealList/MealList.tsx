@@ -38,7 +38,6 @@ export function MealList(props: MealListProps) {
 
   return (
     <div style={classes.listContainer}>
-      <CreateNewListItem onClick={props.onCreateNewClick} />
       <DndList
         setItems={(updatedItems: DndItem[]) => {
           setItems(updatedItems);

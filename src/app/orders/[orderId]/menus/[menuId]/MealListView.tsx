@@ -150,7 +150,7 @@ export function MealListView(props: MealListViewProps) {
           <div style={$styles.desktopLayout}>
             <div style={$styles.listWrapper}>
               <div style={$styles.buttonOverlayContainer}>
-                <Button onClick={handleButtonClick} text={editing ? 'Save' : "Edit Menu List"} iconLeft={editing ? 'Save' : 'Edit'} />
+                <Button onClick={handleButtonClick} text={editing ? 'Save' : "Add Or Remove Meals"} iconLeft={editing ? 'Save' : 'Edit'} />
               </div>
               <div style={$styles.editListHeader}>
                 <Text text={'Details'} color={'snow'} variant="h5" />

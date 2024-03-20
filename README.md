@@ -38,6 +38,8 @@ Storybook holds showcases our components for the project, it provides an easy wa
 npm run storybook
 ```
 
+Open [http://localhost:6006](http://localhost:6006) with your browser to see the result.
+
 ## Coding Practices for Next.js TypeScript Project
 
 ### TypeScript Typing

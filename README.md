@@ -23,13 +23,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
 ## Storybook
+
 ```bash
 npm run storybook
 ```
 
-
-
-# Coding Practices for Next.js TypeScript Project
+## Coding Practices for Next.js TypeScript Project
 
 ## TypeScript Typing
 
@@ -58,11 +57,14 @@ function getUser(id) {
   return { id, name: "John Doe" };
 }
 ```
-# Variable and Function Documentation
+
+## Variable and Function Documentation
+
 Use TypeScript doc comments (/** */) to explain variables, functions, and their purpose.
 Follow JSDoc conventions for documenting parameters, return types, and descriptions.
 example:
-```
+
+```typescript
 /** Represents a user object */
 interface User {
   id: number;
@@ -79,16 +81,14 @@ function getUser(id: number): User {
   return { id, name: "John Doe" };
 }
 ```
-# Next.js Best Practices
+
+## Next.js Best Practices
 
 Use Next.js data fetching methods like getStaticProps or getServerSideProps for server-side data fetching.
 Organize pages, components, and utilities into separate directories for better code organization.
 Utilize TypeScript's strict mode ("strict": true in tsconfig.json) for enhanced type checking.
 Take advantage of TypeScript's type inference to minimize explicit type declarations where possible.
 
-# kms-web
-
-
-# Entity Relationship Diagram (ERD)
+## Entity Relationship Diagram (ERD)
 
 ![ERD](./prisma/ERD.svg)

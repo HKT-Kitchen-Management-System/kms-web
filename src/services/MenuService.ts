@@ -28,4 +28,20 @@ export async function getById(id: number): Promise<MenuWithItems | null> {
   });
 }
 
-
+export async function updateMenu(newMenu: MenuWithItems) {
+  return await prisma.menu.update({
+    where: {
+      id: newMenu.id
+    },
+    data: {
+      description: newMenu.description,
+      name: newMenu.name,
+      lowPrice: newMenu.lowPrice,
+      highPrice: newMenu.highPrice,
+      price: newMenu.price,
+      items: {
+        set: newMenu.items
+      }
+    },
+  });
+}

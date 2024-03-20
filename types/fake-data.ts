@@ -1,5 +1,8 @@
 import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
 import { faker } from '@faker-js/faker';
+import Decimal from 'decimal.js';
+
+
 
 export function fakeLocation() {
   return {
@@ -118,7 +121,7 @@ export function fakeMeal() {
   return {
     description: faker.lorem.words(5),
     name: faker.person.fullName(),
-    quantity: faker.number.int({ max: 1000 }),
+    quantity: faker.number.int(),
     picture: faker.lorem.words(5),
   };
 }
@@ -134,7 +137,7 @@ export function fakeMealComplete() {
 }
 export function fakeShift() {
   return {
-    maxResponseTime: faker.number.int({ max: 1000 }),
+    maxResponseTime: faker.number.int(),
   };
 }
 export function fakeShiftComplete() {
@@ -150,8 +153,8 @@ export function fakeShiftComplete() {
 }
 export function fakeOrder() {
   return {
-    numberOfPeople: faker.number.int({ max: 1000 }),
-    eventId: faker.number.int({ max: 1000 }),
+    numberOfPeople: faker.number.int(),
+    eventId: faker.number.int(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),
@@ -159,11 +162,11 @@ export function fakeOrder() {
 }
 export function fakeOrderComplete() {
   return {
-    id: faker.number.int({ max: 1000 }),
-    numberOfPeople: faker.number.int({ max: 1000 }),
+    id: faker.number.int(),
+    numberOfPeople: faker.number.int(),
     selectedMenuId: undefined,
-    customerId: faker.number.int({ max: 1000 }),
-    eventId: faker.number.int({ max: 1000 }),
+    customerId: faker.number.int(),
+    eventId: faker.number.int(),
     lastModified: new Date(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),

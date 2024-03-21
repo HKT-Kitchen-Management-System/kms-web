@@ -28,7 +28,7 @@ export function MenuList(props: MenuListProps) {
       id: menu.id.toString(),
       content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
     })))
-  }, [props.editing, props.menus, props.selectedMenuIds])
+  }, [props.editing, props.menus, props.selectedMenuIds, props.onMenuClick])
 
   function handleMenuClick(menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
     setItems(props.menus.map((menu) => ({

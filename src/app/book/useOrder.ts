@@ -1,13 +1,13 @@
 "use client"
-import { Schemas } from '@/types';
-import type * as Types from '@/types'
 import { ImageProps } from "@/components/atoms/image/Image";
+import { useRouter } from 'next/navigation'
 import { TextProps } from "@/components/atoms/text";
 import { useWindowSize } from "@/hooks";
 import { Services } from "@/services";
 import { Dayjs } from "dayjs";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { z } from 'zod';
+import { Prisma } from '@prisma/client';
 
 function validateName(input: string): boolean {
   // Allow letters, spaces, dashes, accented characters, and apostrophes in the name
@@ -58,6 +58,9 @@ function handleResize(params: HandleResizeParams) {
   }
 }
 
+const MIN_DATE = Date.now() + 1000 * 60 * 60 * 24 * 10; // 10 days from now
+const beforeDate = new Date(MIN_DATE);
+
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");
@@ -67,6 +70,23 @@ export function useOrder() {
   const [message, setMessage] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
+  // date must be in the future
+  const isDateValid = useMemo(() => {
+    // date must be 10 business days in the future
+    if (!date) {
+      console.log("date is null");
+      return false;
+    }
+    if (date.isBefore(beforeDate)) {
+      console.log("date is before", date.format('YYYY-MM-DD'));
+      return false;
+    }
+    console.log("date is valid", date.format('YYYY-MM-DD'));
+    return true;
+  }, [date, time])
+  useEffect(() => {
+    console.log("date", date?.format('YYYY-MM-DD'));
+  }, [date, time])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
@@ -76,9 +96,28 @@ export function useOrder() {
   const [isMobile, setIsMobile] = useState(false);
   const windowSize = useWindowSize({ onResize: (_width, _height) => handleResize({ setTitleVariant, setIsMobile, setImageSize }) });
   const [titleVariant, setTitleVariant] = useState<TextProps['variant']>('h2');
+  const [success, setSuccess] = useState(false);
+  const router = useRouter();
+  const [pageLoaded, setPageLoaded] = useState(false);
+  useEffect(() => {
+    setPageLoaded(true);
+  }, [])
 
-  const request: Types.RequestCreateOneInput['data'] = useMemo(() => {
-    return { type: 'ORDER', status: 'PENDING' }
+
+  function reset() {
+    setName("");
+    setEmail("");
+    setQuantity('1');
+    setDietaryRequirements("");
+    setMessage("");
+    setDate(null);
+    setTime(null);
+    setSuccess(false);
+  }
+
+  const request: Prisma.RequestCreateNestedOneWithoutOrderInput['create'] = useMemo(() => {
+    const request: Prisma.RequestCreateNestedOneWithoutOrderInput['create'] = { type: 'ORDER', status: 'PENDING' }
+    return request
   }, [])
 
   const dateTime: Dayjs | null = useMemo(() => {
@@ -86,53 +125,98 @@ export function useOrder() {
     return time ? date.add(time.hour(), 'hour').add(time.minute(), 'minute') : date;
   }, [date, time])
 
+  // const order: Prisma.OrderCreateInput | null = useMemo(() => {
+  //   if (!customer) return null
+  //   if (!event) return null
+  //   const order: Prisma.OrderCreateInput = {
+  //     numberOfPeople: parseInt(quantity),
+  //     status: 'NEW',
+  //     customer: { create: customer },
+  //     event: { create: event },
+  //     message: message,
+  //     dietaryRequirements,
+  //     request: { create: request },
+  //   }
+  //   return order;
+  // }, [customer, event, message, dietaryRequirements, request, quantity])
 
-  const event: Types.EventCreateInputObject | null = useMemo(() => {
-    if (!dateTime) return null;
-    return { type: 'ORDER', start: dateTime.toDate() }
-  }, [])
-
-  const customer: Types.CustomerCreateInputObject | null = useMemo(() => {
-    if (!isNameValid || !isEmailValid) return null;
-    if (!name || !email) return null;
-    return { name, email }
-  }, [])
-
-
-  const order: Types.OrderCreateInputObject | null = useMemo(() => {
-    if (!customer) return null
-    if (!event) return null
-    const order: Types.OrderCreateInputObject = {
+  const orderValid = useMemo(() => {
+    if (!dateTime) return false;
+    if (!isDateValid) return false;
+    const order: Prisma.OrderCreateInput = {
       numberOfPeople: parseInt(quantity),
       status: 'NEW',
-      customer: { create: customer },
-      event: { create: event },
+      customer: { create: { name, email } },
+      event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
       message: message,
       dietaryRequirements,
       request: { create: request },
     }
-    return order;
-  }, [customer, event, message, dietaryRequirements, request, quantity])
-
-  const orderValid = useMemo(() => {
-    const result = Schemas.OrderCreateInputObjectSchema.safeParse(order);
-    if (result.success) return true;
-  }, [order])
+    const orderSchema = z.object({
+      numberOfPeople: z.number(),
+      status: z.literal('NEW'),
+      customer: z.object({
+        create: z.object({
+          name: z.string(),
+          email: z.string()
+        })
+      }),
+      event: z.object({
+        create: z.object({
+          type: z.literal('ORDER'),
+          start: z.date()
+        })
+      }),
+      message: z.string(),
+      dietaryRequirements: z.string(),
+      request: z.object({
+        create: z.object({
+          type: z.literal('ORDER'),
+          status: z.literal('PENDING')
+        })
+      })
+    })
+    const result = orderSchema.safeParse(order);
+    if (result.success) {
+      return true;
+    } else {
+      console.log(result.error);
+      console.log(order);
+    }
+  }, [message, dietaryRequirements, request, quantity, isDateValid])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
-    if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid) return false;
+    if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid) return false;
     return true;
-  }, [name, email, quantity, dietaryRequirements, message, dateTime])
+  }, [name, email, quantity, dietaryRequirements, message, dateTime, isDateValid])
 
   function submit() {
     (async () => {
       try {
         setLoading(true);
-        if (!orderValid) throw new Error("Order is not valid");
+        if (!canSubmit) throw new Error("canSubmit is false");
+        if (!dateTime) return false;
+        const order: Prisma.OrderCreateInput = {
+          numberOfPeople: parseInt(quantity),
+          status: 'NEW',
+          customer: { create: { name, email } },
+          event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
+          message: message,
+          dietaryRequirements,
+          request: { create: request },
+        }
+        if (!orderValid) {
+          console.log(order);
+          throw new Error("Order is not valid");
+        }
         if (!canSubmit) throw new Error("canSubmit is false");
         if (!order) throw new Error("Order is null or undefined");
-        await Services.Order.addOrder(order)
+        // await prisma.order.create({ data: order })
+        await Services.Order.addOrder(order);
+        setSuccess(true);
+        router.push('/');
+        reset();
       } catch (error) {
         console.log("Failed to submit order", error);
         alert("Failed to submit order");
@@ -174,7 +258,9 @@ export function useOrder() {
     windowSize,
     imageSize,
     loading,
-    canSubmit
+    canSubmit,
+    success,
+    pageLoaded,
   }
 }
 

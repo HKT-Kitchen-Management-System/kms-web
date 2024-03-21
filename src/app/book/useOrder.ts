@@ -84,9 +84,6 @@ export function useOrder() {
     console.log("date is valid", date.format('YYYY-MM-DD'));
     return true;
   }, [date, time])
-  useEffect(() => {
-    console.log("date", date?.format('YYYY-MM-DD'));
-  }, [date, time])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])

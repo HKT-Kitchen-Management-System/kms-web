@@ -27,7 +27,7 @@ export default {
 
 const Template: StoryFn<ButtonWrapperProps> = (args) => (
   <ButtonWrapper {...args}>
-    <Image image='hktLogo' />
+    <Image alt='demo-image 1' image='hktLogo' />
   </ButtonWrapper>
 )
 

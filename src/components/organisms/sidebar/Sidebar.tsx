@@ -34,7 +34,7 @@ export function Sidebar(props: SidebarProps) {
   return (
     <RPSidebar rootStyles={{ border: 'none' }} backgroundColor={colors.lightBackground}>
       <div className=' w-full flex justify-center items-center py-5'>
-        <Image image='hktLogo' size='lg' />
+        <Image alt='hkt logo' image='hktLogo' size='lg' />
       </div>
       <Menu rootStyles={{ backgroundColor: colors.background, border: 'none' }}>
         <MenuItem label="Home" />

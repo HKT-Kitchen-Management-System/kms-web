@@ -1,4 +1,3 @@
-import { MealCreateInputObject, UserCreateInputObject } from "@/types";
 import { Event, Order, PrismaClient, Request, User } from "@prisma/client";
 import { fakeCustomer, fakeEvent, fakeMeal, fakeOrder, fakeUser } from "../types/fake-data1";
 import deleteAll from "./operations/delete-all";
@@ -13,13 +12,13 @@ const prisma = new PrismaClient();
 async function createUsersWithMeals(): Promise<User[]> {
   const users: User[] = [];
   for (let i = 0; i < 10; i++) {
-    const meals: MealCreateInputObject[] = [];
+    const meals: any[] = [];
     // Create 10 meals for each user
     for (let j = 0; j < 10; j++) {
-      const meal: MealCreateInputObject = fakeMeal();
+      const meal: any = fakeMeal();
       meals.push(meal);
     }
-    const user: UserCreateInputObject = {
+    const user: any = {
       ...fakeUser(),
       meals: { create: meals }
     };

@@ -13,28 +13,30 @@ export interface MealListProps {
   onCreateNewClick: () => void
   setMeals: (meals: MenuWithItems['items']) => void
 }
+const handleMealClick = (meal: MenuWithItems['items'][0], updateItems: () => void, onMealClick: (meal: MenuWithItems['items'][0]) => void) => {
+  updateItems();
+  onMealClick(meal);
+};
 
 export function MealList(props: MealListProps) {
   const classes = useStyles();
   const [items, setItems] = useState<DndItem[]>([]);
 
-  useEffect(() => {
-    updateItems();
-  }, [props.editing, props.meals, props.selectedMealIds]);
 
   const updateItems = useCallback(() => {
     const filteredMeals = props.meals.filter(meal => props.editing || props.selectedMealIds.includes(meal.id));
     const newItems = filteredMeals.map(meal => ({
       id: meal.id.toString(),
-      content: <MealListItem editing={props.editing} onClick={handleMealClick} meal={meal} checked={props.selectedMealIds.includes(meal.id)} />
+      content: <MealListItem editing={props.editing} onClick={() => handleMealClick(meal, updateItems, props.onMealClick)}
+        meal={meal} checked={props.selectedMealIds.includes(meal.id)} />
     }));
     setItems(newItems);
-  }, [props.editing, props.meals, props.selectedMealIds]);
+  }, [props.editing, props.meals, props.selectedMealIds, props.onMealClick])
 
-  const handleMealClick = (meal: MenuWithItems['items'][0]) => {
+  useEffect(() => {
     updateItems();
-    props.onMealClick(meal);
-  };
+  }, [props.editing, props.meals, props.selectedMealIds, updateItems]);
+
 
   return (
     <div style={classes.listContainer}>

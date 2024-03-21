@@ -151,7 +151,6 @@ export function fakeShiftComplete() {
 export function fakeOrder() {
   return {
     numberOfPeople: faker.number.int({ max: 1000 }),
-    eventId: faker.number.int({ max: 1000 }),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),

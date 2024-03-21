@@ -118,7 +118,7 @@ export function MenuListView(props: MenuListViewProps) {
                   <div style={$styles.mobileQuoteContainer}>
                     <QuotePreview order={props.order} menus={menus.filter(menu => selectedMenuIds.includes(menu?.id))} event={props.event} customer={props.customer} />
                   </div>,
-                "Edit":
+                "Menu Options":
                   <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
               }}
             />
@@ -133,7 +133,7 @@ export function MenuListView(props: MenuListViewProps) {
                 <Button onClick={handleButtonClick} text={editing ? 'Save' : "Edit Menu List"} iconLeft={editing ? 'Save' : 'Edit'} />
               </div>
               <div style={$styles.editListHeader}>
-                <Text text={'Edit'} color={'snow'} variant="h4" />
+                <Text text={'Menu Options'} color={'snow'} variant="h4" />
               </div>
               <div style={$styles.listContainer}>
                 <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />

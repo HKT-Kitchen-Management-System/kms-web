@@ -83,7 +83,7 @@ export function useOrder() {
     }
     console.log("date is valid", date.format('YYYY-MM-DD'));
     return true;
-  }, [date, time])
+  }, [date])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
@@ -164,13 +164,13 @@ export function useOrder() {
       console.log(result.error);
       console.log(order);
     }
-  }, [message, dietaryRequirements, request, quantity, isDateValid])
+  }, [message, dietaryRequirements, request, quantity, isDateValid, dateTime, email, name])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
     if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid) return false;
     return true;
-  }, [name, email, quantity, dietaryRequirements, message, dateTime, isDateValid])
+  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMessageValid, isNameValid, orderValid, isQuantityValid])
 
   function submit() {
     (async () => {

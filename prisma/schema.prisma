@@ -167,14 +167,13 @@ model Shift {
 model Order {
   id                  Int         @id @default(autoincrement())
   customer            Customer    @relation(fields: [customerId], references: [id])
-  event              Event?
+  event               Event?      @relation
   numberOfPeople      Int
   requests            Request[]
   shifts              Shift[]
   selectedMenu        Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
   selectedMenuId      Int?
   customerId          Int
-  eventId             Int @unique
   lastModified        DateTime    @default(now()) @updatedAt
   menuOptions         Menu[]      @relation("OrderMenuOptions")
   status              OrderStatus

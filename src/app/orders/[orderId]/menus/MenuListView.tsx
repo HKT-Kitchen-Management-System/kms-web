@@ -30,10 +30,6 @@ export function MenuListView(props: MenuListViewProps) {
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
 
-  useEffect(() => {
-
-  }, [menus])
-
   const ws = useWindowSize({
     onResize: (w: number, h: number) => {
     }

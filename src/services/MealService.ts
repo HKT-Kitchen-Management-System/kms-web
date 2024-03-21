@@ -1,5 +1,4 @@
 "use server"
-import { PrismaClient } from '@prisma/client';
 import { prisma } from '@/prisma'
 
 export async function addMeal(description: string, name: string, quantity: number, picture: string) {

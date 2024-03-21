@@ -5,8 +5,9 @@ import { EmailAddress, PhoneNumber, currentUser } from "@clerk/nextjs/server";
 import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 import ApplicationError from "@/error";
 import { prisma } from '@/prisma'
+import { Prisma } from "@prisma/client";
 
-export async function addUser(params: Types.UserCreateInputObject) {
+export async function addUser(params: Prisma.UserCreateInput) {
   return await prisma.user.create({
     data: { ...params }
   });
@@ -26,7 +27,7 @@ export async function getOrCreateOrUpdateUser() {
     let user
     user = await getUserById(userId)
     const clerkUserTypeFromMetadata = clerkUser?.publicMetadata['UserType']
-    let userType: Types.UserType = 'USER'
+    let userType: Prisma.UserCreateInput['type'] = 'USER'
     if (clerkUserTypeFromMetadata == 'SYSTEM') {
       userType = 'SYSTEM'
     } else if (clerkUserTypeFromMetadata == 'MEAL_ARTIST') {
@@ -36,7 +37,7 @@ export async function getOrCreateOrUpdateUser() {
     const clerkEmail: EmailAddress | undefined = clerkUser?.emailAddresses[0]
     const clerkPhone: PhoneNumber | undefined = clerkUser?.phoneNumbers[0]
     const clerkRoleFromMetadata = clerkUser?.publicMetadata['Role']
-    let role: Types.Role = 'MEMBER'
+    let role: Prisma.UserCreateInput['role'] = 'MEMBER'
 
     if (clerkRoleFromMetadata == 'ADMINISTRATOR') {
       role = 'ADMINISTRATOR'

@@ -28,7 +28,7 @@ export function MenuList(props: MenuListProps) {
       id: menu.id.toString(),
       content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
     })))
-  }, [props.editing, props.menus, props.selectedMenuIds])
+  }, [props.editing, props.menus, props.selectedMenuIds, props.onMenuClick])
 
   function handleMenuClick(menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
     setItems(props.menus.map((menu) => ({
@@ -44,7 +44,7 @@ export function MenuList(props: MenuListProps) {
 
   return (
     <div style={$styles.listContainer}>
-      <CreateNewListItem onClick={props.onCreateNewClick} />
+      {!props.editing && <CreateNewListItem onClick={props.onCreateNewClick} />}
       <DndList
         setItems={(items: DndItem[]) => {
           setItems(props.menus.map((menu) => ({
@@ -61,13 +61,7 @@ export function MenuList(props: MenuListProps) {
           width: '100%',
           height: '100%',
         })}
-      >
-        {
-          props.menus.map((menu, index: number) => (
-            <MenuListItem editing={props.editing} onClick={handleMenuClick} menu={menu} key={`${menu?.id} ${index}`} checked={props.selectedMenuIds.includes(menu?.id)} />
-          ))
-        }
-      </DndList>
+      />
     </div>
   )
 }

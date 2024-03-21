@@ -5,12 +5,12 @@ import { Text } from "@/components/atoms/text"
 import { QuotePreview } from '@/components/molecules/quotePreview'
 import { CreateMenuModal, SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
 import { MenuList } from '@/components/organisms/menuList/MenuList'
-import { useWindowSize } from '@/hooks'
+import { useWindowSize } from "@uidotdev/usehooks";
 import { Services } from '@/services'
 import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 import { Customer, Event, Menu } from "@prisma/client"
 import { useRouter } from 'next/navigation'
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useStyles } from './styles'
 
 export interface MenuListViewProps {
@@ -22,28 +22,16 @@ export interface MenuListViewProps {
 }
 export function MenuListView(props: MenuListViewProps) {
   const [order, setOrder] = React.useState<OrderWithMenuOptionsAndShifts>(props.order)
-  const [value, setValue] = React.useState<number>(0);
-  const [layout, setLayout] = React.useState<'mobile' | 'desktop'>('mobile');
   const [menus, setMenus] = React.useState<OrderWithMenuOptionsAndShifts['menuOptions']>(props.menus)
   const [selectedMenuIds, setSelectedMenuIds] = React.useState<number[]>([])
   const [editing, setEditing] = React.useState<boolean>(false)
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
 
-  useEffect(() => {
-
-  }, [menus])
-
-  const ws = useWindowSize({
-    onResize: (w: number, h: number) => {
-    }
-  })
-  const $styles = useStyles(ws)
+  const ws = useWindowSize()
+  const $styles = useStyles()
   const router = useRouter()
 
-  function handleChange(event: React.SyntheticEvent, newValue: number) {
-    setValue(newValue)
-  }
   function handleMenuClick(menu: Menu) {
     if (!editing) {
       router.push(`/orders/${order.id}/menus/${menu.id}`)
@@ -100,6 +88,7 @@ export function MenuListView(props: MenuListViewProps) {
   if (!props.menus || !menus) return (<div>Menus not found</div>)
 
   if (!menus) return (<div>No menus found</div>)
+  if (!ws.width || !ws.height) return null
   return (
     <>
       <CreateMenuModal
@@ -124,7 +113,7 @@ export function MenuListView(props: MenuListViewProps) {
                   <div style={$styles.mobileQuoteContainer}>
                     <QuotePreview order={props.order} menus={menus.filter(menu => selectedMenuIds.includes(menu?.id))} event={props.event} customer={props.customer} />
                   </div>,
-                "Edit":
+                "Menu Options":
                   <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
               }}
             />
@@ -139,7 +128,7 @@ export function MenuListView(props: MenuListViewProps) {
                 <Button onClick={handleButtonClick} text={editing ? 'Save' : "Edit Menu List"} iconLeft={editing ? 'Save' : 'Edit'} />
               </div>
               <div style={$styles.editListHeader}>
-                <Text text={'Edit'} color={'snow'} variant="h4" />
+                <Text text={'Menu Options'} color={'snow'} variant="h4" />
               </div>
               <div style={$styles.listContainer}>
                 <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />

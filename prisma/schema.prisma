@@ -19,14 +19,6 @@ generator custom_generator {
   output   = "../types/fake-data.ts"
 }
 
-generator zod {
-  provider = "prisma-zod-generator"
-}
-
-generator erd {
-  provider = "prisma-erd-generator"
-}
-
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
@@ -101,8 +93,8 @@ model Request {
   id           Int         @id @default(autoincrement())
   lastModified DateTime    @default(now()) @updatedAt
   status       Status
-  order        Order       @relation(fields: [orderId], references: [id])
-  orderId      Int
+  order        Order?      @relation(fields: [orderId], references: [id])
+  orderId      Int?        @unique
   shifts       Shift[]
   menus        Menu[]
   type         RequestType
@@ -174,14 +166,13 @@ model Shift {
 model Order {
   id                  Int         @id @default(autoincrement())
   customer            Customer    @relation(fields: [customerId], references: [id])
-  customerId          Int
-  event               Event?
+  event               Event?      @relation
   numberOfPeople      Int
-  requests            Request[]
+  request             Request?
   shifts              Shift[]
   selectedMenu        Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
   selectedMenuId      Int?
-  eventId             Int         @unique
+  customerId          Int
   lastModified        DateTime    @default(now()) @updatedAt
   menuOptions         Menu[]      @relation("OrderMenuOptions")
   status              OrderStatus

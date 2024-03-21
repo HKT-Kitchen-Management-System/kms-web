@@ -1,7 +1,7 @@
 import { WindowSize } from "@/hooks";
 import { colors } from "@/theme";
 
-export function useStyles(ws: WindowSize) {
+export function useStyles() {
   return {
     root: {
       width: '100%',
@@ -12,7 +12,7 @@ export function useStyles(ws: WindowSize) {
       alignItems: 'center',
       paddingRight: 30,
       paddingLeft: 30,
-      paddingTop: 30,
+      paddingTop: 10,
     } as React.CSSProperties,
     desktopLayout: {
       width: '100%',
@@ -28,7 +28,7 @@ export function useStyles(ws: WindowSize) {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      height: '90%',
+      height: '100%',
       width: '100%',
     } as React.CSSProperties,
     mobileQuoteContainer: {
@@ -46,11 +46,15 @@ export function useStyles(ws: WindowSize) {
       alignItems: 'center',
       height: '90%',
       flex: 1,
-      backgroundColor: colors.primary['100'],
+      backgroundColor: 'white',
+      borderWidth: 8,
+      borderColor: colors.background,
+      borderStyle: 'solid',
       width: '100%',
       paddingLeft: 20,
       paddingRight: 20,
-      borderRadius: 20,
+      borderBottomLeftRadius: 20,
+      borderBottomRightRadius: 20,
     } as React.CSSProperties,
     buttonOverlayContainer: {
       position: 'absolute',
@@ -60,26 +64,30 @@ export function useStyles(ws: WindowSize) {
     } as React.CSSProperties,
     listWrapper: {
       position: 'relative',
-      backgroundColor: colors.primary['100'],
+      backgroundColor: 'white',
       flex: 1,
       display: 'flex',
       justifyContent: 'center',
       flexDirection: 'column',
       alignItems: 'center',
       borderRadius: 20,
-      height: '90%',
+      height: '100%',
     } as React.CSSProperties,
     mobileLayout: {
       height: '80%',
       width: '100%',
     } as React.CSSProperties,
     titleContainer: {
+      width: '100%',
+      paddingBottom: 10,
+
     } as React.CSSProperties,
     editListHeader: {
       display: 'flex',
+      justifyContent: 'center',
       alignItems: 'center',
-      padding: 20,
       flexDirection: 'column',
+      paddingTop: 8,
       backgroundColor: colors.background,
       width: '100%',
       borderTopLeftRadius: 20,

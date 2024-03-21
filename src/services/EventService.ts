@@ -1,9 +1,7 @@
 "use server"
-import { PrismaClient } from '@prisma/client';
-import type * as Types from '@/types'
 import { prisma } from '@/prisma'
 
-export async function addEvent(params: Types.EventCreateInputObject) {
+export async function addEvent(params: any) {
   return await prisma.event.create({
     data: { ...params }
   });

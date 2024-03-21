@@ -18,7 +18,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
     } as React.CSSProperties,
     formContainer: {
       backgroundColor: colors.card,
-      width: windowSize.width > 952 ? '50%' : '90%',
+      width: windowSize.width && windowSize.width > 952 ? '50%' : '90%',
       display: 'flex',
       flexDirection: 'column',
       gap: 20,
@@ -26,7 +26,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       borderRadius: 40,
     } as React.CSSProperties,
     headerContainer: {
-      display: windowSize.width > 977 ? 'flex' : 'none',
+      display: windowSize.width && windowSize.width > 977 ? 'flex' : 'none',
       position: 'absolute',
       top: 40,
       left: 40,
@@ -36,7 +36,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       gap: 20,
     } as React.CSSProperties,
     titleImageContainer: {
-      display: windowSize.width < 977 ? 'flex' : 'none',
+      display: windowSize.width && windowSize.width < 977 ? 'flex' : 'none',
       justifyContent: 'center',
       alignItems: 'center',
     } as React.CSSProperties,

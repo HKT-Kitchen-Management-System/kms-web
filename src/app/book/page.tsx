@@ -11,6 +11,17 @@ import { useOrder } from "./useOrder";
 export default function Page() {
   const order = useOrder()
   const $styles = useStyles(order.isMobile, order.windowSize)
+  if (!order.pageLoaded) return (<div>Loading...</div>)
+
+  if (order.success) {
+    return (
+      <div style={$styles.root}>
+        <div className="w-screen h-screen flex flex-col justify-center items-center">
+          <Text color={'white'} text="Thankyou for your order, we will get back to you shortly" variant={order.titleVariant} />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div style={$styles.root}>

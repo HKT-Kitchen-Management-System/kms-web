@@ -38,7 +38,7 @@ export function Image({ image, size = 'normal', alt, fill = false, width, height
       <NextImage
         alt={alt ?? image}
         src={imageRegistry[image]}
-        layout='fill'
+        fill={fill}
         style={{ objectFit: objectFit ?? 'contain', backgroundRepeat: 'no-repeat' }}
 
       />

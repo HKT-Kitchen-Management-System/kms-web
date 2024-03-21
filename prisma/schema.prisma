@@ -169,7 +169,7 @@ model Order {
   customer            Customer    @relation(fields: [customerId], references: [id])
   event               Event?      @relation
   numberOfPeople      Int
-  requests            Request[]
+  request             Request?
   shifts              Shift[]
   selectedMenu        Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
   selectedMenuId      Int?

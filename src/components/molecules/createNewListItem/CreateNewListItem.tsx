@@ -1,5 +1,4 @@
 'use client'
-import { Order, Event, Customer } from "@prisma/client";
 import { useStyles } from "./styles";
 import { Text } from "@/components/atoms/text";
 import { ButtonWrapper } from "@/components/atoms/buttonWrapper";

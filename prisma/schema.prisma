@@ -94,8 +94,8 @@ model Request {
   id           Int         @id @default(autoincrement())
   lastModified DateTime    @default(now()) @updatedAt
   status       Status
-  order        Order       @relation(fields: [orderId], references: [id])
-  orderId      Int
+  order        Order?      @relation(fields: [orderId], references: [id])
+  orderId      Int?        @unique
   shifts       Shift[]
   menus        Menu[]
   type         RequestType

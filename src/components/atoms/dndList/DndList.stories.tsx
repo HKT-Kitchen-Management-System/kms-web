@@ -29,13 +29,7 @@ const Template: Story = (args) => {
       getListContainerStyle={(isDraggingOver: boolean) => ({
         background: isDraggingOver ? "lightblue" : "lightgrey",
       })}
-    >
-      {args.items.map((item: any, index: number) => (
-        <div key={`${item.id} ${index}`} className="bg-gray-100 p-2">
-          {item.content}
-        </div>
-      ))}
-    </DndList>
+    />
   );
 };
 

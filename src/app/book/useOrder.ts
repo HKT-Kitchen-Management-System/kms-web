@@ -112,7 +112,6 @@ export function useOrder() {
     setMessage("");
     setDate(null);
     setTime(null);
-    setSuccess(false);
   }
 
   const request: Prisma.RequestCreateNestedOneWithoutOrderInput['create'] = useMemo(() => {
@@ -124,21 +123,6 @@ export function useOrder() {
     if (!date) return null;
     return time ? date.add(time.hour(), 'hour').add(time.minute(), 'minute') : date;
   }, [date, time])
-
-  // const order: Prisma.OrderCreateInput | null = useMemo(() => {
-  //   if (!customer) return null
-  //   if (!event) return null
-  //   const order: Prisma.OrderCreateInput = {
-  //     numberOfPeople: parseInt(quantity),
-  //     status: 'NEW',
-  //     customer: { create: customer },
-  //     event: { create: event },
-  //     message: message,
-  //     dietaryRequirements,
-  //     request: { create: request },
-  //   }
-  //   return order;
-  // }, [customer, event, message, dietaryRequirements, request, quantity])
 
   const orderValid = useMemo(() => {
     if (!dateTime) return false;
@@ -215,13 +199,12 @@ export function useOrder() {
         // await prisma.order.create({ data: order })
         await Services.Order.addOrder(order);
         setSuccess(true);
-        router.push('/');
-        reset();
       } catch (error) {
         console.log("Failed to submit order", error);
         alert("Failed to submit order");
       } finally {
         setLoading(false);
+        reset();
       }
 
     })();

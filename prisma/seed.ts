@@ -86,7 +86,6 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
       data: {
         status: 'APPROVED',
         type: 'SHIFT',
-        order: { connect: { id: order.id } },
       },
     });
     shiftRequests.push(shiftRes);
@@ -96,7 +95,6 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
       data: {
         status: 'PENDING',
         type: 'SHIFT',
-        order: { connect: { id: order.id } },
       },
     });
     shiftRequests.push(shiftRes);
@@ -106,7 +104,6 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
       data: {
         status: 'REJECTED',
         type: 'SHIFT',
-        order: { connect: { id: order.id } },
       },
     });
     shiftRequests.push(shiftRes);

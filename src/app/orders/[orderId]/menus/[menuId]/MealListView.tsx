@@ -158,7 +158,7 @@ export function MealListView(props: MealListViewProps) {
               <div style={$styles.listContainer}>
                 <div className='w-full px-12 flex flex-col justify-center'>
                   <div className='flex justify-center w-full px-12 py-8'>
-                    <Image objectFit='cover' height={'150px'} width={'80%'} image='graphic6' />
+                    <Image alt='graphic' objectFit='cover' height={'150px'} width={'80%'} image='graphic6' />
                   </div>
                   <div className='flex flex-col justify-center w-full gap-4 mb-4'>
                     <TextInput fullWidth label="Name" value={menuName} setValue={setMenuName} variant="outlined" isValid={true} placeholder="Enter menu name." />

@@ -1,3 +1,5 @@
+# KMS Website Application
+
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
@@ -20,81 +22,36 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Chromatic
+
+Chromatic is a software tool that tests UI components in a browser environment. It gives the ability to review changes in UI components, catch UI bugs early, and ensure consistency across different platforms and browsers.
+
+```bash
+npm run chromatic
+```
+
 ## Storybook
+
+Storybook holds showcases our components for the project, it provides an easy way to find components with documentation, then reuse them throughout the website.
+
 ```bash
 npm run storybook
 ```
 
-# Coding Practices for Next.js TypeScript Project
+Open [http://localhost:6006](http://localhost:6006) with your browser to see the result.
 
-## TypeScript Typing
-
-### Function Parameters and Return Values
-
-- All functions must have TypeScript types specified for parameters and return values.
-- Use TypeScript interfaces or types to define complex data structures.
-
-Example:
-
-```typescript
-// Good
-interface User {
-  id: number;
-  name: string;
-}
-
-function getUser(id: number): User {
-  // Function body
-  return { id, name: "John Doe" };
-}
-
-// Bad - Missing type declarations
-function getUser(id) {
-  // Function body
-  return { id, name: "John Doe" };
-}
-```
-# Variable and Function Documentation
-Use TypeScript doc comments (/** */) to explain variables, functions, and their purpose.
-Follow JSDoc conventions for documenting parameters, return types, and descriptions.
-example:
-```
-/** Represents a user object */
-interface User {
-  id: number;
-  name: string;
-}
-
-/**
- * Fetches a user by ID
- * @param {number} id - The ID of the user to fetch
- * @returns {User} The user object
- */
-function getUser(id: number): User {
-  // Function body
-  return { id, name: "John Doe" };
-}
-```
-# Next.js Best Practices
-
-Use Next.js data fetching methods like getStaticProps or getServerSideProps for server-side data fetching.
-Organize pages, components, and utilities into separate directories for better code organization.
-Utilize TypeScript's strict mode ("strict": true in tsconfig.json) for enhanced type checking.
-Take advantage of TypeScript's type inference to minimize explicit type declarations where possible.
-
-# kms-web
-
-
-# Entity Relationship Diagram (ERD)
+## Entity Relationship Diagram (ERD)
 
 ![ERD](./prisma/ERD.svg)
 
-# Seeding the Database
+## Starting the database
 
 1. Ensure the .env has NODE_ENV=development.
 
 2. Run:
 
 ```bash
-npm run db:dev:seed
+npm run init:db
 ```
+
+This will intilise a new database in a docker container.

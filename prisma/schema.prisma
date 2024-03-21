@@ -124,7 +124,7 @@ model User {
   email              String?
   internationalPhone String?
   notifications      Notification[]
-  role               Role?
+  role               Role           @default(GUEST)
   lastModified       DateTime       @updatedAt
   meals              Meal[]
   picture            String?

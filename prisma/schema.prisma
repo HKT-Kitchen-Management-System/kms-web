@@ -19,7 +19,6 @@ generator custom_generator {
   output   = "../types/fake-data.ts"
 }
 
-
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")

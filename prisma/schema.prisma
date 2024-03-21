@@ -133,8 +133,8 @@ model Event {
   locationId   Int?
   start        DateTime
   order        Order     @relation(fields: [orderId], references: [id])
-  orderId      Int @unique
-  lastModified DateTime @default(now()) @updatedAt
+  orderId      Int       @unique
+  lastModified DateTime  @default(now()) @updatedAt
   shifts       Shift[]
   type         EventType
 }
@@ -161,7 +161,7 @@ model Shift {
   eventId         Int
   mealArtistId    Int
   requestId       Int
-  lastModified DateTime @default(now()) @updatedAt
+  lastModified    DateTime @default(now()) @updatedAt
 }
 
 model Order {
@@ -175,7 +175,7 @@ model Order {
   selectedMenuId      Int?
   customerId          Int
   eventId             Int @unique
-  lastModified DateTime @default(now()) @updatedAt
+  lastModified        DateTime    @default(now()) @updatedAt
   menuOptions         Menu[]      @relation("OrderMenuOptions")
   status              OrderStatus
   message             String
@@ -192,7 +192,7 @@ model Menu {
   highPrice        Float
   price            Float
   requestId        Int?
-  lastModified DateTime @default(now()) @updatedAt
+  lastModified     DateTime @default(now()) @updatedAt
   ordersSelectedIn Order[] // A menu can be selected by many orders
   ordersProposedIn Order[]  @relation("OrderMenuOptions")
 }

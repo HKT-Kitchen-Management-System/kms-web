@@ -16,7 +16,7 @@ export function OrderListItem(props: OrderListItemProps) {
   const [date, setDate] = React.useState('')
   useEffect(() => {
     setDate(`${props.event.start.toLocaleDateString()}`)
-  }, [])
+  }, [props.event.start])
   function handleClick() {
     props.onClick(props.order)
   }

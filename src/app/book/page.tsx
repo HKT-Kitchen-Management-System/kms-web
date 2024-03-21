@@ -26,11 +26,11 @@ export default function Page() {
   return (
     <div style={$styles.root}>
       <div style={$styles.headerContainer}>
-        <Image image='hktLogo' size='lg' />
+        <Image image='hktLogo' alt="logo" size='lg' />
       </div>
       <div style={$styles.titleWrapper}>
         <div style={$styles.titleImageContainer}>
-          <Image image='hktLogo' size={order.imageSize} />
+          <Image image='hktLogo' alt="logo" size={order.imageSize} />
         </div>
         <div style={$styles.titleContainer}>
           <Text color={'white'} fontWeight={600} text="Book Catering" variant={order.titleVariant} />

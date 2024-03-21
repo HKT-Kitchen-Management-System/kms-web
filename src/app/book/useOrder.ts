@@ -2,8 +2,8 @@
 import { ImageProps } from "@/components/atoms/image/Image";
 import { useRouter } from 'next/navigation'
 import { TextProps } from "@/components/atoms/text";
-import { useWindowSize } from "@/hooks";
 import { Services } from "@/services";
+import { useWindowSize } from "@uidotdev/usehooks";
 import { Dayjs } from "dayjs";
 import { useEffect, useMemo, useState } from "react";
 import { z } from 'zod';
@@ -91,7 +91,10 @@ export function useOrder() {
   const isMessageValid = useMemo(() => { return validateMessage(message) }, [message])
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const windowSize = useWindowSize({ onResize: (_width, _height) => handleResize({ setTitleVariant, setIsMobile, setImageSize }) });
+  const windowSize = useWindowSize();
+  useEffect(() => {
+    handleResize({ setTitleVariant, setIsMobile, setImageSize });
+  }, [windowSize])
   const [titleVariant, setTitleVariant] = useState<TextProps['variant']>('h2');
   const [success, setSuccess] = useState(false);
   const router = useRouter();

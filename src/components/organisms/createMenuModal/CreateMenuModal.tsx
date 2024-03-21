@@ -4,7 +4,7 @@ import { Text } from "@/components/atoms/text";
 import TextInput from "@/components/atoms/textinput/TextInput";
 import { MealListItem } from "@/components/molecules/mealListItem";
 import { Modal } from "@/components/molecules/modal";
-import { useWindowSize } from "@/hooks";
+import { useWindowSize } from "@uidotdev/usehooks";
 import { PossibleMeals } from "@/types";
 import { Meal } from "@prisma/client";
 import React from 'react';
@@ -26,13 +26,14 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
   const [description, setDescription] = React.useState<string>('')
   const [selectedMeals, setSelectedMeals] = React.useState<number[]>([])
   const [search, setSearch] = React.useState<string>('')
-  const ws = useWindowSize(({ onResize: (w: number, h: number) => { } }))
+  const ws = useWindowSize()
   const $styles = useStyles()
 
   function handleSubmit() {
     props.onSubmit({ name, description, mealIds: selectedMeals })
   }
 
+  if (!ws.width || !ws.height) return null
   return (
     <Modal
       open={props.open}

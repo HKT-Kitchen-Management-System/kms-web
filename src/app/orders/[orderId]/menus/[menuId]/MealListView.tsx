@@ -4,7 +4,7 @@ import { Tabs } from '@/components/atoms/tabs'
 import { Text } from "@/components/atoms/text"
 import { QuotePreview } from '@/components/molecules/quotePreview'
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
-import { useWindowSize } from '@/hooks'
+import { useWindowSize } from "@uidotdev/usehooks";
 import { MenuWithItems, OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 import { Customer, Event } from "@prisma/client"
 import { useRouter } from 'next/navigation'
@@ -37,11 +37,8 @@ export function MealListView(props: MealListViewProps) {
   const [menuDescription, setMenuDescription] = React.useState<string>(menu.description)
   const [menuPrice, setMenuPrice] = React.useState<number>(menu.price)
 
-  const ws = useWindowSize({
-    onResize: (_w: number, _h: number) => {
-    }
-  })
-  const $styles = useStyles(ws)
+  const ws = useWindowSize()
+  const $styles = useStyles()
   const router = useRouter()
 
   function handleChange(_event: React.SyntheticEvent, newValue: number) {
@@ -103,6 +100,7 @@ export function MealListView(props: MealListViewProps) {
     })()
   }
 
+  if (!ws.width || !ws.height) return null
   if (!props.order) return (<div>Order not found</div>)
   if (!props.menu || !menu) return (<div>Menu not found</div>)
 

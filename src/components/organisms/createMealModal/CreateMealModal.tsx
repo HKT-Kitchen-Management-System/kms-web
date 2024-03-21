@@ -26,13 +26,14 @@ export function CreateMealModal(props: CreateMealModalProps) {
   const [description, setDescription] = React.useState<string>('')
   const [selectedMeals, setSelectedMeals] = React.useState<number[]>([])
   const [search, setSearch] = React.useState<string>('')
-  const ws = useWindowSize(({ onResize: (w: number, h: number) => { } }))
+  const ws = useWindowSize()
   const $styles = useStyles()
 
   function handleSubmit() {
     props.onSubmit({ name, description, mealIds: selectedMeals })
   }
 
+  if (!ws.width || !ws.height) return null
   return (
     <Modal
       open={props.open}

@@ -5,7 +5,7 @@ import { Text } from "@/components/atoms/text"
 import { QuotePreview } from '@/components/molecules/quotePreview'
 import { CreateMenuModal, SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
 import { MenuList } from '@/components/organisms/menuList/MenuList'
-import { useWindowSize } from '@/hooks'
+import { useWindowSize } from "@uidotdev/usehooks";
 import { Services } from '@/services'
 import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 import { Customer, Event, Menu } from "@prisma/client"
@@ -30,11 +30,8 @@ export function MenuListView(props: MenuListViewProps) {
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
 
-  const ws = useWindowSize({
-    onResize: (w: number, h: number) => {
-    }
-  })
-  const $styles = useStyles(ws)
+  const ws = useWindowSize()
+  const $styles = useStyles()
   const router = useRouter()
 
   function handleChange(event: React.SyntheticEvent, newValue: number) {
@@ -96,6 +93,7 @@ export function MenuListView(props: MenuListViewProps) {
   if (!props.menus || !menus) return (<div>Menus not found</div>)
 
   if (!menus) return (<div>No menus found</div>)
+  if (!ws.width || !ws.height) return null
   return (
     <>
       <CreateMenuModal

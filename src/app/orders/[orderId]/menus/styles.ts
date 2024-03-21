@@ -1,7 +1,7 @@
 import { WindowSize } from "@/hooks";
 import { colors } from "@/theme";
 
-export function useStyles(ws: WindowSize) {
+export function useStyles() {
   return {
     root: {
       width: '100%',

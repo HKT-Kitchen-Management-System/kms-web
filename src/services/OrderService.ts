@@ -2,8 +2,10 @@
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
+import { Prisma } from '@prisma/client';
 
-export async function addOrder(params: Types.OrderCreateInputObject) {
+type test = Prisma.OrderCreateInput
+export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
     data: { ...params }
   });

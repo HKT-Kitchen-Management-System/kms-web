@@ -24,7 +24,7 @@ export default {
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn<ImageProps> = (args) => <Image {...args} />;
+const Template: StoryFn<ImageProps> = (args) => <Image alt='demo image' {...args} />;
 
 export const Sm = Template.bind({});
 Sm.args = {

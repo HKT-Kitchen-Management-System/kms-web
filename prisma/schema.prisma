@@ -92,7 +92,7 @@ model Notification {
 
 model Request {
   id           Int         @id @default(autoincrement())
-  lastModified DateTime @default(now()) @updatedAt
+  lastModified DateTime    @default(now()) @updatedAt
   status       Status
   order        Order       @relation(fields: [orderId], references: [id])
   orderId      Int

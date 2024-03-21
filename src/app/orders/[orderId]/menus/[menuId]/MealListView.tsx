@@ -81,21 +81,22 @@ export function MealListView(props: MealListViewProps) {
   function handleCreateNewClick() {
     setShowCreateMealModal(true)
   }
-  function handleSubmitMenu(_params: SubmitMenuParams) {
+  function handleSubmitMenu() {
     (async () => {
       try {
-        // setLoading(true)
-        // const newOrder = await Services.Order.addMenuToOrder(params, order.id)
-        // console.log(newOrder)
-        // const fullOrder: OrderWithMenuOptionsAndShifts | null = await Services.Order.getById(order.id)
-        // if (!fullOrder) return
-        // const menus = fullOrder?.menuOptions
-        // console.log("New Menus", menus)
-        // setMenus(menus)
-        // console.log("fullOrder", fullOrder)
-        // setOrder(fullOrder)
-        // setShowCreateMealModal(false)
-
+        setLoading(true)
+        await Services.Menu.updateMenu({
+          requestId: menu.requestId,
+          lastModified: new Date(),
+          id: menu.id,
+          name: menuName,
+          description: menuDescription,
+          price: menuPrice,
+          lowPrice: menuPrice,
+          highPrice: menuPrice,
+          items: meals.filter((meal) => selectedMealIds.includes(meal.id))
+        })
+        router.push(`/orders/${props.order.id}/menus`)
       } catch (error) { console.log(error) } finally { setLoading(false) }
     })()
   }
@@ -184,7 +185,7 @@ export function MealListView(props: MealListViewProps) {
           </div>
         }
         <div className='flex justify-center items-center my-8 w-1/2'>
-          <Button fullWidth iconLeft='Save' text="Save" onClick={() => { }} />
+          <Button fullWidth iconLeft='Save' text="Save" onClick={handleSubmitMenu} />
         </div>
 
       </div>

@@ -24,12 +24,12 @@ export function MenuPdf(props: MenuPdfProps) {
         <View>
           {
             props.menu.items.map((meal) => (
-              <View style={$styles.mealContainer}>
-                <View style={$styles.mealTitleContainer}>
-                  <Text style={$styles.title}>{meal.name.toUpperCase()}</Text>
+              <View key={meal.id+"mealContainer"} style={$styles.mealContainer}>
+                <View key={meal.id+"mealTitleContainer"} style={$styles.mealTitleContainer}>
+                  <Text key={meal.id+"title"} style={$styles.title}>{meal.name.toUpperCase()}</Text>
                 </View>
-                <View style={$styles.mealDescriptionContainer}>
-                  <Text style={$styles.body}>{meal.description}</Text>
+                <View key={meal.id+"mealDescriptionContainer"} style={$styles.mealDescriptionContainer}>
+                  <Text key={meal.id+"description"} style={$styles.body}>{meal.description}</Text>
                 </View>
               </View>
             ))

@@ -19,7 +19,7 @@ export function QuotePdf(props: QuotePdfProps) {
   return (
     <Document style={$styles.document}>
       {
-        props.menus.map((menu) => <MenuPdf menu={menu} order={props.order} event={props.event} customer={props.customer} />)
+        props.menus.map((menu) => <MenuPdf key={menu.id} menu={menu} order={props.order} event={props.event} customer={props.customer} />)
       }
     </Document>
   )

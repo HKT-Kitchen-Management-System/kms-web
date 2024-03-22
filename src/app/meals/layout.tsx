@@ -1,26 +1,14 @@
 "use client"
-import { SidebarTopbarLayout } from "@/components/atoms/sidebarTopbarLayout";
-import { Text } from "@/components/atoms/text";
-import { TopBar } from "@/components/molecules/topBar";
-import { Sidebar } from "@/components/organisms/sidebar/Sidebar";
+import MainLayout from "@/components/templates/mainLayout/MainLayout";
 
-export default function OrdersLayout({
+export default function MealsLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <SidebarTopbarLayout
-      sidebar={<Sidebar />}
-      topbar={
-        <TopBar
-          leftComponent={<Text text='Left' variant='body1' color={'snow'} />}
-          rightComponent={<Text text='Right' variant='body1' color={'snow'} />}
-        />
-      }
-      mobile={false}
-    >
+    <MainLayout>
       {children}
-    </SidebarTopbarLayout>
+    </MainLayout>
   );
 }

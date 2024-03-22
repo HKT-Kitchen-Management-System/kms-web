@@ -16,7 +16,7 @@ export function BreadCrumbs() {
     <div className="flex gap-4">
       {
         crumbs.map((crumb, index) => (
-          <div className="flex w-full gap-4">
+          <div key={index} className="flex w-full gap-4">
             {
               index !== crumbs.length - 1 &&
               <Link

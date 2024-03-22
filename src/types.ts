@@ -1,11 +1,11 @@
 import { Prisma, User } from "@prisma/client";
 import { Dispatch } from "react";
-import { z } from "zod";
 import ApplicationError from "./error";
 
 export type PossibleMeals = OrderWithMenuOptionsAndShifts['shifts']['0']['mealArtist']['meals']
 
 
+export type UserFindManyResult = Prisma.OrderGetPayload<{}>
 
 export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
   include: {

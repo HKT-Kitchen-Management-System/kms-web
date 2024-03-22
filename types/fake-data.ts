@@ -1,4 +1,4 @@
-import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
+import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from 'C:\Users\danny\WebstormProjects\kms-web\node_modules\@prisma\client';
 import { faker } from '@faker-js/faker';
 import Decimal from 'decimal.js';
 
@@ -52,7 +52,7 @@ export function fakeRequestComplete() {
     id: faker.number.int(),
     lastModified: new Date(),
     status: faker.helpers.arrayElement([Status.PENDING, Status.APPROVED, Status.REJECTED, Status.WITHDRAWN] as const),
-    orderId: faker.number.int(),
+    orderId: undefined,
     type: faker.helpers.arrayElement([RequestType.ORDER, RequestType.SHIFT, RequestType.MENU] as const),
   };
 }
@@ -77,7 +77,6 @@ export function fakeUser() {
     lastName: undefined,
     email: undefined,
     internationalPhone: undefined,
-    role: undefined,
     lastModified: faker.date.anytime(),
     picture: undefined,
     specialty: undefined,
@@ -92,7 +91,7 @@ export function fakeUserComplete() {
     lastName: undefined,
     email: undefined,
     internationalPhone: undefined,
-    role: undefined,
+    role: Role.GUEST,
     lastModified: faker.date.anytime(),
     picture: undefined,
     specialty: undefined,
@@ -154,7 +153,6 @@ export function fakeShiftComplete() {
 export function fakeOrder() {
   return {
     numberOfPeople: faker.number.int(),
-    eventId: faker.number.int(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),
@@ -166,7 +164,6 @@ export function fakeOrderComplete() {
     numberOfPeople: faker.number.int(),
     selectedMenuId: undefined,
     customerId: faker.number.int(),
-    eventId: faker.number.int(),
     lastModified: new Date(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),

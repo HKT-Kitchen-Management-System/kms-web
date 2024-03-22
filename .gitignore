@@ -52,3 +52,6 @@ prisma/generated/schemas
 prisma/migrations
 prisma/ERD.md
 prisma/ERD.svg
+
+# IDEA
+.idea

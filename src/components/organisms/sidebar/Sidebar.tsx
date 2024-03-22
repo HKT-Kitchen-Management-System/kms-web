@@ -142,7 +142,7 @@ export function Sidebar(props: SidebarProps) {
         <Link href={{ pathname: '/users' }}>
           <MenuItem
             active={pathname === '/users'}
-            label="Account Managment"
+            label="Account Management"
           />
         </Link>
       </Menu>

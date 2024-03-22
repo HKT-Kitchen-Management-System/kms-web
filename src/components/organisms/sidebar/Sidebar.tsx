@@ -4,7 +4,7 @@ import { Sidebar as RPSidebar, Menu, MenuItem as RPMenuItem, SubMenu as RPSubMen
 import { colors } from '@/theme';
 import { Image } from '@/components/atoms/image/Image';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams, useParams } from 'next/navigation'
 import { useEffect } from 'react';
 
 export interface SidebarProps {
@@ -49,6 +49,9 @@ export function Sidebar(props: SidebarProps) {
   }, [])
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const params = useParams()
+  console.log('searchParams', searchParams)
+  console.log('pathname', pathname)
 
   if (!rendered) return null
   return (
@@ -90,9 +93,21 @@ export function Sidebar(props: SidebarProps) {
           />
         </Link>
         <SubMenu
-          label='Orders'
-          open={searchParams.get('filter') === 'new' || searchParams.get('filter') === 'active' || searchParams.get('filter') === 'completed'}
+          label='Order Management'
+          open={true}
         >
+          {
+            params.orderId &&
+            <SubMenu
+              label='Orders'
+              open={searchParams.get('filter') === 'new' || searchParams.get('filter') === 'active' || searchParams.get('filter') === 'completed'}
+            >
+              <MenuItem
+                active={true}
+                label={`ORD_${params.orderId}`}
+              />
+            </SubMenu>
+          }
           <Link href={{ pathname: '/orders', query: { filter: 'new' } }}>
             <MenuItem
               active={searchParams.get('filter') === 'new'}

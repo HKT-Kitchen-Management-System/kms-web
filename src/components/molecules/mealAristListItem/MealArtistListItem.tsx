@@ -6,6 +6,8 @@ import { ButtonWrapper } from "@/components/atoms/buttonWrapper";
 import { Icon } from "@/components/atoms/icon";
 import { colors } from "@/theme";
 import { MenuWithItems } from "@/types";
+import Image from "next/image";
+// import { Image } from "@/components/atoms/image/Image";
 
 export interface MealArtistListItemProps {
   mealArtist: Prisma.UserGetPayload<{}>
@@ -23,8 +25,22 @@ export function MealArtistListItem(props: MealArtistListItemProps) {
   return (
     <div style={$styles.root}>
       <div style={$styles.left}>
-        <Text color={colors.teal} align="left" text={`${props.mealArtist?.firstName} ${props.mealArtist?.lastName}`.toUpperCase()} variant='h5' />
-        <Text align="left" text={`${props.mealArtist.specialty}`} variant="body2" />
+        <div className="flex gap-4">
+          <div>
+            <Image
+              alt="meal artist"
+              src={`${props.mealArtist.picture}`}
+              width={50}
+              height={50}
+            />
+
+            {/* <Image size='xs' image={'graphic1'} /> */}
+          </div>
+          <div>
+            <Text color={colors.teal} align="left" text={`${props.mealArtist?.firstName} ${props.mealArtist?.lastName}`.toUpperCase()} variant='h5' />
+            <Text align="left" text={`${props.mealArtist.specialty}`} variant="body2" />
+          </div>
+        </div>
       </div>
       <div style={$styles.right}>
         <ButtonWrapper fullWidth onClick={handleClick}>

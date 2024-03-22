@@ -100,7 +100,7 @@ export function MenuListView(props: MenuListViewProps) {
       />
       <div style={$styles.root}>
         <div style={$styles.titleContainer}>
-          <Text text={`Selected Menus for order ${props.order.id}`} variant="h3" />
+          <Text text={`Selected Menus for ${props.customer.name} - Order ${props.order.id}`} variant="h4" />
         </div>
         {
           ws.width < 1100 &&

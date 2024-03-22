@@ -8,16 +8,16 @@ import { useStyles } from "./styles";
 
 function getRelativeTimeString(date: Date): string {
   const now = new Date();
-  const diff = now.getTime() - date.getTime();
+  const diff = date.getTime() - now.getTime();
   const seconds = Math.floor(Math.abs(diff) / 1000);
   const minutes = Math.floor(seconds / 60);
   const hours = Math.floor(minutes / 60);
   const days = Math.floor(hours / 24);
   const weeks = Math.floor(days / 7);
-  const months = Math.floor(days / 30); // Approximation
-  const years = Math.floor(days / 365); // Approximation
+  const months = Math.floor(days / 30);
+  const years = Math.floor(days / 365);
 
-  if (diff > 0) {
+  if (diff < 0) {
     if (years > 0) {
       return `${years} year${years === 1 ? '' : 's'} ago`;
     }

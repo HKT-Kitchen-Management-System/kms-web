@@ -51,7 +51,7 @@ export function OrderView({ order, customer, event }: OrderViewProps) {
   const $styles = useStyles()
   const router = useRouter()
   useEffect(() => {
-    setDateString(`Due date: ${event.start.toLocaleDateString()}  -  ${getRelativeTimeString(event.start)}`)
+    setDateString(`Due date: ${event.start.toLocaleDateString('en-au')}  -  ${getRelativeTimeString(event.start)}`)
   }, [event.start])
   if (!order || !customer || !event) return <div>Loading...</div>
   return (

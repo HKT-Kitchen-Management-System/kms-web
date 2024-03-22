@@ -2,6 +2,7 @@
 "use client"
 import { SidebarTopbarLayout } from "@/components/atoms/sidebarTopbarLayout";
 import { Text } from "@/components/atoms/text";
+import { BreadCrumbs } from "@/components/molecules/breadCrumbs";
 import { TopBar } from "@/components/molecules/topBar";
 import { Sidebar } from "@/components/organisms/sidebar/Sidebar";
 import { UserButton } from "@clerk/nextjs";
@@ -16,7 +17,7 @@ export default function MainLayout({
       sidebar={<Sidebar />}
       topbar={
         <TopBar
-          leftComponent={<Text text='Left' variant='body1' color={'snow'} />}
+          leftComponent={<BreadCrumbs />}
           rightComponent={<UserButton />}
         />
       }

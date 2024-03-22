@@ -13,6 +13,20 @@ export async function addUser(params: Prisma.UserCreateInput) {
   });
 }
 
+export async function getUsers() {
+  return await prisma.user.findMany();
+}
+export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include: { meals: true } }>[] | null> {
+  return await prisma.user.findMany({
+    where: {
+      type: 'MEAL_ARTIST',
+    },
+    include: {
+      meals: true
+    }
+  });
+}
+
 export async function getUserById(clerkId: string) {
   return await prisma.user.findUnique({
     where: { clerkId }

@@ -18,25 +18,25 @@ function getRelativeTimeString(date: Date): string {
   const years = Math.floor(months / 12)
 
   if (years > 0) {
-    return `in ${years} years`
+    return `in ${years} year${years === 1 ? '' : 's'}`;
   }
   if (months > 0) {
-    return `in ${months} months`
+    return `in ${months} month${months === 1 ? '' : 's'}`;
   }
   if (weeks > 0) {
-    return `in ${weeks} weeks`
+    return `in ${weeks} week${weeks === 1 ? '' : 's'}`;
   }
   if (days > 0) {
-    return `in ${days} days`
+    return `in ${days} day${days === 1 ? '' : 's'}`;
   }
   if (hours > 0) {
-    return `in ${hours} hours`
+    return `in ${hours} hour${hours === 1 ? '' : 's'}`;
   }
   if (minutes > 0) {
-    return `in ${minutes} minutes`
+    return `in ${minutes} minute${minutes === 1 ? '' : 's'}`;
   }
   if (seconds > 0) {
-    return `in ${seconds} seconds`
+    return `in ${seconds} second${seconds === 1 ? '' : 's'}`;
   }
   return 'now'
 }
@@ -51,7 +51,7 @@ export function OrderView({ order, customer, event }: OrderViewProps) {
   const $styles = useStyles()
   const router = useRouter()
   useEffect(() => {
-    setDateString(`Due date: ${event.start.toLocaleDateString('en-au')}  -  ${getRelativeTimeString(event.start)}`)
+    setDateString(`Due date: ${event.start.toLocaleDateString("en-au")}  -  ${getRelativeTimeString(event.start)}`)
   }, [event.start])
   if (!order || !customer || !event) return <div>Loading...</div>
   return (

@@ -2,21 +2,18 @@
 import { Button } from '@/components/atoms/button'
 import { Tabs } from '@/components/atoms/tabs'
 import { Text } from "@/components/atoms/text"
-import { QuotePreview } from '@/components/molecules/quotePreview'
-import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
 import { useWindowSize } from "@uidotdev/usehooks";
 import { MenuWithItems, OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
-import { Customer, Event } from "@prisma/client"
+import { Customer, Event, Prisma } from "@prisma/client"
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import { useStyles } from './styles'
-import { CreateMealModal } from '@/components/organisms/createMealModal'
 import { MealList } from '@/components/organisms/mealList/MealList'
 import { MenuPreview } from '@/components/molecules/menuPreview'
 import { Services } from '@/services'
 import { Image } from '@/components/atoms/image/Image'
 import TextInput from '@/components/atoms/textinput/TextInput'
-import NumberInput from '@/components/atoms/numberinput/NumberInput'
+import { EditMealModal } from '@/components/organisms/editMealModal';
 
 export interface MealListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -24,6 +21,7 @@ export interface MealListViewProps {
   customer: Customer
   event: Event
   possibleMeals: PossibleMeals
+  mealArtists: Prisma.UserGetPayload<{ include: { meals: true } }>[]
 }
 export function MealListView(props: MealListViewProps) {
   const [, setValue] = React.useState<number>(0);
@@ -36,6 +34,8 @@ export function MealListView(props: MealListViewProps) {
   const [menuName, setMenuName] = React.useState<string>(menu.name)
   const [menuDescription, setMenuDescription] = React.useState<string>(menu.description)
   const [menuPrice, setMenuPrice] = React.useState<number>(menu.price)
+  const [meal, setMeal] = React.useState<MenuWithItems['items']['0'] | null>()
+  const [showEditMealModal, setShowEditMealModal] = React.useState<boolean>(false)
 
   const ws = useWindowSize()
   const $styles = useStyles()
@@ -46,7 +46,12 @@ export function MealListView(props: MealListViewProps) {
   }
 
   function handleMealClick(meal: MenuWithItems['items']['0']) {
-    if (!editing) return
+    if (!editing) {
+      console.log('meal', meal)
+      setMeal(meal)
+      setShowEditMealModal(true)
+      return
+    }
     const newSelectedMealIds = selectedMealIds
     if (!newSelectedMealIds.includes(meal.id)) newSelectedMealIds.push(meal.id)
     else newSelectedMealIds.splice(newSelectedMealIds.indexOf(meal.id), 1)
@@ -108,13 +113,17 @@ export function MealListView(props: MealListViewProps) {
   if (!menu) return (<div>No menu found</div>)
   return (
     <>
-      <CreateMealModal
-        meals={props.possibleMeals}
-        open={showCreateMealModal}
-        setOpen={setShowCreateMealModal}
-        loading={loading}
-        onSubmit={handleSubmitMenu}
-      />
+      {
+        meal &&
+        <EditMealModal
+          meal={meal}
+          mealArtists={props.mealArtists}
+          open={showEditMealModal}
+          setOpen={setShowEditMealModal}
+          loading={loading}
+          onSubmit={handleSubmitMenu}
+        />
+      }
       <div style={$styles.root}>
         <div style={$styles.titleContainer}>
           <Text text={`ORD_${props.order.id} Menu Option: ${menu.name}`} variant="h4" />

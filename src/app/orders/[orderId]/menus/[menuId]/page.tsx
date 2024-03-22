@@ -42,6 +42,7 @@ export default async function Page({ params }: { params: { orderId: string, menu
   const order = await Services.Order.getById(orderId)
   const menu: MenuWithItems | null = await Services.Menu.getById(parseInt(params.menuId))
   const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
+  const mealArtists = await Services.User.getMealArtists()
   const possibleMeals: PossibleMeals = []
   if (availableMealArtists) {
     for (let mealArtist of availableMealArtists) {
@@ -72,6 +73,7 @@ export default async function Page({ params }: { params: { orderId: string, menu
 
   return (
     <MealListView
+      mealArtists={mealArtists ?? []}
       possibleMeals={possibleMeals}
       customer={customer}
       order={order}

@@ -8,14 +8,37 @@ on:
 
 jobs:
 
-  build:
-    
-    runs-on: self-hosted
+  determine_version:
+    runs-on: ubuntu-latest
+    outputs:
+      new_version: ${{ steps.set_version.outputs.new_version }}
+    steps:
+    - name: Set new version
+      id: set_version
+      run: |
+        # Fetch the latest tag from the repository
+        latest_tag=$(git describe --tags --abbrev=0)
+        
+        # Parse major, minor, and patch versions from the latest tag
+        IFS='.' read -r -a version_parts <<< "$latest_tag"
+        major="${version_parts[0]}"
+        minor="${version_parts[1]}"
+        patch="${version_parts[2]}"
+        
+        # Increment the patch version
+        new_patch=$((patch + 1))
+        
+        # Construct the new version
+        new_version="$major.$minor.$new_patch"
+        
+        echo "::set-output name=new_version::$new_version"
 
-    env:
-      tag: localhost:5000/kms:$(date +%s)
-    
+  build_and_push:
+    needs: determine_version
+    runs-on: self-hosted
     steps:
     - uses: actions/checkout@v3
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag $tag && docker push $tag
+      run: |
+        docker build . --file Dockerfile --tag localhost:5000/kms:${{ needs.determine_version.outputs.new_version }}
+        docker push localhost:5000/kms:${{ needs.determine_version.outputs.new_version }}

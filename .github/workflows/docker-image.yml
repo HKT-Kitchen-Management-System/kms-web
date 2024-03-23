@@ -13,4 +13,6 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: Build the Docker image
+      env:
+        RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       run: docker build . --file Dockerfile --tag localhost:5000/kms:latest && docker push localhost:5000/kms:latest

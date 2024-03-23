@@ -11,6 +11,26 @@ services:
     ports:
       - "${POSTGRES_PORT}:${POSTGRES_PORT}"
 
+  frontend:
+    profiles: [application]
+    image: localhost:5000/kms:latest
+    ports:
+      - 3001:3000
+    env_file:
+    - ./.env.local
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  watchtower:
+    profiles: [application]
+    image: containrrr/watchtower:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config.json:/config.json
+    env_file:
+    - ./.env.discord.local
+    command: --label-enable --cleanup --interval 30
+
 volumes:
   data:
     driver: local

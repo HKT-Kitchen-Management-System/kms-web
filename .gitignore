@@ -55,3 +55,6 @@ prisma/ERD.svg
 
 # IDEA
 .idea
+
+# For watchtower config with auth details
+config.json

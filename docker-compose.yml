@@ -21,6 +21,16 @@ services:
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
 
+  watchtower:
+    profiles: [application]
+    image: containrrr/watchtower:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config.json:/config.json
+    env_file:
+    - ./.env.discord.local
+    command: --label-enable --cleanup --interval 30
+
 volumes:
   data:
     driver: local

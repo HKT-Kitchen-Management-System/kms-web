@@ -11,6 +11,16 @@ services:
     ports:
       - "${POSTGRES_PORT}:${POSTGRES_PORT}"
 
+  frontend:
+    profiles: [application]
+    image: localhost:5000/kms:latest
+    ports:
+      - 3001:3000
+    env_file:
+    - ./.env.local
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
 volumes:
   data:
     driver: local

@@ -12,9 +12,15 @@ jobs:
 
     steps:
     - uses: actions/checkout@v3
-    - name: Build the Docker image
-      env:
-        RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-      run: docker build --secret RESEND_API_KEY=$RESEND_API_KEY \
-       . --file Dockerfile --tag localhost:5000/kms:latest && docker \
-       push localhost:5000/kms:latest
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          tags: localhost:5000/kms:latest    
+          secrets: |
+            RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}

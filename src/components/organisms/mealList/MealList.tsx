@@ -53,7 +53,7 @@ export function MealList(props: MealListProps) {
         items={items}
         getListItemStyle={(isDragging: boolean) => ({
           paddingBottom: '8px',
-          paddingTop: '8px',
+          // paddingTop: '8px',
         })}
         getListContainerStyle={(isDraggingOver: boolean) => ({
           width: '100%',

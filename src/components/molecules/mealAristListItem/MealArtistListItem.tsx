@@ -1,26 +1,22 @@
 'use client'
-import { Meal, Menu, Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { useStyles } from "./styles";
 import { Text } from "@/components/atoms/text";
 import { ButtonWrapper } from "@/components/atoms/buttonWrapper";
 import { Icon } from "@/components/atoms/icon";
 import { colors } from "@/theme";
-import { MenuWithItems } from "@/types";
 import Image from "next/image";
-// import { Image } from "@/components/atoms/image/Image";
 
 export interface MealArtistListItemProps {
   mealArtist: Prisma.UserGetPayload<{}>
   checked: boolean
-  onClick: (meal: MenuWithItems['items']['0']) => void;
+  onClick: () => void;
   editing: boolean
 }
 export function MealArtistListItem(props: MealArtistListItemProps) {
-  console.log('mealArtist', props.mealArtist)
   const $styles = useStyles()
   function handleClick() {
-    // props.onClick(props.meal)
-    // props.meal
+    props.onClick()
   }
   return (
     <div style={$styles.root}>

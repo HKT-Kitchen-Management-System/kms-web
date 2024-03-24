@@ -50,8 +50,6 @@ export function Sidebar(props: SidebarProps) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const params = useParams()
-  console.log('searchParams', searchParams)
-  console.log('pathname', pathname)
 
   if (!rendered) return null
   return (

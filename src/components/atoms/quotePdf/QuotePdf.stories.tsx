@@ -34,7 +34,6 @@ const order: Order = fakeData.fakeOrderComplete() as any
 const event = fakeData.fakeEvent() as any
 const customer = fakeData.fakeCustomer() as any
 const menus: MenuWithItems[] = fakeMenusWithItems() as any
-console.log(menus)
 //
 // for (let i = 0; i < 5; i++) {
 //   menus.push(fakeData.fakeMenuComplete())

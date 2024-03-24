@@ -9,7 +9,6 @@ export default async function Page() {
   if (userId) {
     try {
       user = await Services.User.getOrCreateOrUpdateUser()
-      console.log('user', user)
     } catch (error) {
       const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
       console.error("application error", e);
@@ -34,8 +33,7 @@ export default async function Page() {
   }
 
 
-  const orders = await Services.Order.getOrders()
-  console.log('order[0]', orders[0])
+  await Services.Order.getOrders()
 
   return (
     <div></div>

@@ -81,6 +81,22 @@ export function fakeUser() {
     type: faker.helpers.arrayElement([UserType.USER, UserType.SYSTEM, UserType.MEAL_ARTIST] as const),
   };
 }
+export function fakeUserWithMeals() {
+  return {
+    id: faker.number.int(),
+    clerkId: faker.lorem.words(5),
+    firstName: faker.person.firstName(),
+    lastName: faker.person.lastName(),
+    email: faker.internet.email(),
+    internationalPhone: faker.phone.number(),
+    role: faker.helpers.arrayElement([Role.MEMBER, Role.ADMINISTRATOR, Role.MANAGER, Role.GUEST] as const),
+    lastModified: faker.date.anytime(),
+    picture: faker.image.avatar(),
+    specialty: faker.lorem.words(5),
+    type: faker.helpers.arrayElement([UserType.USER, UserType.SYSTEM, UserType.MEAL_ARTIST] as const),
+    meals: [fakeMeal(), fakeMeal(), fakeMeal()]
+  };
+}
 export function fakeUserComplete() {
   return {
     id: faker.number.int(),

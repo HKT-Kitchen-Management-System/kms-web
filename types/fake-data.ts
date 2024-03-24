@@ -52,7 +52,7 @@ export function fakeRequestComplete() {
     id: faker.number.int(),
     lastModified: new Date(),
     status: faker.helpers.arrayElement([Status.PENDING, Status.APPROVED, Status.REJECTED, Status.WITHDRAWN] as const),
-    orderId: faker.number.int(),
+    orderId: undefined,
     type: faker.helpers.arrayElement([RequestType.ORDER, RequestType.SHIFT, RequestType.MENU] as const),
   };
 }
@@ -77,7 +77,6 @@ export function fakeUser() {
     lastName: undefined,
     email: undefined,
     internationalPhone: undefined,
-    role: undefined,
     lastModified: faker.date.anytime(),
     picture: undefined,
     specialty: undefined,
@@ -92,7 +91,7 @@ export function fakeUserComplete() {
     lastName: undefined,
     email: undefined,
     internationalPhone: undefined,
-    role: undefined,
+    role: Role.GUEST,
     lastModified: faker.date.anytime(),
     picture: undefined,
     specialty: undefined,
@@ -154,7 +153,6 @@ export function fakeShiftComplete() {
 export function fakeOrder() {
   return {
     numberOfPeople: faker.number.int(),
-    eventId: faker.number.int(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),
@@ -166,7 +164,6 @@ export function fakeOrderComplete() {
     numberOfPeople: faker.number.int(),
     selectedMenuId: undefined,
     customerId: faker.number.int(),
-    eventId: faker.number.int(),
     lastModified: new Date(),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
@@ -192,5 +189,31 @@ export function fakeMenuComplete() {
     price: faker.number.float(),
     requestId: undefined,
     lastModified: new Date(),
+  };
+}
+export function fakeMenuOptionPosition() {
+  return {
+    position: faker.lorem.words(5),
+  };
+}
+export function fakeMenuOptionPositionComplete() {
+  return {
+    id: faker.number.int(),
+    position: faker.lorem.words(5),
+    menuId: faker.number.int(),
+    orderId: faker.number.int(),
+  };
+}
+export function fakeMealPosition() {
+  return {
+    position: faker.lorem.words(5),
+  };
+}
+export function fakeMealPositionComplete() {
+  return {
+    id: faker.number.int(),
+    position: faker.lorem.words(5),
+    mealId: faker.number.int(),
+    menuId: faker.number.int(),
   };
 }

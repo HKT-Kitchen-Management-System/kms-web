@@ -1,19 +1,19 @@
 "use client"
-import { Button } from '@/components/atoms/button'
-import { Tabs } from '@/components/atoms/tabs'
-import { Text } from "@/components/atoms/text"
+import { Button } from '@/components/atoms/button';
+import { Image } from '@/components/atoms/image/Image';
+import { Tabs } from '@/components/atoms/tabs';
+import { Text } from "@/components/atoms/text";
+import TextInput from '@/components/atoms/textinput/TextInput';
+import { MenuPreview } from '@/components/molecules/menuPreview';
+import { EditMealModal, SubmitMealParams } from '@/components/organisms/editMealModal';
+import { MealList } from '@/components/organisms/mealList/MealList';
+import { Services } from '@/services';
+import { MenuWithItems, OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types';
+import { Customer, Event, Prisma } from "@prisma/client";
 import { useWindowSize } from "@uidotdev/usehooks";
-import { MenuWithItems, OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
-import { Customer, Event, Prisma } from "@prisma/client"
-import { useRouter } from 'next/navigation'
-import React from 'react'
-import { useStyles } from './styles'
-import { MealList } from '@/components/organisms/mealList/MealList'
-import { MenuPreview } from '@/components/molecules/menuPreview'
-import { Services } from '@/services'
-import { Image } from '@/components/atoms/image/Image'
-import TextInput from '@/components/atoms/textinput/TextInput'
-import { EditMealModal } from '@/components/organisms/editMealModal';
+import { useRouter } from 'next/navigation';
+import React from 'react';
+import { useStyles } from './styles';
 
 export interface MealListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -23,19 +23,30 @@ export interface MealListViewProps {
   possibleMeals: PossibleMeals
   mealArtists: Prisma.UserGetPayload<{ include: { meals: true } }>[]
 }
+
+
+function sortMeals(meals: MenuWithItems['items'], menu: MenuWithItems) {
+  return meals.sort((a, b) => {
+    const aPos = menu.MealPosition.find((mp) => mp.mealId === a.id)
+    const bPos = menu.MealPosition.find((mp) => mp.mealId === b.id)
+    if (!aPos || !bPos) return 0
+    return aPos.position.localeCompare(bPos.position)
+  })
+}
+
 export function MealListView(props: MealListViewProps) {
   const [, setValue] = React.useState<number>(0);
   const [menu, setMenu] = React.useState<MenuWithItems>(props.menu)
   const [selectedMealIds, setSelectedMealIds] = React.useState<number[]>(props.menu.items.map((item) => item.id))
   const [editing, setEditing] = React.useState<boolean>(false)
-  const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
-  const [meals, setMeals] = React.useState<MenuWithItems['items']>([...menu.items, ...props.possibleMeals].filter((meal, index, self) => self.findIndex((m) => m.id === meal.id) === index))
+  const [meals, setMeals] = React.useState<MenuWithItems['items']>([...sortMeals(menu.items, props.menu), ...props.possibleMeals].filter((meal, index, self) => self.findIndex((m) => m.id === meal.id) === index))
   const [menuName, setMenuName] = React.useState<string>(menu.name)
   const [menuDescription, setMenuDescription] = React.useState<string>(menu.description)
   const [menuPrice, setMenuPrice] = React.useState<number>(menu.price)
-  const [meal, setMeal] = React.useState<MenuWithItems['items']['0'] | null>()
+  const [meal, setMeal] = React.useState<MenuWithItems['items']['0'] | null>(props.possibleMeals[0])
   const [showEditMealModal, setShowEditMealModal] = React.useState<boolean>(false)
+  const [mealArtists, setMealArtists] = React.useState(props.mealArtists)
 
   const ws = useWindowSize()
   const $styles = useStyles()
@@ -47,7 +58,6 @@ export function MealListView(props: MealListViewProps) {
 
   function handleMealClick(meal: MenuWithItems['items']['0']) {
     if (!editing) {
-      console.log('meal', meal)
       setMeal(meal)
       setShowEditMealModal(true)
       return
@@ -66,7 +76,6 @@ export function MealListView(props: MealListViewProps) {
         const newMenu = { ...menu, items: meals.filter((meal) => selectedMealIds.includes(meal.id)) }
         setMenu(newMenu)
         await Services.Menu.updateMenu(newMenu)
-        console.log(newMenu)
         setMenu(newMenu)
       } catch (error) { console.log(error) } finally { setLoading(false) }
     })()
@@ -83,26 +92,43 @@ export function MealListView(props: MealListViewProps) {
     }
   }
 
-  function handleCreateNewClick() {
-    setShowCreateMealModal(true)
+
+  function handleSubmitMeal(params: SubmitMealParams) {
+    (async () => {
+      try {
+        setLoading(true)
+        const newMeal = await Services.Meal.updateMeal(params, meal?.id)
+        const newMealArtists = await Services.User.getMealArtists()
+        setMealArtists(newMealArtists ?? [])
+        setShowEditMealModal(false)
+        setMeals([...meals.filter((m) => m.id !== meal?.id), { ...newMeal }])
+      } catch (error) { console.log(error) } finally { setLoading(false) }
+    })()
   }
+
   function handleSubmitMenu() {
     (async () => {
       try {
         setLoading(true)
-        await Services.Menu.updateMenu({
-          requestId: menu.requestId,
-          lastModified: new Date(),
-          id: menu.id,
-          name: menuName,
-          description: menuDescription,
-          price: menuPrice,
-          lowPrice: menuPrice,
-          highPrice: menuPrice,
-          items: meals.filter((meal) => selectedMealIds.includes(meal.id))
-        })
+        const newMenu = { ...menu, name: menuName, description: menuDescription, price: menuPrice }
+        await Services.Menu.updateMenu(newMenu)
+        setMenuName(newMenu.name)
+        setMenuDescription(newMenu.description)
+        setMenuPrice(newMenu.price)
+        setEditing(false)
+        setMenu(newMenu)
         router.push(`/orders/${props.order.id}/menus`)
       } catch (error) { console.log(error) } finally { setLoading(false) }
+    })()
+  }
+
+  function handleUpdateMealPositions(mealId: number, between: (number | null)[]) {
+    (async () => {
+      const meal = meals.find((menu) => menu.id === mealId)
+      const a = meals.find((menu) => menu.id === between[0])
+      const b = meals.find((menu) => menu.id === between[1])
+      console.log(`moving menu ${meal?.name} between ${a?.name} and ${b?.name}`)
+      await Services.Menu.moveMealPosition(menu.id, mealId, between)
     })()
   }
 
@@ -121,7 +147,7 @@ export function MealListView(props: MealListViewProps) {
           open={showEditMealModal}
           setOpen={setShowEditMealModal}
           loading={loading}
-          onSubmit={handleSubmitMenu}
+          onSubmit={handleSubmitMeal}
         />
       }
       <div style={$styles.root}>
@@ -141,8 +167,9 @@ export function MealListView(props: MealListViewProps) {
                   </div>,
                 "Details":
                   <MealList
+                    menu={menu}
+                    updateMealPositions={handleUpdateMealPositions}
                     setMeals={setMeals}
-                    onCreateNewClick={handleCreateNewClick}
                     editing={editing}
                     selectedMealIds={selectedMealIds}
                     meals={meals}
@@ -179,8 +206,9 @@ export function MealListView(props: MealListViewProps) {
                 </div>
 
                 <MealList
+                  menu={menu}
+                  updateMealPositions={handleUpdateMealPositions}
                   setMeals={setMeals}
-                  onCreateNewClick={handleCreateNewClick}
                   editing={editing}
                   selectedMealIds={selectedMealIds}
                   meals={meals}

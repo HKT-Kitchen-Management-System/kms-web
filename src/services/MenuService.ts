@@ -1,4 +1,5 @@
 "use server"
+import { generateKeyBetween } from 'fractional-indexing';
 import { prisma } from '@/prisma'
 import { MenuWithItems } from '@/types';
 
@@ -23,7 +24,8 @@ export async function getById(id: number): Promise<MenuWithItems | null> {
       id
     },
     include: {
-      items: true
+      items: true,
+      MealPosition: true
     }
   });
 }
@@ -44,4 +46,90 @@ export async function updateMenu(newMenu: MenuWithItems) {
       }
     },
   });
+}
+
+export async function getPossibleMenus(availableMealArtistsIds: number[]) {
+  return await prisma.menu.findMany({
+    where: {
+      items: {
+        some: {
+          mealArtists: {
+            some: {
+              id: {
+                in: availableMealArtistsIds
+              }
+            }
+          }
+        }
+      }
+    },
+    include: {
+      items: {
+        include: {
+          MealPosition: true
+        }
+      },
+      request: true,
+    },
+  })
+}
+
+function isNull(val: any) {
+  return val === null
+}
+
+export async function moveMealPosition(menuId: number, mealId: number, betweenMeals: (number | null)[]) {
+  // Get the menu positions
+  const menu = await prisma.menu.findUnique({ where: { id: menuId }, include: { MealPosition: true } })
+  if (!menu) {
+    throw new Error('Menu not found')
+  }
+  const { MealPosition } = menu
+  const mealPosA = MealPosition.find(mp => mp.mealId === betweenMeals[0])
+  const mealPosB = MealPosition.find(mp => mp.mealId === betweenMeals[1])
+  let a = isNull(betweenMeals[0]) ? null : mealPosA ? mealPosA.position : null
+  let b = isNull(betweenMeals[1]) ? null : mealPosB ? mealPosB.position : null
+  console.log('a', a)
+  console.log('b', b)
+  if (a == b) {
+    return
+  }
+
+  if (a != null && b != null && a >= b) {
+    const c = b
+    b = a
+    a = c
+  }
+  const newPosition = generateKeyBetween(a, b)
+  console.log('newPosition', newPosition)
+
+  const mp = menu.MealPosition.find(mp => mp.mealId === mealId)
+  if (!mp) {
+    await prisma.mealPosition.create({
+      data: {
+        position: newPosition,
+        menu: {
+          connect: {
+            id: menuId
+          }
+        },
+        meal: {
+          connect: {
+            id: mealId
+          }
+        }
+      }
+    })
+  }
+  else {
+    await prisma.mealPosition.update({
+      where: {
+        id: mp.id
+      },
+      data: {
+        position: newPosition
+      }
+    })
+  }
+
 }

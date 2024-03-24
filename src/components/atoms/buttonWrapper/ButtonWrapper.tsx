@@ -15,7 +15,7 @@ export function ButtonWrapper(props: ButtonWrapperProps) {
 
   return (
     <button onClick={props.onClick} style={$styles.button}>
-      <div className={props.disabled ? "cursor-default" : "transform active:scale-75 transition-transform"}>
+      <div className={props.disabled ? "cursor-default w-full" : " w-full transform active:scale-75 transition-transform"}>
         {props.loading ? <ReactLoading type={'spin'} color={props.spinnerColor ?? 'white'} height={20} width={20} /> : props.children}
       </div>
     </button>

@@ -22,7 +22,7 @@ export function Button(props: ButtonProps) {
 
   return (
     <button disabled={props.disabled} onClick={props.onClick}>
-      <div style={$styles.button} className={props.disabled ? "cursor-default" : `transform active:scale-75 transition-transform`}>
+      <div style={$styles.button} className={props.disabled ? "cursor-default w-full" : `transform active:scale-75 transition-transform w-full`}>
         {!props.loading && props.iconLeft && <Icon icon={props.iconLeft} size={props.iconSize} />}
         {props.loading ? <ReactLoading type={'spin'} color={props.spinnerColor ?? 'white'} height={20} width={20} /> : <Text text={props.text} color={'white'} variant='body1' />}
         {!props.loading && props.iconRight && <Icon icon={props.iconRight} size={props.iconSize} />}

@@ -7,7 +7,7 @@ export function useStyles(props: ButtonWrapperProps) {
       backgroundColor: 'green'
     } as React.CSSProperties,
     button: {
-      width: props.fullWidth ? '100%' : 'fit-content',
+      width: '100%',
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',

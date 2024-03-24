@@ -21,13 +21,18 @@ export function MenuListItem(props: MenuListItemProps) {
   }
   return (
     <div style={$styles.root}>
-      <div style={$styles.left}>
-        <Text color={colors.teal} align="left" text={`${props.menu.name}`.toUpperCase()} variant='h5' />
-        <Text align="left" text={`${props.menu.description}`} variant="body2" />
+      <div className="flex items-center gap-8">
+        <div style={{ opacity: props.editing ? 0 : 1 }}>
+          <Icon icon="DragIndicatorIcon" size="large" color={'black'} />
+        </div>
+        <div style={$styles.left}>
+          <Text color={colors.teal} align="left" text={`${props.menu.name}`.toUpperCase()} variant='h5' />
+          <Text align="left" text={`${props.menu.description}`} variant="body2" />
+        </div>
       </div>
       <div style={$styles.right}>
         <ButtonWrapper fullWidth onClick={handleClick}>
-          {!props.editing && (<Icon icon="Edit" size="large" color={colors.background} />)}
+          {!props.editing && (<Icon icon="LaunchIcon" size="large" color={colors.background} />)}
           {props.editing && props.checked && (<Icon icon="RadioButtonChecked" size="large" color={colors.background} />)}
           {props.editing && !props.checked && (<Icon icon="RadioButtonUnchecked" size="large" color={colors.background} />)}
         </ButtonWrapper>

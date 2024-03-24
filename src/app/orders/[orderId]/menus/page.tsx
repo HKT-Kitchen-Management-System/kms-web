@@ -11,7 +11,6 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   if (userId) {
     try {
       user = await Services.User.getOrCreateOrUpdateUser()
-      console.log('user', user)
     } catch (error) {
       const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
       console.error("application error", e);
@@ -40,6 +39,8 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const order = await Services.Order.getById(orderId)
   const menus = order?.menuOptions ?? []
   const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
+  const possibleMenusRes = await Services.Menu.getPossibleMenus(availableMealArtists?.map(m => m.id) ?? [])
+  const possibleMenus = possibleMenusRes.filter((menu) => menus.find((m) => m.id === menu.id) == null)
   const possibleMeals: PossibleMeals = []
   if (availableMealArtists) {
     for (let mealArtist of availableMealArtists) {
@@ -70,10 +71,11 @@ export default async function Page({ params }: { params: { orderId: string } }) 
 
   return (
     <MenuListView
+      possibleMenus={possibleMenus}
       possibleMeals={possibleMeals}
       customer={customer}
       order={order}
-      menus={menus}
+      selectedMenus={menus}
       event={event}
     />
   )

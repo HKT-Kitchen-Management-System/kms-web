@@ -91,9 +91,6 @@ export async function moveMealPosition(menuId: number, mealId: number, betweenMe
   let b = isNull(betweenMeals[1]) ? null : mealPosB ? mealPosB.position : null
   console.log('a', a)
   console.log('b', b)
-  if (a == b) {
-    return
-  }
 
   if (a != null && b != null && a >= b) {
     const c = b

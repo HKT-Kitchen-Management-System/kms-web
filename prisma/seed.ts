@@ -135,8 +135,7 @@ async function main() {
     // Create users with meals
     const users = await createUsersWithMeals();
     // Create orders with shifts for users
-    const orders = await createOrdersWithShifts(users);
-    console.log("Seed data inserted successfully");
+    await createOrdersWithShifts(users);
   } catch (e) {
     console.error(e);
   } finally {

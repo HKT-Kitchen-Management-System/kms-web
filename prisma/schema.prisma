@@ -212,6 +212,7 @@ model MealPosition {
   id     Int  @id @default(autoincrement())
   meal   Meal @relation(fields: [mealId], references: [id])
   menu   Menu @relation(fields: [menuId], references: [id])
+  position String
   mealId Int
   menuId Int
 }

@@ -7,12 +7,11 @@ on:
 jobs:
 
   build:
-    
     runs-on: self-hosted
 
     steps:
     - uses: actions/checkout@v3
+    - name: Setup env
+      run: echo "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}" >> .env
     - name: Build the Docker image
-      env:
-        RESEND_API_KEY= ${{ secrets.RESEND_API_KEY }}
       run: docker build . --file Dockerfile --tag localhost:5000/kms:latest && docker push localhost:5000/kms:latest

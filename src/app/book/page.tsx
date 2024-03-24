@@ -13,6 +13,32 @@ export default function Page() {
   const $styles = useStyles(order.isMobile, order.windowSize)
   if (!order.pageLoaded) return (<div>Loading...</div>)
 
+  async function sendConfirmationEmail() {
+    // @ts-ignore
+    await fetch('/api/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        name: order.name,
+        email: order.email,
+        date: order.date?.format('DD/MM/YYYY'),
+        time: order.time?.format('h:mm a'),
+        quantity: order.quantity,
+        dietary_requirements: order.dietaryRequirements,
+        message: order.message,
+      }),
+    });
+
+  }
+
+  async function submitOrder() {
+    order.submit();
+    await sendConfirmationEmail();
+  }
+
   if (order.success) {
     return (
       <div style={$styles.root}>
@@ -54,7 +80,7 @@ export default function Page() {
           <TextInput fullWidth multiline rows={3} maxRows={3} type="Message" label="Message" value={order.message} setValue={order.setMessage} variant="outlined" isValid={order.isMessageValid} placeholder="Enter your message." />
           <div style={$styles.submitButtonContainer}>
             <div style={$styles.submitButton}>
-              <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={order.submit} />
+              <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
             </div>
           </div>
         </div>

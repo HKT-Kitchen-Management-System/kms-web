@@ -23,4 +23,4 @@ jobs:
         platforms: linux/amd64,linux/arm64
         tags: localhost:5000/kms:latest    
         secrets: |
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          "RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}""

@@ -22,7 +22,6 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-ENV RESEND_API_KEY $RESEND_API_KEY
 
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry
@@ -41,7 +40,6 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
-ENV RESEND_API_KEY $RESEND_API_KEY
 # Uncomment the following line in case you want to disable telemetry during runtime.
 # ENV NEXT_TELEMETRY_DISABLED 1
 

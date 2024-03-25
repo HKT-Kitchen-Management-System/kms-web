@@ -2,8 +2,6 @@ import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } fr
 import { faker } from '@faker-js/faker';
 import Decimal from 'decimal.js';
 
-
-
 export function fakeLocation() {
   return {
     description: faker.lorem.words(5),

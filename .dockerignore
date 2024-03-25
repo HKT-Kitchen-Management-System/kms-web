@@ -6,4 +6,3 @@ README.md
 .next
 .git
 prisma/data
-prisma/seed.ts

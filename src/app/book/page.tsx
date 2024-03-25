@@ -13,6 +13,32 @@ export default function Page() {
   const $styles = useStyles(order.isMobile, order.windowSize)
   if (!order.pageLoaded) return (<div>Loading...</div>)
 
+  async function sendConfirmationEmail() {
+    // @ts-ignore
+    await fetch('/api/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        name: order.name,
+        email: order.email,
+        date: order.date?.format('DD/MM/YYYY'),
+        time: order.time?.format('h:mm a'),
+        quantity: order.quantity,
+        dietary_requirements: order.dietaryRequirements,
+        message: order.message,
+      }),
+    });
+
+  }
+
+  async function submitOrder() {
+    order.submit();
+    await sendConfirmationEmail();
+  }
+
   if (order.success) {
     return (
       <div style={$styles.root}>
@@ -40,9 +66,9 @@ export default function Page() {
       <div style={$styles.formContainer}>
         <div style={$styles.topContainer}>
           <div style={$styles.topLeftContainer}>
-            <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." />
-            <TextInput fullWidth type="email" label="Email" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} placeholder="Enter your email." />
-            <TextInput fullWidth type='number' label="Quantity" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} placeholder="Enter the quantity." />
+            <TextInput fullWidth label="Name *" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." />
+            <TextInput fullWidth type="email" label="Email *" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} placeholder="Enter your email." />
+            <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} placeholder="Enter the quantity." />
             <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
           </div>
           <div style={$styles.topRightContainer}>
@@ -54,7 +80,7 @@ export default function Page() {
           <TextInput fullWidth multiline rows={3} maxRows={3} type="Message" label="Message" value={order.message} setValue={order.setMessage} variant="outlined" isValid={order.isMessageValid} placeholder="Enter your message." />
           <div style={$styles.submitButtonContainer}>
             <div style={$styles.submitButton}>
-              <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={order.submit} />
+              <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
             </div>
           </div>
         </div>

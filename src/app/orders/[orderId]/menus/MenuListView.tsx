@@ -34,9 +34,9 @@ export function MenuListView(props: MenuListViewProps) {
         loading={menuListView.loading}
         onSubmit={menuListView.handleSubmitMenu}
       />
-      <div style={menuListView.$styles.root}>
-        <div style={menuListView.$styles.titleContainer}>
-          <Text text={`Selected Menus for order ${props.order.id}`} variant="h3" />
+      <div style={$styles.root}>
+        <div style={$styles.titleContainer}>
+          <Text text={`Selected Menus for ${props.customer.name} - Order ${props.order.id}`} variant="h3" />
         </div>
         {
           menuListView.ws?.width && menuListView.ws?.width < 1100

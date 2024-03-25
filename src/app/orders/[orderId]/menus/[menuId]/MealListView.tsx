@@ -4,12 +4,12 @@ import { Tabs } from '@/components/atoms/tabs';
 import { Text } from "@/components/atoms/text";
 import { MenuPreview } from '@/components/molecules/menuPreview';
 import { EditMealModal } from '@/components/organisms/editMealModal';
+import { MenuDetails } from '@/components/templates/menuDetails';
 import { MenuWithItems, OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types';
 import { Customer, Event, Prisma } from "@prisma/client";
 import React from 'react';
-import { useMealListView } from './useMealListView';
 import { useStyles } from './styles';
-import { MenuDetails } from '@/components/templates/menuDetails';
+import { useMealListView } from './useMealListView';
 
 export interface MealListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -24,27 +24,6 @@ export interface MealListViewProps {
 export function MealListView(props: MealListViewProps) {
   const mealListView = useMealListView(props)
   const $styles = useStyles()
-
-  function renderMenuDetails() {
-    return (
-      <MenuDetails
-        menu={mealListView.menu}
-        handleUpdateMealPositions={mealListView.handleUpdateMealPositions}
-        setMeals={mealListView.setMeals}
-        editing={mealListView.editing}
-        selectedMealIds={mealListView.selectedMealIds}
-        meals={mealListView.meals}
-        handleMealClick={mealListView.handleMealClick}
-        handleButtonClick={mealListView.handleButtonClick}
-        menuName={mealListView.menuName}
-        setMenuName={mealListView.setMenuName}
-        setMenuDescription={mealListView.setMenuDescription}
-        menuDescription={mealListView.menuDescription}
-        menuPrice={mealListView.menuPrice}
-        setMenuPrice={mealListView.setMenuPrice}
-      />
-    )
-  }
 
   if (!mealListView.ws.width || !mealListView.ws.height) return null
   if (!props.order) return (<div>Order not found</div>)
@@ -68,31 +47,9 @@ export function MealListView(props: MealListViewProps) {
           <Text text={`ORD_${props.order.id} Menu Option: ${mealListView.menu.name}`} variant="h4" />
         </div>
         {
-          mealListView.ws.width < 1100 &&
-          <div style={$styles.mobileLayout}>
-            <Tabs
-              labelSize="h3"
-              textColor="snow"
-              tabs={{
-                "Details":
-                  renderMenuDetails(),
-                "Preview":
-                  <div style={$styles.mobileQuoteContainer}>
-                    <MenuPreview order={props.order} menu={mealListView.menu} event={props.event} customer={props.customer} />
-                  </div>,
-              }}
-            />
-          </div>
-        }
-
-        {
-          mealListView.ws.width > 1099 &&
-          <div style={$styles.desktopLayout}>
-            {renderMenuDetails()}
-            <div style={$styles.quoteContainer}>
-              <MenuPreview order={props.order} menu={mealListView.menu} event={props.event} customer={props.customer} />
-            </div>
-          </div>
+          mealListView.ws.width < 1100
+            ? renderMobileLayout(mealListView, props)
+            : renderDesktopLayout(mealListView, props)
         }
         <div className='flex justify-center items-center my-8 w-1/2'>
           <Button fullWidth iconLeft='Save' text="Save" onClick={mealListView.handleSubmitMenu} />
@@ -100,5 +57,78 @@ export function MealListView(props: MealListViewProps) {
 
       </div>
     </>
+  )
+}
+function renderMobileLayout(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps) {
+  const $styles = useStyles()
+  return (
+    <div style={$styles.mobileLayout}>
+      <Tabs
+        labelSize="h3"
+        textColor="snow"
+        tabs={{
+          "Details":
+            renderMenuDetails(mealListView),
+          "Preview": renderQuotePreview(mealListView, props),
+        }}
+      />
+    </div>
+  )
+}
+
+function renderDesktopLayout(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps) {
+  const $styles = useStyles()
+  return (
+    <div style={$styles.desktopLayout}>
+      {renderMenuDetails(mealListView)}
+      {renderQuotePreview(mealListView, props)}
+    </div>
+  )
+}
+
+function MenuPreviewWrapper({ children, mealListView, $styles }: { children: React.ReactNode, mealListView: ReturnType<typeof useMealListView>, $styles: ReturnType<typeof useStyles> }) {
+  if (!mealListView.ws.width) return null
+  if (mealListView.ws.width > 1099) {
+    return (
+      <div style={$styles.quoteContainer}>
+        {children}
+      </div>
+
+    )
+  }
+}
+
+function renderMenuDetails(mealListView: ReturnType<typeof useMealListView>) {
+  return (
+    <MenuDetails
+      menu={mealListView.menu}
+      handleUpdateMealPositions={mealListView.handleUpdateMealPositions}
+      setMeals={mealListView.setMeals}
+      editing={mealListView.editing}
+      selectedMealIds={mealListView.selectedMealIds}
+      meals={mealListView.meals}
+      handleMealClick={mealListView.handleMealClick}
+      handleButtonClick={mealListView.handleButtonClick}
+      menuName={mealListView.menuName}
+      setMenuName={mealListView.setMenuName}
+      setMenuDescription={mealListView.setMenuDescription}
+      menuDescription={mealListView.menuDescription}
+      menuPrice={mealListView.menuPrice}
+      setMenuPrice={mealListView.setMenuPrice}
+    />
+  )
+}
+
+
+function renderQuotePreview(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps) {
+  return (
+    <MenuPreviewWrapper mealListView={mealListView} $styles={useStyles()}>
+      <MenuPreview
+        order={props.order}
+        menu={mealListView.menu}
+        event={props.event}
+        customer={props.customer}
+      />
+    </MenuPreviewWrapper>
   )
 }

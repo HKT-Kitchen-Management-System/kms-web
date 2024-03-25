@@ -3,11 +3,11 @@ import { Tabs } from '@/components/atoms/tabs'
 import { Text } from "@/components/atoms/text"
 import { QuotePreview } from '@/components/molecules/quotePreview'
 import { CreateMenuModal } from '@/components/organisms/createMenuModal/CreateMenuModal'
+import { OrderMenuOptions } from '@/components/templates/orderMenuOptions'
 import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 import { Customer, Event } from "@prisma/client"
 import React from 'react'
 import { useMenuListView } from './useMenuListView'
-import { OrderMenuOptions } from '@/components/templates/orderMenuOptions'
 
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -19,9 +19,9 @@ export interface MenuListViewProps {
 }
 export function MenuListView(props: MenuListViewProps) {
   const menuListView = useMenuListView(props)
+
   if (!props.order) return (<div>Order not found</div>)
   if (!props.selectedMenus || !menuListView.selectedMenus) return (<div>Menus not found</div>)
-
   if (!menuListView.selectedMenus) return (<div>No menus found</div>)
   if (!menuListView.ws.width || !menuListView.ws.height) return null
 
@@ -39,29 +39,36 @@ export function MenuListView(props: MenuListViewProps) {
           <Text text={`Selected Menus for order ${props.order.id}`} variant="h3" />
         </div>
         {
-          menuListView.ws.width < 1100 &&
-          <div style={menuListView.$styles.mobileLayout}>
-            <Tabs
-              labelSize="h3"
-              textColor="snow"
-              tabs={{
-                "Preview": renderQuotePreview(menuListView, props),
-                "Menu Options": renderOrderMenuOptions(menuListView),
-              }}
-            />
-          </div>
+          menuListView.ws.width < 1100
+            ? renderMobileLayout(menuListView, props)
+            : renderDesktopLayout(menuListView, props)
         }
-
-        {
-          menuListView.ws.width > 1099 &&
-          <div style={menuListView.$styles.desktopLayout}>
-            {renderOrderMenuOptions(menuListView)}
-            {renderQuotePreview(menuListView, props)}
-          </div>
-        }
-
       </div>
     </>
+  )
+}
+
+function renderMobileLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
+  return (
+    <div style={menuListView.$styles.mobileLayout}>
+      <Tabs
+        labelSize="h3"
+        textColor="snow"
+        tabs={{
+          "Preview": renderQuotePreview(menuListView, props),
+          "Menu Options": renderOrderMenuOptions(menuListView),
+        }}
+      />
+    </div>
+  )
+}
+
+function renderDesktopLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
+  return (
+    <div style={menuListView.$styles.desktopLayout}>
+      {renderOrderMenuOptions(menuListView)}
+      {renderQuotePreview(menuListView, props)}
+    </div>
   )
 }
 
@@ -108,4 +115,3 @@ function renderQuotePreview(menuListView: ReturnType<typeof useMenuListView>, pr
     </QuotePreviewWrapper>
   )
 }
-

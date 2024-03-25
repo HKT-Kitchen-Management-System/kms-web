@@ -53,14 +53,16 @@ export function useStyles() {
       paddingLeft: 20,
       height: '100%',
       paddingRight: 20,
-      paddingBottom: 50,
       borderBottomLeftRadius: 20,
       borderBottomRightRadius: 20,
     } as React.CSSProperties,
     buttonOverlayContainer: {
+      position: 'absolute',
+      bottom: 20,
       marginTop: 20,
     } as React.CSSProperties,
     listWrapper: {
+
       position: 'relative',
       backgroundColor: 'white',
       flex: 1,

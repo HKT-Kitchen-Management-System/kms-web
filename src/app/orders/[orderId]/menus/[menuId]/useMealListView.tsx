@@ -3,8 +3,7 @@ import { Services } from '@/services';
 import { MenuWithItems } from '@/types';
 import { useWindowSize } from "@uidotdev/usehooks";
 import { useRouter } from 'next/navigation';
-import React from 'react';
-import { useStyles } from './styles';
+import React, { useEffect } from 'react';
 import { MealListViewProps } from './MealListView';
 
 function sortMeals(meals: MenuWithItems['items'], menu: MenuWithItems) {
@@ -27,11 +26,19 @@ export function useMealListView(props: MealListViewProps) {
   const [menuPrice, setMenuPrice] = React.useState<number>(menu.price)
   const [meal, setMeal] = React.useState<MenuWithItems['items']['0'] | null>(props.possibleMeals[0])
   const [showEditMealModal, setShowEditMealModal] = React.useState<boolean>(false)
-
+  const [menuItems, setMenuItems] = React.useState<MenuWithItems['items']>(menu.items)
   const ws = useWindowSize()
   const router = useRouter()
 
+  useEffect(() => {
+    const selectedMeals = meals.filter((meal) => selectedMealIds.includes(meal.id))
+    setMenu(prev => ({ ...prev, items: [] }))
+    setMenu(prev => ({ ...prev, items: [...selectedMeals] }))
+    setMenuItems(selectedMeals)
+  }, [meals])
+
   function handleMealClick(meal: MenuWithItems['items']['0']) {
+
     if (!editing) {
       setMeal(meal)
       setShowEditMealModal(true)
@@ -134,6 +141,7 @@ export function useMealListView(props: MealListViewProps) {
     setMenuDescription,
     setMenuPrice,
     setMeal,
-    setShowEditMealModal
+    setShowEditMealModal,
+    menuItems,
   }
 }

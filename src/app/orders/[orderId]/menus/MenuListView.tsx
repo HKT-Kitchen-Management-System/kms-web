@@ -8,6 +8,7 @@ import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 import { Customer, Event } from "@prisma/client"
 import React from 'react'
 import { useMenuListView } from './useMenuListView'
+import { useStyles } from './styles'
 
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -19,6 +20,7 @@ export interface MenuListViewProps {
 }
 export function MenuListView(props: MenuListViewProps) {
   const menuListView = useMenuListView(props)
+  const $styles = useStyles()
 
   if (!props.order) return (<div>Order not found</div>)
   if (!props.selectedMenus || !menuListView.selectedMenus) return (<div>Menus not found</div>)

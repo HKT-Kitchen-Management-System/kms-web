@@ -21,9 +21,6 @@ export function OrderMenuOptions(props: OrderMenuOptionsProps) {
   const $styles = useStyles()
   return (
     <div style={$styles.listWrapper}>
-      <div style={$styles.buttonOverlayContainer}>
-        <Button onClick={props.handleButtonClick} text={props.editing ? 'Save' : "Add or Remove"} iconLeft={props.editing ? 'Save' : 'ListAltIcon'} />
-      </div>
       <div style={$styles.editListHeader}>
         <Text text={'Menu Options'} color={'snow'} variant="h4" />
       </div>
@@ -38,6 +35,9 @@ export function OrderMenuOptions(props: OrderMenuOptionsProps) {
           menus={props.selectedMenus}
           onMenuClick={props.handleMenuClick}
         />
+        <div style={$styles.buttonOverlayContainer}>
+          <Button onClick={props.handleButtonClick} text={props.editing ? 'Save' : "Add or Remove"} iconLeft={props.editing ? 'Save' : 'ListAltIcon'} />
+        </div>
       </div>
     </div>
   )

@@ -1,12 +1,13 @@
 'use client'
 import { Button } from "@/components/atoms/button";
+import { Image } from "@/components/atoms/image/Image";
 import { Text } from "@/components/atoms/text";
 import TextInput from "@/components/atoms/textinput/TextInput";
-import React from 'react';
-import { useStyles } from "./styles";
 import { MealList } from "@/components/organisms/mealList/MealList";
 import { MenuWithItems } from "@/types";
-import { Image } from "@/components/atoms/image/Image";
+import React from 'react';
+import { useStyles } from "./styles";
+
 export interface MenuDetailsProps {
   menu: MenuWithItems,
   handleUpdateMealPositions: (mealId: number, between: (number | null)[]) => void,
@@ -22,6 +23,7 @@ export interface MenuDetailsProps {
   menuDescription: string
   menuPrice: number
   setMenuPrice: (price: number) => void
+  setMenu: (menu: MenuWithItems) => void
 }
 
 export function MenuDetails(props: MenuDetailsProps) {
@@ -49,6 +51,7 @@ export function MenuDetails(props: MenuDetailsProps) {
           menu={props.menu}
           updateMealPositions={props.handleUpdateMealPositions}
           setMeals={props.setMeals}
+          setMenu={props.setMenu}
           editing={props.editing}
           selectedMealIds={props.selectedMealIds}
           meals={props.meals}

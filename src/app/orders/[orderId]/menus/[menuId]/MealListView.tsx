@@ -102,6 +102,7 @@ function renderMenuDetails(mealListView: ReturnType<typeof useMealListView>) {
       menu={mealListView.menu}
       handleUpdateMealPositions={mealListView.handleUpdateMealPositions}
       setMeals={mealListView.setMeals}
+      setMenu={mealListView.setMenu}
       editing={mealListView.editing}
       selectedMealIds={mealListView.selectedMealIds}
       meals={mealListView.meals}
@@ -122,6 +123,7 @@ function renderQuotePreview(mealListView: ReturnType<typeof useMealListView>, pr
   return (
     <MenuPreviewWrapper mealListView={mealListView} $styles={$styles}>
       <MenuPreview
+        menuItems={mealListView.menuItems}
         order={props.order}
         menu={mealListView.menu}
         event={props.event}

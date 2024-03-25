@@ -1,5 +1,4 @@
-import React, { useMemo, useState } from "react";
-import type { ReactNode } from "react";
+import type { Active, UniqueIdentifier } from "@dnd-kit/core";
 import {
   DndContext,
   KeyboardSensor,
@@ -7,12 +6,13 @@ import {
   useSensor,
   useSensors
 } from "@dnd-kit/core";
-import type { Active, UniqueIdentifier } from "@dnd-kit/core";
 import {
   SortableContext,
   arrayMove,
   sortableKeyboardCoordinates
 } from "@dnd-kit/sortable";
+import type { ReactNode } from "react";
+import React, { useMemo, useState } from "react";
 
 import "./SortableList.css";
 
@@ -26,12 +26,14 @@ interface Props<T extends BaseItem> {
   items: T[];
   onChange(items: T[], movedItemId: number, betweenItemIds: (number | null)[]): void;
   renderItem(item: T): ReactNode;
+  containerStyles?: React.CSSProperties;
 }
 
 export function SortableList<T extends BaseItem>({
   items,
   onChange,
-  renderItem
+  renderItem,
+  containerStyles,
 }: Props<T>) {
   const [active, setActive] = useState<Active | null>(null);
   const activeItem = useMemo(
@@ -69,8 +71,9 @@ export function SortableList<T extends BaseItem>({
             betweenItemIds.push(reorderedItems[overIndex - 1].id as number)
             betweenItemIds.push(reorderedItems[overIndex + 1].id as number)
           }
+          console.log('reorderedItems', reorderedItems.map((item) => (item as any).name))
 
-          onChange(arrayMove(items, activeIndex, overIndex), items[activeIndex].id as number, betweenItemIds);
+          onChange(reorderedItems, items[activeIndex].id as number, betweenItemIds);
         }
         setActive(null);
       }}
@@ -79,7 +82,7 @@ export function SortableList<T extends BaseItem>({
       }}
     >
       <SortableContext items={items}>
-        <ul className="SortableList" role="application">
+        <ul className="SortableList" role="application" style={containerStyles}>
           {items.map((item) => (
             <React.Fragment key={item.id}>{renderItem(item)}</React.Fragment>
           ))}

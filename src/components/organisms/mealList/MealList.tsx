@@ -12,6 +12,7 @@ export interface MealListProps {
   setMeals: (meals: MenuWithItems['items']) => void
   updateMealPositions: (mealId: number, betweenMealIds: (number | null)[]) => void
   menu: MenuWithItems
+  setMenu: (menu: MenuWithItems) => void
 }
 const handleMealClick = (meal: MenuWithItems['items'][0], onMealClick: (meal: MenuWithItems['items'][0]) => void) => {
   onMealClick(meal);
@@ -39,12 +40,13 @@ export function MealList(props: MealListProps) {
   return (
     <div style={classes.listContainer}>
       <SortableList
+        containerStyles={{ paddingBottom: '80px' }}
         items={visibleItems}
         onChange={handleChangedItems}
         renderItem={(item) => (
           <SortableList.Item id={item.id}>
             <div className='flex w-full'>
-              <SortableList.DragHandle />
+              {!props.editing && <SortableList.DragHandle />}
               <MealListItem
                 editing={props.editing}
                 onClick={() => handleMealClick(item, props.onMealClick)}

@@ -1,18 +1,16 @@
 'use client'
-import { Order, Event, Customer } from "@prisma/client";
+import { MenuWithItems } from "@/types";
+import { Customer, Event, Order } from "@prisma/client";
 import { Document } from '@react-pdf/renderer';
-import { useStyles } from "./styles";
-import { OrderWithMenuOptionsAndShifts } from "@/types";
+import React, { useEffect, useMemo, useState } from 'react';
 import { MenuPdf } from "../menuPdf";
-import { useEffect, useMemo, useState } from "react";
-import React from 'react';
+import { useStyles } from "./styles";
 
 export interface QuotePdfProps {
   order: Order
   event: Event
   customer: Customer
-  menus: OrderWithMenuOptionsAndShifts['menuOptions']
-
+  menus: MenuWithItems[]
 }
 
 export function QuotePdf(props: QuotePdfProps) {
@@ -22,7 +20,16 @@ export function QuotePdf(props: QuotePdfProps) {
     const items: any = []
     for (let i = 0; i < props.menus.length; i++) {
       if (items.find((item: any) => item.key === props.menus[i].id)) continue
-      items.push(<MenuPdf key={props.menus[i].id} menu={props.menus[i]} order={props.order} event={props.event} customer={props.customer} />)
+      items.push(
+        <MenuPdf
+          menuItems={props.menus[i].items}
+          key={props.menus[i].id}
+          menu={props.menus[i]}
+          order={props.order}
+          event={props.event}
+          customer={props.customer}
+        />
+      )
     }
     return items
   }, [props.menus, props.customer, props.event, props.order])

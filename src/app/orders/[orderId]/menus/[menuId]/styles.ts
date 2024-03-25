@@ -52,7 +52,6 @@ export function useStyles() {
       borderStyle: 'solid',
       width: '100%',
       paddingLeft: 20,
-      overflow: 'auto',
       paddingRight: 20,
       paddingTop: 50,
       paddingBottom: 50,

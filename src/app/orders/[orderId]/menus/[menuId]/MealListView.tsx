@@ -48,8 +48,8 @@ export function MealListView(props: MealListViewProps) {
         </div>
         {
           mealListView.ws.width < 1100
-            ? renderMobileLayout(mealListView, props)
-            : renderDesktopLayout(mealListView, props)
+            ? renderMobileLayout(mealListView, props, $styles)
+            : renderDesktopLayout(mealListView, props, $styles)
         }
         <div className='flex justify-center items-center my-8 w-1/2'>
           <Button fullWidth iconLeft='Save' text="Save" onClick={mealListView.handleSubmitMenu} />
@@ -59,8 +59,7 @@ export function MealListView(props: MealListViewProps) {
     </>
   )
 }
-function renderMobileLayout(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps) {
-  const $styles = useStyles()
+function renderMobileLayout(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps, $styles: ReturnType<typeof useStyles>) {
   return (
     <div style={$styles.mobileLayout}>
       <Tabs
@@ -69,19 +68,18 @@ function renderMobileLayout(mealListView: ReturnType<typeof useMealListView>, pr
         tabs={{
           "Details":
             renderMenuDetails(mealListView),
-          "Preview": renderQuotePreview(mealListView, props),
+          "Preview": renderQuotePreview(mealListView, props, $styles)
         }}
       />
     </div>
   )
 }
 
-function renderDesktopLayout(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps) {
-  const $styles = useStyles()
+function renderDesktopLayout(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps, $styles: ReturnType<typeof useStyles>) {
   return (
     <div style={$styles.desktopLayout}>
       {renderMenuDetails(mealListView)}
-      {renderQuotePreview(mealListView, props)}
+      {renderQuotePreview(mealListView, props, $styles)}
     </div>
   )
 }
@@ -120,9 +118,9 @@ function renderMenuDetails(mealListView: ReturnType<typeof useMealListView>) {
 }
 
 
-function renderQuotePreview(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps) {
+function renderQuotePreview(mealListView: ReturnType<typeof useMealListView>, props: MealListViewProps, $styles: ReturnType<typeof useStyles>) {
   return (
-    <MenuPreviewWrapper mealListView={mealListView} $styles={useStyles()}>
+    <MenuPreviewWrapper mealListView={mealListView} $styles={$styles}>
       <MenuPreview
         order={props.order}
         menu={mealListView.menu}

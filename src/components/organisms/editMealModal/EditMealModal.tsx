@@ -41,7 +41,7 @@ export function EditMealModal(props: EditMealModalProps) {
     setQuantity(props.meal?.quantity.toString() ?? '1')
     setSelectedMealArtistIds(getMealArtistIds(props.mealArtists, props.meal))
     setSearch('')
-  }, [props.meal])
+  }, [props.meal, props.mealArtists])
 
   function handleSubmit() {
     props.onSubmit({ name, description, quantity: parseInt(quantity), selectedMealArtistIds })

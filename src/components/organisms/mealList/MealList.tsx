@@ -1,7 +1,7 @@
-import { DndItem, DndList } from '@/components/atoms/dndList/DndList';
+import { SortableList } from '@/components/atoms/dndkit/SortableList';
 import { MealListItem } from '@/components/molecules/mealListItem';
 import { MenuWithItems } from '@/types';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useStyles } from "./styles";
 
 export interface MealListProps {
@@ -13,52 +13,47 @@ export interface MealListProps {
   updateMealPositions: (mealId: number, betweenMealIds: (number | null)[]) => void
   menu: MenuWithItems
 }
-const handleMealClick = (meal: MenuWithItems['items'][0], updateItems: () => void, onMealClick: (meal: MenuWithItems['items'][0]) => void) => {
-  updateItems();
+const handleMealClick = (meal: MenuWithItems['items'][0], onMealClick: (meal: MenuWithItems['items'][0]) => void) => {
   onMealClick(meal);
 };
 
+function isItemSelected(meal: MenuWithItems['items'][0], selectedMenuIds: number[]) {
+  return selectedMenuIds.includes(meal.id)
+}
+
 export function MealList(props: MealListProps) {
   const classes = useStyles();
-  const [items, setItems] = useState<DndItem[]>([]);
 
+  const visibleItems = useMemo(() => {
+    if (props.editing) {
+      return props.meals
+    }
+    return props.meals.filter((menu) => isItemSelected(menu, props.selectedMealIds))
+  }, [props.editing, props.meals, props.selectedMealIds])
 
-  const updateItems = useCallback(() => {
-    const filteredMeals = props.meals.filter(meal => props.editing || props.selectedMealIds.includes(meal.id));
-    const newItems = filteredMeals.map(meal => ({
-      id: meal.id.toString(),
-      content: <MealListItem editing={props.editing} onClick={() => handleMealClick(meal, updateItems, props.onMealClick)}
-        meal={meal} checked={props.selectedMealIds.includes(meal.id)} />
-    }));
-    setItems(newItems);
-  }, [props.editing, props.meals, props.selectedMealIds, props.onMealClick])
-
-  useEffect(() => {
-    updateItems();
-  }, [props.editing, props.meals, props.selectedMealIds, updateItems]);
-
-
-  function updateItemPosition(itemId: number, betweenItemIds: (number | null)[]) {
-    props.updateMealPositions(itemId, betweenItemIds);
+  function handleChangedItems(items: MenuWithItems['items'], movedItemId: number, betweenItemIds: (number | null)[]) {
+    props.setMeals(items)
+    props.updateMealPositions(movedItemId, betweenItemIds)
   }
 
   return (
     <div style={classes.listContainer}>
-      <DndList
-        updateItemPosition={updateItemPosition}
-        setItems={(updatedItems: DndItem[]) => {
-          setItems(updatedItems);
-          props.setMeals(updatedItems.map(item => props.meals.find(meal => meal.id === parseInt(item.id))!));
-        }}
-        items={items}
-        getListItemStyle={(isDragging: boolean) => ({
-          paddingBottom: '8px',
-          // paddingTop: '8px',
-        })}
-        getListContainerStyle={(isDraggingOver: boolean) => ({
-          width: '100%',
-          height: '100%',
-        })}
+      <SortableList
+        items={visibleItems}
+        onChange={handleChangedItems}
+        renderItem={(item) => (
+          <SortableList.Item id={item.id}>
+            <div className='flex w-full'>
+              <SortableList.DragHandle />
+              <MealListItem
+                editing={props.editing}
+                onClick={() => handleMealClick(item, props.onMealClick)}
+                meal={item}
+                checked={isItemSelected(item, props.selectedMealIds)}
+              />
+            </div>
+          </SortableList.Item>
+        )}
       />
     </div>
   );

@@ -10,6 +10,7 @@ export interface MenuListItemProps {
   menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']
   checked: boolean
   onClick: (order: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
+  dragHandle?: React.ReactNode
   editing: boolean
 }
 export function MenuListItem(props: MenuListItemProps) {
@@ -22,7 +23,12 @@ export function MenuListItem(props: MenuListItemProps) {
     <div style={$styles.root}>
       <div className="flex items-center gap-8">
         <div style={{ opacity: props.editing ? 0 : 1 }}>
-          <Icon icon="DragIndicatorIcon" size="large" color={'black'} />
+          {
+            props.dragHandle
+              ? props.editing ? null : props.dragHandle
+              : <Icon icon="DragIndicatorIcon" size="large" color={'black'} />
+          }
+
         </div>
         <div style={$styles.left}>
           <Text color={colors.teal} align="left" text={`${props.menu.name}`.toUpperCase()} variant='h5' />

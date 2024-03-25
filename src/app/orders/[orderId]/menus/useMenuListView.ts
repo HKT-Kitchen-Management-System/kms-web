@@ -4,7 +4,7 @@ import { OrderWithMenuOptionsAndShifts } from '@/types'
 import { Menu } from "@prisma/client"
 import { useWindowSize } from "@uidotdev/usehooks"
 import { useRouter } from 'next/navigation'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { MenuListViewProps } from "./MenuListView"
 import { useStyles } from './styles'
 
@@ -30,9 +30,6 @@ export function useMenuListView(props: MenuListViewProps) {
   const [editing, setEditing] = React.useState<boolean>(false)
   const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
-
-  console.log('possibleMenus', possibleMenus)
-
   const ws = useWindowSize()
   const $styles = useStyles()
   const router = useRouter()

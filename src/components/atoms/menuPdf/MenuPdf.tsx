@@ -3,6 +3,8 @@ import { Order, Event, Customer } from "@prisma/client";
 import { Page, Text, View } from '@react-pdf/renderer';
 import { useStyles } from "./styles";
 import { OrderWithMenuOptionsAndShifts } from "@/types";
+import { useEffect, useState } from "react";
+import React from 'react';
 
 export interface MenuPdfProps {
   order: Order
@@ -13,7 +15,12 @@ export interface MenuPdfProps {
 
 export function MenuPdf(props: MenuPdfProps) {
   const $styles = useStyles()
-  if (typeof window === 'undefined') return null
+  const [isClient, setIsClient] = useState<boolean>(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+  if (!isClient) return null
   return (
     <Page size="A4" style={$styles.page}>
       <View style={$styles.section}>

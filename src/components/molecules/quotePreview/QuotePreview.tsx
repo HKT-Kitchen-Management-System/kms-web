@@ -19,6 +19,7 @@ export function QuotePreview(props: QuotePreviewProps) {
   useEffect(() => {
     setShowPdf(true)
   }, [])
+
   if (!showPdf) return null
   return (
     <div style={$styles.root}>

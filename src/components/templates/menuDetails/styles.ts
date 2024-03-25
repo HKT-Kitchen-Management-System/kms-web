@@ -58,10 +58,7 @@ export function useStyles() {
       borderBottomRightRadius: 20,
     } as React.CSSProperties,
     buttonOverlayContainer: {
-      // position: 'absolute',
-      // bottom: 20,
-      // left: '50%',
-      // transform: 'translateX(-50%)',
+      marginTop: 20,
     } as React.CSSProperties,
     listWrapper: {
       position: 'relative',

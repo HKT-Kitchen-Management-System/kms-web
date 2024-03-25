@@ -39,7 +39,7 @@ export function MenuListView(props: MenuListViewProps) {
           <Text text={`Selected Menus for order ${props.order.id}`} variant="h3" />
         </div>
         {
-          menuListView.ws.width < 1100
+          menuListView.ws?.width && menuListView.ws?.width < 1100
             ? renderMobileLayout(menuListView, props)
             : renderDesktopLayout(menuListView, props)
         }
@@ -109,7 +109,7 @@ function renderQuotePreview(menuListView: ReturnType<typeof useMenuListView>, pr
     <QuotePreviewWrapper menuListView={menuListView}>
       <QuotePreview
         order={menuListView.order}
-        menus={menuListView.selectedMenus.filter((menu) => menuListView.selectedMenuIds.includes(menu?.id)) ?? []}
+        menus={menuListView.selectedMenus}
         event={props.event} customer={props.customer}
       />
     </QuotePreviewWrapper>

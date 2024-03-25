@@ -6,6 +6,7 @@ import React from 'react';
 import { useStyles } from "./styles";
 import { MealList } from "@/components/organisms/mealList/MealList";
 import { MenuWithItems } from "@/types";
+import { Image } from "@/components/atoms/image/Image";
 export interface MenuDetailsProps {
   menu: MenuWithItems,
   handleUpdateMealPositions: (mealId: number, between: (number | null)[]) => void,
@@ -31,7 +32,10 @@ export function MenuDetails(props: MenuDetailsProps) {
         <Text text={'Details'} color={'snow'} variant="h5" />
       </div>
       <div style={$styles.listContainer}>
-        <div className='w-full py-8 px-12 flex flex-col justify-center'>
+        <div className='w-full px-12 flex flex-col justify-center'>
+          <div className='flex justify-center w-full items-center px-12 py-8'>
+            <Image fill alt='graphic' objectFit='cover' height={'150px'} width={'80%'} image='graphic6' />
+          </div>
           <div className='flex flex-col justify-center w-full gap-4 mb-4'>
             <TextInput fullWidth label="Name" value={props.menuName} setValue={props.setMenuName} variant="outlined" isValid={true} placeholder="Enter menu name." />
             <TextInput fullWidth label="Description" value={props.menuDescription} setValue={props.setMenuDescription} variant="outlined" isValid={true} placeholder="Enter menu description." />

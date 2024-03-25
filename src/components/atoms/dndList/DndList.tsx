@@ -10,6 +10,7 @@ export interface DndListProps {
   getListContainerStyle: (isDraggingOver: boolean) => React.CSSProperties;
   updateItemPosition: (itemId: number, betweenItemIds: (number | null)[]) => void;
   disabled?: boolean;
+  children?: React.ReactNode;
 }
 
 export function DndList(props: DndListProps) {
@@ -28,10 +29,10 @@ export function DndList(props: DndListProps) {
     const betweenItemIds: (number | null)[] = []
     if (result.destination.index === 0) {
       betweenItemIds.push(null)
-      betweenItemIds.push(parseInt(reorderedItems[result.destination.index].id))
+      betweenItemIds.push(parseInt(reorderedItems[result.destination.index + 1].id))
     }
     else if (result.destination.index === reorderedItems.length - 1) {
-      betweenItemIds.push(parseInt(reorderedItems[result.destination.index].id))
+      betweenItemIds.push(parseInt(reorderedItems[result.destination.index - 1].id))
       betweenItemIds.push(null)
     }
     else {
@@ -52,6 +53,7 @@ export function DndList(props: DndListProps) {
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
+      {props.children}
       <StrictModeDroppable droppableId="droppable">
         {(provided, snapshot) => (
           <div

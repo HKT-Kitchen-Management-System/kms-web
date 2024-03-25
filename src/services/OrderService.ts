@@ -116,8 +116,10 @@ export async function moveMenuPosition(orderId: number, menuId: number, betweenM
     b = a
     a = c
   }
-  const newPosition = generateKeyBetween(a, b)
-  console.log('newPosition', newPosition)
+  let newPosition: string | null = null
+  newPosition = generateKeyBetween(a, b)
+
+  const positionExists = MenuOptionPositions.find(mp => mp.position === newPosition)
 
   const mp = order.MenuOptionPositions.find(mp => mp.menuId === menuId)
   if (!mp) {

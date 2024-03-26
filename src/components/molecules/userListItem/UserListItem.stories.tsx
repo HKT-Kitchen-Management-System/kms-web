@@ -1,6 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { UserListItem } from './UserListItem';
+import { UserListItem, UserListItemProps } from './UserListItem';
 import * as fakeData from '@/../types/fake-data';
 import { Menu, Order } from '@prisma/client';
 import { colors } from '@/theme';
@@ -20,5 +20,9 @@ export default {
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn = (args) => <UserListItem {...args} />;
+const Template: StoryFn<UserListItemProps> = (args) => <UserListItem {...args} />;
+
+export const Primary = Template.bind({});
+Primary.args = {
+};
 

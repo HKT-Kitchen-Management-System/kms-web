@@ -9,10 +9,15 @@ import { UserListSummary } from "@/types";
 
 export interface UserListItemProps {
   user: UserListSummary
+  checked: boolean
+  onClick: (user: UserListSummary) => void
+  editing: boolean
 }
-export function UserListItem() {
+export function UserListItem(props: UserListItemProps) {
   const $styles = useStyles()
   function handleClick() {
+    props.onClick(props.user)
+    props.user
   }
   return (
     <div style={$styles.root}>

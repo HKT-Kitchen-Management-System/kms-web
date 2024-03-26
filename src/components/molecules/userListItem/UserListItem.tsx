@@ -5,13 +5,10 @@ import { Text } from "@/components/atoms/text";
 import { ButtonWrapper } from "@/components/atoms/buttonWrapper";
 import { Icon } from "@/components/atoms/icon";
 import { colors } from "@/theme";
-import { OrderWithMenuOptionsAndShifts } from "@/types";
+import { UserListSummary } from "@/types";
 
-export interface MenuListItemProps {
-  menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']
-  checked: boolean
-  onClick: (order: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
-  editing: boolean
+export interface UserListItemProps {
+  user: UserListSummary
 }
 export function UserListItem() {
   const $styles = useStyles()

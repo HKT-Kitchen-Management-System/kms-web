@@ -28,6 +28,16 @@ export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
     },
   }
 }>
+
+export type UserListSummary = Prisma.UserGetPayload<{
+  select: {
+    id: true,
+    firstName: true,
+    lastName: true,
+    role: true
+  },
+}>
+
 export type MenuWithItems = Prisma.MenuGetPayload<{
   include: {
     items: true

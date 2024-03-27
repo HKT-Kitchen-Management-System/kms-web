@@ -27,9 +27,9 @@ export function UserListItem(props: UserListItemProps) {
       </div>
       <div style={$styles.right}>
         <ButtonWrapper fullWidth onClick={handleClick}>
-          <Icon icon="Edit" size="large" color={colors.background} />
-          <Icon icon="RadioButtonChecked" size="large" color={colors.background} />
-          <Icon icon="RadioButtonUnchecked" size="large" color={colors.background} />
+          {!props.editing && (<Icon icon="Edit" size="large" color={colors.background} />)}
+          {props.editing && props.checked && (<Icon icon="RadioButtonChecked" size="large" color={colors.background} />)}
+          {props.editing && !props.checked && (<Icon icon="RadioButtonUnchecked" size="large" color={colors.background} />)}
         </ButtonWrapper>
       </div>
     </div>

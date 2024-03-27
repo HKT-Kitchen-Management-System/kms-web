@@ -19,6 +19,7 @@ export function UserListItem(props: UserListItemProps) {
     props.onClick(props.user)
     props.user
   }
+  // TODO: Align circle with name.
   return (
     <div style={$styles.root}>
       <div style={$styles.left}>

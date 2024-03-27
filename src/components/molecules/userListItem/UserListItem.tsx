@@ -8,10 +8,8 @@ import { colors } from "@/theme";
 import { UserListSummary } from "@/types";
 
 export interface UserListItemProps {
-  user: UserListSummary
-  checked: boolean
-  onClick: (user: UserListSummary) => void
-  editing: boolean
+  user: User
+  onClick: (user: User) => void
 }
 export function UserListItem(props: UserListItemProps) {
   const $styles = useStyles()
@@ -28,9 +26,7 @@ export function UserListItem(props: UserListItemProps) {
       </div>
       <div style={$styles.right}>
         <ButtonWrapper fullWidth onClick={handleClick}>
-          {!props.editing && (<Icon icon="Edit" size="large" color={colors.background} />)}
-          {props.editing && props.checked && (<Icon icon="RadioButtonChecked" size="large" color={colors.background} />)}
-          {props.editing && !props.checked && (<Icon icon="RadioButtonUnchecked" size="large" color={colors.background} />)}
+          <Icon icon="Edit" size="large" color={colors.background} />
         </ButtonWrapper>
       </div>
     </div>

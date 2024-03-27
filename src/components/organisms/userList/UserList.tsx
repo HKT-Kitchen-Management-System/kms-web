@@ -4,17 +4,17 @@ import { User } from "@prisma/client";
 import { useStyles } from "./styles";
 
 export interface UserListProps {
-  orders: UserListItemProps[];
+  users: Pick<UserListItemProps, 'user'>[];
   onUserClick: (user: User) => void;
 }
 // (user: { id: number; firstName: string | null; lastName: string | null; role: Role; }) => void'.
-export function OrderList(props: UserListProps) {
+export function UserList(props: UserListProps) {
   const $styles = useStyles()
 
   return (
     <div style={$styles.listContainer}>
       {
-        props.orders.map((user) => (
+        props.users.map((user) => (
           <UserListItem onClick={props.onUserClick} key={user.user.id} user={user.user} />
         ))
       }

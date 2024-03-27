@@ -27,7 +27,7 @@ export default async function Page() {
   }
 
 
-  if (user.role == 'GUEST' || user.role == 'MEMBER') {
+  if (user.role != "ADMINISTRATOR") {
     return (
       <div>
         Unauthorized

@@ -1,5 +1,5 @@
 'use client'
-import { Menu } from "@prisma/client";
+import { User } from "@prisma/client";
 import { useStyles } from "./styles";
 import { Text } from "@/components/atoms/text";
 import { ButtonWrapper } from "@/components/atoms/buttonWrapper";

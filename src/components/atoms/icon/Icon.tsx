@@ -15,6 +15,7 @@ import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
 import OpenInNew from '@mui/icons-material/OpenInNew';
 import Cancel from '@mui/icons-material/Cancel';
+import AccountCircle from '@mui/icons-material/AccountCircle';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
 export interface IconProps {
@@ -31,6 +32,7 @@ export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
     RadioButtonUnchecked: <RadioButtonUnchecked sx={{ color }} fontSize={size} />,
     OpenInNew: <OpenInNew sx={{ color }} fontSize={size} />,
     Cancel: <Cancel sx={{ color }} fontSize={size} />,
+    AccountCircle: <AccountCircle sx={{ color }} fontSize={size} />,
   };
 
   const selectedIcon = iconComponents[icon];
@@ -47,5 +49,6 @@ export const iconRegistry = [
   'RadioButtonUnchecked',
   'Cancel',
   'OpenInNew',
+  'AccountCircle',
 
 ] as const;

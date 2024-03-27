@@ -22,14 +22,10 @@ const Template: StoryFn<UserListProps> = (args) => (
 
 const users = []
 for (let i = 0; i < 5; i++) {
-  const user = fakeData.fakeOrderComplete() as any
-  const event = fakeData.fakeEvent() as any
-  const customer = fakeData.fakeCustomer() as any
+  const user = fakeData.fakeUserComplete() as any
 
   users.push({
     user: { ...user, id: `${i}` },
-    event,
-    customer,
   })
 }
 

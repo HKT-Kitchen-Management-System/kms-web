@@ -86,12 +86,12 @@ export function fakeUser() {
 export function fakeUserComplete() {
   return {
     id: faker.number.int(),
-    clerkId: faker.lorem.words(5),
-    firstName: undefined,
-    lastName: undefined,
+    clerkId: faker.string.uuid(),
+    firstName: faker.person.firstName(),
+    lastName: faker.person.lastName(),
     email: undefined,
     internationalPhone: undefined,
-    role: Role.GUEST,
+    role: faker.helpers.arrayElement([Role.MEMBER, Role.MANAGER, Role.ADMINISTRATOR] as const),
     lastModified: faker.date.anytime(),
     picture: undefined,
     specialty: undefined,

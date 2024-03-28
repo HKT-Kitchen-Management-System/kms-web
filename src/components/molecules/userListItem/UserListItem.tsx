@@ -16,12 +16,14 @@ export function UserListItem(props: UserListItemProps) {
   function handleClick() {
     props.onClick(props.user)
   }
-  // TODO: Align circle with name.
   return (
     <div style={$styles.root}>
       <div style={$styles.left}>
+        <Icon icon="AccountCircle" size="large" color={colors.background} />
+        <div className="flex flex-col">
         <Text color={colors.teal} align="left" text={`${props.user.firstName} ${props.user.lastName}`.toUpperCase()} variant='h5' />
         <Text align="left" text={`${props.user.role}`} variant="body2" />
+        </div>
       </div>
       <div style={$styles.right}>
         <ButtonWrapper fullWidth onClick={handleClick}>

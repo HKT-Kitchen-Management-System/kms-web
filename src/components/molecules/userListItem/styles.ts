@@ -17,9 +17,9 @@ export function useStyles() {
     } as React.CSSProperties,
     left: {
       display: 'flex',
-      flexDirection: 'column',
       justifyContent: 'center',
-      alignItems: 'flex-start',
+      alignItems: 'center',
+      gap: 20,
       maxWidth: '80%',
     } as React.CSSProperties,
     right: {} as React.CSSProperties,

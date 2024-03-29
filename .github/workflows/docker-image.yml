@@ -20,13 +20,12 @@ jobs:
         run: docker push localhost:5000/kms:latest
       - name: Bring application up
         env:
-          HOST: db
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
           CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
           POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
           POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
-          POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
+          POSTGRES_DB: ${{ secrets.COMPOSE_POSTGRES_DB }}
           POSTGRES_PORT: ${{ secrets.POSTGRES_PORT }}
           POSTGRES_HOST: ${{ secrets.POSTGRES_HOST }}
           WATCHTOWER_NOTIFICATION_URL: ${{ secrets.WATCHTOWER_NOTIFICATION_URL }}
@@ -36,7 +35,6 @@ jobs:
           sleep 10
       - name: Initialise database
         env:
-          HOST: localhost
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           npx prisma migrate deploy

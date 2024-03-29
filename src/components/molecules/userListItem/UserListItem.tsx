@@ -17,19 +17,19 @@ export function UserListItem(props: UserListItemProps) {
     props.onClick(props.user)
   }
   return (
-    <div style={$styles.root}>
-      <div style={$styles.left}>
-        <Icon icon="AccountCircle" size="large" color={colors.background} />
-        <div className="flex flex-col">
-        <Text color={colors.teal} align="left" text={`${props.user.firstName} ${props.user.lastName}`.toUpperCase()} variant='h5' />
-        <Text align="left" text={`${props.user.role}`} variant="body2" />
-        </div>
+    <ButtonWrapper fullWidth onClick={handleClick}>
+      <div style={$styles.root} >
+          <div style={$styles.left}>
+            <Icon icon="AccountCircle" size="large" color={colors.background} />
+            <div className="flex flex-col">
+            <Text color={colors.teal} align="left" text={`${props.user.firstName} ${props.user.lastName}`.toUpperCase()} variant='h5' />
+            <Text align="left" text={`${props.user.role} | ${props.user.type}`} variant="body2" />
+            </div>
+          </div>
+          <div style={$styles.right}>
+            <Icon icon="Edit" size="large" color={colors.background} />
+          </div>
       </div>
-      <div style={$styles.right}>
-        <ButtonWrapper fullWidth onClick={handleClick}>
-          <Icon icon="Edit" size="large" color={colors.background} />
-        </ButtonWrapper>
-      </div>
-    </div>
+    </ButtonWrapper>
   )
 }

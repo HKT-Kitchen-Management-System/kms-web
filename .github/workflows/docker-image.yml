@@ -1,18 +1,41 @@
 name: Docker Image CI
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-jobs:
 
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
   build:
-    
     runs-on: self-hosted
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Build the Docker image
-      env:
-        RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-      run: docker build . --file Dockerfile --build-arg RESEND_API_KEY=$RESEND_API_KEY --tag localhost:5000/kms:latest && docker push localhost:5000/kms:latest
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Build the Docker image
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          docker build . --file Dockerfile --build-arg RESEND_API_KEY=$RESEND_API_KEY --tag localhost:5000/kms:latest
+      - name: Push the Docker image
+        run: docker push localhost:5000/kms:latest
+      - name: Bring application up
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          COMPOSE_DATABASE_URL: ${{ secrets.COMPOSE_DATABASE_URL }}
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+          POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
+          POSTGRES_PORT: ${{ secrets.POSTGRES_PORT }}
+          POSTGRES_HOST: ${{ secrets.POSTGRES_HOST }}
+          WATCHTOWER_NOTIFICATION_URL: ${{ secrets.WATCHTOWER_NOTIFICATION_URL }}
+          WATCHTOWER_NOTIFICATIONS: ${{ secrets.WATCHTOWER_NOTIFICATIONS }}
+        run: |
+          docker-compose --profile application up -d
+          sleep 10
+      - name: Initialise database
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          npx prisma migrate deploy

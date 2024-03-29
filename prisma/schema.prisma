@@ -8,16 +8,18 @@ generator client {
   provider = "prisma-client-js"
 }
 
-generator markdown {
-  provider = "prisma-markdown"
-  output   = "./ERD.md"
-  title    = "Kitchen Management System"
-}
 
-generator custom_generator {
-  provider = "prisma-generator-fake-data"
-  output   = "../types/fake-data.ts"
-}
+// Uncomment if you would like to use this services
+// generator markdown {
+//   provider = "prisma-markdown"
+//   output   = "./ERD.md"
+//   title    = "Kitchen Management System"
+// }
+
+// generator custom_generator {
+//   provider = "prisma-generator-fake-data"
+//   output   = "../types/fake-data.ts"
+// }
 
 datasource db {
   provider = "postgresql"

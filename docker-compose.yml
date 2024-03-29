@@ -16,6 +16,7 @@ services:
   frontend:
     profiles: [application]
     image: localhost:5000/kms:latest
+    restart: always
     ports:
       - 3001:3000
     environment:
@@ -29,6 +30,7 @@ services:
   watchtower:
     profiles: [application]
     image: containrrr/watchtower:latest
+    restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./config.json:/config.json

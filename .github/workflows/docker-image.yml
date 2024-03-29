@@ -20,6 +20,7 @@ jobs:
         run: docker push localhost:5000/kms:latest
       - name: Bring application up
         env:
+          HOST: db
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
           CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
@@ -35,6 +36,7 @@ jobs:
           sleep 10
       - name: Initialise database
         env:
+          HOST: localhost
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           npx prisma migrate deploy

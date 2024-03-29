@@ -128,6 +128,7 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
 async function main() {
   try {
     if (process.env.NODE_ENV !== "development") {
+      console.error("Seeding is only allowed in development environment.");
       return;
     }
     // Delete existing data

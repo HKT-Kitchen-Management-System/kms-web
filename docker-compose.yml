@@ -42,7 +42,7 @@ services:
     image: ngrok/ngrok:latest
     restart: always
     environment:
-      - NGROK_AUTHTOKEN=token
+      - NGROK_AUTHTOKEN=$NGROK_AUTHTOKEN
     command: http --domain=delicate-early-ray.ngrok-free.app 3001
     network_mode: host
     

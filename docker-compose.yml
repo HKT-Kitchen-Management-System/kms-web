@@ -33,6 +33,15 @@ services:
     - ./.env.discord.local
     command: --label-enable --cleanup --interval 30
 
+  ngrok:
+    profiles: [application]
+    image: ngrok/ngrok:latest
+    restart: always
+    environment:
+      - NGROK_AUTHTOKEN=token
+    command: http --domain=delicate-early-ray.ngrok-free.app 3001
+    network_mode: host
+    
 volumes:
   data:
     driver: local

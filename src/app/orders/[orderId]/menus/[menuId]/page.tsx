@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: { orderId: string, menu
   }
 
 
-  if (user.role == 'GUEST' || user.role == 'MEMBER') {
+  if (user.role != "ADMINISTRATOR") {
     return (
       <div>
         Unauthorized

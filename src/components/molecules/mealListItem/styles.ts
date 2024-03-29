@@ -3,8 +3,6 @@ import { colors } from "@/theme";
 export function useStyles() {
   return {
     root: {
-      // marginTop: '1rem',
-      // // marginBottom: '1rem',
       borderWidth: 1,
       borderColor: colors.background,
       display: 'flex',

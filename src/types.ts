@@ -1,18 +1,23 @@
 import { Prisma, User } from "@prisma/client";
 import { Dispatch } from "react";
-import { z } from "zod";
 import ApplicationError from "./error";
 
 export type PossibleMeals = OrderWithMenuOptionsAndShifts['shifts']['0']['mealArtist']['meals']
 
 
+export type UserFindManyResult = Prisma.OrderGetPayload<{}>
 
 export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
   include: {
     event: true,
+    MenuOptionPositions: true,
     menuOptions: {
       include: {
-        items: true,
+        items: {
+          include: {
+            MealPosition: true
+          }
+        },
         request: true
       }
     },
@@ -30,7 +35,8 @@ export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
 }>
 export type MenuWithItems = Prisma.MenuGetPayload<{
   include: {
-    items: true
+    items: true,
+    MealPosition: true
   }
 }>
 

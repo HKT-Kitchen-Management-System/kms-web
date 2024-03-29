@@ -2,6 +2,8 @@ import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } fr
 import { faker } from '@faker-js/faker';
 import Decimal from 'decimal.js';
 
+
+
 export function fakeLocation() {
   return {
     description: faker.lorem.words(5),
@@ -187,5 +189,31 @@ export function fakeMenuComplete() {
     price: faker.number.float(),
     requestId: undefined,
     lastModified: new Date(),
+  };
+}
+export function fakeMenuOptionPosition() {
+  return {
+    position: faker.lorem.words(5),
+  };
+}
+export function fakeMenuOptionPositionComplete() {
+  return {
+    id: faker.number.int(),
+    position: faker.lorem.words(5),
+    menuId: faker.number.int(),
+    orderId: faker.number.int(),
+  };
+}
+export function fakeMealPosition() {
+  return {
+    position: faker.lorem.words(5),
+  };
+}
+export function fakeMealPositionComplete() {
+  return {
+    id: faker.number.int(),
+    position: faker.lorem.words(5),
+    mealId: faker.number.int(),
+    menuId: faker.number.int(),
   };
 }

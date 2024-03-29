@@ -128,6 +128,7 @@ async function createShiftsForOrder(user: User, order: Order): Promise<void> {
 async function main() {
   try {
     if (process.env.NODE_ENV !== "development") {
+      console.error("Seeding is only allowed in development environment.");
       return;
     }
     // Delete existing data
@@ -135,8 +136,7 @@ async function main() {
     // Create users with meals
     const users = await createUsersWithMeals();
     // Create orders with shifts for users
-    const orders = await createOrdersWithShifts(users);
-    console.log("Seed data inserted successfully");
+    await createOrdersWithShifts(users);
   } catch (e) {
     console.error(e);
   } finally {

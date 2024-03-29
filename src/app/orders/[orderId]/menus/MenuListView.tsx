@@ -1,146 +1,119 @@
 "use client"
-import { Button } from '@/components/atoms/button'
 import { Tabs } from '@/components/atoms/tabs'
 import { Text } from "@/components/atoms/text"
 import { QuotePreview } from '@/components/molecules/quotePreview'
-import { CreateMenuModal, SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
-import { MenuList } from '@/components/organisms/menuList/MenuList'
-import { useWindowSize } from "@uidotdev/usehooks";
-import { Services } from '@/services'
+import { CreateMenuModal } from '@/components/organisms/createMenuModal/CreateMenuModal'
+import { OrderMenuOptions } from '@/components/templates/orderMenuOptions'
 import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
-import { Customer, Event, Menu } from "@prisma/client"
-import { useRouter } from 'next/navigation'
+import { Customer, Event } from "@prisma/client"
 import React from 'react'
+import { useMenuListView } from './useMenuListView'
 import { useStyles } from './styles'
 
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
-  menus: OrderWithMenuOptionsAndShifts['menuOptions']
+  selectedMenus: OrderWithMenuOptionsAndShifts['menuOptions']
+  possibleMenus: OrderWithMenuOptionsAndShifts['menuOptions']
   customer: Customer
   event: Event
   possibleMeals: PossibleMeals
 }
 export function MenuListView(props: MenuListViewProps) {
-  const [order, setOrder] = React.useState<OrderWithMenuOptionsAndShifts>(props.order)
-  const [menus, setMenus] = React.useState<OrderWithMenuOptionsAndShifts['menuOptions']>(props.menus)
-  const [selectedMenuIds, setSelectedMenuIds] = React.useState<number[]>([])
-  const [editing, setEditing] = React.useState<boolean>(false)
-  const [showCreateMealModal, setShowCreateMealModal] = React.useState<boolean>(false)
-  const [loading, setLoading] = React.useState<boolean>(false)
-
-  const ws = useWindowSize()
+  const menuListView = useMenuListView(props)
   const $styles = useStyles()
-  const router = useRouter()
-
-  function handleMenuClick(menu: Menu) {
-    if (!editing) {
-      router.push(`/orders/${order.id}/menus/${menu.id}`)
-      return
-    }
-    setSelectedMenuIds((prev) => {
-      const index = prev.indexOf(menu?.id)
-      if (index === -1) {
-        return [...prev, menu?.id]
-      }
-      return prev.filter((id) => id !== menu?.id)
-    })
-  }
-
-  function handleEditClick() { }
-  function handleSaveClick() { }
-
-  function handleButtonClick() {
-    if (editing) {
-      handleSaveClick()
-      setEditing(false)
-    }
-    if (!editing) {
-      handleEditClick()
-      setEditing(true)
-    }
-  }
-
-  function handleCreateNewClick() {
-    setShowCreateMealModal(true)
-  }
-  function handleSubmitMenu(params: SubmitMenuParams) {
-    (async () => {
-      try {
-        setLoading(true)
-        const newOrder = await Services.Order.addMenuToOrder(params, order.id)
-        console.log(newOrder)
-        const fullOrder: OrderWithMenuOptionsAndShifts | null = await Services.Order.getById(order.id)
-        if (!fullOrder) return
-        const menus = fullOrder?.menuOptions
-        console.log("New Menus", menus)
-        setMenus(menus)
-        console.log("fullOrder", fullOrder)
-        setOrder(fullOrder)
-        setShowCreateMealModal(false)
-
-      } catch (error) { console.log(error) } finally { setLoading(false) }
-    })()
-  }
-
-  console.log("Menus", menus)
 
   if (!props.order) return (<div>Order not found</div>)
-  if (!props.menus || !menus) return (<div>Menus not found</div>)
+  if (!props.selectedMenus || !menuListView.selectedMenus) return (<div>Menus not found</div>)
+  if (!menuListView.selectedMenus) return (<div>No menus found</div>)
+  if (!menuListView.ws.width || !menuListView.ws.height) return null
 
-  if (!menus) return (<div>No menus found</div>)
-  if (!ws.width || !ws.height) return null
   return (
     <>
       <CreateMenuModal
         meals={props.possibleMeals}
-        open={showCreateMealModal}
-        setOpen={setShowCreateMealModal}
-        loading={loading}
-        onSubmit={handleSubmitMenu}
+        open={menuListView.showCreateMealModal}
+        setOpen={menuListView.setShowCreateMealModal}
+        loading={menuListView.loading}
+        onSubmit={menuListView.handleSubmitMenu}
       />
       <div style={$styles.root}>
         <div style={$styles.titleContainer}>
           <Text text={`Selected Menus for ${props.customer.name} - Order ${props.order.id}`} variant="h3" />
         </div>
         {
-          ws.width < 1100 &&
-          <div style={$styles.mobileLayout}>
-            <Tabs
-              labelSize="h3"
-              textColor="snow"
-              tabs={{
-                "Preview":
-                  <div style={$styles.mobileQuoteContainer}>
-                    <QuotePreview order={props.order} menus={menus.filter(menu => selectedMenuIds.includes(menu?.id))} event={props.event} customer={props.customer} />
-                  </div>,
-                "Menu Options":
-                  <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />,
-              }}
-            />
-          </div>
+          menuListView.ws?.width && menuListView.ws?.width < 1100
+            ? renderMobileLayout(menuListView, props)
+            : renderDesktopLayout(menuListView, props)
         }
-
-        {
-          ws.width > 1099 &&
-          <div style={$styles.desktopLayout}>
-            <div style={$styles.listWrapper}>
-              <div style={$styles.buttonOverlayContainer}>
-                <Button onClick={handleButtonClick} text={editing ? 'Save' : "Edit Menu List"} iconLeft={editing ? 'Save' : 'Edit'} />
-              </div>
-              <div style={$styles.editListHeader}>
-                <Text text={'Menu Options'} color={'snow'} variant="h4" />
-              </div>
-              <div style={$styles.listContainer}>
-                <MenuList setMenus={setMenus} onCreateNewClick={handleCreateNewClick} editing={editing} selectedMenuIds={selectedMenuIds} menus={menus} onMenuClick={handleMenuClick} />
-              </div>
-            </div>
-            <div style={$styles.quoteContainer}>
-              <QuotePreview order={order} menus={menus.filter(menu => selectedMenuIds.includes(menu?.id)) ?? []} event={props.event} customer={props.customer} />
-            </div>
-          </div>
-        }
-
       </div>
     </>
+  )
+}
+
+function renderMobileLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
+  return (
+    <div style={menuListView.$styles.mobileLayout}>
+      <Tabs
+        labelSize="h3"
+        textColor="snow"
+        tabs={{
+          "Preview": renderQuotePreview(menuListView, props),
+          "Menu Options": renderOrderMenuOptions(menuListView),
+        }}
+      />
+    </div>
+  )
+}
+
+function renderDesktopLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
+  return (
+    <div style={menuListView.$styles.desktopLayout}>
+      {renderOrderMenuOptions(menuListView)}
+      {renderQuotePreview(menuListView, props)}
+    </div>
+  )
+}
+
+function renderOrderMenuOptions(menuListView: ReturnType<typeof useMenuListView>) {
+  return (
+    <OrderMenuOptions
+      handleUpdateMealPositions={menuListView.handleUpdateMealPositions}
+      editing={menuListView.editing}
+      handleButtonClick={menuListView.handleButtonClick}
+      possibleMenus={menuListView.possibleMenus}
+      setSelectedMenus={menuListView.setSelectedMenus}
+      handleCreateNewClick={menuListView.handleCreateNewClick}
+      selectedMenuIds={menuListView.selectedMenuIds}
+      selectedMenus={menuListView.selectedMenus}
+      handleMenuClick={menuListView.handleMenuClick}
+    />
+  )
+}
+
+function QuotePreviewWrapper({ children, menuListView }: { children: React.ReactNode, menuListView: ReturnType<typeof useMenuListView> }) {
+  if (!menuListView.ws.width) return null
+  if (menuListView.ws.width < 1100) {
+    return (
+      <div style={menuListView.$styles.mobileQuoteContainer}>
+        {children}
+      </div>
+    )
+  }
+  return (
+    <div style={menuListView.$styles.quoteContainer}>
+      {children}
+    </div>
+  )
+}
+
+function renderQuotePreview(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
+  return (
+    <QuotePreviewWrapper menuListView={menuListView}>
+      <QuotePreview
+        order={menuListView.order}
+        menus={menuListView.selectedMenus}
+        event={props.event} customer={props.customer}
+      />
+    </QuotePreviewWrapper>
   )
 }

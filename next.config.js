@@ -1,4 +1,13 @@
 
 module.exports = {
-    output: 'standalone'
-  }
+  output: 'standalone',
+  // This is needed for images to work, otherwise we get unhandled runtime errors when trying to load images
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**",
+      },
+    ],
+  },
+}

@@ -1,4 +1,5 @@
 "use server"
+import { generateKeyBetween } from 'fractional-indexing';
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
@@ -24,9 +25,14 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
     where: { id },
     include: {
       event: true,
+      MenuOptionPositions: true,
       menuOptions: {
         include: {
-          items: true,
+          items: {
+            include: {
+              MealPosition: true
+            }
+          },
           request: true
         }
       },
@@ -61,4 +67,87 @@ export async function addMenuToOrder(params: SubmitMenuParams, orderId: number) 
       }
     }
   });
+}
+
+export async function updateOrderMenuOptions(selectedMenuIds: number[], orderId: number) {
+  const currentOrder = await getById(orderId);
+
+  // remove menu options that are not in the selectedMenuIds
+  await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      menuOptions: {
+        disconnect: currentOrder?.menuOptions.filter((menuOption) => !selectedMenuIds.includes(menuOption.id)).map((menuOption) => ({ id: menuOption.id }))
+      }
+    }
+  });
+
+  // add new menu options
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      menuOptions: {
+        connect: selectedMenuIds.map((id) => ({ id }))
+      }
+    }
+  });
+}
+
+function isNull(val: any) {
+  return val === null
+}
+
+export async function moveMenuPosition(orderId: number, menuId: number, betweenMenus: (number | null)[]) {
+  // Get the menu positions
+  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { MenuOptionPositions: true } })
+  if (!order) {
+    throw new Error('Menu not found')
+  }
+  const { MenuOptionPositions } = order
+  const menuPosA = MenuOptionPositions.find(mp => mp.menuId === betweenMenus[0])
+  const menuPosB = MenuOptionPositions.find(mp => mp.menuId === betweenMenus[1])
+  let a = isNull(betweenMenus[0]) ? null : menuPosA ? menuPosA.position : null
+  let b = isNull(betweenMenus[1]) ? null : menuPosB ? menuPosB.position : null
+  console.log('a', a)
+  console.log('b', b)
+
+  if (a != null && b != null && a >= b) {
+    const c = b
+    b = a
+    a = c
+  }
+  let newPosition: string | null = null
+  newPosition = generateKeyBetween(a, b)
+
+  const positionExists = MenuOptionPositions.find(mp => mp.position === newPosition)
+
+  const mp = order.MenuOptionPositions.find(mp => mp.menuId === menuId)
+  if (!mp) {
+    await prisma.menuOptionPosition.create({
+      data: {
+        position: newPosition,
+        order: {
+          connect: {
+            id: orderId
+          }
+        },
+        menu: {
+          connect: {
+            id: menuId
+          }
+        }
+      }
+    })
+  }
+  else {
+    await prisma.menuOptionPosition.update({
+      where: {
+        id: mp.id
+      },
+      data: {
+        position: newPosition
+      }
+    })
+  }
+
 }

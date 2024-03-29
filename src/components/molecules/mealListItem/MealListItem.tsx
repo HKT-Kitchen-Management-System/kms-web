@@ -1,11 +1,10 @@
 'use client'
-import { Meal, Menu } from "@prisma/client";
-import { useStyles } from "./styles";
-import { Text } from "@/components/atoms/text";
 import { ButtonWrapper } from "@/components/atoms/buttonWrapper";
 import { Icon } from "@/components/atoms/icon";
+import { Text } from "@/components/atoms/text";
 import { colors } from "@/theme";
 import { MenuWithItems } from "@/types";
+import { useStyles } from "./styles";
 
 export interface MealListItemProps {
   meal: MenuWithItems['items'][0]

@@ -35,7 +35,7 @@ export function useMealListView(props: MealListViewProps) {
     setMenu(prev => ({ ...prev, items: [] }))
     setMenu(prev => ({ ...prev, items: [...selectedMeals] }))
     setMenuItems(selectedMeals)
-  }, [meals])
+  }, [meals, selectedMealIds])
 
   function handleMealClick(meal: MenuWithItems['items']['0']) {
 

@@ -33,7 +33,7 @@ export function MenuPdf(props: MenuPdfProps) {
       )
     }
     return items
-  }, [props.menuItems])
+  }, [props.menuItems, $styles.body, $styles.mealContainer, $styles.mealDescriptionContainer, $styles.mealTitleContainer, $styles.title])
 
   useEffect(() => {
     setIsClient(true)

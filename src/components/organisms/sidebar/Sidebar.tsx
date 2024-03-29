@@ -3,7 +3,6 @@ import React from 'react';
 import { Sidebar as RPSidebar, Menu, MenuItem as RPMenuItem, SubMenu as RPSubMenu, menuClasses } from 'react-pro-sidebar';
 import { colors } from '@/theme';
 import { Image } from '@/components/atoms/image/Image';
-import Link from 'next/link';
 import { usePathname, useSearchParams, useParams } from 'next/navigation'
 import { useEffect } from 'react';
 
@@ -27,10 +26,12 @@ function SubMenu(props: SubMenuProps) {
 interface MenuItemProps {
   label: string
   active: boolean
+  href?: string
 }
 function MenuItem(props: MenuItemProps) {
   return (
     <RPMenuItem
+      href={props.href}
       active={props.active}
       rootStyles={props.active ? {
         boxShadow: `inset 10px 0 0 0 ${colors.teal};`,
@@ -84,12 +85,11 @@ export function Sidebar(props: SidebarProps) {
           },
         }}
       >
-        <Link href={'/home'}>
-          <MenuItem
-            active={pathname === '/home'}
-            label="Home"
-          />
-        </Link>
+        <MenuItem
+          href={'/home'}
+          active={pathname === '/home'}
+          label="Home"
+        />
         <SubMenu
           label='Order Management'
           open={true}
@@ -106,43 +106,37 @@ export function Sidebar(props: SidebarProps) {
               />
             </SubMenu>
           }
-          <Link href={{ pathname: '/orders', query: { filter: 'new' } }}>
-            <MenuItem
-              active={searchParams.get('filter') === 'new'}
-              label="Order Proposals"
-            />
-          </Link>
-          <Link href={{ pathname: '/orders', query: { filter: 'active' } }}>
-            <MenuItem
-              active={searchParams.get('filter') === 'active'}
-              label="Active Orders"
-            />
-          </Link>
-          <Link href={{ pathname: '/orders', query: { filter: 'completed' } }}>
-            <MenuItem
-              active={searchParams.get('filter') === 'completed'}
-              label="Order History"
-            />
-          </Link>
+          <MenuItem
+            href={'/orders?filter=new'}
+            active={searchParams.get('filter') === 'new'}
+            label="Order Proposals"
+          />
+          <MenuItem
+            href={'/orders?filter=active'}
+            active={searchParams.get('filter') === 'active'}
+            label="Active Orders"
+          />
+          <MenuItem
+            href={'/orders?filter=completed'}
+            active={searchParams.get('filter') === 'completed'}
+            label="Order History"
+          />
         </SubMenu>
-        <Link href={{ pathname: '/mealArtists' }}>
-          <MenuItem
-            active={pathname === '/mealArtists'}
-            label="Meal Artists"
-          />
-        </Link>
-        <Link href={{ pathname: '/meals' }}>
-          <MenuItem
-            active={pathname === '/meals'}
-            label="Meals"
-          />
-        </Link>
-        <Link href={{ pathname: '/users' }}>
-          <MenuItem
-            active={pathname === '/users'}
-            label="Account Management"
-          />
-        </Link>
+        <MenuItem
+          href={'/mealArtists'}
+          active={pathname === '/mealArtists'}
+          label="Meal Artists"
+        />
+        <MenuItem
+          href={'/meals'}
+          active={pathname === '/meals'}
+          label="Meals"
+        />
+        <MenuItem
+          href={'/users'}
+          active={pathname === '/users'}
+          label="Account Management"
+        />
       </Menu>
     </RPSidebar>
   )

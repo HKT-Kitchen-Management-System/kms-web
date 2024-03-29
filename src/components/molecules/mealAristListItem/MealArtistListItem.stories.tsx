@@ -30,9 +30,9 @@ Primary.args = {
   mealArtist: meal,
   checked: false,
   editing: false,
-  onClick: (order) => {
+  onClick: ((order: any) => {
     alert(`Order ${order.id} clicked`)
-  },
+  }) as any,
 };
 
 export const Checked = Template.bind({});
@@ -40,9 +40,9 @@ Checked.args = {
   mealArtist: meal,
   checked: true,
   editing: true,
-  onClick: (order) => {
+  onClick: ((order: any) => {
     alert(`Order ${order.id} clicked`)
-  },
+  }) as any,
 };
 
 export const UnChecked = Template.bind({});
@@ -50,7 +50,7 @@ UnChecked.args = {
   mealArtist: meal,
   editing: true,
   checked: false,
-  onClick: (order) => {
+  onClick: ((order: any) => {
     alert(`Order ${order.id} clicked`)
-  },
+  }) as any,
 };

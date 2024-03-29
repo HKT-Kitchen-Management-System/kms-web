@@ -31,7 +31,7 @@ export function QuotePreview(props: QuotePreviewProps) {
           <QuotePdf
             order={props.order}
             event={props.event}
-            menus={props.menus}
+            menus={props.menus as any}
             customer={props.customer}
           />
         </PDFViewer>

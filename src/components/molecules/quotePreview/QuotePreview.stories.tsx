@@ -22,7 +22,7 @@ const Template: StoryFn<QuotePreviewProps> = (args) => (
 const order: Order = fakeData.fakeOrderComplete() as any
 const event = fakeData.fakeEvent() as any
 const customer = fakeData.fakeCustomer() as any
-const menus: MenuWithItems[] = fakeMenusWithItems() as any
+const menus = fakeMenusWithItems() as any
 
 
 export const Primary = Template.bind({});

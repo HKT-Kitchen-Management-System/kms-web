@@ -1,9 +1,9 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import * as fakeData from '@/../types/fake-data';
-import { MenuDetails, MenuDetailsProps } from './MenuDetails';
-import { Button } from '@/components/atoms/button';
 import { Meal } from '@prisma/client';
+import { MenuDetails } from '../menuDetails';
+import { OrderMenuOptions, OrderMenuOptionsProps } from '.';
 
 export default {
   title: 'Templates/CreateMealModal',
@@ -13,12 +13,12 @@ export default {
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn<MenuDetailsProps> = (args) => {
+const Template: StoryFn<OrderMenuOptionsProps> = (args) => {
   return (
     <div style={{
       width: '100%',
     }}>
-      <MenuDetails {...args} />
+      <OrderMenuOptions {...args} />
     </div>
   )
 }

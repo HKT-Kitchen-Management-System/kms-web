@@ -31,6 +31,7 @@ jobs:
           POSTGRES_HOST: ${{ secrets.POSTGRES_HOST }}
           WATCHTOWER_NOTIFICATION_URL: ${{ secrets.WATCHTOWER_NOTIFICATION_URL }}
           WATCHTOWER_NOTIFICATIONS: ${{ secrets.WATCHTOWER_NOTIFICATIONS }}
+          NGROK_AUTHTOKEN: ${{ secrets.NGROK_AUTHTOKEN }}
         run: |
           docker-compose --profile application up -d
           sleep 10

@@ -61,7 +61,7 @@ export function OrderTable(props: OrderTableProps) {
       })
     }
     return cols
-  }, [])
+  }, [props.type]);
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
@@ -127,10 +127,10 @@ export function OrderTable(props: OrderTableProps) {
               )
             }
             {
-              props.type !== 'New' && statusFilters.map((status) => {
-                console.log('status', status)
+              props.type !== 'New' && statusFilters.map((status, index) => {
                 return (
                   <Chip
+                    key={`${status}-${index}`}
                     onRightIconClick={() => setStatusFilters(prev => prev.filter(i => i !== status))}
                     rightIcon='Close'
                     label={`${status}`}

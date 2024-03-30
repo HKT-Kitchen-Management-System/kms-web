@@ -1,5 +1,5 @@
-import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
 import { faker } from '@faker-js/faker';
+import { EventType, OrderStatus, RequestType, Role, State, Status, UserType } from '@prisma/client';
 
 export function fakeLocation() {
   return {
@@ -122,8 +122,8 @@ export function fakeEvent() {
 export function fakeEventComplete() {
   return {
     id: faker.number.int(),
-    end: undefined,
-    locationId: undefined,
+    end: faker.date.anytime(),
+    locationId: faker.number.int(),
     start: faker.date.anytime(),
     orderId: faker.number.int(),
     lastModified: new Date(),
@@ -153,6 +153,7 @@ export function fakeShift() {
     maxResponseTime: faker.number.int({ max: 1000 }),
   };
 }
+
 export function fakeShiftComplete() {
   return {
     id: faker.number.int(),
@@ -162,6 +163,8 @@ export function fakeShiftComplete() {
     mealArtistId: faker.number.int(),
     requestId: faker.number.int(),
     lastModified: new Date(),
+    mealArtist: fakeUserWithMeals(),
+    request: fakeRequestComplete(),
   };
 }
 export function fakeOrder() {
@@ -176,11 +179,11 @@ export function fakeOrderComplete() {
   return {
     id: faker.number.int({ max: 1000 }),
     numberOfPeople: faker.number.int({ max: 1000 }),
-    selectedMenuId: undefined,
+    selectedMenuId: faker.number.int({ max: 1000 }),
     customerId: faker.number.int({ max: 1000 }),
     eventId: faker.number.int({ max: 1000 }),
     lastModified: new Date(),
-    status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
+    status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED, OrderStatus.READY] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),
   };

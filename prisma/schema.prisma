@@ -57,6 +57,7 @@ enum OrderStatus {
   IN_PROGRESS
   COMPLETED
   TERMINATED
+  READY
 }
 
 enum RequestType {

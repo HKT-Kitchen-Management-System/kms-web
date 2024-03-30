@@ -4,6 +4,12 @@ export const colors = {
   card: "#EAEBEB",
   jungleGreen: "#014D45",
   teal: "#07A991",
+  purple: '#CFD1FF',
+  red: "#FFC5C8",
+  success: '#B7FECB',
+  blue: '#B7D8FE',
+  warning: '#FFDBB1',
+  gray: '#E3E3E3',
   primary: {
     50: "#effef7",
     100: "#dafeef",

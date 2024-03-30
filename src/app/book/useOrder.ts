@@ -103,7 +103,6 @@ export function useOrder() {
     setPageLoaded(true);
   }, [])
 
-
   function reset() {
     setName("");
     setEmail("");
@@ -246,4 +245,3 @@ export function useOrder() {
     pageLoaded,
   }
 }
-

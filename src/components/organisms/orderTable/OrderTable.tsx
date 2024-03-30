@@ -1,13 +1,13 @@
 'use client'
 import { Chip } from '@/components/atoms/chip';
 import { Icon } from '@/components/atoms/icon';
+import { Text } from '@/components/atoms/text';
+import TextInput from '@/components/atoms/textinput/TextInput';
+import { ChipGroup } from '@/components/molecules/chipGroup';
 import { OrderWithMenuOptionsAndShifts } from '@/types';
+import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
-import Fuse from 'fuse.js';
-import TextInput from '@/components/atoms/textinput/TextInput';
-import { Text } from '@/components/atoms/text';
-import { ChipGroup } from '@/components/molecules/chipGroup';
 
 export interface OrderTableProps {
   orders: OrderWithMenuOptionsAndShifts[]
@@ -25,11 +25,6 @@ export function OrderTable(props: OrderTableProps) {
   const [filterText, setFilterText] = React.useState('');
   const columns: TableColumn<OrderWithMenuOptionsAndShifts>[] = React.useMemo(() => {
     const cols: TableColumn<OrderWithMenuOptionsAndShifts>[] = [
-      // {
-      //   name: '',
-      //   selector: (row: OrderWithMenuOptionsAndShifts) => row.id,
-      //   cell: IconCell,
-      // },
       {
         name: 'Number',
         selector: (row: OrderWithMenuOptionsAndShifts) => `ORD${row.id}`,
@@ -116,10 +111,6 @@ export function OrderTable(props: OrderTableProps) {
       return false;
     })
   }, [searchedItems, statusFilters]);
-
-  React.useEffect(() => {
-    console.log('filteredItems', filterText)
-  }, [filterText]);
 
   return (
     <div>

@@ -1,8 +1,8 @@
-import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
-import { OrderTable, OrderTableProps } from './OrderTable';
-import { fakeCustomerComplete, fakeEventComplete, fakeOrderComplete, fakeShiftComplete, fakeUserComplete } from '../../../../types/fake-data1';
 import { OrderWithMenuOptionsAndShifts } from '@/types';
+import { Meta, StoryFn } from '@storybook/react';
+import React from 'react';
+import { fakeCustomerComplete, fakeEventComplete, fakeOrderComplete, fakeShiftComplete } from '../../../../types/fake-data1';
+import { OrderTable, OrderTableProps } from './OrderTable';
 
 export default {
   title: 'Organisms/OrderTable',

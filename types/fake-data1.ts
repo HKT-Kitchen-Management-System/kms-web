@@ -1,5 +1,5 @@
-import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
 import { faker } from '@faker-js/faker';
+import { EventType, OrderStatus, RequestType, Role, State, Status, UserType } from '@prisma/client';
 
 export function fakeLocation() {
   return {

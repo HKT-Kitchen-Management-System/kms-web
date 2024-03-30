@@ -10,7 +10,6 @@ import { useOrder } from "./useOrder";
 import React from "react";
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
-import dayjs from 'dayjs';
 
 export default function Page() {
   const order = useOrder()
@@ -90,8 +89,6 @@ export default function Page() {
                   <FormHelperText id="component-error-text">Invalid email address</FormHelperText>
               )}
             </FormControl>
-            {/*{!order.isEmailValid && order.email !== '' && (*/}
-            {/*    <Text color={'red'} variant={order.titleVariant} text="Invalid email address." />)}*/}
             <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} placeholder="Enter the quantity." />
             <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
           </div>

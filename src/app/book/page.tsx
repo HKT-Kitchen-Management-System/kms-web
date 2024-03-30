@@ -7,6 +7,7 @@ import TextInput from "@/components/atoms/textinput/TextInput";
 import TimeInput from "@/components/atoms/timePicker/TimeInput";
 import { useStyles } from "./styles";
 import { useOrder } from "./useOrder";
+import React from "react";
 
 export default function Page() {
   const order = useOrder()
@@ -41,22 +42,30 @@ export default function Page() {
 
   if (order.success) {
     return (
-      <div style={$styles.root}>
-        <div className="w-screen h-screen flex flex-col justify-center items-center">
-          <Text color={'white'} text="Thankyou for your order, we will get back to you shortly" variant={order.titleVariant} />
+        <div style={$styles.root}>
+          <div style={$styles.headerContainer}>
+            <Image image='hktLogo' alt="Her Kitchen Table Logo" size='lg'/>
+          </div>
+
+          <div style={$styles.titleImageContainer}>
+            <Image image='hktLogo' alt="Her Kitchen Table Logo" size={order.imageSize}/>
+          </div>
+          <div className="w-screen h-screen flex flex-col justify-center items-center">
+            <Text align={'center'} color={'white'} text="Thank you for your order!" variant={order.titleVariant}/>
+            <Text align={'center'} color={'white'} text="We will get back to you in 3-5 business days." variant={order.titleVariant}/>
+          </div>
         </div>
-      </div>
     )
   }
 
   return (
-    <div style={$styles.root}>
-      <div style={$styles.headerContainer}>
-        <Image image='hktLogo' alt="logo" size='lg' />
+      <div style={$styles.root}>
+        <div style={$styles.headerContainer}>
+          <Image image='hktLogo' alt="Her Kitchen Table Logo" size='lg' />
       </div>
       <div style={$styles.titleWrapper}>
         <div style={$styles.titleImageContainer}>
-          <Image image='hktLogo' alt="logo" size={order.imageSize} />
+          <Image image='hktLogo' alt="Her Kitchen Table Logo" size={order.imageSize} />
         </div>
         <div style={$styles.titleContainer}>
           <Text color={'white'} fontWeight={600} text="Book Catering" variant={order.titleVariant} />

@@ -58,3 +58,10 @@ export function getRelativeTimeString(date: Date): string {
   }
 }
 
+
+export function getDateTimeString(date: Date | undefined): string {
+  if (!date) {
+    return '';
+  }
+  return `${date.toLocaleTimeString('en-AU', { timeStyle: 'short', hour12: false })} ${date.toLocaleDateString()}`
+}

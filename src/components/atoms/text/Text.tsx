@@ -8,12 +8,13 @@ export interface TextProps {
   fontWeight?: TypographyProps['fontWeight']
   color?: TypographyProps['color']
   align?: TypographyProps['align']
+  disabled?: boolean
 }
 export function Text(props: TextProps) {
 
   if (props.variant === 'body3') {
     return (
-      <span>
+      <span className={`${props.disabled && 'opacity-60'}`}>
         <Typography fontSize={8} align={props.align} color={props.color} fontWeight={props.fontWeight} variant={'inherit'}>
           {props.text}
         </Typography>
@@ -22,7 +23,7 @@ export function Text(props: TextProps) {
   }
 
   return (
-    <Typography align={props.align} color={props.color} fontWeight={props.fontWeight} variant={props.variant}>
+    <Typography className={`${props.disabled && 'opacity-60'}`} align={props.align} color={props.color} fontWeight={props.fontWeight} variant={props.variant}>
       {props.text}
     </Typography>
   )

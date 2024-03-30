@@ -183,6 +183,8 @@ model Order {
   message             String
   dietaryRequirements String
   MenuOptionPositions MenuOptionPosition[]
+  minMealArtistsRequired Int @default(2)
+  notes               String?
 }
 
 model Menu {

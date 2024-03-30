@@ -16,15 +16,17 @@ export interface ButtonProps {
   iconRight?: IconType
   iconSize?: IconSizeType
   size?: SizeMapType
+  type?: 'primary' | 'danger' | 'secondary' | 'tertiary'
+  fullHeight?: boolean
 }
 export function Button(props: ButtonProps) {
   const $styles = useStyles(props)
 
   return (
-    <button disabled={props.disabled} onClick={props.onClick}>
+    <button disabled={props.disabled} onClick={props.onClick} className={`${props.fullWidth && 'w-full'} ${props.fullHeight && 'h-full'}`}>
       <div style={$styles.button} className={props.disabled ? "cursor-default w-full" : `transform active:scale-75 transition-transform w-full`}>
         {!props.loading && props.iconLeft && <Icon icon={props.iconLeft} size={props.iconSize} />}
-        {props.loading ? <ReactLoading type={'spin'} color={props.spinnerColor ?? 'white'} height={20} width={20} /> : <Text text={props.text} color={'white'} variant='body1' />}
+        {props.loading ? <ReactLoading type={'spin'} color={props.spinnerColor ?? 'white'} height={20} width={20} /> : <Text text={props.text} color={'black'} variant='body1' />}
         {!props.loading && props.iconRight && <Icon icon={props.iconRight} size={props.iconSize} />}
       </div>
     </button>

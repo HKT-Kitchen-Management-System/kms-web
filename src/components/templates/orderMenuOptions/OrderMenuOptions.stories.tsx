@@ -7,7 +7,7 @@ import { OrderMenuOptions, OrderMenuOptionsProps } from '.';
 
 export default {
   title: 'Templates/OrderMenuOptions',
-  component: MenuDetails,
+  component: OrderMenuOptions,
   parameters: {
   },
   tags: ['autodocs'],

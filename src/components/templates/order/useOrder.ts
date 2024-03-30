@@ -19,7 +19,7 @@ export function useOrder(props: OrderProps) {
       }
     }
     return meals
-  }, [currentlyAvailableMealArtists, order])
+  }, [currentlyAvailableMealArtists])
 
   function isDisabled(button: 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder') {
     switch (button) {

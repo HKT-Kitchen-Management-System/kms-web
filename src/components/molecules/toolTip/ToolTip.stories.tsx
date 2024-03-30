@@ -21,3 +21,8 @@ export const Primary = Template.bind({});
 Primary.args = {
   text: ['Atleast 10 meal artists must', 'be available to view menus'],
 };
+export const Disabled = Template.bind({});
+Disabled.args = {
+  text: ['Atleast 10 meal artists must', 'be available to view menus'],
+  disabled: true,
+};

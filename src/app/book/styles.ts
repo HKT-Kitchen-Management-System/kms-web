@@ -84,7 +84,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       alignItems: 'center',
     } as React.CSSProperties,
     submitButton: {
-      width: '50%',
+      width: 'auto',
     } as React.CSSProperties,
   };
 }

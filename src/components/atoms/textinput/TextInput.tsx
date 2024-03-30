@@ -5,9 +5,9 @@ import { Icon, IconType } from "../icon";
 
 export interface TextInputProps {
   label?: string;
-  placeholder: string;
+  placeholder?: string;
   value: string;
-  setValue: (value: string) => void;
+  setValue?: (value: string) => void;
   variant: 'outlined' | 'standard' | 'filled';
   isValid: boolean;
   rows?: number;
@@ -20,17 +20,19 @@ export interface TextInputProps {
   iconLeft?: IconType
   iconRight?: IconType
   onIconRightClick?: () => void
+  disabled?: boolean
 }
 
 const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
-    props.setValue(event.target.value);
+    if (props.setValue) props.setValue(event.target.value);
   }
 
   return (
     <div className={`${props.fullWidth ? 'w-full' : ''} flex items-center`}>
       {props.iconLeft && <Icon icon={props.iconLeft} color='black' />}
       <TextField
+        disabled={props.disabled}
         fullWidth={props.fullWidth}
         style={{ ...theme[props.theme ?? 'default'], ...props.style }}
         type={props.type ?? 'text'}

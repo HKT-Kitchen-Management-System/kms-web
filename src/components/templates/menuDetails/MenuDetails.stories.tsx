@@ -6,7 +6,7 @@ import { Button } from '@/components/atoms/button';
 import { Meal } from '@prisma/client';
 
 export default {
-  title: 'Templates/CreateMealModal',
+  title: 'Templates/MenuDetails',
   component: MenuDetails,
   parameters: {
   },

@@ -6,7 +6,7 @@ import { MenuDetails } from '../menuDetails';
 import { OrderMenuOptions, OrderMenuOptionsProps } from '.';
 
 export default {
-  title: 'Templates/CreateMealModal',
+  title: 'Templates/OrderMenuOptions',
   component: MenuDetails,
   parameters: {
   },

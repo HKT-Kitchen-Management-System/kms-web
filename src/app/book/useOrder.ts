@@ -61,6 +61,7 @@ function handleResize(params: HandleResizeParams) {
 const MIN_DATE = Date.now() + 1000 * 60 * 60 * 24 * 10; // 10 days from now
 const beforeDate = new Date(MIN_DATE);
 
+
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");
@@ -102,7 +103,6 @@ export function useOrder() {
   useEffect(() => {
     setPageLoaded(true);
   }, [])
-
 
   function reset() {
     setName("");
@@ -210,6 +210,8 @@ export function useOrder() {
     })();
   }
 
+
+
   return {
     name,
     submit,
@@ -246,4 +248,3 @@ export function useOrder() {
     pageLoaded,
   }
 }
-

@@ -57,6 +57,11 @@ async function createOrdersWithShifts(users: User[]): Promise<Order[]> {
         where: { id: order.id },
         data: { event: { connect: { id: event.id } } },
       });
+    } else {
+      await prisma.order.update({
+        where: { id: order.id },
+        data: { event: { create: fakeEvent() } },
+      })
     }
   }
   return orders;

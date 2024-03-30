@@ -1,20 +1,32 @@
 "use client"
-import { OrderListItemProps } from "@/components/molecules/orderListItem";
-import { OrderList } from "@/components/organisms/orderList/OrderList";
-import { useRouter } from 'next/navigation'
+import { OrderTable } from "@/components/organisms/orderTable";
+import { OrderWithMenuOptionsAndShifts } from "@/types";
+import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect, useState } from "react";
 
 
 export interface OrderListViewProps {
-  orders: Pick<OrderListItemProps, 'event' | 'customer' | 'order'>[];
+  orders: OrderWithMenuOptionsAndShifts[];
 }
 export function OrderListView(props: OrderListViewProps) {
   const router = useRouter()
+  const query = useSearchParams()
+  const [isClient, setIsClient] = useState(false)
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+  console.log(query.get('filter'))
 
+  if (!isClient) {
+    return null
+  }
   return (
-    <div className="w-full h-screen flex justify-center items-center">
-      <div className="w-2/3 h-100 flex justify-center items-center">
-        <OrderList orders={props.orders} onOrderClick={(order) => { router.push(`/orders/${order.id}`) }} />
-      </div>
+    <div className="p-4">
+      <OrderTable
+        orders={props.orders}
+        onRowClicked={(row) => { router.push(`/orders/${row.id}`) }}
+        type={query.get('filter') == 'new' ? "New" : query.get('filter') == 'active' ? "Active" : query.get('filter') == 'completed' ? "Past" : 'All'}
+      />
     </div>
   )
 }

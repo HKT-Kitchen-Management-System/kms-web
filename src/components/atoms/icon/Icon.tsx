@@ -8,6 +8,7 @@
 //                                                                              //
 //////////////////////////////////////////////////////////////////////////////////
 import React from 'react';
+import LocalDiningIcon from '@mui/icons-material/LocalDining';
 import SaveAltIcon from '@mui/icons-material/SaveAlt';
 import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
@@ -19,14 +20,19 @@ import Cancel from '@mui/icons-material/Cancel';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
+import CloseIcon from '@mui/icons-material/Close';
+import InfoIcon from '@mui/icons-material/Info';
+import SearchIcon from '@mui/icons-material/Search';
+import { ButtonWrapper } from '../buttonWrapper';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
 export interface IconProps {
   icon: IconType;
   size?: IconSizeType;
   color?: string;
+  onClick?: () => void;
 }
-export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
+export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconProps) {
   const iconComponents: Record<IconType, JSX.Element> = {
     SaveAlt: <SaveAltIcon sx={{ color }} fontSize={size} />,
     Edit: <EditIcon sx={{ color }} fontSize={size} />,
@@ -39,16 +45,27 @@ export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
     DragIndicatorIcon: <DragIndicatorIcon sx={{ color }} fontSize={size} />,
     LaunchIcon: <LaunchIcon sx={{ color }} fontSize={size} />,
     MenuOpenIcon: <MenuOpenIcon sx={{ color }} fontSize={size} />,
+    InfoIcon: <InfoIcon sx={{ color }} fontSize={size} />,
+    LocalDiningIcon: <LocalDiningIcon sx={{ color }} fontSize={size} />,
+    SearchIcon: <SearchIcon sx={{ color }} fontSize={size} />,
+    Close: <CloseIcon sx={{ color }} fontSize={size} />,
   };
 
   const selectedIcon = iconComponents[icon];
 
-  return selectedIcon ? React.cloneElement(selectedIcon, { fontSize: size }) : null;
+  return selectedIcon
+    ? onClick ?
+      <ButtonWrapper onClick={onClick}>
+        {React.cloneElement(selectedIcon, { fontSize: size })}
+      </ButtonWrapper>
+      : React.cloneElement(selectedIcon, { fontSize: size })
+    : null;
 }
 
 export type IconType = typeof iconRegistry[number];
 export const iconRegistry = [
   'SaveAlt',
+  'Close',
   'Edit',
   'Save',
   'RadioButtonChecked',
@@ -59,5 +76,8 @@ export const iconRegistry = [
   'ListAltIcon',
   "DragIndicatorIcon",
   "LaunchIcon",
+  "InfoIcon",
+  "SearchIcon",
+  "LocalDiningIcon",
 
 ] as const;

@@ -12,13 +12,14 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 export interface OrderTableProps {
   orders: OrderWithMenuOptionsAndShifts[]
   onRowClicked: (row: OrderWithMenuOptionsAndShifts) => void
-  type: 'Past' | 'Active' | 'New'
+  type: 'Past' | 'Active' | 'New' | 'All'
 }
 
 const statusFilterMap = {
   Past: ['COMPLETED', 'TERMINATED'],
   Active: ['READY', 'WAITING', 'IN_PROGRESS'],
-  New: ['NEW']
+  New: ['NEW'],
+  All: ['READY', 'WAITING', 'IN_PROGRESS', 'COMPLETED', 'TERMINATED', 'NEW']
 }
 export function OrderTable(props: OrderTableProps) {
   const [statusFilters, setStatusFilters] = React.useState<string[]>(statusFilterMap[props.type]);

@@ -37,6 +37,10 @@ function MenuItem(props: MenuItemProps) {
         boxShadow: `inset 10px 0 0 0 ${colors.teal};`,
         backgroundColor: 'transparent',
       } : {}}
+      style={props.active ? {
+        fontWeight: "bold",
+        color: "#07A991"
+    } : {}}
     >
       {props.label}
     </RPMenuItem>

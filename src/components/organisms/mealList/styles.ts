@@ -6,7 +6,6 @@ export function useStyles() {
       flexDirection: 'column',
       height: '100%',
       alignItems: 'center',
-      overflow: 'scroll',
       gap: '5px',
     } as React.CSSProperties,
   }

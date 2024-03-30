@@ -11,11 +11,15 @@ import React from 'react';
 import SaveAltIcon from '@mui/icons-material/SaveAlt';
 import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
+import LaunchIcon from '@mui/icons-material/Launch';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
 import OpenInNew from '@mui/icons-material/OpenInNew';
 import Cancel from '@mui/icons-material/Cancel';
 import AccountCircle from '@mui/icons-material/AccountCircle';
+import ListAltIcon from '@mui/icons-material/ListAlt';
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
+import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
 export interface IconProps {
@@ -33,6 +37,10 @@ export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
     OpenInNew: <OpenInNew sx={{ color }} fontSize={size} />,
     Cancel: <Cancel sx={{ color }} fontSize={size} />,
     AccountCircle: <AccountCircle sx={{ color }} fontSize={size} />,
+    ListAltIcon: <ListAltIcon sx={{ color }} fontSize={size} />,
+    DragIndicatorIcon: <DragIndicatorIcon sx={{ color }} fontSize={size} />,
+    LaunchIcon: <LaunchIcon sx={{ color }} fontSize={size} />,
+    MenuOpenIcon: <MenuOpenIcon sx={{ color }} fontSize={size} />,
   };
 
   const selectedIcon = iconComponents[icon];
@@ -48,7 +56,11 @@ export const iconRegistry = [
   'RadioButtonChecked',
   'RadioButtonUnchecked',
   'Cancel',
+  "MenuOpenIcon",
   'OpenInNew',
   'AccountCircle',
+  'ListAltIcon',
+  "DragIndicatorIcon",
+  "LaunchIcon",
 
 ] as const;

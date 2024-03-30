@@ -1,11 +1,15 @@
 'use client'
-import React, { useEffect } from 'react';
-import { Menu } from "@prisma/client";
-import { useStyles } from "./styles";
-import { MenuListItem } from "@/components/molecules/menuListItem";
+import { SortableList } from '@/components/atoms/dndkit/SortableList';
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
-import { DndItem, DndList } from '@/components/atoms/dndList/DndList';
+import { MenuListItem } from "@/components/molecules/menuListItem";
 import { OrderWithMenuOptionsAndShifts } from '@/types';
+import React, { useMemo } from 'react';
+import { useStyles } from "./styles";
+
+function isItemSelected(menu: OrderWithMenuOptionsAndShifts['menuOptions'][0], selectedMenuIds: number[]) {
+  return selectedMenuIds.includes(menu.id)
+}
+
 
 export interface MenuListProps {
   menus: OrderWithMenuOptionsAndShifts['menuOptions']
@@ -14,53 +18,49 @@ export interface MenuListProps {
   editing: boolean
   onCreateNewClick: () => void
   setMenus: (menus: OrderWithMenuOptionsAndShifts['menuOptions']['0'][]) => void
+  possibleMenus: OrderWithMenuOptionsAndShifts['menuOptions']
+  updateMenuPositions: (menuId: number, betweenMenuIds: (number | null)[]) => void
 }
+
 export function MenuList(props: MenuListProps) {
   const $styles = useStyles()
 
-  const [items, setItems] = React.useState<DndItem[]>(props.menus.map((menu) => ({
-    id: menu.id.toString(),
-    content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
-  })))
-
-  useEffect(() => {
-    setItems(props.menus.map((menu) => ({
-      id: menu.id.toString(),
-      content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
-    })))
-  }, [props.editing, props.menus, props.selectedMenuIds, props.onMenuClick])
-
-  function handleMenuClick(menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
-    setItems(props.menus.map((menu) => ({
-      id: menu.id.toString(),
-      content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
-    })))
-    props.onMenuClick(menu)
-  }
-
+  const visibleItems = useMemo(() => {
+    if (props.editing) {
+      return [...props.menus, ...props.possibleMenus]
+    }
+    return [...props.menus, ...props.possibleMenus].filter((menu) => isItemSelected(menu, props.selectedMenuIds))
+  }, [props.editing, props.menus, props.possibleMenus, props.selectedMenuIds])
 
 
   if (!props.menus) return null
 
+  function handleChangedItems(items: MenuListProps['menus'], movedItemId: number, betweenItemIds: (number | null)[]) {
+    props.setMenus(items)
+    props.updateMenuPositions(movedItemId, betweenItemIds)
+  }
+
+
   return (
     <div style={$styles.listContainer}>
-      {!props.editing && <CreateNewListItem onClick={props.onCreateNewClick} />}
-      <DndList
-        setItems={(items: DndItem[]) => {
-          setItems(props.menus.map((menu) => ({
-            id: menu.id.toString(),
-            content: <MenuListItem editing={props.editing} onClick={props.onMenuClick} menu={menu} checked={props.selectedMenuIds.includes(menu.id)} />
-          })))
-          props.setMenus(items.map((item) => props.menus.find((menu) => `${menu.id}` === item.id)) as OrderWithMenuOptionsAndShifts['menuOptions'])
-        }}
-        items={items}
-        getListItemStyle={(isDragging: boolean) => ({
-          marginBottom: '8px',
-        })}
-        getListContainerStyle={(isDraggingOver: boolean) => ({
-          width: '100%',
-          height: '100%',
-        })}
+      {props.editing && <CreateNewListItem onClick={props.onCreateNewClick} />}
+      <SortableList
+        items={visibleItems}
+        onChange={handleChangedItems}
+        renderItem={(item) => (
+          <SortableList.Item id={item.id}>
+            <div className='flex w-full'>
+              <MenuListItem
+                dragHandle={<SortableList.DragHandle />}
+                editing={props.editing}
+                onClick={props.onMenuClick}
+                menu={item}
+                checked={props.selectedMenuIds.includes(item.id)}
+              />
+
+            </div>
+          </SortableList.Item>
+        )}
       />
     </div>
   )

@@ -9,28 +9,45 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "${POSTGRES_PORT}:${POSTGRES_PORT}"
+      - ${POSTGRES_PORT}:5432
+    volumes:
+      - db-data:/var/lib/postgresql/data
 
   frontend:
     profiles: [application]
     image: localhost:5000/kms:latest
+    restart: always
     ports:
       - 3001:3000
-    env_file:
-    - ./.env.local
+    environment:
+      - NODE_ENV=$NODE_ENV
+      - NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=$NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+      - CLERK_SECRET_KEY=$CLERK_SECRET_KEY
+      - DATABASE_URL=$COMPOSE_DATABASE_URL
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
 
   watchtower:
     profiles: [application]
     image: containrrr/watchtower:latest
+    restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./config.json:/config.json
-    env_file:
-    - ./.env.discord.local
+    environment:
+      - WATCHTOWER_NOTIFICATIONS=$WATCHTOWER_NOTIFICATIONS
+      - WATCHTOWER_NOTIFICATION_URL=$WATCHTOWER_NOTIFICATION_URL
     command: --label-enable --cleanup --interval 30
 
+  ngrok:
+    profiles: [application]
+    image: ngrok/ngrok:latest
+    restart: always
+    environment:
+      - NGROK_AUTHTOKEN=$NGROK_AUTHTOKEN
+    command: http --domain=delicate-early-ray.ngrok-free.app 3001
+    network_mode: host
+    
 volumes:
-  data:
+  db-data:
     driver: local

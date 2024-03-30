@@ -6,8 +6,6 @@ export function useStyles() {
       borderWidth: 1,
       borderColor: colors.background,
       display: 'flex',
-      marginTop: '1rem',
-      marginBottom: '1rem',
       backgroundColor: 'white',
       padding: '1rem',
       borderRadius: '1rem',

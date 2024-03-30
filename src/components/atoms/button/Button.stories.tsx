@@ -16,13 +16,13 @@ const Template: StoryFn<ButtonProps> = (args) => <Button {...args} />;
 export const Primary = Template.bind({});
 Primary.args = {
   text: "Click Me!",
-  onClick: () => { },
+  onClick: () => { alert('clicked') },
 };
 
 export const Icon = Template.bind({});
 Icon.args = {
   text: "Click Me!",
-  onClick: () => { },
+  onClick: () => { alert('clicked') },
   iconLeft: 'Edit',
   iconRight: 'Edit'
 };
@@ -30,7 +30,7 @@ Icon.args = {
 export const Floating = Template.bind({});
 Floating.args = {
   text: "Click Me!",
-  onClick: () => { },
+  onClick: () => { alert('clicked') },
   floating: true
 };
 
@@ -38,7 +38,7 @@ export const Loading = Template.bind({});
 Loading.args = {
   text: "Click Me!",
   loading: true,
-  onClick: () => { },
+  onClick: () => { alert('clicked') },
 };
 
 export const Disabled = Template.bind({});

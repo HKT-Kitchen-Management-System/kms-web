@@ -8,16 +8,18 @@ generator client {
   provider = "prisma-client-js"
 }
 
-generator markdown {
-  provider = "prisma-markdown"
-  output   = "./ERD.md"
-  title    = "Kitchen Management System"
-}
 
-generator custom_generator {
-  provider = "prisma-generator-fake-data"
-  output   = "../types/fake-data.ts"
-}
+// Uncomment if you would like to use this services
+// generator markdown {
+//   provider = "prisma-markdown"
+//   output   = "./ERD.md"
+//   title    = "Kitchen Management System"
+// }
+
+// generator custom_generator {
+//   provider = "prisma-generator-fake-data"
+//   output   = "../types/fake-data.ts"
+// }
 
 datasource db {
   provider = "postgresql"
@@ -139,14 +141,15 @@ model Event {
 }
 
 model Meal {
-  id           Int      @id @default(autoincrement())
+  id           Int            @id @default(autoincrement())
   description  String
   mealArtists  User[]
   menus        Menu[]
   name         String
   quantity     Int
-  lastModified DateTime @default(now()) @updatedAt
+  lastModified DateTime       @default(now()) @updatedAt
   picture      String
+  MealPosition MealPosition[]
 }
 
 model Shift {
@@ -164,33 +167,54 @@ model Shift {
 }
 
 model Order {
-  id                  Int         @id @default(autoincrement())
-  customer            Customer    @relation(fields: [customerId], references: [id])
-  event               Event?      @relation
+  id                  Int                  @id @default(autoincrement())
+  customer            Customer             @relation(fields: [customerId], references: [id])
+  event               Event?               @relation
   numberOfPeople      Int
   request             Request?
   shifts              Shift[]
-  selectedMenu        Menu?       @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
+  selectedMenu        Menu?                @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
   selectedMenuId      Int?
   customerId          Int
-  lastModified        DateTime    @default(now()) @updatedAt
-  menuOptions         Menu[]      @relation("OrderMenuOptions")
+  lastModified        DateTime             @default(now()) @updatedAt
+  menuOptions         Menu[]               @relation("OrderMenuOptions")
   status              OrderStatus
   message             String
   dietaryRequirements String
+  MenuOptionPositions MenuOptionPosition[]
 }
 
 model Menu {
-  id               Int      @id @default(autoincrement())
-  description      String
-  items            Meal[]
-  name             String
-  request          Request? @relation(fields: [requestId], references: [id])
-  lowPrice         Float
-  highPrice        Float
-  price            Float
-  requestId        Int?
-  lastModified     DateTime @default(now()) @updatedAt
-  ordersSelectedIn Order[] // A menu can be selected by many orders
-  ordersProposedIn Order[]  @relation("OrderMenuOptions")
+  id                  Int                  @id @default(autoincrement())
+  description         String
+  items               Meal[]
+  name                String
+  request             Request?             @relation(fields: [requestId], references: [id])
+  lowPrice            Float
+  highPrice           Float
+  price               Float
+  requestId           Int?
+  lastModified        DateTime             @default(now()) @updatedAt
+  ordersSelectedIn    Order[] // A menu can be selected by many orders
+  ordersProposedIn    Order[]              @relation("OrderMenuOptions")
+  MenuOptionPositions MenuOptionPosition[]
+  MealPosition        MealPosition[]
+}
+
+model MenuOptionPosition {
+  id       Int    @id @default(autoincrement())
+  menu     Menu   @relation(fields: [menuId], references: [id])
+  order    Order  @relation(fields: [orderId], references: [id])
+  position String
+  menuId   Int
+  orderId  Int
+}
+
+model MealPosition {
+  id     Int  @id @default(autoincrement())
+  meal   Meal @relation(fields: [mealId], references: [id])
+  menu   Menu @relation(fields: [menuId], references: [id])
+  position String
+  mealId Int
+  menuId Int
 }

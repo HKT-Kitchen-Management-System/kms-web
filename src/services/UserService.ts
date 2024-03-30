@@ -1,15 +1,28 @@
 "use server"
-import { auth } from "@clerk/nextjs";
-import type * as Types from '@/types'
-import { EmailAddress, PhoneNumber, currentUser } from "@clerk/nextjs/server";
-import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 import ApplicationError from "@/error";
-import { prisma } from '@/prisma'
+import { prisma } from '@/prisma';
+import { auth } from "@clerk/nextjs";
+import { EmailAddress, PhoneNumber, currentUser } from "@clerk/nextjs/server";
 import { Prisma } from "@prisma/client";
+import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 
 export async function addUser(params: Prisma.UserCreateInput) {
   return await prisma.user.create({
     data: { ...params }
+  });
+}
+
+export async function getUsers() {
+  return await prisma.user.findMany();
+}
+export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include: { meals: true } }>[] | null> {
+  return await prisma.user.findMany({
+    where: {
+      type: 'MEAL_ARTIST',
+    },
+    include: {
+      meals: true
+    }
   });
 }
 

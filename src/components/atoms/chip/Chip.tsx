@@ -12,6 +12,8 @@ export interface ChipProps {
   onLeftIconClick?: () => void;
   rightIcon?: IconType;
   onRightIconClick?: () => void;
+  left?: boolean;
+  disabled?: boolean;
 }
 
 const colorMap = {
@@ -34,7 +36,10 @@ const paddingMap = {
 
 export function Chip(props: ChipProps) {
   return (
-    <div style={{ backgroundColor: colorMap[`${props.type}`], width: props.fullWidth ? '100%' : undefined }} className=' justify-center relative grid select-none items-center whitespace-nowrap rounded-lg border border-gray-900 font-sans text-xs font-bold uppercase text-gray-700'>
+    <div
+      style={{ backgroundColor: colorMap[`${props.type}`], width: props.fullWidth ? '100%' : undefined }}
+      className={`${props.disabled && 'opacity-60'} justify-${props.left ? 'start' : 'center'} relative grid select-none items-center whitespace-nowrap rounded-lg border border-gray-900 font-sans text-xs font-bold uppercase text-gray-700`}
+    >
       <div className={`flex gap-2 ${paddingMap[`${props.size}`]}`}>
         {props.leftIcon && <Icon onClick={props.onLeftIconClick} icon={props.leftIcon} color='black' />}
         <Text text={props.label} variant={props.size == 'large' ? 'body1' : props.size === 'small' ? 'body3' : 'body2'} color={'black'} />

@@ -18,3 +18,10 @@ Completed.args = {
   label: 'Completed',
   type: 'purple'
 };
+
+export const Disabled = Template.bind({});
+Disabled.args = {
+  label: 'Completed',
+  type: 'purple',
+  disabled: true
+};

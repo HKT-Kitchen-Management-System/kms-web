@@ -12,7 +12,7 @@ export default {
 const Template: StoryFn<ToolTipProps> = (args) => (
   <div>
     <ToolTip {...args}>
-      <Image image='graphic1' size='lg' />
+      <Image alt='demo' image='graphic1' size='lg' />
     </ToolTip>
   </div>
 )

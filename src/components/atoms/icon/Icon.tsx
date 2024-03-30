@@ -22,6 +22,7 @@ import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
 import SaveIcon from '@mui/icons-material/Save';
 import SaveAltIcon from '@mui/icons-material/SaveAlt';
 import SearchIcon from '@mui/icons-material/Search';
+import HelpIcon from '@mui/icons-material/Help';
 import React from 'react';
 import { ButtonWrapper } from '../buttonWrapper';
 
@@ -49,6 +50,7 @@ export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconPr
     LocalDiningIcon: <LocalDiningIcon sx={{ color }} fontSize={size} />,
     SearchIcon: <SearchIcon sx={{ color }} fontSize={size} />,
     Close: <CloseIcon sx={{ color }} fontSize={size} />,
+    HelpIcon: <HelpIcon sx={{ color }} fontSize={size} />,
   };
 
   const selectedIcon = iconComponents[icon];
@@ -64,6 +66,7 @@ export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconPr
 
 export type IconType = typeof iconRegistry[number];
 export const iconRegistry = [
+  'HelpIcon',
   'SaveAlt',
   'Close',
   'Edit',

@@ -20,6 +20,8 @@ import AccountCircle from '@mui/icons-material/AccountCircle';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
 export interface IconProps {
@@ -41,6 +43,8 @@ export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
     DragIndicatorIcon: <DragIndicatorIcon sx={{ color }} fontSize={size} />,
     LaunchIcon: <LaunchIcon sx={{ color }} fontSize={size} />,
     MenuOpenIcon: <MenuOpenIcon sx={{ color }} fontSize={size} />,
+    CheckBoxOutlineBlankIcon: <CheckBoxOutlineBlankIcon sx={{ color }} fontSize={size} />,
+    CheckBoxIcon: <CheckBoxIcon sx={{ color }} fontSize={size} />,
   };
 
   const selectedIcon = iconComponents[icon];
@@ -62,5 +66,7 @@ export const iconRegistry = [
   'ListAltIcon',
   "DragIndicatorIcon",
   "LaunchIcon",
+  "CheckBoxOutlineBlankIcon",
+  "CheckBoxIcon",
 
 ] as const;

@@ -170,6 +170,7 @@ export function useOrder() {
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
+    if (!time) return false;
     if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid) return false;
     return true;
   }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMessageValid, isNameValid, orderValid, isQuantityValid])

@@ -1,9 +1,10 @@
 "use client"
 import { TextField } from "@mui/material";
 import { FC, HTMLInputTypeAttribute } from "react";
+import { Icon, IconType } from "../icon";
 
 export interface TextInputProps {
-  label: string;
+  label?: string;
   placeholder: string;
   value: string;
   setValue: (value: string) => void;
@@ -16,6 +17,9 @@ export interface TextInputProps {
   style?: React.CSSProperties
   theme?: 'light'
   fullWidth?: boolean
+  iconLeft?: IconType
+  iconRight?: IconType
+  onIconRightClick?: () => void
 }
 
 const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
@@ -24,7 +28,8 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
   }
 
   return (
-    <div className={`${props.fullWidth ? 'w-full' : ''}`}>
+    <div className={`${props.fullWidth ? 'w-full' : ''} flex items-center`}>
+      {props.iconLeft && <Icon icon={props.iconLeft} color='black' />}
       <TextField
         fullWidth={props.fullWidth}
         style={{ ...theme[props.theme ?? 'default'], ...props.style }}
@@ -39,6 +44,11 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         variant={props.variant}
         placeholder={props.placeholder}
       />
+      {props.iconRight && (
+        <div>
+          <Icon onClick={props.onIconRightClick} icon={props.iconRight} color='black' />
+        </div>
+      )}
     </div>
   );
 };

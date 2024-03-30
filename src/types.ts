@@ -9,6 +9,7 @@ export type UserFindManyResult = Prisma.OrderGetPayload<{}>
 
 export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
   include: {
+    customer: true,
     event: true,
     MenuOptionPositions: true,
     menuOptions: {
@@ -33,10 +34,26 @@ export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
     },
   }
 }>
+
+export type MealArtist = Prisma.UserGetPayload<{
+  include: {
+    meals: true,
+    shifts: true,
+  },
+}>
+
 export type MenuWithItems = Prisma.MenuGetPayload<{
   include: {
     items: true,
     MealPosition: true
+  }
+}>
+
+export type Shift = Prisma.ShiftGetPayload<{
+  include: {
+    request: true,
+    mealArtist: true,
+    order: true,
   }
 }>
 

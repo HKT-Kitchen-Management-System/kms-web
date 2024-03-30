@@ -172,17 +172,20 @@ export function fakeOrder() {
     numberOfPeople: faker.number.int({ max: 1000 }),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED] as const),
     message: faker.lorem.words(5),
+    minMealArtistsRequired: faker.number.int({ min: 0, max: 10 }),
     dietaryRequirements: faker.lorem.words(5),
   };
 }
 export function fakeOrderComplete() {
   return {
+    notes: faker.lorem.words(5),
     id: faker.number.int({ max: 1000 }),
     numberOfPeople: faker.number.int({ max: 1000 }),
     selectedMenuId: faker.number.int({ max: 1000 }),
     customerId: faker.number.int({ max: 1000 }),
     eventId: faker.number.int({ max: 1000 }),
     lastModified: new Date(),
+    minMealArtistsRequired: faker.number.int({ min: 0, max: 10 }),
     status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED, OrderStatus.READY] as const),
     message: faker.lorem.words(5),
     dietaryRequirements: faker.lorem.words(5),

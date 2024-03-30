@@ -12,6 +12,7 @@ import { useStyles } from "./styles";
 import { Completed, Terminated } from "@/utils/order";
 export interface OrderProps {
   order: OrderWithMenuOptionsAndShifts
+  onOpenMenuOptions: () => void
 }
 
 export function Order(props: OrderProps) {

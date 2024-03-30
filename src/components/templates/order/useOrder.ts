@@ -50,7 +50,7 @@ export function useOrder(props: OrderProps) {
         case 'seeMealArtists':
           return onSeeMealArtists
         case 'seeMenuOptions':
-          return onSeeMenuOptions
+          return props.onOpenMenuOptions
         case 'addEvent':
           return onAddEvent
         case 'completeOrder':

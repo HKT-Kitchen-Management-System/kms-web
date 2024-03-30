@@ -2,13 +2,15 @@
 import { useRouter } from 'next/navigation'
 import { Button } from "@/components/atoms/button";
 import { Text } from "@/components/atoms/text";
-import { Customer, Order, Event } from "@prisma/client";
+import { Customer, Event } from "@prisma/client";
 import { useState, useEffect } from "react";
 import { useStyles } from "./styles";
 import { DateUtils } from '@/utils';
+import { Order } from '@/components/templates/order';
+import { OrderWithMenuOptionsAndShifts } from '@/types';
 
 export interface OrderViewProps {
-  order: Order
+  order: OrderWithMenuOptionsAndShifts
   customer: Customer
   event: Event
 }
@@ -21,6 +23,13 @@ export function OrderView({ order, customer, event }: OrderViewProps) {
     setDateString(`Due date: ${event.start.toLocaleDateString("en-au")}  -  ${DateUtils.getRelativeTimeString(event.start)}`)
   }, [event.start])
   if (!order || !customer || !event) return <div>Loading...</div>
+
+  return (
+    <div className='w-full h-full p-4'>
+      <Order onOpenMenuOptions={() => { router.push(`/orders/${order.id}/menus`) }} order={order} />
+    </div>
+  )
+
   return (
     <div style={$styles.root}>
       <div style={$styles.content}>

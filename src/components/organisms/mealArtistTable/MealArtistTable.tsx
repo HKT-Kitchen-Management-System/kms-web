@@ -15,7 +15,10 @@ export interface MealArtistTableProps {
   onCreate: () => void
 }
 
+let typesToInclude: Array<string> = ["MEAL_ARTIST"]
+
 export function MealArtistTable(props: MealArtistTableProps) {
+  const mealArtistUsers = props.users.filter((row: User) => typesToInclude.includes(row.type));
   const [filterText, setFilterText] = React.useState('');
   const columns: TableColumn<User>[] = React.useMemo(() => {
     const cols: TableColumn<User>[] = [
@@ -39,10 +42,10 @@ export function MealArtistTable(props: MealArtistTableProps) {
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
-      return props.users;
+      return mealArtistUsers;
     }
     if (filterText === '') {
-      return props.users;
+      return mealArtistUsers;
     }
     const fuseOptions = {
       isCaseSensitive: false,
@@ -65,13 +68,13 @@ export function MealArtistTable(props: MealArtistTableProps) {
       ]
     };
 
-    const fuse = new Fuse(props.users, fuseOptions);
+    const fuse = new Fuse(mealArtistUsers, fuseOptions);
 
     // Change the pattern
 
     return fuse.search(filterText).map((i) => i.item)
 
-  }, [props.users, filterText]);
+  }, [mealArtistUsers, filterText]);
 
 
   return (

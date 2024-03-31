@@ -11,6 +11,7 @@ export function useStyles() {
       flex: 10,
       overflow: 'hidden',
       position: 'relative',
+      overflowY: 'auto',
     } as React.CSSProperties,
     title: {
       position: 'absolute',

@@ -1,4 +1,5 @@
 import PDFMerger from 'pdf-merger-js/browser';
+import dayjs from 'dayjs';
 
 export function b64ToBlob(b64: string | null): Blob {
   if (!b64) {
@@ -16,9 +17,12 @@ export async function getMergedPdfUrl(blobs: Blob[]) {
     await merger.add(blob)
   }
 
+  const currentDate = dayjs().format('YYYY-MM-DD');
+  const title = `Her Kitchen Table Quote - ${currentDate}`
+
   await merger.setMetadata({
     producer: "pdf-merger-js based script",
-    title: "ACT Govt Community Services Quote",
+    title: title,
   });
 
   const mergedPdf = await merger.saveAsBlob();

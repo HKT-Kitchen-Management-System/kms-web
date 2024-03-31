@@ -53,7 +53,7 @@ export async function updateMeal(params: SubmitMealParams, mealId: number | unde
 
   // add new meal artists
 
-  return await prisma.meal.update({
+  const newMealRes = await prisma.meal.update({
     where: { id: mealId },
     data: {
       mealArtists: {
@@ -61,4 +61,5 @@ export async function updateMeal(params: SubmitMealParams, mealId: number | unde
       }
     }
   });
+  return getById(mealId);
 }

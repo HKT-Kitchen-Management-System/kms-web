@@ -70,7 +70,8 @@ export async function getPossibleMenus(availableMealArtistsIds: number[]) {
     include: {
       items: {
         include: {
-          MealPosition: true
+          MealPosition: true,
+          mealArtists: true
         }
       },
       request: true,

@@ -34,7 +34,11 @@ export async function getOrders() {
           request: true,
           mealArtist: {
             include: {
-              meals: true
+              meals: {
+                include: {
+                  mealArtists: true
+                }
+              },
             }
           },
         }

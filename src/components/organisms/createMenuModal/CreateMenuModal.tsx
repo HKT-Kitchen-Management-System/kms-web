@@ -5,7 +5,6 @@ import TextInput from "@/components/atoms/textinput/TextInput";
 import { MealListItem } from "@/components/molecules/mealListItem";
 import { Modal } from "@/components/molecules/modal";
 import { PossibleMeals } from "@/types";
-import { Meal } from "@prisma/client";
 import { useWindowSize } from "@uidotdev/usehooks";
 import React, { useEffect } from 'react';
 export type SubmitMenuParams = {
@@ -59,7 +58,19 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
         </div>
         <div className={`flex flex-col ${ws.width < 800 ? 'w-full' : 'w-1/2'} flex-1 overflow-scroll mt-4 rounded-2xl gap-2 p-2`}>
           {
-            props.meals && props.meals.filter((meal) => meal.name.toLowerCase().includes(search.toLowerCase()) || meal.description.toLowerCase().includes(search.toLowerCase())).map((meal: Meal, index: number) => <MealListItem key={`${meal.id} ${index} ${meal.name}`} checked={selectedMeals.includes(meal.id)} editing={true} meal={meal} onClick={() => { setSelectedMeals(prev => [...prev, meal.id]) }} />)
+            props.meals
+            &&
+            props.meals
+              .filter((meal) => meal.name.toLowerCase().includes(search.toLowerCase()) || meal.description.toLowerCase().includes(search.toLowerCase()))
+              .map((meal, index: number) => (
+                <MealListItem
+                  key={`${meal.id} ${index} ${meal.name}`}
+                  checked={selectedMeals.includes(meal.id)}
+                  editing={true}
+                  meal={meal}
+                  onClick={() => { setSelectedMeals(prev => [...prev, meal.id]) }}
+                />
+              ))
           }
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>

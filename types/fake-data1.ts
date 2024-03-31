@@ -132,20 +132,22 @@ export function fakeEventComplete() {
 }
 export function fakeMeal() {
   return {
+    origin: faker.location.country(),
     description: faker.lorem.words(5),
     name: faker.person.fullName(),
     quantity: faker.number.int({ max: 1000 }),
-    picture: faker.lorem.words(5),
+    picture: faker.image.food(),
   };
 }
 export function fakeMealComplete() {
   return {
     id: faker.number.int(),
     description: faker.lorem.words(5),
+    origin: faker.location.country(),
     name: faker.person.fullName(),
     quantity: faker.number.int(),
     lastModified: new Date(),
-    picture: faker.lorem.words(5),
+    picture: faker.image.url(),
     mealArtists: [fakeUserComplete(), fakeUserComplete(), fakeUserComplete()]
   };
 }

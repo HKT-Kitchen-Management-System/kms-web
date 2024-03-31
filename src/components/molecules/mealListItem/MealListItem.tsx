@@ -3,11 +3,11 @@ import { ButtonWrapper } from "@/components/atoms/buttonWrapper";
 import { Icon } from "@/components/atoms/icon";
 import { Text } from "@/components/atoms/text";
 import { colors } from "@/theme";
-import { MenuWithItems } from "@/types";
+import { MenuWithItems, PossibleMeals } from "@/types";
 import { useStyles } from "./styles";
 
 export interface MealListItemProps {
-  meal: MenuWithItems['items'][0]
+  meal: PossibleMeals[0]
   checked: boolean
   onClick: (meal: MenuWithItems['items']['0']) => void;
   editing: boolean

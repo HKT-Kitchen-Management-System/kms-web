@@ -80,6 +80,7 @@ export function useMealListView(props: MealListViewProps) {
       try {
         setLoading(true)
         const newMeal = await Services.Meal.updateMeal(params, meal?.id)
+        if (!newMeal) return
         await Services.User.getMealArtists()
         setShowEditMealModal(false)
         setMeals([...meals.filter((m) => m.id !== meal?.id), { ...newMeal }])

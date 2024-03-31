@@ -17,7 +17,8 @@ export async function getMergedPdfUrl(blobs: Blob[]) {
   }
 
   await merger.setMetadata({
-    producer: "pdf-merger-js based script"
+    producer: "pdf-merger-js based script",
+    title: "ACT Govt Community Services Quote",
   });
 
   const mergedPdf = await merger.saveAsBlob();

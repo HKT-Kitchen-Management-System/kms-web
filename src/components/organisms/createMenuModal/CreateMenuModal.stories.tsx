@@ -1,10 +1,8 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import * as fakeData from '@/../types/fake-data';
 import { CreateMenuModal, CreateMenuModalProps } from './CreateMenuModal';
-import { OrderListItemProps } from '@/components/molecules/orderListItem';
 import { Button } from '@/components/atoms/button';
-import { Meal } from '@prisma/client';
+import { fakeMealComplete } from '../../../../types/fake-data1';
 
 export default {
   title: 'Organisms/CreateMenuModal',
@@ -27,7 +25,7 @@ const Template: StoryFn<CreateMenuModalProps> = (args) => {
 }
 
 
-const meals = Array.from({ length: 10 }, () => fakeData.fakeMealComplete()) as Meal[]
+const meals = Array.from({ length: 10 }, () => fakeMealComplete())
 
 export const Primary = Template.bind({});
 Primary.args = {

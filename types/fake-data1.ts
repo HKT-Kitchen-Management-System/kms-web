@@ -101,14 +101,14 @@ export function fakeUserComplete() {
   return {
     id: faker.number.int(),
     clerkId: faker.lorem.words(5),
-    firstName: undefined,
-    lastName: undefined,
-    email: undefined,
-    internationalPhone: undefined,
-    role: undefined,
+    firstName: faker.person.firstName(),
+    lastName: faker.person.lastName(),
+    email: faker.internet.email(),
+    internationalPhone: faker.phone.number(),
+    role: faker.helpers.arrayElement([Role.MEMBER, Role.ADMINISTRATOR, Role.MANAGER, Role.GUEST] as const),
     lastModified: faker.date.anytime(),
-    picture: undefined,
-    specialty: undefined,
+    picture: faker.image.avatar(),
+    specialty: faker.lorem.words(5),
     type: faker.helpers.arrayElement([UserType.USER, UserType.SYSTEM, UserType.MEAL_ARTIST] as const),
   };
 }
@@ -132,20 +132,23 @@ export function fakeEventComplete() {
 }
 export function fakeMeal() {
   return {
+    origin: faker.location.country(),
     description: faker.lorem.words(5),
     name: faker.person.fullName(),
     quantity: faker.number.int({ max: 1000 }),
-    picture: faker.lorem.words(5),
+    picture: faker.image.url(),
   };
 }
 export function fakeMealComplete() {
   return {
     id: faker.number.int(),
     description: faker.lorem.words(5),
+    origin: faker.location.country(),
     name: faker.person.fullName(),
     quantity: faker.number.int(),
     lastModified: new Date(),
-    picture: faker.lorem.words(5),
+    picture: faker.image.url(),
+    mealArtists: [fakeUserComplete(), fakeUserComplete(), fakeUserComplete()]
   };
 }
 export function fakeShift() {

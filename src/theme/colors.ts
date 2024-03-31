@@ -10,6 +10,7 @@ export const colors = {
   blue: '#B7D8FE',
   warning: '#FFDBB1',
   gray: '#E3E3E3',
+  dark: '#0F201F',
   primary: {
     50: "#effef7",
     100: "#dafeef",

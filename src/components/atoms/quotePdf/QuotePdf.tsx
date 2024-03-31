@@ -17,22 +17,11 @@ export interface QuotePdfProps {
 }
 
 export function QuotePdf(props: QuotePdfProps) {
-  const $styles = useStyles()
   const [isClient, setIsClient] = useState<boolean>(false)
   const [mergedPdfUrl, setMergedPdfUrl] = useState('');
 
-  useEffect(() => {
-    (async () => {
-      const titleBlob = b64ToBlob(await Services.PdfService.getPdf('titlePage'))
-      const whoAreWeBlob = b64ToBlob(await Services.PdfService.getPdf('whoAreWe'))
-      const finalBlob = b64ToBlob(await Services.PdfService.getPdf('finalPage'))
-      const menuOptionsBlob = await pdf(MenuOptions).toBlob();
-      const url = await getMergedPdfUrl([titleBlob, menuOptionsBlob, whoAreWeBlob, finalBlob])
-      return setMergedPdfUrl(url);
-    })()
-  }, [props.menus, props.customer, props.event, props.order])
-
-  const items = useMemo(() => {
+  const MenuOptions = useMemo(() => {
+    const $styles = useStyles()
     const items: any = []
     for (let i = 0; i < props.menus.length; i++) {
       if (items.find((item: any) => item.key === props.menus[i].id)) continue
@@ -47,20 +36,31 @@ export function QuotePdf(props: QuotePdfProps) {
         />
       )
     }
-    return items
+    return (
+      <Document style={$styles.document}>
+        {
+          items.map((item: any, index: number) => (
+            <React.Fragment key={index}>
+              {item}
+            </React.Fragment>
+          ))
+        }
+      </Document>
+    )
   }, [props.menus, props.customer, props.event, props.order])
 
-  const MenuOptions = (
-    <Document style={$styles.document}>
-      {
-        items.map((item: any, index: number) => (
-          <React.Fragment key={index}>
-            {item}
-          </React.Fragment>
-        ))
-      }
-    </Document>
-  )
+  useEffect(() => {
+    (async () => {
+      const titleBlob = b64ToBlob(await Services.PdfService.getPdf('titlePage'))
+      const whoAreWeBlob = b64ToBlob(await Services.PdfService.getPdf('whoAreWe'))
+      const finalBlob = b64ToBlob(await Services.PdfService.getPdf('finalPage'))
+      const menuOptionsBlob = await pdf(MenuOptions).toBlob();
+      const url = await getMergedPdfUrl([titleBlob, menuOptionsBlob, whoAreWeBlob, finalBlob])
+      return setMergedPdfUrl(url);
+    })()
+  }, [props.menus, props.customer, props.event, props.order, MenuOptions])
+
+
 
   useEffect(() => {
     setIsClient(true)

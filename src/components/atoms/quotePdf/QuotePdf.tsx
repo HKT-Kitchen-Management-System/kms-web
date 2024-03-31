@@ -5,7 +5,6 @@ import { Customer, Event, Order } from "@prisma/client";
 import { Document } from '@react-pdf/renderer';
 import React, { useEffect, useMemo, useState } from 'react';
 import { MenuPdf } from "../menuPdf";
-import { useStyles } from "./styles";
 import { Services } from '@/services';
 import { b64ToBlob, getMergedPdfUrl } from '@/utils/pdf';
 
@@ -21,7 +20,6 @@ export function QuotePdf(props: QuotePdfProps) {
   const [mergedPdfUrl, setMergedPdfUrl] = useState('');
 
   const MenuOptions = useMemo(() => {
-    const $styles = useStyles()
     const items: any = []
     for (let i = 0; i < props.menus.length; i++) {
       if (items.find((item: any) => item.key === props.menus[i].id)) continue
@@ -37,7 +35,7 @@ export function QuotePdf(props: QuotePdfProps) {
       )
     }
     return (
-      <Document style={$styles.document}>
+      <Document>
         {
           items.map((item: any, index: number) => (
             <React.Fragment key={index}>

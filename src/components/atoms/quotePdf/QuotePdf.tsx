@@ -1,12 +1,13 @@
 'use client'
 import { MenuWithItems } from "@/types";
 import { pdf } from '@react-pdf/renderer';
-import { Customer, Event, Order } from "@prisma/client";
+import { Customer, Event, Order, User } from "@prisma/client";
 import { Document } from '@react-pdf/renderer';
 import React, { useEffect, useMemo, useState } from 'react';
 import { MenuPdf } from "../menuPdf";
 import { Services } from '@/services';
 import { b64ToBlob, getMergedPdfUrl } from '@/utils/pdf';
+import { MealArtistsAboutPdf } from "../mealArtistsAboutPdf";
 
 export interface QuotePdfProps {
   order: Order
@@ -21,7 +22,13 @@ export function QuotePdf(props: QuotePdfProps) {
 
   const MenuOptions = useMemo(() => {
     const items: any = []
+    const mealArtists: User[] = []
     for (let i = 0; i < props.menus.length; i++) {
+      for (let j = 0; j < props.menus[i].items.length; j++) {
+        for (let k = 0; k < props.menus[i].items[j].mealArtists.length; k++) {
+          mealArtists.push(props.menus[i].items[j].mealArtists[k])
+        }
+      }
       if (items.find((item: any) => item.key === props.menus[i].id)) continue
       items.push(
         <MenuPdf
@@ -43,6 +50,7 @@ export function QuotePdf(props: QuotePdfProps) {
             </React.Fragment>
           ))
         }
+        <MealArtistsAboutPdf users={mealArtists.filter((v, i, a) => a.findIndex(t => (t.id === v.id)) === i)} />
       </Document>
     )
   }, [props.menus, props.customer, props.event, props.order])

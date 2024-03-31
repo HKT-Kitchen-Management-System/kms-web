@@ -13,6 +13,10 @@ export async function addMeal(description: string, name: string, quantity: numbe
   });
 }
 
+export async function getAll() {
+  return await prisma.meal.findMany({ include: { mealArtists: true } });
+}
+
 export async function getById(id: number) {
   return await prisma.meal.findUnique({ where: { id }, include: { mealArtists: true } });
 }

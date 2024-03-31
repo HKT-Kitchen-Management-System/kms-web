@@ -18,6 +18,8 @@ export function Avatar(props: AvatarProps) {
         width={props.size === 'small' ? 40 : props.size === 'normal' ? 60 : props.size === 'huge' ? 150 : 80}
         height={props.size === 'small' ? 40 : props.size === 'normal' ? 60 : props.size === 'huge' ? 150 : 80}
         style={{ objectFit: 'cover', backgroundRepeat: 'no-repeat', borderRadius: props.rounded ? '100%' : 0, borderWidth: 3, borderColor: colors.teal }}
+        placeholder="blur"
+        blurDataURL={"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkXzmxHgADwgHCYen2vgAAAABJRU5ErkJggg=="}
       />
     </div>
   );

@@ -44,7 +44,11 @@ export type MealArtist = Prisma.UserGetPayload<{
 
 export type MenuWithItems = Prisma.MenuGetPayload<{
   include: {
-    items: true,
+    items: {
+      include: {
+        mealArtists: true
+      }
+    },
     MealPosition: true
   }
 }>

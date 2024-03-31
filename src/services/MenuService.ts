@@ -24,7 +24,11 @@ export async function getById(id: number): Promise<MenuWithItems | null> {
       id
     },
     include: {
-      items: true,
+      items: {
+        include: {
+          mealArtists: true
+        },
+      },
       MealPosition: true
     }
   });
@@ -42,7 +46,7 @@ export async function updateMenu(newMenu: MenuWithItems) {
       highPrice: newMenu.highPrice,
       price: newMenu.price,
       items: {
-        set: newMenu.items
+        set: newMenu.items.map(item => ({ id: item.id }))
       }
     },
   });

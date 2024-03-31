@@ -22,6 +22,7 @@ export async function getOrders() {
         include: {
           items: {
             include: {
+              mealArtists: true,
               MealPosition: true
             }
           },
@@ -54,6 +55,7 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
         include: {
           items: {
             include: {
+              mealArtists: true,
               MealPosition: true
             }
           },

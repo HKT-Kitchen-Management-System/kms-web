@@ -2,21 +2,21 @@ import { OrderWithMenuOptionsAndShifts } from '@/types';
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import { fakeCustomerComplete, fakeEventComplete, fakeOrderComplete, fakeShiftComplete, fakeUserWithMeals } from '../../../../types/fake-data1';
-import { CoordinatorTable, CoordinatorTableProps } from './coordinatorTable';
+import { UserTable, UserTableProps } from './userTable';
 
 export default {
-  title: 'Organisms/CoordinatorTable',
-  component: CoordinatorTable,
+  title: 'Organisms/UserTable',
+  component: UserTable,
   parameters: {
   },
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn<CoordinatorTableProps> = (args) => {
+const Template: StoryFn<UserTableProps> = (args) => {
   return (
     <div style={{
     }}>
-      <CoordinatorTable {...args} />
+      <UserTable {...args} />
     </div>
   )
 }

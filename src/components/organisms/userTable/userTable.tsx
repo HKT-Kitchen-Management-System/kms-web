@@ -8,14 +8,14 @@ import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 
-export interface CoordinatorTableProps {
+export interface UserTableProps {
   users: User[]
   onRowClicked: (row: User) => void
   type: 'Past' | 'Active' | 'New' | 'All'
   onCreate: () => void
 }
 
-export function CoordinatorTable(props: CoordinatorTableProps) {
+export function UserTable(props: UserTableProps) {
   const [filterText, setFilterText] = React.useState('');
   const columns: TableColumn<User>[] = React.useMemo(() => {
     const cols: TableColumn<User>[] = [

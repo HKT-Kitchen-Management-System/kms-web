@@ -1,11 +1,10 @@
 'use client'
-import { QuotePdf } from "@/components/atoms/quotePdf";
 import { Text } from "@/components/atoms/text";
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { Customer, Event, Order } from "@prisma/client";
-import { PDFViewer } from '@react-pdf/renderer';
 import React, { useEffect } from 'react';
 import { useStyles } from "./styles";
+import { QuotePdf } from "@/components/atoms/quotePdf";
 
 export interface QuotePreviewProps {
   order: Order
@@ -27,14 +26,7 @@ export function QuotePreview(props: QuotePreviewProps) {
         <Text text="Preview" variant="h3" color={'snow'} />
       </div>
       <div style={$styles.pdf}>
-        <PDFViewer showToolbar={false} className="w-full h-full">
-          <QuotePdf
-            order={props.order}
-            event={props.event}
-            menus={props.menus as any}
-            customer={props.customer}
-          />
-        </PDFViewer>
+        <QuotePdf order={props.order} event={props.event} customer={props.customer} menus={props.menus as any} />
       </div>
     </div>
   )

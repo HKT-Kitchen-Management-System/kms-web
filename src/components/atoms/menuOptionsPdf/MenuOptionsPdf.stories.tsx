@@ -5,12 +5,12 @@ import * as fakeData from '@/../types/fake-data';
 import { fakeMenusWithItems } from '@/../types/customFakeData';
 import { Order } from '@prisma/client';
 import { colors } from '@/theme';
-import { QuotePdf, QuotePdfProps } from './QuotePdf';
+import { MenuOptionsPdf, MenuOptionsPdfProps } from './MenuOptionsPdf';
 import { MenuWithItems } from '@/types';
 
 export default {
   title: 'Atoms/QuotePdf',
-  component: QuotePdf,
+  component: MenuOptionsPdf,
   parameters: {
     layout: 'fullscreen',
     backgrounds: {
@@ -24,9 +24,9 @@ export default {
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn<QuotePdfProps> = (args) => (
+const Template: StoryFn<MenuOptionsPdfProps> = (args) => (
   <PDFViewer style={{ width: '100%', height: '100vh' }}>
-    <QuotePdf {...args} />
+    <MenuOptionsPdf {...args} />
   </PDFViewer>
 )
 

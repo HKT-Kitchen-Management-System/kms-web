@@ -1,10 +1,13 @@
 'use client'
 import { MenuWithItems } from "@/types";
+import { pdf } from '@react-pdf/renderer';
 import { Customer, Event, Order } from "@prisma/client";
 import { Document } from '@react-pdf/renderer';
 import React, { useEffect, useMemo, useState } from 'react';
 import { MenuPdf } from "../menuPdf";
 import { useStyles } from "./styles";
+import { Services } from '@/services';
+import { b64ToBlob, getMergedPdfUrl } from '@/utils/pdf';
 
 export interface QuotePdfProps {
   order: Order
@@ -16,6 +19,19 @@ export interface QuotePdfProps {
 export function QuotePdf(props: QuotePdfProps) {
   const $styles = useStyles()
   const [isClient, setIsClient] = useState<boolean>(false)
+  const [mergedPdfUrl, setMergedPdfUrl] = useState('');
+
+  useEffect(() => {
+    (async () => {
+      const titleBlob = b64ToBlob(await Services.PdfService.getPdf('titlePage'))
+      const whoAreWeBlob = b64ToBlob(await Services.PdfService.getPdf('whoAreWe'))
+      const finalBlob = b64ToBlob(await Services.PdfService.getPdf('finalPage'))
+      const menuOptionsBlob = await pdf(MenuOptions).toBlob();
+      const url = await getMergedPdfUrl([titleBlob, menuOptionsBlob, whoAreWeBlob, finalBlob])
+      return setMergedPdfUrl(url);
+    })()
+  }, [props.menus, props.customer, props.event, props.order])
+
   const items = useMemo(() => {
     const items: any = []
     for (let i = 0; i < props.menus.length; i++) {
@@ -34,13 +50,7 @@ export function QuotePdf(props: QuotePdfProps) {
     return items
   }, [props.menus, props.customer, props.event, props.order])
 
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
-
-  if (!isClient) return null
-
-  return (
+  const MenuOptions = (
     <Document style={$styles.document}>
       {
         items.map((item: any, index: number) => (
@@ -50,5 +60,26 @@ export function QuotePdf(props: QuotePdfProps) {
         ))
       }
     </Document>
+  )
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+
+  if (!isClient) return null
+
+  return (
+    <div>
+      {
+        mergedPdfUrl !== '' && (
+          <iframe
+            height={1000}
+            src={`${mergedPdfUrl}`}
+            title='pdf-viewer'
+            width='100%s'
+          ></iframe>
+        )
+      }
+    </div>
   )
 }

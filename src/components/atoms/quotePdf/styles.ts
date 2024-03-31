@@ -3,8 +3,6 @@ import { StyleSheet } from "@react-pdf/renderer";
 
 export function useStyles() {
   return StyleSheet.create({
-    document: {
-    },
     coverImage: {
       height: '100%',
       objectFit: 'cover',

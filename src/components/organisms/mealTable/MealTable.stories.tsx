@@ -1,6 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { fakeMealComplete, fakeUserWithMeals } from '../../../../types/fake-data1';
+import { fakeMealComplete } from '../../../../types/fake-data1';
 import { MealTable, MealTableProps } from './MealTable';
 
 export default {
@@ -20,7 +20,6 @@ const Template: StoryFn<MealTableProps> = (args) => {
   )
 }
 
-const fakeUsers = Array.from({ length: 100 }, (_, i) => fakeUserWithMeals())
 const fakeMeals = Array.from({ length: 100 }, (_, i) => fakeMealComplete())
 export const Primary = Template.bind({});
 Primary.args = {

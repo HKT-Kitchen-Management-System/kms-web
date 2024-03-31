@@ -60,13 +60,10 @@ export function MealTable(props: MealTableProps) {
       keys: [
         "name",
         "origin",
-        "specialty",
       ]
     };
 
     const fuse = new Fuse(props.meals, fuseOptions);
-
-    // Change the pattern
 
     return fuse.search(filterText).map((i) => i.item)
 
@@ -79,7 +76,7 @@ export function MealTable(props: MealTableProps) {
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={`Meal Artist Profiles`} variant='h5' />
+              <Text text={`Meal Management`} variant='h5' />
               <Button onClick={props.onCreate} type='tertiary' text='Create Meal' />
             </div>
           </div>
@@ -99,12 +96,10 @@ export function MealTable(props: MealTableProps) {
   )
 }
 
-
-
 function ImageCell(row: Meal, rowIndex: number, column: any, id: any) {
   return (
     <div key={id} className='p-2'>
-      <Avatar size='large' src={`${row.picture}`} />
+      <Avatar size='huge' src={`${row.picture}`} />
     </div>
   )
 }

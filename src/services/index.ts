@@ -9,6 +9,7 @@ import * as Shift from './ShiftService';
 import * as Order from './OrderService';
 import * as Menu from './MenuService';
 import * as PdfService from './PdfService';
+import * as Auth from './AuthService';
 
 export const Services = {
   Location,
@@ -22,4 +23,5 @@ export const Services = {
   Order,
   Menu,
   PdfService,
+  Auth,
 };

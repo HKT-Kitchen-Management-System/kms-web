@@ -2,7 +2,6 @@ import ApplicationError from "@/error";
 import { Services } from "@/services";
 import { auth } from "@clerk/nextjs";
 import { User } from "@prisma/client";
-import dynamic from "next/dynamic";
 import { OrderView } from "./OrderView";
 
 export default async function Page({ params }: { params: { orderId: string } }) {
@@ -40,10 +39,26 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const customer = await Services.Customer.getById(orderId)
   const event = order?.event
 
-  if (!order || !customer || !event) {
+  if (!order) {
     return (
       <div>
         No order found
+      </div>
+    )
+  }
+
+  if (!customer) {
+    return (
+      <div>
+        No customer found
+      </div>
+    )
+  }
+
+  if (!event) {
+    return (
+      <div>
+        No event found
       </div>
     )
   }

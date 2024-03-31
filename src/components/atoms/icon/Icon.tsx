@@ -7,14 +7,14 @@
 //                                                                              //
 //                                                                              //
 //////////////////////////////////////////////////////////////////////////////////
-import React from 'react';
-import SaveAltIcon from '@mui/icons-material/SaveAlt';
+import CloseIcon from '@mui/icons-material/Close';
 import EditIcon from '@mui/icons-material/Edit';
-import SaveIcon from '@mui/icons-material/Save';
+import OpenInNew from '@mui/icons-material/Edit';
+import InfoIcon from '@mui/icons-material/Info';
 import LaunchIcon from '@mui/icons-material/Launch';
+import LocalDiningIcon from '@mui/icons-material/LocalDining';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
-import OpenInNew from '@mui/icons-material/OpenInNew';
 import Cancel from '@mui/icons-material/Cancel';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import ListAltIcon from '@mui/icons-material/ListAlt';
@@ -22,14 +22,21 @@ import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import SaveIcon from '@mui/icons-material/Save';
+import SaveAltIcon from '@mui/icons-material/SaveAlt';
+import SearchIcon from '@mui/icons-material/Search';
+import HelpIcon from '@mui/icons-material/Help';
+import React from 'react';
+import { ButtonWrapper } from '../buttonWrapper';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
 export interface IconProps {
   icon: IconType;
   size?: IconSizeType;
   color?: string;
+  onClick?: () => void;
 }
-export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
+export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconProps) {
   const iconComponents: Record<IconType, JSX.Element> = {
     SaveAlt: <SaveAltIcon sx={{ color }} fontSize={size} />,
     Edit: <EditIcon sx={{ color }} fontSize={size} />,
@@ -45,16 +52,29 @@ export function Icon({ icon, size = 'medium', color = 'white' }: IconProps) {
     MenuOpenIcon: <MenuOpenIcon sx={{ color }} fontSize={size} />,
     CheckBoxOutlineBlankIcon: <CheckBoxOutlineBlankIcon sx={{ color }} fontSize={size} />,
     CheckBoxIcon: <CheckBoxIcon sx={{ color }} fontSize={size} />,
+    InfoIcon: <InfoIcon sx={{ color }} fontSize={size} />,
+    LocalDiningIcon: <LocalDiningIcon sx={{ color }} fontSize={size} />,
+    SearchIcon: <SearchIcon sx={{ color }} fontSize={size} />,
+    Close: <CloseIcon sx={{ color }} fontSize={size} />,
+    HelpIcon: <HelpIcon sx={{ color }} fontSize={size} />,
   };
 
   const selectedIcon = iconComponents[icon];
 
-  return selectedIcon ? React.cloneElement(selectedIcon, { fontSize: size }) : null;
+  return selectedIcon
+    ? onClick ?
+      <ButtonWrapper onClick={onClick}>
+        {React.cloneElement(selectedIcon, { fontSize: size })}
+      </ButtonWrapper>
+      : React.cloneElement(selectedIcon, { fontSize: size })
+    : null;
 }
 
 export type IconType = typeof iconRegistry[number];
 export const iconRegistry = [
+  'HelpIcon',
   'SaveAlt',
+  'Close',
   'Edit',
   'Save',
   'RadioButtonChecked',
@@ -68,5 +88,8 @@ export const iconRegistry = [
   "LaunchIcon",
   "CheckBoxOutlineBlankIcon",
   "CheckBoxIcon",
+  "InfoIcon",
+  "SearchIcon",
+  "LocalDiningIcon",
 
 ] as const;

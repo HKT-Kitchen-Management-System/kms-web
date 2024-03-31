@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import 'react-tooltip/dist/react-tooltip.css'
 import { Inter } from "next/font/google";
 import "./globals.css";
 import '@fontsource/roboto/300.css';

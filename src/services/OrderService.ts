@@ -16,6 +16,29 @@ export async function getOrders() {
   return await prisma.order.findMany({
     include: {
       event: true,
+      MenuOptionPositions: true,
+      customer: true,
+      menuOptions: {
+        include: {
+          items: {
+            include: {
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
+      shifts: {
+        include: {
+          request: true,
+          mealArtist: {
+            include: {
+              meals: true
+            }
+          },
+        }
+      },
+
     }
   });
 }
@@ -26,6 +49,7 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
     include: {
       event: true,
       MenuOptionPositions: true,
+      customer: true,
       menuOptions: {
         include: {
           items: {

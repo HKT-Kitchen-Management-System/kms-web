@@ -6,8 +6,8 @@ import { MenuDetails } from '../menuDetails';
 import { OrderMenuOptions, OrderMenuOptionsProps } from '.';
 
 export default {
-  title: 'Templates/CreateMealModal',
-  component: MenuDetails,
+  title: 'Templates/OrderMenuOptions',
+  component: OrderMenuOptions,
   parameters: {
   },
   tags: ['autodocs'],

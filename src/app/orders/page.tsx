@@ -36,19 +36,8 @@ export default async function Page() {
 
 
   const orders = await Services.Order.getOrders()
-  const orderListItems: Pick<OrderListItemProps, 'event' | 'customer' | 'order'>[] = []
-  for (let i = 0; i < orders.length; i++) {
-    const customer = await Services.Customer.getById(orders[i].customerId)
-    const event = orders[i].event
-    if (!customer || !event) continue
-    orderListItems.push({
-      order: orders[i],
-      customer,
-      event: event
-    })
-  }
 
   return (
-    <OrderListView orders={orderListItems} />
+    <OrderListView orders={orders} />
   )
 }

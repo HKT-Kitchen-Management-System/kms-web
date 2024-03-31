@@ -1,10 +1,12 @@
 'use client'
 import { MenuWithItems } from "@/types";
+import { pdf } from '@react-pdf/renderer';
 import { Customer, Event, Order } from "@prisma/client";
 import { Document } from '@react-pdf/renderer';
 import React, { useEffect, useMemo, useState } from 'react';
 import { MenuPdf } from "../menuPdf";
-import { useStyles } from "./styles";
+import { Services } from '@/services';
+import { b64ToBlob, getMergedPdfUrl } from '@/utils/pdf';
 
 export interface QuotePdfProps {
   order: Order
@@ -14,9 +16,10 @@ export interface QuotePdfProps {
 }
 
 export function QuotePdf(props: QuotePdfProps) {
-  const $styles = useStyles()
   const [isClient, setIsClient] = useState<boolean>(false)
-  const items = useMemo(() => {
+  const [mergedPdfUrl, setMergedPdfUrl] = useState('');
+
+  const MenuOptions = useMemo(() => {
     const items: any = []
     for (let i = 0; i < props.menus.length; i++) {
       if (items.find((item: any) => item.key === props.menus[i].id)) continue
@@ -31,8 +34,31 @@ export function QuotePdf(props: QuotePdfProps) {
         />
       )
     }
-    return items
+    return (
+      <Document>
+        {
+          items.map((item: any, index: number) => (
+            <React.Fragment key={index}>
+              {item}
+            </React.Fragment>
+          ))
+        }
+      </Document>
+    )
   }, [props.menus, props.customer, props.event, props.order])
+
+  useEffect(() => {
+    (async () => {
+      const titleBlob = b64ToBlob(await Services.PdfService.getPdf('titlePage'))
+      const whoAreWeBlob = b64ToBlob(await Services.PdfService.getPdf('whoAreWe'))
+      const finalBlob = b64ToBlob(await Services.PdfService.getPdf('finalPage'))
+      const menuOptionsBlob = await pdf(MenuOptions).toBlob();
+      const url = await getMergedPdfUrl([titleBlob, menuOptionsBlob, whoAreWeBlob, finalBlob])
+      return setMergedPdfUrl(url);
+    })()
+  }, [props.menus, props.customer, props.event, props.order, MenuOptions])
+
+
 
   useEffect(() => {
     setIsClient(true)
@@ -41,14 +67,17 @@ export function QuotePdf(props: QuotePdfProps) {
   if (!isClient) return null
 
   return (
-    <Document style={$styles.document}>
+    <div>
       {
-        items.map((item: any, index: number) => (
-          <React.Fragment key={index}>
-            {item}
-          </React.Fragment>
-        ))
+        mergedPdfUrl !== '' && (
+          <iframe
+            height={1000}
+            src={`${mergedPdfUrl}`}
+            title='pdf-viewer'
+            width='100%s'
+          ></iframe>
+        )
       }
-    </Document>
+    </div>
   )
 }

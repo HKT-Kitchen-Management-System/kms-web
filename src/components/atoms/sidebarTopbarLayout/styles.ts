@@ -4,6 +4,7 @@ export function useStyles() {
       height: '95vh',
       width: '100%',
       backgroundColor: 'white',
+      overflow: 'auto',
     } as React.CSSProperties,
     island: {
       height: '5vh',

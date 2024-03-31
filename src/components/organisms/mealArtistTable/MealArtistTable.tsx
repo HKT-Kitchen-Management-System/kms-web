@@ -35,7 +35,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
     ];
 
     return cols
-  }, [props.type]);
+  }, []);
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {

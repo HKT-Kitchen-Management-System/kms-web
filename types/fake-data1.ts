@@ -136,7 +136,7 @@ export function fakeMeal() {
     description: faker.lorem.words(5),
     name: faker.person.fullName(),
     quantity: faker.number.int({ max: 1000 }),
-    picture: faker.image.food(),
+    picture: faker.image.url(),
   };
 }
 export function fakeMealComplete() {

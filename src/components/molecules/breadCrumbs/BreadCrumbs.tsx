@@ -11,6 +11,7 @@ const breadCrumbMap: Record<string, string> = {
   mealArtists: 'Meal Artists',
   home: 'Home',
   menus: 'Menus',
+  availabilities: 'Meal Artists Availabilities',
 }
 
 function getBreadCrumbName(path: string, previousPath: string) {
@@ -35,10 +36,10 @@ export function BreadCrumbs() {
     return pathname.split('/').slice(1)
   }, [pathname])
   return (
-    <div className="flex gap-4">
+    <div className="flex gap-4 w-full">
       {
         crumbs.map((crumb, index) => (
-          <div key={index} className="flex w-full gap-4">
+          <div key={index} className="flex gap-4">
             {
               index !== crumbs.length - 1 &&
               <Link

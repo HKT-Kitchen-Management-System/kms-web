@@ -10,7 +10,7 @@ export function TopBar(props: TopBarProps) {
   const $styles = useStyles()
   return (
     <div style={$styles.root}>
-      <div>
+      <div className="w-full">
         {props.leftComponent}
       </div>
       <div>

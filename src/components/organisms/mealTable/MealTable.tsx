@@ -1,5 +1,4 @@
 'use client'
-import { Avatar } from '@/components/atoms/avatar';
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
 import TextInput from '@/components/atoms/textinput/TextInput';
@@ -7,6 +6,8 @@ import { Meal, Prisma } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
+import { FilterComponent } from '../filterComponent/FilterComponent';
+import { ImageCell } from '../../molecules/imageCell/ImageCell';
 
 export interface MealTableProps {
   meals: Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]
@@ -97,28 +98,3 @@ export function MealTable(props: MealTableProps) {
     </div>
   )
 }
-
-function ImageCell(row: Meal, rowIndex: number, column: any, id: any) {
-  return (
-    <div key={id} className='p-2'>
-      <Avatar size='huge' src={row.picture} />
-    </div>
-  )
-}
-
-const FilterComponent = ({ filterText, onFilter, onClear }: any) => (
-  <>
-    <TextInput
-      onIconRightClick={onClear}
-      iconRight='Close'
-      fullWidth
-      iconLeft='SearchIcon'
-      type='text'
-      variant='standard'
-      placeholder='Search by Number, Status, or Customer'
-      value={filterText}
-      setValue={onFilter}
-      isValid={true}
-    />
-  </>
-);

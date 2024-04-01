@@ -59,7 +59,7 @@ export function getRelativeTimeString(date: Date): string {
 }
 
 
-export function getDateTimeString(date: Date | undefined): string {
+export function getDateTimeString(date: Date | undefined | null): string {
   if (!date) {
     return '';
   }

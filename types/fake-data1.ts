@@ -124,6 +124,7 @@ export function fakeEventComplete() {
     id: faker.number.int(),
     end: faker.date.anytime(),
     locationId: faker.number.int(),
+    notes: faker.lorem.words(5),
     start: faker.date.anytime(),
     orderId: faker.number.int(),
     lastModified: new Date(),
@@ -183,6 +184,23 @@ export function fakeOrderComplete() {
   return {
     notes: faker.lorem.words(5),
     id: faker.number.int({ max: 1000 }),
+    numberOfPeople: faker.number.int({ max: 1000 }),
+    selectedMenuId: faker.number.int({ max: 1000 }),
+    customerId: faker.number.int({ max: 1000 }),
+    eventId: faker.number.int({ max: 1000 }),
+    lastModified: new Date(),
+    minMealArtistsRequired: faker.number.int({ min: 0, max: 10 }),
+    status: faker.helpers.arrayElement([OrderStatus.NEW, OrderStatus.WAITING, OrderStatus.IN_PROGRESS, OrderStatus.COMPLETED, OrderStatus.TERMINATED, OrderStatus.READY] as const),
+    message: faker.lorem.words(5),
+    dietaryRequirements: faker.lorem.words(5),
+  };
+}
+export function fakeOrderCompleteWithEventAndShifts() {
+  return {
+    notes: faker.lorem.words(5),
+    shifts: [fakeShiftComplete(), fakeShiftComplete(), fakeShiftComplete()],
+    id: faker.number.int({ max: 1000 }),
+    event: fakeEventComplete(),
     numberOfPeople: faker.number.int({ max: 1000 }),
     selectedMenuId: faker.number.int({ max: 1000 }),
     customerId: faker.number.int({ max: 1000 }),

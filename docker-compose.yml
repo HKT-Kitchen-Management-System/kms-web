@@ -25,6 +25,7 @@ services:
       - CLERK_SECRET_KEY=$CLERK_SECRET_KEY
       - DATABASE_URL=$COMPOSE_DATABASE_URL
       - UPLOADTHING_SECRET=$UPLOADTHING_SECRET
+      - RESEND_API_KEY=$RESEND_API_KEY
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
 

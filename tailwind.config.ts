@@ -1,7 +1,8 @@
 import type { Config } from "tailwindcss";
 import { colors } from "./src/theme/colors";
+import { withUt } from "uploadthing/tw";
 
-const config: Config = {
+export default withUt({
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -18,5 +19,4 @@ const config: Config = {
     },
   },
   plugins: [],
-};
-export default config;
+});

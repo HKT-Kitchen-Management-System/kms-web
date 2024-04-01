@@ -11,8 +11,9 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 export interface MealArtistTableProps {
   users: User[]
   onRowClicked: (row: User) => void
-  type: 'Past' | 'Active' | 'New' | 'All'
-  onCreate: () => void
+  onCreate?: () => void
+  disableSearch?: boolean
+  title?: string
 }
 
 export function MealArtistTable(props: MealArtistTableProps) {
@@ -80,12 +81,12 @@ export function MealArtistTable(props: MealArtistTableProps) {
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={`Meal Artist Profiles`} variant='h5' />
-              <Button onClick={props.onCreate} type='tertiary' text='Create Meal Artist' />
+              <Text text={props.title ?? `Meal Artist Profiles`} variant='h5' />
+              {props.onCreate && <Button onClick={props.onCreate} type='tertiary' text='Create Meal Artist' />}
             </div>
           </div>
         </div>
-        <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
+        {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       </div>
       <div>
         <DataTable

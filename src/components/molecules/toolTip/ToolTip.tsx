@@ -10,7 +10,10 @@ export interface ToolTipProps {
   fullWidth?: boolean
   disabled?: boolean
   fullHeight?: boolean
-  id: string
+  /**
+  *@description MAKE SURE THERE ARE NO SPACES IN THE ID
+   **/
+  idNoSpaces: string
 }
 
 export function ToolTip(props: ToolTipProps) {
@@ -22,7 +25,7 @@ export function ToolTip(props: ToolTipProps) {
       </div>
       <div className="absolute top-0 right-0">
         <div
-          className={props.id}
+          className={props.idNoSpaces}
           style={{
             transform: 'translateX(47%) translateY(-47%)',
             backgroundColor: 'white',
@@ -34,7 +37,7 @@ export function ToolTip(props: ToolTipProps) {
             border={`2px solid ${colors.teal}`}
             opacity={1}
             id="my-tooltip-inline"
-            anchorSelect={`.${props.id}`}
+            anchorSelect={`.${props.idNoSpaces}`}
             place="left"
             style={{ borderRadius: '8px', zIndex: 1000, position: 'absolute' }}
 

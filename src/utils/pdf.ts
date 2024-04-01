@@ -30,4 +30,41 @@ export async function getMergedPdfUrl(blobs: Blob[]) {
   return URL.createObjectURL(mergedPdf);
 }
 
+export async function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => {
+      if (reader.result) {
+        resolve(reader.result.toString());
+      }
+    };
+  })
+}
 
+// example
+// export const getBase64 = (file: File) => {
+//   return new Promise(resolve => {
+//     let fileInfo;
+//     let baseURL = "";
+//     // Make new FileReader
+//     let reader = new FileReader();
+//
+//     // Convert the file to base64 text
+//     reader.readAsDataURL(file);
+//
+//     // on reader load somthing...
+//     reader.onload = () => {
+//       // Make a fileInfo Object
+//       console.log("Called", reader);
+//       if (reader.result) {
+//         baseURL = reader.result.toString();
+//         console.log(baseURL);
+//         resolve(baseURL);
+//       }
+//     };
+//     console.log(fileInfo);
+//   });
+// };
+//
+//

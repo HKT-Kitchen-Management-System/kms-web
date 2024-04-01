@@ -26,9 +26,47 @@ export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include:
   });
 }
 
+export async function getMealArtistById(Id: number) {
+  return await prisma.user.findUnique({
+    where: { id: Id },
+    include: {
+      meals: true
+    }
+  });
+}
+
 export async function getUserById(clerkId: string) {
   return await prisma.user.findUnique({
     where: { clerkId }
+  });
+}
+
+export async function updateUser(params: Prisma.UserUpdateInput, userId: number | undefined) {
+  return await prisma.user.update({
+    where: { id: userId },
+    data: { ...params }
+  });
+}
+
+export async function updateMealsAttachedToUser(userId: number, mealIds: number[]) {
+  return await prisma.user.update({
+    where: { id: userId },
+    data: {
+      meals: {
+        set: mealIds.map(id => ({ id }))
+      }
+    }
+  });
+}
+
+export async function addMealsToUser(userId: number, mealIds: number[]) {
+  return await prisma.user.update({
+    where: { id: userId },
+    data: {
+      meals: {
+        connect: mealIds.map(id => ({ id }))
+      }
+    }
   });
 }
 

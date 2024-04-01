@@ -1,21 +1,35 @@
 "use client"
-import React from 'react'
+import React, { useEffect } from 'react'
 import { OrderWithMenuOptionsAndShifts } from "@/types"
 import { MealArtistAvailabilityTable } from '@/components/organisms/mealArtistAvailabilityTable'
 import { Prisma } from '@prisma/client'
+import { Services } from '@/services'
 
 type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true } }>
 export interface AvailabilityViewProps {
   order: OrderWithMenuOptionsAndShifts
 }
 export function AvailabilityView(props: AvailabilityViewProps) {
+  const [isClient, setIsClient] = React.useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   function handleShiftClick(row: Shift) { }
+  function handleAvailabilityChange(row: Shift, status: Shift['request']['status']) {
+    (async () => {
+      await Services.Request.updateRequestStatus(row.request.id, status)
+    })()
+  }
+
+  if (!isClient) {
+    return null
+  }
 
   return (
-    <div className='w-full h-full'>
-      <MealArtistAvailabilityTable orderId={`${props.order.id}`} shifts={props.order.shifts} onRowClicked={handleShiftClick} />
+    <div className='w-full h-full p-4'>
+      <MealArtistAvailabilityTable handleAvailabilityChange={handleAvailabilityChange} orderId={`${props.order.id}`} shifts={props.order.shifts} onRowClicked={handleShiftClick} />
     </div>
   )
 }
-

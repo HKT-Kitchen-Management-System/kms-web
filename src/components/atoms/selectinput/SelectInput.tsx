@@ -12,7 +12,7 @@ export type SelectOption = {
 }
 export interface SelectInputProps {
   name: string;
-  label: string;
+  label?: string;
   value: string;
   setValue: (value: string) => void;
   options: SelectOption[];

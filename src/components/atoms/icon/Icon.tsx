@@ -27,6 +27,7 @@ import SaveAltIcon from '@mui/icons-material/SaveAlt';
 import SearchIcon from '@mui/icons-material/Search';
 import HelpIcon from '@mui/icons-material/Help';
 import React from 'react';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { ButtonWrapper } from '../buttonWrapper';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
@@ -39,6 +40,7 @@ export interface IconProps {
 export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconProps) {
   const iconComponents: Record<IconType, JSX.Element> = {
     SaveAlt: <SaveAltIcon sx={{ color }} fontSize={size} />,
+    WarningAmber: <WarningAmberIcon sx={{ color }} fontSize={size} />,
     Edit: <EditIcon sx={{ color }} fontSize={size} />,
     Save: <SaveIcon sx={{ color }} fontSize={size} />,
     RadioButtonChecked: <RadioButtonChecked sx={{ color }} fontSize={size} />,
@@ -76,6 +78,7 @@ export const iconRegistry = [
   'SaveAlt',
   'Close',
   'Edit',
+  'WarningAmber',
   'Save',
   'RadioButtonChecked',
   'RadioButtonUnchecked',

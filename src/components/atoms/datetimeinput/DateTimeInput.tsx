@@ -1,50 +1,38 @@
 "use client"
-import { FC } from "react";
 import { UseFormRegister } from "react-hook-form";
 import * as React from 'react';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import TextField from '@mui/material/TextField';
-import dayjs from 'dayjs'; // Import dayjs for date formatting
+import { Dayjs } from 'dayjs'; // Import dayjs for date formatting
 import { useStyles } from "./styles";
 
 export interface DateTimeInputProps {
   label: string;
-  name: string;
-  register: UseFormRegister<any>;
-  value: string;
-  onChange: (value: string | null) => void;
+  name?: string;
+  register?: UseFormRegister<any>;
+  value?: Dayjs;
+  onChange: (value: Dayjs | null) => void;
   type: 'inline' | 'modal'
-  setValue: (value: string) => void;
+  setValue?: (value: string) => void;
+  fullWidth?: boolean;
+  isValid?: boolean;
 }
 
-const DateTimeInput: FC<DateTimeInputProps> = ({ label, name, value, onChange, setValue, type = 'modal' }) => {
-  const $styles = useStyles()
-  const isValid = React.useMemo(() => {
-    if (value === '') return false;
-    if (dayjs(value, ["DD/MM/YY HH:mm a", "DD/MM/YY HH:mm"], true).isValid()) return true;
-    return false;
-  }, [value]);
-
-  function handleDateChange(event: React.ChangeEvent<HTMLInputElement>) {
-    setValue(event.target.value);
-  }
+function DateTimeInput(props: DateTimeInputProps) {
+  const { label, name, register, value, onChange, type, setValue, fullWidth } = props;
+  const $styles = useStyles(fullWidth);
 
   if (type == 'modal') return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DateTimePicker
-        onChange={onChange}
         value={value}
+        sx={{ width: '100%' }}
+        onChange={props.onChange}
         label={label} />
     </LocalizationProvider>
   );
-  return (
-    <div style={$styles.container}>
-      <TextField error={isValid} value={value} onChange={handleDateChange} id="outlined-basic" label={label} variant="outlined" />
-    </div>
-  )
-};
+}
 
 
 export default DateTimeInput;

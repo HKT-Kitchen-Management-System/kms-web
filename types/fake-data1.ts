@@ -129,6 +129,7 @@ export function fakeEventComplete() {
     orderId: faker.number.int(),
     lastModified: new Date(),
     type: faker.helpers.arrayElement([EventType.ORDER, EventType.SHIFT] as const),
+    location: fakeLocationComplete(),
   };
 }
 export function fakeMeal() {

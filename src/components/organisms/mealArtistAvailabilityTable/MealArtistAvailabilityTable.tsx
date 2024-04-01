@@ -1,37 +1,39 @@
 'use client'
-import { Avatar } from '@/components/atoms/avatar';
-import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
-import TextInput from '@/components/atoms/textinput/TextInput';
-import { Prisma, User } from '@prisma/client';
+import { DropdownCell } from '@/components/molecules/dropdownCell';
+import { Prisma } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 
+type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true } }>
 export interface MealArtistAvailabilityTableProps {
-  users: Prisma.UserGetPayload<{ include: { meals: true } }>[]
-  onRowClicked: (row: Prisma.UserGetPayload<{ include: { meals: true } }>) => void
+  shifts: Shift[]
+  onRowClicked: (row: Shift) => void
   onCreate?: () => void
   disableSearch?: boolean
   title?: string
+  orderId?: string
 }
 
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
   const [filterText, setFilterText] = React.useState('');
-  const columns: TableColumn<Prisma.UserGetPayload<{ include: { meals: true } }>>[] = React.useMemo(() => {
-    const cols: TableColumn<Prisma.UserGetPayload<{ include: { meals: true } }>>[] = [
+  console.log('props.shifts', props.shifts)
+  const columns: TableColumn<Shift>[] = React.useMemo(() => {
+    const cols: TableColumn<Shift>[] = [
       {
         name: 'Name',
-        selector: (row: User) => `${row.firstName ?? 'Unknown'}`
+        selector: (row: Shift) => `${row.mealArtist.firstName ?? 'Unknown'}`
       },
       {
         name: 'Specialty',
-        selector: (row: User) => `${row.specialty ?? 'Unknown'}`
+        selector: (row: Shift) => `${row.mealArtist.specialty ?? 'Unknown'}`
       },
       {
         name: 'Availability',
-        selector: (row: User) => `${row.specialty ?? 'Unknown'}`
+        selector: (row: Shift) => `${row.request.id}`,
+        cell: DropdownCell
       },
     ];
 
@@ -40,10 +42,10 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
-      return props.users;
+      return props.shifts;
     }
     if (filterText === '') {
-      return props.users;
+      return props.shifts;
     }
     const fuseOptions = {
       isCaseSensitive: false,
@@ -60,20 +62,18 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
       // ignoreFieldNorm: false,
       // fieldNormWeight: 1,
       keys: [
-        "firstName",
-        "lastName",
-        "specialty",
-        "email"
+        "mealArtist.firstName",
+        "mealArtist.lastName",
       ]
     };
 
-    const fuse = new Fuse(props.users, fuseOptions);
+    const fuse = new Fuse(props.shifts, fuseOptions);
 
     // Change the pattern
 
     return fuse.search(filterText).map((i) => i.item)
 
-  }, [props.users, filterText]);
+  }, [props.shifts, filterText]);
 
 
   return (
@@ -82,12 +82,11 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={props.title ?? `Meal Artist Profiles`} variant='h5' />
-              {props.onCreate && <Button onClick={props.onCreate} type='tertiary' text='Create Meal Artist' />}
+              <Text text={props.title ?? `Meal Artist Availablities for ORD${props.orderId}`} variant='h5' />
             </div>
           </div>
         </div>
-        {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
+        {!props.disableSearch && <FilterComponent placeholder={'Search by name'} onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       </div>
       <div>
         <DataTable

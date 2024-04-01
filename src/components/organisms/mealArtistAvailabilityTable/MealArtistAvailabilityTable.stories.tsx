@@ -1,7 +1,7 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { fakeUserWithMeals } from '../../../../types/fake-data1';
 import { MealArtistAvailabilityTable, MealArtistAvailabilityTableProps } from './MealArtistAvailabilityTable';
+import { fakeShiftComplete } from '../../../../types/fake-data1';
 
 export default {
   title: 'Organisms/MealArtistAvailabilityTable',
@@ -20,10 +20,11 @@ const Template: StoryFn<MealArtistAvailabilityTableProps> = (args) => {
   )
 }
 
-const fakeUsers = Array.from({ length: 100 }, (_, i) => fakeUserWithMeals())
+const fakeShifts = Array.from({ length: 10 }, (_, i) => fakeShiftComplete())
 export const Primary = Template.bind({});
 Primary.args = {
-  users: fakeUsers as any,
+  shifts: fakeShifts,
+  orderId: '123',
   onRowClicked: (row) => {
     alert('Row clicked')
   },

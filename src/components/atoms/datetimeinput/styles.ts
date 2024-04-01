@@ -1,6 +1,6 @@
 import { colors } from "@/theme";
 
-export function useStyles() {
+export function useStyles(fullWidth: boolean | undefined) {
   return {
     input: {
       backgroundColor: 'white',
@@ -9,6 +9,7 @@ export function useStyles() {
       borderRadius: 4,
     } as React.CSSProperties,
     container: {
+      width: fullWidth ? '100%' : 'auto',
       display: 'flex',
       flexDirection: 'column',
     } as React.CSSProperties,

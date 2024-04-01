@@ -62,7 +62,7 @@ export function useOrder(props: OrderProps) {
           props.onOpenMenuOptions()
           break
         case 'addEvent':
-          onAddEvent
+          router.push(`/orders/${order.id}/events`)
           break
         case 'completeOrder':
           onCompleteOrder(order.id)

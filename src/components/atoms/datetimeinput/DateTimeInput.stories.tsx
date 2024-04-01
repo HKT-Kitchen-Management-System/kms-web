@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 //
 const InlineTemplate: StoryFn<DateTimeInputProps> = (args) => {
   const [value, setValue] = React.useState('');
-  return <DateTimeInput {...args} value={value} setValue={setValue} />;
+  return <DateTimeInput {...args} setValue={setValue} />;
 }
 
 export const Default: Story = {

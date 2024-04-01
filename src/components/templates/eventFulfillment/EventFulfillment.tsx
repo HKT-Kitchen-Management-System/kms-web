@@ -45,7 +45,7 @@ export function EventFulfillment(props: EventFulfillmentProps) {
       end.set(dayjs(props.order?.event?.end))
     if (props.order?.event?.notes)
       setNotes(props.order?.event?.notes)
-  }, [props.order])
+  }, [props.order, end, start])
 
   useEffect(() => {
     const startChanged = start.date !== props.order.event?.start
@@ -63,7 +63,7 @@ export function EventFulfillment(props: EventFulfillmentProps) {
       setChanges(false)
     }
 
-  }, [start, end, notes])
+  }, [start, end, notes, props.order.event])
 
   function handleRowClick() { }
 

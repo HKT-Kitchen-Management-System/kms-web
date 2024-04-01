@@ -1,8 +1,16 @@
 import { colors } from "@/theme"
+import { ModalProps } from "."
 
-export function useStyles() {
-  const height = 99
-  const width = 99
+const sizeMap: { [key: string]: number } = {
+  sm: 65,
+  md: 75,
+  lg: 99,
+}
+
+export function useStyles(props: ModalProps) {
+  const size = props.size || "lg"
+  const height = sizeMap[size]
+  const width = sizeMap[size]
   const top = 100 / 2 - height / 2
   const left = 100 / 2 - width / 2
 

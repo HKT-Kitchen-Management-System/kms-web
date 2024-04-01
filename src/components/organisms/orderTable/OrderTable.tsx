@@ -2,12 +2,13 @@
 import { Chip } from '@/components/atoms/chip';
 import { Icon } from '@/components/atoms/icon';
 import { Text } from '@/components/atoms/text';
-import TextInput from '@/components/atoms/textinput/TextInput';
-import { ChipGroup } from '@/components/molecules/chipGroup';
 import { OrderWithMenuOptionsAndShifts } from '@/types';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
+import { FilterComponent } from '../filterComponent/FilterComponent';
+import { ChipCell } from '../../molecules/chipCell/ChipCell';
+import { MealArtistAvailabilityCell } from '../../molecules/mealArtistAvailabilityCell/MealArtistAvailabilityCell';
 
 export interface OrderTableProps {
   orders: OrderWithMenuOptionsAndShifts[]
@@ -159,69 +160,3 @@ export function OrderTable(props: OrderTableProps) {
   )
 }
 
-function getAvailableCounts(row: OrderWithMenuOptionsAndShifts): { available: number, unavailable: number, noResponse: number } {
-  let available = 0;
-  let unavailable = 0;
-  let noResponse = 0;
-  for (const shift of row.shifts) {
-    if (shift.request.status === 'APPROVED') {
-      available++;
-    }
-    if (shift.request.status === 'REJECTED') {
-      unavailable++;
-    }
-    if (shift.request.status === 'PENDING') {
-      noResponse++;
-    }
-  }
-  return { available, unavailable, noResponse };
-}
-
-function MealArtistAvailabilityCell(row: OrderWithMenuOptionsAndShifts, rowIndex: number, column: any, id: any) {
-  return (
-    <div key={id} className='pt-2'>
-      <ChipGroup rows={[
-        [
-          { label: `${getAvailableCounts(row).available} No Response`, type: 'gray', size: 'small' },
-          { label: `${getAvailableCounts(row).available} Unavailable`, type: 'red', size: 'small' }
-        ],
-        [
-          { label: `${getAvailableCounts(row).available} Available`, type: 'green', size: 'small' }
-        ],
-      ]} />
-    </div>
-  )
-}
-
-function IconCell(row: any, rowIndex: number, column: any, id: any) {
-  return (
-    <div key={id}>
-      <Icon icon='InfoIcon' color='black' />
-    </div>
-  )
-}
-
-function ChipCell(row: OrderWithMenuOptionsAndShifts, rowIndex: number, column: any, id: any) {
-  return (
-    <div key={`${id}-${rowIndex}-chip`}>
-      <Chip label={row.status} type={row.status == 'NEW' ? 'blue' : row.status == 'WAITING' ? 'gray' : row.status == 'COMPLETED' ? 'purple' : row.status == 'TERMINATED' ? 'red' : row.status == 'IN_PROGRESS' ? 'orange' : 'green'} size='large' />
-    </div>
-  )
-}
-
-const FilterComponent = ({ filterText, onFilter, onClear }: any) => (
-  <>
-    <TextInput
-      onIconRightClick={onClear}
-      iconRight='Close'
-      fullWidth
-      iconLeft='SearchIcon'
-      type='text'
-      variant='standard'
-      placeholder='Search by Number, Status, or Customer'
-      value={filterText}
-      setValue={onFilter}
-      isValid={true}
-    />
-  </>
-);

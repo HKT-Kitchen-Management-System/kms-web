@@ -33,8 +33,6 @@ const Template: StoryFn<UserListItemProps> = (args) => <UserListItem {...args} /
 export const Primary = Template.bind({});
 Primary.args = {
   user,
-  checked: false,
-  editing: false,
   onClick: (user) => {
     alert(`User ${user.id} clicked`)
   },

@@ -39,7 +39,7 @@ export function EditMealModal(props: EditMealModalProps) {
       origin={`${props.meal.origin}`}
       picture={props.meal.picture}
       quantity={props.meal.quantity}
-      selectedMealArtistIds={props.meal.mealArtists.map((ma) => ma.id)}
+      selectedMealArtistIds={props.meal.mealArtists && props.meal.mealArtists?.map((ma) => ma.id)}
     />
   )
 }

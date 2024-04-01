@@ -14,11 +14,12 @@ import graphic8 from '@/../public/graphic8.svg';
 import graphic9 from '@/../public/graphic9.svg';
 import graphic10 from '@/../public/graphic10.svg';
 import graphic11 from '@/../public/graphic11.svg';
+import addPicture from '@/../public/addPicture.png';
 
 import { sizing } from '@/theme/sizing';
 
 export interface ImageProps {
-  image: ImageType;
+  image?: ImageType;
   size?: keyof typeof sizing.images
   alt?: string;
   keepAspectRatio?: boolean;
@@ -26,9 +27,10 @@ export interface ImageProps {
   width?: string;
   height?: string;
   objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
+  url?: string;
 }
 
-export function Image({ image, size = 'normal', alt, fill = false, width, height, objectFit }: ImageProps) {
+export function Image({ image, size = 'normal', alt, fill = false, width, height, objectFit, url }: ImageProps) {
   return (
     <div style={{
       position: 'relative',
@@ -36,8 +38,8 @@ export function Image({ image, size = 'normal', alt, fill = false, width, height
       height: height ?? sizing['images'][size].height,
     }}>
       <NextImage
-        alt={alt ?? image}
-        src={imageRegistry[image]}
+        alt={alt ?? image ?? ''}
+        src={url ?? imageRegistry[image ?? 'hktLogo']}
         fill={fill}
         style={{ objectFit: objectFit ?? 'contain', backgroundRepeat: 'no-repeat' }}
 
@@ -62,6 +64,7 @@ const imageRegistry = {
   graphic9,
   graphic10,
   graphic11,
+  addPicture,
 } as const;
 
 

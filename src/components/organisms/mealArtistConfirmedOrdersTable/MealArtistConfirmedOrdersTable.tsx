@@ -17,8 +17,15 @@ export interface MealArtistConfirmedOrdersTableProps {
 }
 
 export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersTableProps) {
-  const MenuButton = ButtonCellWithCb({ type: 'tertiary', text: 'Menu', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => { })
-  const WithdrawButton = ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => { })
+
+  const MenuButton = React.useMemo(() => {
+    return ButtonCellWithCb({ type: 'tertiary', text: 'Menu', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => { })
+  }, [])
+
+  const WithdrawButton = React.useMemo(() => {
+    return ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => { })
+  }, [])
+
   const columns: TableColumn<Order>[] = React.useMemo(() => {
     const cols: TableColumn<Order>[] = [
       {
@@ -46,7 +53,7 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
     ];
 
     return cols
-  }, []);
+  }, [MenuButton, WithdrawButton])
 
 
   return (

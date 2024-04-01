@@ -82,7 +82,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={props.title ?? `Meal Artist Availablities for ORD${props.orderId}`} variant='h5' />
+              <Text text={props.title ?? `Meal Artist Availablities for ORD_${props.orderId}`} variant='h5' />
             </div>
           </div>
         </div>

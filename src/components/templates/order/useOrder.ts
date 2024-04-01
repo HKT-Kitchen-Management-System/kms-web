@@ -1,9 +1,10 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { OrderProps } from ".";
 import { Completed, InProgress, New, Terminated, selectedMenu } from "@/utils/order";
+import { Services } from "@/services";
 
 export function useOrder(props: OrderProps) {
-  const { order } = props
+  const [order, setOrder] = useState<OrderProps['order']>(props.order)
 
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
@@ -37,6 +38,7 @@ export function useOrder(props: OrderProps) {
   }
 
   return {
+    order,
     currentlyAvailableMealArtists,
     availabeMeals,
     isDisabled,
@@ -44,21 +46,31 @@ export function useOrder(props: OrderProps) {
     onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder') => {
       switch (button) {
         case 'accept':
-          return onAccept
+          onAccept(order.id)
+          setOrder({ ...order, status: 'WAITING' })
+          break
         case 'reject':
-          return onReject
+          onReject(order.id)
+          setOrder({ ...order, status: 'TERMINATED' })
+          break
         case 'seeMealArtists':
-          return onSeeMealArtists
+          onSeeMealArtists
+          break
         case 'seeMenuOptions':
-          return props.onOpenMenuOptions
+          props.onOpenMenuOptions()
+          break
         case 'addEvent':
-          return onAddEvent
+          onAddEvent
+          break
         case 'completeOrder':
-          return onCompleteOrder
+          onCompleteOrder(order.id)
+          setOrder({ ...order, status: 'COMPLETED' })
+          break
         case 'terminateOrder':
-          return onTerminateOrder
+          onTerminateOrder(order.id)
+          setOrder({ ...order, status: 'TERMINATED' })
         default:
-          return () => { }
+          break
       }
     }
   };
@@ -104,11 +116,17 @@ function isSeeMealArtistsDisabled(order: OrderProps['order']): boolean {
   return order.status === 'NEW'
 }
 
-function onAccept() {
-  console.log("onAccept")
+function onAccept(id: number) {
+  (async () => {
+    console.log("onAccept")
+    await Services.Order.updateOrderState(id, 'WAITING')
+  })()
 }
-function onReject() {
-  console.log("onReject")
+function onReject(id: number) {
+  (async () => {
+    console.log("onReject")
+    await Services.Order.updateOrderState(id, 'TERMINATED')
+  })()
 }
 
 function onSeeMealArtists() {
@@ -118,14 +136,20 @@ function onSeeMealArtists() {
 function onSeeMenuOptions() {
   console.log("onSeeMenuOptions")
 }
-function onAddEvent() {
+function onAddEvent(id: number) {
   console.log("onAddEvent")
 }
 
-function onCompleteOrder() {
-  console.log("onCompleteOrder")
+function onCompleteOrder(id: number) {
+  (async () => {
+    console.log("onCompleteOrder")
+    await Services.Order.updateOrderState(id, 'COMPLETED')
+  })()
 }
 
-function onTerminateOrder() {
-  console.log("onTerminateOrder")
+function onTerminateOrder(id: number) {
+  (async () => {
+    console.log("onTerminateOrder")
+    await Services.Order.updateOrderState(id, 'TERMINATED')
+  })()
 }

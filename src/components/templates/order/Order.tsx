@@ -17,58 +17,58 @@ export interface OrderProps {
 
 export function Order(props: OrderProps) {
   const order = useOrder(props)
-  const $styles = useStyles(props)
+  const $styles = useStyles(props, order.order)
   return (
     <div className="w-full flex flex-col gap-2">
-      <Text text={`ORD${props.order.id}`} variant='h5' fontWeight={700} color='black' />
+      <Text text={`ORD${order.order.id}`} variant='h5' fontWeight={700} color='black' />
       <div className="w-full">
         <div className="pl-4">
-          <Text disabled={Terminated(props.order) || Completed(props.order)} text={`Status`} variant='body1' color='black' />
+          <Text disabled={Terminated(order.order) || Completed(order.order)} text={`Status`} variant='body1' color='black' />
         </div>
-        <TT minMealArtistsRequired={props.order.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={props.order.status} totalMealArtists={order.totalMealArtists}>
-          <Chip disabled={Terminated(props.order) || Completed(props.order)} fullWidth left label={`${props.order.status}`} size="large" type={props.order.status == 'NEW' ? 'blue' : props.order.status == 'WAITING' ? 'gray' : props.order.status == 'COMPLETED' ? 'purple' : props.order.status == 'TERMINATED' ? 'red' : props.order.status == 'IN_PROGRESS' ? 'orange' : 'green'} />
+        <TT minMealArtistsRequired={order.order.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={order.order.status} totalMealArtists={order.totalMealArtists}>
+          <Chip disabled={Terminated(order.order) || Completed(order.order)} fullWidth left label={`${order.order.status}`} size="large" type={order.order.status == 'NEW' ? 'blue' : order.order.status == 'WAITING' ? 'gray' : order.order.status == 'COMPLETED' ? 'purple' : order.order.status == 'TERMINATED' ? 'red' : order.order.status == 'IN_PROGRESS' ? 'orange' : 'green'} />
         </TT>
       </div>
       <div className="flex w-full gap-8">
         <div className="w-full">
-          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Name" value={props.order.customer.name} size="large" left />
-          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Email" value={props.order.customer.email} size="large" left />
+          <Field disabled={Terminated(order.order) || Completed(order.order)} label="Name" value={order.order.customer.name} size="large" left />
+          <Field disabled={Terminated(order.order) || Completed(order.order)} label="Email" value={order.order.customer.email} size="large" left />
         </div>
         <div className="w-full">
-          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Created" value={props.order.customer.lastModified.toLocaleDateString()} size="large" left />
-          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Delivery Date" value={`${DateUtils.getDateTimeString(props.order.event?.start)}`} size="large" left />
+          <Field disabled={Terminated(order.order) || Completed(order.order)} label="Created" value={order.order.customer.lastModified.toLocaleDateString()} size="large" left />
+          <Field disabled={Terminated(order.order) || Completed(order.order)} label="Delivery Date" value={`${DateUtils.getDateTimeString(order.order.event?.start)}`} size="large" left />
         </div>
       </div>
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Quantity" value={`${props.order.numberOfPeople}`} size="large" left />
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Dietary Requirements" value={`${props.order.dietaryRequirements ?? 'Nil'}`} size="large" left />
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Message" value={`${props.order.message ?? 'Nil'}`} size="large" left />
-      {props.order.status !== 'NEW' && <Field disabled={Terminated(props.order) || Completed(props.order)} label="HKT Notes" value={`${props.order.notes ?? 'Nil'}`} size="large" left />}
+      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Quantity" value={`${order.order.numberOfPeople}`} size="large" left />
+      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Dietary Requirements" value={`${order.order.dietaryRequirements ?? 'Nil'}`} size="large" left />
+      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Message" value={`${order.order.message ?? 'Nil'}`} size="large" left />
+      {order.order.status !== 'NEW' && <Field disabled={Terminated(order.order) || Completed(order.order)} label="HKT Notes" value={`${order.order.notes ?? 'Nil'}`} size="large" left />}
 
       <div style={$styles.buttonContainer}>
         <div style={$styles.acceptButton}>
-          <Button fullWidth type="primary" text="Accept" onClick={order.onButtonPress('accept')} />
+          <Button fullWidth type="primary" text="Accept" onClick={() => order.onButtonPress('accept')} />
         </div>
         <div style={$styles.rejectButton}>
-          <Button type="danger" fullWidth text="Cancel" onClick={order.onButtonPress('reject')} />
+          <Button type="danger" fullWidth text="Cancel" onClick={() => order.onButtonPress('reject')} />
         </div>
         <div style={$styles.seeMealArtistsButton}>
-          <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="See Meal Artists Availabilities" onClick={order.onButtonPress('seeMealArtists')} />
+          <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="See Meal Artists Availabilities" onClick={() => order.onButtonPress('seeMealArtists')} />
         </div>
         <div style={$styles.seeMenuOptionsButton}>
           <ToolTip idNoSpaces="menuOptions" fullHeight disabled={!order.isDisabled('seeMenuOptions')} fullWidth text={[`At least 1 meal must`, 'be available to view menus']}>
-            <Button disabled={order.isDisabled('seeMenuOptions')} type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="See Menu Options" onClick={order.onButtonPress('seeMenuOptions')} />
+            <Button disabled={order.isDisabled('seeMenuOptions')} type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="See Menu Options" onClick={() => order.onButtonPress('seeMenuOptions')} />
           </ToolTip>
         </div>
         <div style={$styles.addEventButton}>
-          <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="Add Event Order Fulfilment" onClick={order.onButtonPress('addEvent')} />
+          <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="Add Event Order Fulfilment" onClick={() => order.onButtonPress('addEvent')} />
         </div>
         <div style={$styles.completeOrderButton}>
           <ToolTip idNoSpaces="completeOrderButton" fullHeight disabled={!order.isDisabled('completeOrder')} fullWidth text={[`You must first select a menu to`, 'finalise the order with']}>
-            <Button fullWidth type="tertiary" disabled={order.isDisabled('completeOrder')} iconRight="OpenInNew" text="Complete Order" onClick={order.onButtonPress('completeOrder')} />
+            <Button fullWidth type="tertiary" disabled={order.isDisabled('completeOrder')} iconRight="OpenInNew" text="Complete Order" onClick={() => order.onButtonPress('completeOrder')} />
           </ToolTip>
         </div>
         <div style={$styles.terminateOrderButton}>
-          <Button type="danger" fullWidth fullHeight text="Terminate Order" onClick={order.onButtonPress('terminateOrder')} />
+          <Button type="danger" fullWidth fullHeight text="Terminate Order" onClick={() => order.onButtonPress('terminateOrder')} />
         </div>
       </div>
     </div>

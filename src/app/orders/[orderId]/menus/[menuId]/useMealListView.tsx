@@ -5,6 +5,7 @@ import { useWindowSize } from "@uidotdev/usehooks";
 import { useRouter } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { MealListViewProps } from './MealListView';
+import { MealParams } from '@/components/organisms/mealModal';
 
 function sortMeals(meals: MenuWithItems['items'], menu: MenuWithItems) {
   return meals.sort((a, b) => {
@@ -75,7 +76,7 @@ export function useMealListView(props: MealListViewProps) {
   }
 
 
-  function handleSubmitMeal(params: SubmitMealParams) {
+  function handleSubmitMeal(params: MealParams) {
     (async () => {
       try {
         setLoading(true)

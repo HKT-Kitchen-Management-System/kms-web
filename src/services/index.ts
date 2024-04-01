@@ -10,6 +10,7 @@ import * as Order from './OrderService';
 import * as Menu from './MenuService';
 import * as PdfService from './PdfService';
 import * as Auth from './AuthService';
+import * as Image from './ImageService';
 
 export const Services = {
   Location,
@@ -24,4 +25,5 @@ export const Services = {
   Menu,
   PdfService,
   Auth,
+  Image,
 };

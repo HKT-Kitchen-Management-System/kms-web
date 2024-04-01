@@ -1,5 +1,6 @@
 FROM node:20-alpine AS base
 ARG RESEND_API_KEY
+ARG UPLOADTHING_SECRET
 # Install dependencies only when needed
 FROM base AS deps
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
@@ -15,13 +16,14 @@ RUN \
   else echo "Lockfile not found." && exit 1; \
   fi
 
-ENV RESEND_API_KEY =
 
 # Rebuild the source code only when needed
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+
+ENV UPLOADTHING_SECRET $UPLOADTHING_SECRET
 
 ENV RESEND_API_KEY $RESEND_API_KEY
 
@@ -37,14 +39,14 @@ RUN \
   else echo "Lockfile not found." && exit 1; \
   fi
 
-ENV RESEND_API_KEY =
+ENV RESEND_API_KEY=
+ENV UPLOADTHING_SECRET=
 
 # Production image, copy all the files and run next
 FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV production
-ENV RESEND_API_KEY $RESEND_API_KEY
 # Uncomment the following line in case you want to disable telemetry during runtime.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
@@ -69,6 +71,7 @@ EXPOSE 3000
 ENV PORT 3000
 
 RUN unset RESEND_API_KEY
+RUN unset UPLOADTHING_SECRET
 
 # server.js is created by next build from the standalone output
 # https://nextjs.org/docs/pages/api-reference/next-config-js/output

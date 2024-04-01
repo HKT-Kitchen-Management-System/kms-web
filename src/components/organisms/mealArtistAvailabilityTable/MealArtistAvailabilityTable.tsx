@@ -1,6 +1,6 @@
 'use client'
 import { Text } from '@/components/atoms/text';
-import { DropdownCell } from '@/components/molecules/dropdownCell';
+import { DropdownCellWithCb } from '@/components/molecules/dropdownCell';
 import { Prisma } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
@@ -15,11 +15,12 @@ export interface MealArtistAvailabilityTableProps {
   disableSearch?: boolean
   title?: string
   orderId?: string
+  handleAvailabilityChange: (row: Shift, status: Shift['request']['status']) => void
 }
 
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
+  const DropdownCell = DropdownCellWithCb(props.handleAvailabilityChange)
   const [filterText, setFilterText] = React.useState('');
-  console.log('props.shifts', props.shifts)
   const columns: TableColumn<Shift>[] = React.useMemo(() => {
     const cols: TableColumn<Shift>[] = [
       {
@@ -38,7 +39,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
     ];
 
     return cols
-  }, []);
+  }, [DropdownCell]);
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
@@ -82,7 +83,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={props.title ?? `Meal Artist Availablities for ORD${props.orderId}`} variant='h5' />
+              <Text text={props.title ?? `Meal Artist Availablities for ORD_${props.orderId}`} variant='h5' />
             </div>
           </div>
         </div>

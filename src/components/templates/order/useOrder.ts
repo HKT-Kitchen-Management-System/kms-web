@@ -2,9 +2,11 @@ import { useMemo, useState } from "react";
 import { OrderProps } from ".";
 import { Completed, InProgress, New, Terminated, selectedMenu } from "@/utils/order";
 import { Services } from "@/services";
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export function useOrder(props: OrderProps) {
   const [order, setOrder] = useState<OrderProps['order']>(props.order)
+  const router = useRouter()
 
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
@@ -54,7 +56,7 @@ export function useOrder(props: OrderProps) {
           setOrder({ ...order, status: 'TERMINATED' })
           break
         case 'seeMealArtists':
-          onSeeMealArtists
+          router.push(`/orders/${order.id}/availabilities`)
           break
         case 'seeMenuOptions':
           props.onOpenMenuOptions()

@@ -1,13 +1,10 @@
 "use server"
 import { prisma } from '@/prisma'
 
-export async function addShift() {
-  // return await prisma.shift.create({
-  //   data: {
-  //     eventId,
-  //     maxResponseTime,
-  //     mealArtistId,
-  //     requestId
-  //   }
-  // });
+export async function getShiftsByOrderId(orderId: number) {
+  return prisma.shift.findMany({
+    where: {
+      orderId
+    }
+  })
 }

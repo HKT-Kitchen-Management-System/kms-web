@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { colors } from '@/theme';
 
 export interface AvatarProps {
-  src: string;
+  src: string | null;
   size?: 'small' | 'normal' | 'large' | 'huge';
   rounded?: boolean;
 }

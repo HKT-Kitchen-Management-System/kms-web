@@ -101,7 +101,7 @@ export function MealTable(props: MealTableProps) {
 function ImageCell(row: Meal, rowIndex: number, column: any, id: any) {
   return (
     <div key={id} className='p-2'>
-      <Avatar size='huge' src={`${row.picture}`} />
+      <Avatar size='huge' src={row.picture} />
     </div>
   )
 }

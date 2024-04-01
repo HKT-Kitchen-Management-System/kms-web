@@ -5,6 +5,7 @@ import { MealArtistParams } from "@/components/organisms/mealArtistModal"
 import { MealArtistTable } from "@/components/organisms/mealArtistTable"
 import { Services } from "@/services"
 import { Prisma } from "@prisma/client"
+import { nanoid } from "nanoid"
 import * as React from "react"
 
 export interface MealArtistsViewProps {
@@ -33,7 +34,13 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
       setCreateOpen(false)
       const mealArtist = await Services.User.addUser({
         type: 'MEAL_ARTIST',
-        clerkId: '',
+        clerkId: nanoid(),
+        firstName: params.firstName,
+        lastName: params.lastName,
+        picture: params.picture,
+        internationalPhone: params.phone,
+        specialty: params.specialty,
+        email: params.email,
       })
       await Services.User.addMealsToUser(mealArtist.id, params.mealIds)
       const userWithMeals = await Services.User.getMealArtistById(mealArtist.id)
@@ -47,7 +54,6 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
       console.log(params)
       setMealOpen(false)
       await Services.User.updateUser({
-        clerkId: '',
         firstName: params.firstName,
         lastName: params.lastName,
         picture: params.picture,

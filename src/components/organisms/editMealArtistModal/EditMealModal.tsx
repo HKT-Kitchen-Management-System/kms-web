@@ -29,6 +29,8 @@ export function EditMealArtistModal(props: EditMealArtistModalProps) {
       lastName={`${props.mealArtist.lastName}`}
       specialty={`${props.mealArtist.specialty}`}
       meals={props.meals}
+      email={`${props.mealArtist.email}`}
+      phone={`${props.mealArtist.internationalPhone}`}
     />
   )
 }

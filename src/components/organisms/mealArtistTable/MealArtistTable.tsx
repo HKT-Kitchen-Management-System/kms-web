@@ -106,7 +106,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
 function AvatarCell(row: User, rowIndex: number, column: any, id: any) {
   return (
     <div key={id} className='p-2'>
-      <Avatar rounded size='large' src={`${row.picture}`} />
+      <Avatar rounded size='normal' src={row.picture} />
     </div>
   )
 }

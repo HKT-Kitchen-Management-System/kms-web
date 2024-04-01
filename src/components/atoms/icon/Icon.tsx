@@ -7,18 +7,21 @@
 //                                                                              //
 //                                                                              //
 //////////////////////////////////////////////////////////////////////////////////
-import Cancel from '@mui/icons-material/Cancel';
 import CloseIcon from '@mui/icons-material/Close';
-import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import EditIcon from '@mui/icons-material/Edit';
+import OpenInNew from '@mui/icons-material/Edit';
 import InfoIcon from '@mui/icons-material/Info';
 import LaunchIcon from '@mui/icons-material/Launch';
-import ListAltIcon from '@mui/icons-material/ListAlt';
 import LocalDiningIcon from '@mui/icons-material/LocalDining';
-import MenuOpenIcon from '@mui/icons-material/MenuOpen';
-import OpenInNew from '@mui/icons-material/OpenInNew';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
+import Cancel from '@mui/icons-material/Cancel';
+import AccountCircle from '@mui/icons-material/AccountCircle';
+import ListAltIcon from '@mui/icons-material/ListAlt';
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
+import MenuOpenIcon from '@mui/icons-material/MenuOpen';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import SaveIcon from '@mui/icons-material/Save';
 import SaveAltIcon from '@mui/icons-material/SaveAlt';
 import SearchIcon from '@mui/icons-material/Search';
@@ -42,10 +45,13 @@ export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconPr
     RadioButtonUnchecked: <RadioButtonUnchecked sx={{ color }} fontSize={size} />,
     OpenInNew: <OpenInNew sx={{ color }} fontSize={size} />,
     Cancel: <Cancel sx={{ color }} fontSize={size} />,
+    AccountCircle: <AccountCircle sx={{ color }} fontSize={size} />,
     ListAltIcon: <ListAltIcon sx={{ color }} fontSize={size} />,
     DragIndicatorIcon: <DragIndicatorIcon sx={{ color }} fontSize={size} />,
     LaunchIcon: <LaunchIcon sx={{ color }} fontSize={size} />,
     MenuOpenIcon: <MenuOpenIcon sx={{ color }} fontSize={size} />,
+    CheckBoxOutlineBlankIcon: <CheckBoxOutlineBlankIcon sx={{ color }} fontSize={size} />,
+    CheckBoxIcon: <CheckBoxIcon sx={{ color }} fontSize={size} />,
     InfoIcon: <InfoIcon sx={{ color }} fontSize={size} />,
     LocalDiningIcon: <LocalDiningIcon sx={{ color }} fontSize={size} />,
     SearchIcon: <SearchIcon sx={{ color }} fontSize={size} />,
@@ -76,9 +82,12 @@ export const iconRegistry = [
   'Cancel',
   "MenuOpenIcon",
   'OpenInNew',
+  'AccountCircle',
   'ListAltIcon',
   "DragIndicatorIcon",
   "LaunchIcon",
+  "CheckBoxOutlineBlankIcon",
+  "CheckBoxIcon",
   "InfoIcon",
   "SearchIcon",
   "LocalDiningIcon",

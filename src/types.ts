@@ -40,6 +40,10 @@ export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
   }
 }>
 
+export type UserListSummary = Prisma.UserGetPayload<{
+}>
+
+
 export type MealArtist = Prisma.UserGetPayload<{
   include: {
     meals: true,

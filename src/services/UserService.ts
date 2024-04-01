@@ -1,8 +1,8 @@
 "use server"
 import ApplicationError from "@/error";
 import { prisma } from '@/prisma';
-import { auth } from "@clerk/nextjs";
-import { EmailAddress, PhoneNumber, currentUser } from "@clerk/nextjs/server";
+import { auth, clerkClient } from "@clerk/nextjs";
+import { EmailAddress, PhoneNumber, createClerkClient, currentUser, } from "@clerk/nextjs/server";
 import { Prisma } from "@prisma/client";
 import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
 
@@ -32,6 +32,16 @@ export async function getMealArtistById(Id: number) {
     include: {
       meals: true
     }
+  })
+}
+
+export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | null> {
+  return await prisma.user.findMany({
+    where: {
+      type: {
+        not: 'SYSTEM',
+      },
+    },
   });
 }
 
@@ -70,6 +80,23 @@ export async function addMealsToUser(userId: number, mealIds: number[]) {
   });
 }
 
+//TODO: Fix this
+export async function createClerkUser(firstName: string, lastName: string, email: string, phone: string, role: string, userType: string) {
+  const data = {
+    firstName,
+    lastName,
+    // emailAddress: [email],
+    // phoneNumber: [phone],
+    // publicMetadata: {
+    //   Role: role,
+    //   UserType: userType
+    // }
+  }
+  console.log("user data", data)
+  const user = await clerkClient.users.createUser(data);
+  console.log(user)
+  return user
+}
 
 export async function getOrCreateOrUpdateUser() {
   const { userId } = auth()

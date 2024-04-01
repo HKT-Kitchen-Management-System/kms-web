@@ -134,6 +134,7 @@ model Event {
   location     Location? @relation(fields: [locationId], references: [id])
   locationId   Int?
   start        DateTime
+  notes        String?
   order        Order     @relation(fields: [orderId], references: [id])
   orderId      Int       @unique
   lastModified DateTime  @default(now()) @updatedAt

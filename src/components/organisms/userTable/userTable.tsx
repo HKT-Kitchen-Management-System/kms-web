@@ -3,42 +3,44 @@ import { Avatar } from '@/components/atoms/avatar';
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
 import TextInput from '@/components/atoms/textinput/TextInput';
+import { UserListSummary } from "@/types"
 import { User } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 
 export interface UserTableProps {
-  users: User[]
-  onRowClicked: (row: User) => void
-  type: 'Past' | 'Active' | 'New' | 'All'
+  users: UserListSummary[]
+  onRowClicked: (row: UserListSummary) => void
   onCreate: () => void
 }
 
+let rolesToExclude: Array<string> = ["SYSTEM"]
+
 export function UserTable(props: UserTableProps) {
   const [filterText, setFilterText] = React.useState('');
-  const columns: TableColumn<User>[] = React.useMemo(() => {
-    const cols: TableColumn<User>[] = [
+  const columns: TableColumn<UserListSummary>[] = React.useMemo(() => {
+    const cols: TableColumn<UserListSummary>[] = [
       {
         name: 'Account',
-        selector: (row: User) => `ORD${row.id}`,
-        cell: AvatarCell
+        selector: (row: UserListSummary) => `ORD${row.id}`,
+        cell: AvatarCell,
       },
       {
         name: 'First Name',
-        selector: (row: User) => `${row.firstName ?? 'Unknown'}`
+        selector: (row: UserListSummary) => `${row.firstName ?? 'Unknown'}`
       },
       {
         name: 'Last Name',
-        selector: (row: User) => `${row.lastName ?? 'Unknown'}`
+        selector: (row: UserListSummary) => `${row.lastName ?? 'Unknown'}`
       },
       {
         name: 'Role',
-        selector: (row: User) => `${row.role ?? 'Unknown'}`
+        selector: (row: UserListSummary) => `${row.role ?? 'Unknown'}`
       },
       {
         name: 'Type',
-        selector: (row: User) => `${row.type ?? 'Unknown'}`
+        selector: (row: UserListSummary) => `${row.type ?? 'Unknown'}`
       },
     ];
 
@@ -111,10 +113,11 @@ export function UserTable(props: UserTableProps) {
 
 
 
-function AvatarCell(row: User, rowIndex: number, column: any, id: any) {
+function AvatarCell(row: UserListSummary, rowIndex: number, column: any, id: any) {
+  console.log(row.picture)
   return (
     <div key={id} className='p-2'>
-      <Avatar rounded size='large' src={`${row.picture}`} />
+      <Avatar rounded size='large' src={row.picture} />
     </div>
   )
 }

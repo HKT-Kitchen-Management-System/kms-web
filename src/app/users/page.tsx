@@ -6,6 +6,7 @@ import { User } from "@prisma/client";
 import ApplicationError from "@/error";
 import { Services } from "@/services";
 import { UserTableView } from "./userTableView";
+import { prisma } from '@/prisma';
 
 export default async function Page() {
   const { userId } = auth()
@@ -36,9 +37,15 @@ if (user.role != "ADMINISTRATOR") {
   )
 }
 
+const users = await Services.User.getNormalUser()
+if (!users) {
+  return null
+}
+
+
 return (
     <div>
-      <UserTableView />
+      <UserTableView users={users} />
     </div>
   )
 }

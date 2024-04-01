@@ -25,16 +25,14 @@ export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include:
     }
   });
 }
-export async function getNormalUsers(): Promise<Prisma.UserGetPayload<{}>[] | null> {
+
+export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | null> {
   return await prisma.user.findMany({
     where: {
       type: {
         not: 'SYSTEM',
       },
     },
-    include: {
-      meals: true
-    }
   });
 }
 

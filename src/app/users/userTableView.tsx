@@ -1,10 +1,16 @@
 "use client"
 import { UserTable } from "@/components/organisms/userTable";
+import { Services } from "@/services";
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from "react";
+import { User } from "@prisma/client"
+import { UserListSummary } from "@/types"
+
 
 export interface UserTableProps {
-  }
+    users: UserListSummary[];
+}
+
 export function UserTableView(props: UserTableProps) {
 const router = useRouter()
 const query = useSearchParams()
@@ -20,8 +26,8 @@ if (!isClient) {
         <UserTable
             onCreate={() => {}}
             onRowClicked={() => {}}
-            type="Past"
-            users={[]} />
+            users={props.users}
+        />
     </div>
     )
 }

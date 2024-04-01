@@ -181,3 +181,12 @@ export async function moveMenuPosition(orderId: number, menuId: number, betweenM
   }
 
 }
+
+export async function updateOrderState(orderId: number, state: Prisma.OrderGetPayload<{}>['status']) {
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      status: state
+    }
+  });
+}

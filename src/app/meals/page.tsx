@@ -11,8 +11,12 @@ export default async function Page() {
   }
 
   const meals = await Services.Meal.getAll()
+  const mealArtists = await Services.User.getMealArtists()
+  if (!meals || !mealArtists) {
+    return <HandlePageError handlePageError={{ authorized, authenticated, user }} dataError />
+  }
 
   return (
-    <MealsView meals={meals} />
+    <MealsView meals={meals} mealArtists={mealArtists} />
   )
 }

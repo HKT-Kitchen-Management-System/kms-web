@@ -9,7 +9,6 @@ export async function addRequest(params: any) {
 }
 
 export async function updateRequestStatus(requestId: number, status: string) {
-  console.log("updateRequestStatus")
   return prisma.request.update({
     where: {
       id: requestId

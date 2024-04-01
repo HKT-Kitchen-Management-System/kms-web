@@ -3,11 +3,13 @@ import { Avatar } from '@/components/atoms/avatar';
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
 import TextInput from '@/components/atoms/textinput/TextInput';
+import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { UserListSummary } from "@/types"
 import { User } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
+import { FilterComponent } from '../filterComponent/FilterComponent';
 
 export interface UserTableProps {
   users: UserListSummary[]
@@ -110,31 +112,3 @@ export function UserTable(props: UserTableProps) {
     </div>
   )
 }
-
-
-
-function AvatarCell(row: UserListSummary, rowIndex: number, column: any, id: any) {
-  console.log(row.picture)
-  return (
-    <div key={id} className='p-2'>
-      <Avatar rounded size='large' src={row.picture} />
-    </div>
-  )
-}
-
-const FilterComponent = ({ filterText, onFilter, onClear }: any) => (
-  <>
-    <TextInput
-      onIconRightClick={onClear}
-      iconRight='Close'
-      fullWidth
-      iconLeft='SearchIcon'
-      type='text'
-      variant='standard'
-      placeholder='Search by Number, Status, or Customer'
-      value={filterText}
-      setValue={onFilter}
-      isValid={true}
-    />
-  </>
-);

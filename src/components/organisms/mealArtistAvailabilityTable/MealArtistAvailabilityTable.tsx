@@ -1,0 +1,102 @@
+'use client'
+import { Text } from '@/components/atoms/text';
+import { DropdownCell } from '@/components/molecules/dropdownCell';
+import { Prisma } from '@prisma/client';
+import Fuse from 'fuse.js';
+import * as React from 'react';
+import DataTable, { TableColumn } from 'react-data-table-component';
+import { FilterComponent } from '../filterComponent/FilterComponent';
+
+type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true } }>
+export interface MealArtistAvailabilityTableProps {
+  shifts: Shift[]
+  onRowClicked: (row: Shift) => void
+  onCreate?: () => void
+  disableSearch?: boolean
+  title?: string
+  orderId?: string
+}
+
+export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
+  const [filterText, setFilterText] = React.useState('');
+  console.log('props.shifts', props.shifts)
+  const columns: TableColumn<Shift>[] = React.useMemo(() => {
+    const cols: TableColumn<Shift>[] = [
+      {
+        name: 'Name',
+        selector: (row: Shift) => `${row.mealArtist.firstName ?? 'Unknown'}`
+      },
+      {
+        name: 'Specialty',
+        selector: (row: Shift) => `${row.mealArtist.specialty ?? 'Unknown'}`
+      },
+      {
+        name: 'Availability',
+        selector: (row: Shift) => `${row.request.id}`,
+        cell: DropdownCell
+      },
+    ];
+
+    return cols
+  }, []);
+
+  const searchedItems = React.useMemo(() => {
+    if (!filterText) {
+      return props.shifts;
+    }
+    if (filterText === '') {
+      return props.shifts;
+    }
+    const fuseOptions = {
+      isCaseSensitive: false,
+      // includeScore: false,
+      shouldSort: true,
+      // includeMatches: false,
+      // findAllMatches: false,
+      // minMatchCharLength: 1,
+      // location: 0,
+      // threshold: 0.6,
+      // distance: 100,
+      // useExtendedSearch: false,
+      // ignoreLocation: false,
+      // ignoreFieldNorm: false,
+      // fieldNormWeight: 1,
+      keys: [
+        "mealArtist.firstName",
+        "mealArtist.lastName",
+      ]
+    };
+
+    const fuse = new Fuse(props.shifts, fuseOptions);
+
+    // Change the pattern
+
+    return fuse.search(filterText).map((i) => i.item)
+
+  }, [props.shifts, filterText]);
+
+
+  return (
+    <div>
+      <div>
+        <div>
+          <div className='flex gap-2 my-8'>
+            <div className='flex gap-4 w-full justify-between items-center'>
+              <Text text={props.title ?? `Meal Artist Availablities for ORD${props.orderId}`} variant='h5' />
+            </div>
+          </div>
+        </div>
+        {!props.disableSearch && <FilterComponent placeholder={'Search by name'} onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
+      </div>
+      <div>
+        <DataTable
+          highlightOnHover
+          onRowClicked={props.onRowClicked}
+          columns={columns}
+          data={searchedItems}
+          pagination
+        />
+      </div>
+    </div>
+  )
+}

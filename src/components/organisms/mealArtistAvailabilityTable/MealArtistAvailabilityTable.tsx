@@ -1,6 +1,6 @@
 'use client'
 import { Text } from '@/components/atoms/text';
-import { DropdownCell } from '@/components/molecules/dropdownCell';
+import { DropdownCellWithCb } from '@/components/molecules/dropdownCell';
 import { Prisma } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
@@ -15,11 +15,12 @@ export interface MealArtistAvailabilityTableProps {
   disableSearch?: boolean
   title?: string
   orderId?: string
+  handleAvailabilityChange: (row: Shift, status: Shift['request']['status']) => void
 }
 
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
+  const DropdownCell = DropdownCellWithCb(props.handleAvailabilityChange)
   const [filterText, setFilterText] = React.useState('');
-  console.log('props.shifts', props.shifts)
   const columns: TableColumn<Shift>[] = React.useMemo(() => {
     const cols: TableColumn<Shift>[] = [
       {

@@ -63,6 +63,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
         "firstName",
         "lastName",
         "specialty",
+        "email"
       ]
     };
 

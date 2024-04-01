@@ -14,10 +14,8 @@ export interface UserTableProps {
   type: 'Past' | 'Active' | 'New' | 'All'
   onCreate: () => void
 }
-let typesToExclude: Array<string> = ["SYSTEM"]
 
 export function UserTable(props: UserTableProps) {
-  const userAccounts = props.users.filter((row: User) => !typesToExclude.includes(row.type));
   const [filterText, setFilterText] = React.useState('');
   const columns: TableColumn<User>[] = React.useMemo(() => {
     const cols: TableColumn<User>[] = [
@@ -51,10 +49,10 @@ export function UserTable(props: UserTableProps) {
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
-      return userAccounts;
+      return props.users;
     }
     if (filterText === '') {
-      return userAccounts;
+      return props.users;
     }
     const fuseOptions = {
       isCaseSensitive: false,
@@ -76,13 +74,13 @@ export function UserTable(props: UserTableProps) {
       ]
     };
 
-    const fuse = new Fuse(userAccounts, fuseOptions);
+    const fuse = new Fuse(props.users, fuseOptions);
 
     // Change the pattern
 
     return fuse.search(filterText).map((i) => i.item)
 
-  }, [userAccounts, filterText]);
+  }, [props.users, filterText]);
 
 
   return (

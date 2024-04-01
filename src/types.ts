@@ -45,7 +45,8 @@ export type UserListSummary = Prisma.UserGetPayload<{
     id: true,
     firstName: true,
     lastName: true,
-    role: true
+    role: true,
+    type: true,
   }
 }>
 

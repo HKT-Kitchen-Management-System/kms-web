@@ -5,7 +5,7 @@ import { Button } from '@/components/atoms/button';
 import { fakeMealComplete, fakeUserWithMeals } from '../../../../types/fake-data1';
 
 export default {
-  title: 'Organisms/CreateMealModal',
+  title: 'Organisms/UserModal',
   component: UserModal,
   parameters: {
   },

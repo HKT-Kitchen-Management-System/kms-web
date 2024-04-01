@@ -5,7 +5,7 @@ import React from 'react';
 import { EditMealArtistModal, EditMealArtistModalProps } from '.';
 
 export default {
-  title: 'Organisms/EditMealModal',
+  title: 'Organisms/EditMealArtistModal',
   component: EditMealArtistModal,
   parameters: {
   },

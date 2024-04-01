@@ -12,10 +12,11 @@ export interface ModalProps {
   onAfterOpen?: () => void
   onRequestClose?: () => void
   contentLabel?: string
+  size?: 'sm' | 'md' | 'lg'
 }
 
 export function Modal(props: ModalProps) {
-  const $styles = useStyles()
+  const $styles = useStyles(props)
   useEffect(() => {
     ReactModal.setAppElement('body');
   }, [])
@@ -33,7 +34,7 @@ export function Modal(props: ModalProps) {
         <div />
         <div style={$styles.exitButtonContainer}>
           <button style={$styles.exitButton} onClick={() => props.setOpen(false)}>
-            <Icon icon='Cancel' color={colors.error['400']} />
+            <Icon size='large' icon='Cancel' color={colors.error['400']} />
           </button>
         </div>
       </div>

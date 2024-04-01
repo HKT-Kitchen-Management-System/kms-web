@@ -124,6 +124,7 @@ export function fakeEventComplete() {
     id: faker.number.int(),
     end: faker.date.anytime(),
     locationId: faker.number.int(),
+    notes: faker.lorem.words(5),
     start: faker.date.anytime(),
     orderId: faker.number.int(),
     lastModified: new Date(),

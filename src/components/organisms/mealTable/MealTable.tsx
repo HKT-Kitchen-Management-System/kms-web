@@ -3,21 +3,23 @@ import { Avatar } from '@/components/atoms/avatar';
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
 import TextInput from '@/components/atoms/textinput/TextInput';
-import { Meal } from '@prisma/client';
+import { Meal, Prisma } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 
 export interface MealTableProps {
-  meals: Meal[]
-  onRowClicked: (row: Meal) => void
-  onCreate: () => void
+  meals: Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]
+  onRowClicked: (row: Prisma.MealGetPayload<{ include: { mealArtists: true } }>) => void
+  onCreate?: () => void
+  title?: string
+  disableSearch?: boolean
 }
 
 export function MealTable(props: MealTableProps) {
   const [filterText, setFilterText] = React.useState('');
-  const columns: TableColumn<Meal>[] = React.useMemo(() => {
-    const cols: TableColumn<Meal>[] = [
+  const columns: TableColumn<Prisma.MealGetPayload<{ include: { mealArtists: true } }>>[] = React.useMemo(() => {
+    const cols: TableColumn<Prisma.MealGetPayload<{ include: { mealArtists: true } }>>[] = [
       {
         name: 'Meal',
         selector: (row: Meal) => `ORD${row.id}`,
@@ -76,12 +78,12 @@ export function MealTable(props: MealTableProps) {
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={`Meal Management`} variant='h5' />
-              <Button onClick={props.onCreate} type='tertiary' text='Create Meal' />
+              <Text text={props.title ?? `Meal Management`} variant='h5' />
+              {props.onCreate && <Button onClick={props.onCreate} type='tertiary' text='Create Meal' />}
             </div>
           </div>
         </div>
-        <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
+        {!props.disableSearch && (<FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />)}
       </div>
       <div>
         <DataTable
@@ -99,7 +101,7 @@ export function MealTable(props: MealTableProps) {
 function ImageCell(row: Meal, rowIndex: number, column: any, id: any) {
   return (
     <div key={id} className='p-2'>
-      <Avatar size='huge' src={`${row.picture}`} />
+      <Avatar size='huge' src={row.picture} />
     </div>
   )
 }

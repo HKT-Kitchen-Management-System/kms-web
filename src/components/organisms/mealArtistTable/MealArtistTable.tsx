@@ -3,14 +3,14 @@ import { Avatar } from '@/components/atoms/avatar';
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
 import TextInput from '@/components/atoms/textinput/TextInput';
-import { User } from '@prisma/client';
+import { Prisma, User } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 
 export interface MealArtistTableProps {
-  users: User[]
-  onRowClicked: (row: User) => void
+  users: Prisma.UserGetPayload<{ include: { meals: true } }>[]
+  onRowClicked: (row: Prisma.UserGetPayload<{ include: { meals: true } }>) => void
   onCreate?: () => void
   disableSearch?: boolean
   title?: string
@@ -18,11 +18,11 @@ export interface MealArtistTableProps {
 
 export function MealArtistTable(props: MealArtistTableProps) {
   const [filterText, setFilterText] = React.useState('');
-  const columns: TableColumn<User>[] = React.useMemo(() => {
-    const cols: TableColumn<User>[] = [
+  const columns: TableColumn<Prisma.UserGetPayload<{ include: { meals: true } }>>[] = React.useMemo(() => {
+    const cols: TableColumn<Prisma.UserGetPayload<{ include: { meals: true } }>>[] = [
       {
         name: 'Profile',
-        selector: (row: User) => `ORD${row.id}`,
+        selector: (row: Prisma.UserGetPayload<{ include: { meals: true } }>) => `ORD${row.id}`,
         cell: AvatarCell
       },
       {
@@ -63,6 +63,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
         "firstName",
         "lastName",
         "specialty",
+        "email"
       ]
     };
 
@@ -106,7 +107,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
 function AvatarCell(row: User, rowIndex: number, column: any, id: any) {
   return (
     <div key={id} className='p-2'>
-      <Avatar rounded size='large' src={`${row.picture}`} />
+      <Avatar rounded size='normal' src={row.picture} />
     </div>
   )
 }

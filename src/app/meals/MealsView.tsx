@@ -9,15 +9,15 @@ import { Meal, Prisma } from "@prisma/client"
 import * as React from "react"
 
 export interface MealViewProps {
-  meals: Meal[]
+  meals: Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]
   mealArtists: Prisma.UserGetPayload<{ include: { meals: true } }>[]
 }
 export default function MealsView(props: MealViewProps) {
   const [isClient, setIsClient] = React.useState(false)
   const [mealOpen, setMealOpen] = React.useState(false)
-  const [selectedMeal, setSelectedMeal] = React.useState<Meal | null>(null)
+  const [selectedMeal, setSelectedMeal] = React.useState<Prisma.MealGetPayload<{ include: { mealArtists: true } }> | null>(null)
   const [createOpen, setCreateOpen] = React.useState(false)
-  const [meals, setMeals] = React.useState<Meal[]>(props.meals)
+  const [meals, setMeals] = React.useState<Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]>(props.meals)
   React.useEffect(() => {
     setIsClient(true)
   }, [])
@@ -50,7 +50,7 @@ export default function MealsView(props: MealViewProps) {
     })()
   }
 
-  function handleRowClick(row: Meal) {
+  function handleRowClick(row: Prisma.MealGetPayload<{ include: { mealArtists: true } }>) {
     setSelectedMeal(row)
     setMealOpen(true)
   }
@@ -62,7 +62,11 @@ export default function MealsView(props: MealViewProps) {
   return (
     <div className="w-full h-full bg-white">
       <div className="w-full h-full bg-white px-8">
-        <MealTable meals={meals} onCreate={handleCreate} onRowClicked={handleRowClick} />
+        <MealTable
+          meals={meals}
+          onCreate={handleCreate}
+          onRowClicked={handleRowClick}
+        />
       </div>
       {
         mealOpen && selectedMeal && (
@@ -78,7 +82,7 @@ export default function MealsView(props: MealViewProps) {
       }
       <CreateMealModal
         mealArtists={props.mealArtists}
-        meals={props.meals as PossibleMeals}
+        meals={props.meals as any}
         open={createOpen}
         setOpen={setCreateOpen}
         onSubmit={handleCreateMeal}

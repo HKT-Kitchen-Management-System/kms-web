@@ -1,6 +1,6 @@
 "use server"
 
-import { utapi } from "@/server/uploadthing"
+import { utapi } from "@/app/server/uploadthing"
 
 export async function deleteImage(image: string) {
   console.log("Deleting image", image)

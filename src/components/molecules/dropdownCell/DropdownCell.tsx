@@ -25,7 +25,7 @@ export function DropdownCell(row: Shift, rowIndex: number, column: any, id: any)
     return [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }]
   }, [])
   return (
-    <div className='p-2'>
+    <div className='p-2 w-full'>
       <SelectInput options={options} value={value} setValue={setValue} fullWidth={true} name='name' />
     </div>
   )

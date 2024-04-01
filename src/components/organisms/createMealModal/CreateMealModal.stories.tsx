@@ -1,8 +1,8 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { CreateMealModal } from './CreateMealModal';
+import { CreateMealModal, CreateMealModalProps, CreateMealParams } from './CreateMealModal';
 import { Button } from '@/components/atoms/button';
-import { CreateMenuModal, CreateMenuModalProps } from '../createMenuModal/CreateMenuModal';
+import { CreateMenuModal } from '../createMenuModal/CreateMenuModal';
 import { fakeMealComplete, fakeUserWithMeals } from '../../../../types/fake-data1';
 
 export default {
@@ -13,20 +13,19 @@ export default {
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn<CreateMenuModalProps> = (args) => {
+const Template: StoryFn<CreateMealModalProps> = (args) => {
   const [open, setOpen] = React.useState(false);
   return (
     <div style={{
       width: '100%',
     }}>
-      <CreateMealModal {...args} open={true} setOpen={setOpen} />
+      <CreateMealModal {...args} open={true} mealArtists={[]} setOpen={setOpen} />
       <Button onClick={() => setOpen(true)} text='open' />
     </div>
   )
 }
 
 
-const mealArtists = Array.from({ length: 10 }, () => fakeUserWithMeals()) as any
 const meals = Array.from({ length: 10 }, () => fakeMealComplete())
 
 export const Primary = Template.bind({});

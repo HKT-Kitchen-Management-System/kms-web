@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { colors } from '@/theme';
 
 export interface AvatarProps {
-  src: string;
+  src: string | null;
   size?: 'small' | 'normal' | 'large' | 'huge';
   rounded?: boolean;
 }
@@ -14,7 +14,7 @@ export function Avatar(props: AvatarProps) {
     <div>
       <Image
         alt={''}
-        src={props.src}
+        src={props.src ?? "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/271deea8-e28c-41a3-aaf5-2913f5f48be6/de7834s-6515bd40-8b2c-4dc6-a843-5ac1a95a8b55.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzI3MWRlZWE4LWUyOGMtNDFhMy1hYWY1LTI5MTNmNWY0OGJlNlwvZGU3ODM0cy02NTE1YmQ0MC04YjJjLTRkYzYtYTg0My01YWMxYTk1YThiNTUuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.BopkDn1ptIwbmcKHdAOlYHyAOOACXW0Zfgbs0-6BY-E"}
         width={props.size === 'small' ? 40 : props.size === 'normal' ? 60 : props.size === 'huge' ? 150 : 80}
         height={props.size === 'small' ? 40 : props.size === 'normal' ? 60 : props.size === 'huge' ? 150 : 80}
         style={{ objectFit: 'cover', backgroundRepeat: 'no-repeat', borderRadius: props.rounded ? '100%' : 0, borderWidth: 3, borderColor: colors.teal }}

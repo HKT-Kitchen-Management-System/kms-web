@@ -26,6 +26,16 @@ export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include:
   });
 }
 
+export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | null> {
+  return await prisma.user.findMany({
+    where: {
+      type: {
+        not: 'SYSTEM',
+      },
+    },
+  });
+}
+
 export async function getUserById(clerkId: string) {
   return await prisma.user.findUnique({
     where: { clerkId }

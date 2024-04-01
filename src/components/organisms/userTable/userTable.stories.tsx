@@ -1,0 +1,34 @@
+import { OrderWithMenuOptionsAndShifts } from '@/types';
+import { Meta, StoryFn } from '@storybook/react';
+import React from 'react';
+import { fakeCustomerComplete, fakeEventComplete, fakeOrderComplete, fakeShiftComplete, fakeUserWithMeals } from '../../../../types/fake-data1';
+import { UserTable, UserTableProps } from './userTable';
+
+export default {
+  title: 'Organisms/UserTable',
+  component: UserTable,
+  parameters: {
+  },
+  tags: ['autodocs'],
+} as Meta;
+
+const Template: StoryFn<UserTableProps> = (args) => {
+  return (
+    <div style={{
+    }}>
+      <UserTable {...args} />
+    </div>
+  )
+}
+
+const fakeUsers = Array.from({ length: 100 }, (_, i) => fakeUserWithMeals())
+export const Primary = Template.bind({});
+Primary.args = {
+  users: fakeUsers,
+  onRowClicked: (row) => {
+    alert('Row clicked')
+  },
+  onCreate: () => {
+    alert('Create clicked')
+  }
+};

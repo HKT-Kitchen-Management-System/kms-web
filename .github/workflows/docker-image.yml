@@ -14,8 +14,12 @@ jobs:
       - name: Build the Docker image
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          UPLOADTHING_SECRET: ${{ secrets.UPLOADTHING_SECRET }}
         run: |
-          docker build . --file Dockerfile --build-arg RESEND_API_KEY=$RESEND_API_KEY --tag localhost:5000/kms:latest
+          docker build . --file Dockerfile \
+          --build-arg RESEND_API_KEY=$RESEND_API_KEY \
+          --build-arg UPLOADTHING_SECRET=$UPLOADTHING_SECRET \
+          --tag localhost:5000/kms:latest
       - name: Push the Docker image
         run: docker push localhost:5000/kms:latest
       - name: Bring application up

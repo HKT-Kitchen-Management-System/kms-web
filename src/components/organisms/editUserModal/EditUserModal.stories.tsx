@@ -2,17 +2,17 @@ import * as fakeData from '@/../types/fake-data1';
 import { Button } from '@/components/atoms/button';
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { CreateMealArtistModal, CreateMealArtistModalProps } from '.';
+import { EditUserModal, EditUserModalProps } from '.';
 
 export default {
   title: 'Organisms/EditMealModal',
-  component: CreateMealArtistModal,
+  component: EditUserModal,
   parameters: {
   },
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn<CreateMealArtistModalProps> = (args) => {
+const Template: StoryFn<EditUserModalProps> = (args) => {
   const [open, setOpen] = React.useState(true);
 
   function handleClose(params: any) {
@@ -23,7 +23,7 @@ const Template: StoryFn<CreateMealArtistModalProps> = (args) => {
     <div style={{
       width: '100%',
     }}>
-      <CreateMealArtistModal {...args} onSubmit={handleClose} open={open} setOpen={setOpen} />
+      <EditUserModal {...args} onSubmit={handleClose} open={open} setOpen={setOpen} />
       <Button onClick={() => setOpen(true)} text='open' />
     </div>
   )
@@ -38,14 +38,12 @@ mealArtists[0].meals.push(meals[0])
 export const Primary = Template.bind({});
 Primary.args = {
   loading: false,
-  mealArtist: mealArtists[0],
-  meals: meals
+  user: mealArtists[0],
 };
 
 export const Loading = Template.bind({});
 Loading.args = {
   loading: true,
-  mealArtist: mealArtists[0],
-  meals: meals
+  user: mealArtists[0],
 };
 

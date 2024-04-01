@@ -1,1 +1,1 @@
-export * from './EditMealModal'
+export * from './EditMealArtistModal'

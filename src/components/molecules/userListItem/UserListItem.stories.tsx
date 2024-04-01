@@ -1,8 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import { UserListItem, UserListItemProps } from './UserListItem';
-import * as fakeData from '@/../types/fake-data';
-import { Menu, Order } from '@prisma/client';
 import { colors } from '@/theme';
 
 // Example data
@@ -33,8 +31,6 @@ const Template: StoryFn<UserListItemProps> = (args) => <UserListItem {...args} /
 export const Primary = Template.bind({});
 Primary.args = {
   user,
-  checked: false,
-  editing: false,
   onClick: (user) => {
     alert(`User ${user.id} clicked`)
   },

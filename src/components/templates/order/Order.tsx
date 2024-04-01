@@ -55,7 +55,7 @@ export function Order(props: OrderProps) {
           <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="See Meal Artists Availabilities" onClick={order.onButtonPress('seeMealArtists')} />
         </div>
         <div style={$styles.seeMenuOptionsButton}>
-          <ToolTip id="menuOptions" fullHeight disabled={!order.isDisabled('seeMenuOptions')} fullWidth text={[`At least 1 meal must`, 'be available to view menus']}>
+          <ToolTip idNoSpaces="menuOptions" fullHeight disabled={!order.isDisabled('seeMenuOptions')} fullWidth text={[`At least 1 meal must`, 'be available to view menus']}>
             <Button disabled={order.isDisabled('seeMenuOptions')} type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="See Menu Options" onClick={order.onButtonPress('seeMenuOptions')} />
           </ToolTip>
         </div>
@@ -63,7 +63,7 @@ export function Order(props: OrderProps) {
           <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="Add Event Order Fulfilment" onClick={order.onButtonPress('addEvent')} />
         </div>
         <div style={$styles.completeOrderButton}>
-          <ToolTip id="completeOrderButton" fullHeight disabled={!order.isDisabled('completeOrder')} fullWidth text={[`You must first select a menu to`, 'finalise the order with']}>
+          <ToolTip idNoSpaces="completeOrderButton" fullHeight disabled={!order.isDisabled('completeOrder')} fullWidth text={[`You must first select a menu to`, 'finalise the order with']}>
             <Button fullWidth type="tertiary" disabled={order.isDisabled('completeOrder')} iconRight="OpenInNew" text="Complete Order" onClick={order.onButtonPress('completeOrder')} />
           </ToolTip>
         </div>
@@ -91,7 +91,7 @@ function TT(props: { children: React.ReactNode, minMealArtistsRequired: number, 
 
 function WaitingToolTip(props: { children: React.ReactNode, minMealArtistsRequired: number, currentlyAvailableMealArtists: number, status: string }) {
   return (
-    <ToolTip id="status" disabled={props.status !== 'WAITING'} fullWidth text={[`This order is waiting because ${props.minMealArtistsRequired} `, 'meal artists are needed.', `Current Available: ${props.currentlyAvailableMealArtists}`]}>
+    <ToolTip idNoSpaces="status" disabled={props.status !== 'WAITING'} fullWidth text={[`This order is waiting because ${props.minMealArtistsRequired} `, 'meal artists are needed.', `Current Available: ${props.currentlyAvailableMealArtists}`]}>
       {props.children}
     </ToolTip>
   )
@@ -99,7 +99,7 @@ function WaitingToolTip(props: { children: React.ReactNode, minMealArtistsRequir
 
 function InProgressToolTip(props: { children: React.ReactNode, minMealArtistsRequired: number, currentlyAvailableMealArtists: number, status: string }) {
   return (
-    <ToolTip id="status" disabled={props.status !== 'IN_PROGRESS'} fullWidth text={[`message go here`, 'and here', `and maybe here`]}>
+    <ToolTip idNoSpaces="status" disabled={props.status !== 'IN_PROGRESS'} fullWidth text={[`message go here`, 'and here', `and maybe here`]}>
       {props.children}
     </ToolTip>
   )
@@ -107,7 +107,7 @@ function InProgressToolTip(props: { children: React.ReactNode, minMealArtistsReq
 
 function ReadyToolTip(props: { children: React.ReactNode, minMealArtistsRequired: number, currentlyAvailableMealArtists: number, status: string, totalMealArtists: number }) {
   return (
-    <ToolTip id="status" disabled={props.status !== 'READY'} fullWidth text={[`${props.currentlyAvailableMealArtists} out of ${props.totalMealArtists} meal`, 'artists are ready', `to prepare the order`]}>
+    <ToolTip idNoSpaces="status" disabled={props.status !== 'READY'} fullWidth text={[`${props.currentlyAvailableMealArtists} out of ${props.totalMealArtists} meal`, 'artists are ready', `to prepare the order`]}>
       {props.children}
     </ToolTip>
   )

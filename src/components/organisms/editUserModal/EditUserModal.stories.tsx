@@ -5,7 +5,7 @@ import React from 'react';
 import { EditUserModal, EditUserModalProps } from '.';
 
 export default {
-  title: 'Organisms/EditMealModal',
+  title: 'Organisms/EditUserModal',
   component: EditUserModal,
   parameters: {
   },

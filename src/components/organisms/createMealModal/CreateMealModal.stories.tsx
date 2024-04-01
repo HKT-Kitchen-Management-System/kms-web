@@ -1,9 +1,9 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { CreateMealModal, CreateMealModalProps, CreateMealParams } from './CreateMealModal';
+import { CreateMealModal, CreateMealModalProps } from './CreateMealModal';
 import { Button } from '@/components/atoms/button';
 import { CreateMenuModal } from '../createMenuModal/CreateMenuModal';
-import { fakeMealComplete, fakeUserWithMeals } from '../../../../types/fake-data1';
+import { fakeMealComplete } from '../../../../types/fake-data1';
 
 export default {
   title: 'Organisms/CreateMealModal',

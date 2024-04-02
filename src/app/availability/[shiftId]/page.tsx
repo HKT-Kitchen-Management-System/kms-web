@@ -41,6 +41,24 @@ export default async function Home({ params }: { params: { shiftId: string } }) 
     )
   }
 
+  const mealArtist = await Services.User.getUserById(shift.mealArtistId)
+
+  if (!mealArtist) {
+    return (
+      <div>
+        Meal Artist not found
+      </div>
+    )
+  }
+
+  if (shift?.mealArtistId !== mealArtist.id) {
+    return (
+      <div>
+        Unauthorized
+      </div>
+    )
+  }
+
 
   return (
     <AvailabilityPromptView shift={shift} />

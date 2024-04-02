@@ -49,7 +49,7 @@ export function Order(props: OrderProps) {
           <Button fullWidth type="primary" text="Accept" onClick={() => order.onButtonPress('accept')} />
         </div>
         <div style={$styles.rejectButton}>
-          <Button type="danger" fullWidth text="Cancel" onClick={() => order.onButtonPress('reject')} />
+          <Button type="danger" fullWidth text="Terminate" onClick={() => order.onButtonPress('reject')} />
         </div>
         <div style={$styles.seeMealArtistsButton}>
           <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="See Meal Artists Availabilities" onClick={() => order.onButtonPress('seeMealArtists')} />

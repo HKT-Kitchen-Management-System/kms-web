@@ -1,4 +1,29 @@
-export default function Home() {
+import ApplicationError from "@/error";
+import { Services } from "@/services";
+import { auth } from "@clerk/nextjs";
+import { User } from "@prisma/client";
+
+export default async function Home() {
+  const { userId } = auth()
+  let user: User | null = null
+  if (userId) {
+    try {
+      user = await Services.User.getOrCreateOrUpdateUser()
+    } catch (error) {
+      const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
+      console.error("application error", e);
+    }
+  }
+
+  if (!user) {
+    return (
+      <div>
+        Something went wrong
+      </div>
+    )
+  }
+
+
   return (
     <div>
       Landing page

@@ -1,3 +1,5 @@
+import dayjs from "dayjs";
+
 export function getRelativeTimeString(date: Date): string {
   const now = new Date();
   const diff = date.getTime() - now.getTime();
@@ -64,4 +66,16 @@ export function getDateTimeString(date: Date | undefined | null): string {
     return '';
   }
   return `${date.toLocaleTimeString('en-AU', { timeStyle: 'short', hour12: false })} ${date.toLocaleDateString()}`
+}
+
+export function getFullDateTimeString(date: Date | undefined | null): string {
+  if (!date) {
+    return '';
+  }
+  const d = dayjs(date)
+  const dow = d.format('dddd')
+  const dom = d.format('D')
+  const month = d.format('MMMM')
+  const year = d.format('YYYY')
+  return `${dow} ${dom} ${month} ${year} at ${d.format('HH:mm')}`
 }

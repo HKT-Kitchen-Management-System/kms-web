@@ -8,13 +8,13 @@ export async function addRequest(params: any) {
   });
 }
 
-export async function updateRequestStatus(requestId: number, status: string) {
+export async function updateRequestStatus(requestId: number, status: Prisma.RequestGetPayload<{}>['status']) {
   return prisma.request.update({
     where: {
       id: requestId
     },
     data: {
-      status: `${status as Prisma.RequestGetPayload<{}>[`status`]}`
+      status: `${status}`
     }
   })
 }

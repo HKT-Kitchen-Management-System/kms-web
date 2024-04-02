@@ -45,9 +45,9 @@ export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | nul
   });
 }
 
-export async function getUserById(clerkId: string) {
+export async function getUserById(id: number) {
   return await prisma.user.findUnique({
-    where: { clerkId }
+    where: { id: id }
   });
 }
 
@@ -120,7 +120,7 @@ export async function getOrCreateOrUpdateUser() {
   if (userId) {
     const clerkUser: any = await currentUser()
     let user
-    user = await getUserById(userId)
+    user = await getUserByClerkId(userId)
     const clerkUserTypeFromMetadata = clerkUser?.publicMetadata['UserType']
     let userType: Prisma.UserCreateInput['type'] = 'USER'
     if (clerkUserTypeFromMetadata == 'SYSTEM') {

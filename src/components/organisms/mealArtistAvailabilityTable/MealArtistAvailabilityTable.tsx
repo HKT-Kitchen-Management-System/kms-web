@@ -28,7 +28,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
     const cols: TableColumn<Shift>[] = [
       {
         name: props.viewer === 'mealArtist' ? 'Number' : 'Name',
-        selector: (row: Shift) => props.viewer === 'mealArtist' ? `ORD_${props.orderId}` : `${row.mealArtist.firstName ?? 'Unknown'}`
+        selector: (row: Shift) => props.viewer === 'mealArtist' ? `ORD_${row.orderId}` : `${row.mealArtist.firstName ?? 'Unknown'}`
       },
       {
         name: props.viewer === 'mealArtist' ? 'Cook Date' : 'Specialty',
@@ -42,7 +42,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
     ];
 
     return cols
-  }, [DropdownCell, props.orderId, props.viewer])
+  }, [DropdownCell, props.viewer])
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {

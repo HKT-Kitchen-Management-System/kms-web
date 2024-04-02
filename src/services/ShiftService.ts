@@ -1,5 +1,6 @@
 "use server"
 import { prisma } from '@/prisma'
+import { Prisma } from '@prisma/client'
 
 export async function getShiftsByOrderId(orderId: number) {
   return prisma.shift.findMany({
@@ -29,5 +30,21 @@ export async function getShiftsByMealArtistId(clerkId: string) {
       mealArtist: true,
     }
 
+  })
+}
+
+export async function getById(id: number) {
+  return prisma.shift.findUnique({
+    where: {
+      id
+    },
+    include: {
+      event: {
+        include: {
+          location: true
+        }
+      },
+
+    }
   })
 }

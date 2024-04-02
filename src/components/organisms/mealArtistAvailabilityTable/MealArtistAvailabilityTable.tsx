@@ -42,7 +42,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
     ];
 
     return cols
-  }, [DropdownCell]);
+  }, [DropdownCell, props.orderId, props.viewer])
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {

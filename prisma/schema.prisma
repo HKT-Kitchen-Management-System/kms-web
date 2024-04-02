@@ -135,8 +135,8 @@ model Event {
   locationId   Int?
   start        DateTime
   notes        String?
-  order        Order     @relation(fields: [orderId], references: [id])
-  orderId      Int       @unique
+  order        Order?     @relation(fields: [orderId], references: [id])
+  orderId      Int?       @unique
   lastModified DateTime  @default(now()) @updatedAt
   shifts       Shift[]
   type         EventType

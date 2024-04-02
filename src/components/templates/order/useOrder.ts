@@ -122,6 +122,7 @@ function onAccept(id: number) {
   (async () => {
     console.log("onAccept")
     await Services.Order.updateOrderState(id, 'WAITING')
+    await Services.Shift.createShifts(id)
   })()
 }
 function onReject(id: number) {

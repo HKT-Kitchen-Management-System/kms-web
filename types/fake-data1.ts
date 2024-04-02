@@ -170,6 +170,7 @@ export function fakeShiftComplete() {
     lastModified: new Date(),
     mealArtist: fakeUserWithMeals(),
     request: fakeRequestComplete(),
+    event: fakeEventComplete(),
   };
 }
 export function fakeOrder() {

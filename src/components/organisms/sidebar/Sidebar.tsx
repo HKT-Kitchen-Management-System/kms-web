@@ -5,6 +5,12 @@ import { colors } from '@/theme';
 import { Image } from '@/components/atoms/image/Image';
 import { usePathname, useSearchParams, useParams } from 'next/navigation'
 import { useEffect } from 'react';
+import { currentUser } from '@clerk/nextjs';
+import { User } from '@clerk/nextjs/server';
+import { MealArtistSidebar } from './MealArtistSidebar';
+import { AdminSidebar } from './AdminSidebar';
+import { Services } from '@/services';
+import { Prisma } from '@prisma/client';
 
 export interface SidebarProps {
 }
@@ -40,7 +46,7 @@ function MenuItem(props: MenuItemProps) {
       style={props.active ? {
         fontWeight: "bold",
         color: "#07A991"
-    } : {}}
+      } : {}}
     >
       {props.label}
     </RPMenuItem>
@@ -49,12 +55,24 @@ function MenuItem(props: MenuItemProps) {
 
 export function Sidebar(props: SidebarProps) {
   const [rendered, setRendered] = React.useState(false)
+  const [userType, setUserType] = React.useState<Prisma.UserGetPayload<{}>['type'] | null>(null)
   useEffect(() => {
+    (async () => {
+      const type = await Services.User.getCurrentUserType()
+      if (!type) {
+        return
+      }
+      setUserType(type)
+    })()
     setRendered(true)
   }, [])
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const params = useParams()
+
+  if (!userType) return null
+  if (userType === 'MEAL_ARTIST') return <MealArtistSidebar />
+  return <AdminSidebar />
 
   if (!rendered) return null
   return (

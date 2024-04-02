@@ -6,8 +6,9 @@ import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
+import { DateUtils } from '@/utils';
 
-type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true } }>
+type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 export interface MealArtistAvailabilityTableProps {
   shifts: Shift[]
   onRowClicked: (row: Shift) => void
@@ -16,7 +17,9 @@ export interface MealArtistAvailabilityTableProps {
   title?: string
   orderId?: string
   handleAvailabilityChange: (row: Shift, status: Shift['request']['status']) => void
+  viewer: "mealArtist" | "admin"
 }
+
 
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
   const DropdownCell = DropdownCellWithCb(props.handleAvailabilityChange)
@@ -24,12 +27,12 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
   const columns: TableColumn<Shift>[] = React.useMemo(() => {
     const cols: TableColumn<Shift>[] = [
       {
-        name: 'Name',
-        selector: (row: Shift) => `${row.mealArtist.firstName ?? 'Unknown'}`
+        name: props.viewer === 'mealArtist' ? 'Number' : 'Name',
+        selector: (row: Shift) => props.viewer === 'mealArtist' ? `ORD_${props.orderId}` : `${row.mealArtist.firstName ?? 'Unknown'}`
       },
       {
-        name: 'Specialty',
-        selector: (row: Shift) => `${row.mealArtist.specialty ?? 'Unknown'}`
+        name: props.viewer === 'mealArtist' ? 'Cook Date' : 'Specialty',
+        selector: (row: Shift) => props.viewer === 'mealArtist' ? `${DateUtils.getDateTimeString(row.event.start)}` : `${row.mealArtist.specialty ?? 'Unknown'}`
       },
       {
         name: 'Availability',
@@ -39,7 +42,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
     ];
 
     return cols
-  }, [DropdownCell]);
+  }, [DropdownCell, props.orderId, props.viewer])
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {

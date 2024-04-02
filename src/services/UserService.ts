@@ -98,8 +98,25 @@ export async function createClerkUser(firstName: string, lastName: string, email
   return user
 }
 
+export async function getCurrentUserType() {
+  const { userId } = auth()
+  if (userId) {
+    const user = await getUserByClerkId(userId)
+    if (user)
+      return user?.type
+  }
+  return null
+}
+
+export async function getUserByClerkId(clerkId: string) {
+  return await prisma.user.findUnique({
+    where: { clerkId }
+  });
+}
+
 export async function getOrCreateOrUpdateUser() {
   const { userId } = auth()
+  console.log('userId', userId)
   if (userId) {
     const clerkUser: any = await currentUser()
     let user

@@ -22,7 +22,7 @@ const Template: StoryFn<OrderTableProps> = (args) => {
 }
 
 const fakeOrders = Array.from({ length: 100 }, (_, i) => fakeOrderComplete())
-const fakeShifts: OrderWithMenuOptionsAndShifts['shifts'] = Array.from({ length: 100 }, (_, i) => fakeShiftComplete()) as OrderWithMenuOptionsAndShifts['shifts']
+const fakeShifts: OrderWithMenuOptionsAndShifts['shifts'] = Array.from({ length: 100 }, (_, i) => fakeShiftComplete() as any)
 const fakeOrderWithShifts = fakeOrders.map((order) => {
   const orderWithShifts: OrderWithMenuOptionsAndShifts = {
     customer: fakeCustomerComplete(),

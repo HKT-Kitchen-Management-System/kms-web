@@ -1,12 +1,12 @@
 
 import React from "react";
 import { auth } from "@clerk/nextjs";
-import { User } from "@prisma/client";
+import { Prisma, User } from "@prisma/client";
 import ApplicationError from "@/error";
 import { Services } from "@/services";
-import { UserTableView } from "./userTableView";
-import { MealArtistAvailabilityTable } from "@/components/organisms/mealArtistAvailabilityTable";
+import { MyOrdersView } from "./MyOrdersView";
 
+export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
 export default async function Page() {
   const { userId } = auth()
   let user: User | null = null
@@ -27,6 +27,38 @@ export default async function Page() {
     )
   }
 
+  const orders = await Services.Order.getOrdersRaw({
+    where: {
+      selectedMenu: {
+        items: {
+          some: {
+            mealArtists: {
+              some: {
+                clerkId: userId
+              }
+            }
+          }
+        }
+      }
+    },
+    include: {
+      event: {
+        include: {
+          location: true
+        }
+      },
+      shifts: true,
+    }
+  })
+
+  if (!orders) {
+    return (
+      <div>
+        No orders found
+      </div>
+    )
+  }
+
 
   if (user.type !== 'MEAL_ARTIST' || !userId) {
     return (
@@ -36,11 +68,9 @@ export default async function Page() {
     )
   }
 
-  const shifts = await Services.Shift.getShiftsByMealArtistId(userId)
-
   return (
     <div>
-      <MealArtistAvailabilityTable viewer="mealArtist" shifts={shifts} onRowClicked={() => { }} handleAvailabilityChange={() => { }} />
+      <MyOrdersView orders={orders as Order[]} />
     </div>
   )
 }

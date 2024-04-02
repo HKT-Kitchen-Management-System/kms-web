@@ -18,7 +18,7 @@ export async function getShiftsByMealArtistId(clerkId: string) {
       AND: {
         order: {
           status: {
-            in: ['NEW', 'WAITING', 'IN_PROGRESS']
+            in: ['WAITING', 'IN_PROGRESS']
           }
         }
       },

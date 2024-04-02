@@ -49,6 +49,10 @@ export async function getOrders() {
   });
 }
 
+export async function getOrdersRaw(params: Prisma.OrderFindManyArgs) {
+  return await prisma.order.findMany(params);
+}
+
 export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAndShifts | null> {
   return await prisma.order.findUnique({
     where: { id },

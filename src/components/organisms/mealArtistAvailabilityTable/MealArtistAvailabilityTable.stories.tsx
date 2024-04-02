@@ -21,10 +21,27 @@ const Template: StoryFn<MealArtistAvailabilityTableProps> = (args) => {
 }
 
 const fakeShifts = Array.from({ length: 10 }, (_, i) => fakeShiftComplete())
-export const Primary = Template.bind({});
-Primary.args = {
+export const AdminView = Template.bind({});
+AdminView.args = {
   shifts: fakeShifts,
+  viewer: 'admin',
   orderId: '123',
+  handleAvailabilityChange: (row, status) => { },
+  onRowClicked: (row) => {
+    alert('Row clicked')
+  },
+  onCreate: () => {
+    alert('Create clicked')
+  }
+};
+export const MealArtistView = Template.bind({});
+MealArtistView.args = {
+  shifts: fakeShifts,
+  viewer: 'mealArtist',
+  orderId: '123',
+  title: 'Your Availability',
+  disableSearch: true,
+  handleAvailabilityChange: (row, status) => { },
   onRowClicked: (row) => {
     alert('Row clicked')
   },

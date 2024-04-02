@@ -3,7 +3,6 @@ import { Services } from "@/services";
 import { auth } from "@clerk/nextjs";
 import { User } from "@prisma/client";
 import { OrderListView } from "./OrderListView";
-import { OrderListItemProps } from "@/components/molecules/orderListItem";
 
 export default async function Page() {
   const { userId } = auth()

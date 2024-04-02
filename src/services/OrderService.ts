@@ -32,6 +32,7 @@ export async function getOrders() {
       shifts: {
         include: {
           request: true,
+          event: true,
           mealArtist: {
             include: {
               meals: {

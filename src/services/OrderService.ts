@@ -69,6 +69,7 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
       shifts: {
         include: {
           request: true,
+          event: true,
           mealArtist: {
             include: {
               meals: true

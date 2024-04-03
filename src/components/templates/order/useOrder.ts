@@ -8,6 +8,24 @@ export function useOrder(props: OrderProps) {
   const [order, setOrder] = useState<OrderProps['order']>(props.order)
   const router = useRouter()
 
+  async function sendConfirmationOfOrderRequestEmail(order: OrderProps['order']) {
+    const type = 'confirmation-of-order-request';
+    // @ts-ignore
+    await fetch('/api/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        name: order.customer.name,
+        email: order.customer.email,
+        type: type,
+      }),
+    });
+
+  }
+
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
   }, [order])
@@ -48,7 +66,8 @@ export function useOrder(props: OrderProps) {
     onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder') => {
       switch (button) {
         case 'accept':
-          onAccept(order.id)
+          onAccept(order.id, order)
+          sendConfirmationOfOrderRequestEmail(order)
           setOrder({ ...order, status: 'WAITING' })
           break
         case 'reject':
@@ -118,7 +137,7 @@ function isSeeMealArtistsDisabled(order: OrderProps['order']): boolean {
   return order.status === 'NEW'
 }
 
-function onAccept(id: number) {
+function onAccept(id: number, order: OrderProps['order']) {
   (async () => {
     console.log("onAccept")
     await Services.Order.updateOrderState(id, 'WAITING')
@@ -156,3 +175,4 @@ function onTerminateOrder(id: number) {
     await Services.Order.updateOrderState(id, 'TERMINATED')
   })()
 }
+

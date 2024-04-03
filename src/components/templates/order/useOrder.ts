@@ -26,6 +26,24 @@ export function useOrder(props: OrderProps) {
 
   }
 
+  async function sendRejectionOfOrderRequestEmail(order: OrderProps['order']) {
+    const type = 'confirmation-of-order-request';
+    // @ts-ignore
+    await fetch('/api/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        name: order.customer.name,
+        email: order.customer.email,
+        type: type,
+      }),
+    });
+
+  }
+
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
   }, [order])
@@ -71,7 +89,8 @@ export function useOrder(props: OrderProps) {
           setOrder({ ...order, status: 'WAITING' })
           break
         case 'reject':
-          onReject(order.id)
+          onReject(order.id, order)
+          sendRejectionOfOrderRequestEmail(order)
           setOrder({ ...order, status: 'TERMINATED' })
           break
         case 'seeMealArtists':
@@ -144,7 +163,7 @@ function onAccept(id: number, order: OrderProps['order']) {
     await Services.Shift.createShifts(id)
   })()
 }
-function onReject(id: number) {
+function onReject(id: number, order: OrderProps['order']) {
   (async () => {
     console.log("onReject")
     await Services.Order.updateOrderState(id, 'TERMINATED')

@@ -4,12 +4,11 @@ import { OrderWithMenuOptionsAndShifts } from '@/types'
 import { Menu } from "@prisma/client"
 import { useWindowSize } from "@uidotdev/usehooks"
 import { useRouter } from 'next/navigation'
-import React, { useEffect } from 'react'
+import React from 'react'
 import { MenuListViewProps } from "./MenuListView"
 import { useStyles } from './styles'
 
 function sortMenus(menus: OrderWithMenuOptionsAndShifts['menuOptions'], order: OrderWithMenuOptionsAndShifts) {
-  console.log('sorting !!!!!!!!!!!!!!!!!!!!!!!', menus)
   return menus.sort((a, b) => {
     const aPos = order.MenuOptionPositions.find((mp) => mp.menuId === a.id)
     const bPos = order.MenuOptionPositions.find((mp) => mp.menuId === b.id)
@@ -22,7 +21,6 @@ function sortMenus(menus: OrderWithMenuOptionsAndShifts['menuOptions'], order: O
 }
 
 export function useMenuListView(props: MenuListViewProps) {
-
   const [order, setOrder] = React.useState<OrderWithMenuOptionsAndShifts>(props.order)
   const [selectedMenus, setSelectedMenus] = React.useState<OrderWithMenuOptionsAndShifts['menuOptions']>(sortMenus(props.selectedMenus, props.order))
   const [selectedMenuIds, setSelectedMenuIds] = React.useState<number[]>(selectedMenus.map(menu => menu?.id))
@@ -33,6 +31,23 @@ export function useMenuListView(props: MenuListViewProps) {
   const ws = useWindowSize()
   const $styles = useStyles()
   const router = useRouter()
+
+  function onOptionSelect(option: 'Selected' | 'Not Selected', menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
+    (async () => {
+      if (option === 'Selected') {
+        await Services.Order.addSelectedMenuOptionToOrder(menu.id, order.id)
+        const newOrder = await Services.Order.getById(order.id)
+        if (!newOrder) return
+        setOrder(newOrder)
+      } else {
+        await Services.Order.removeMenuFromOrder(menu.id, order.id)
+        const newOrder = await Services.Order.getById(order.id)
+        if (!newOrder) return
+        setOrder(newOrder)
+
+      }
+    })()
+  }
 
   function handleMenuClick(menu: Menu) {
     if (!editing) {
@@ -112,7 +127,8 @@ export function useMenuListView(props: MenuListViewProps) {
     handleUpdateMealPositions,
     setShowCreateMealModal,
     selectedMenuIds,
-    setSelectedMenus
+    setSelectedMenus,
+    onOptionSelect
   }
 
 }

@@ -1,7 +1,7 @@
 'use client'
 import { SortableList } from '@/components/atoms/dndkit/SortableList';
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
-import { MenuListItem } from "@/components/molecules/menuListItem";
+import { MenuListItem, OnOptionSelect } from "@/components/molecules/menuListItem";
 import { OrderWithMenuOptionsAndShifts } from '@/types';
 import React, { useMemo } from 'react';
 import { useStyles } from "./styles";
@@ -20,6 +20,8 @@ export interface MenuListProps {
   setMenus: (menus: OrderWithMenuOptionsAndShifts['menuOptions']['0'][]) => void
   possibleMenus: OrderWithMenuOptionsAndShifts['menuOptions']
   updateMenuPositions: (menuId: number, betweenMenuIds: (number | null)[]) => void
+  onOptionSelect: OnOptionSelect
+  order: OrderWithMenuOptionsAndShifts
 }
 
 export function MenuList(props: MenuListProps) {
@@ -51,6 +53,8 @@ export function MenuList(props: MenuListProps) {
           <SortableList.Item id={item.id}>
             <div className='flex w-full'>
               <MenuListItem
+                order={props.order}
+                onOptionSelect={props.onOptionSelect}
                 dragHandle={<SortableList.DragHandle />}
                 editing={props.editing}
                 onClick={props.onMenuClick}

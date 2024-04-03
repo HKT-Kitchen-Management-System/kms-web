@@ -49,6 +49,27 @@ export async function getOrders() {
   });
 }
 
+export async function removeMenuFromOrder(menuId: number, orderId: number) {
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      selectedMenus: {
+        disconnect: [{ id: menuId }]
+      }
+    }
+  });
+}
+export async function addSelectedMenuOptionToOrder(selectedMenuId: number, orderId: number) {
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      selectedMenus: {
+        connect: [{ id: selectedMenuId }]
+      }
+    }
+  });
+}
+
 export async function getOrdersRaw(params: Prisma.OrderFindManyArgs) {
   return await prisma.order.findMany(params);
 }
@@ -59,6 +80,7 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
     include: {
       event: true,
       MenuOptionPositions: true,
+      selectedMenus: true,
       customer: true,
       menuOptions: {
         include: {

@@ -31,6 +31,7 @@ export const Primary = Template.bind({});
 Primary.args = {
   menu,
   checked: false,
+  onOptionSelect: (option: string) => { },
   editing: false,
   onClick: (order) => {
     alert(`Order ${order.id} clicked`)
@@ -40,6 +41,7 @@ Primary.args = {
 export const Checked = Template.bind({});
 Checked.args = {
   menu,
+  onOptionSelect: (option: string) => { },
   checked: true,
   editing: true,
   onClick: (order) => {
@@ -51,6 +53,7 @@ export const UnChecked = Template.bind({});
 UnChecked.args = {
   menu,
   editing: true,
+  onOptionSelect: (option: string) => { },
   checked: false,
   onClick: (order) => {
     alert(`Order ${order.id} clicked`)

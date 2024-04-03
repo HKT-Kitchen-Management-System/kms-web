@@ -5,6 +5,7 @@ import { MenuList } from "@/components/organisms/menuList/MenuList";
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import React from 'react';
 import { useStyles } from "./styles";
+import { OnOptionSelect } from "@/components/molecules/menuListItem";
 export interface OrderMenuOptionsProps {
   handleUpdateMealPositions: (mealId: number, between: (number | null)[]) => void,
   editing: boolean,
@@ -15,6 +16,8 @@ export interface OrderMenuOptionsProps {
   selectedMenuIds: number[]
   selectedMenus: OrderWithMenuOptionsAndShifts['menuOptions']
   handleMenuClick: (menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
+  onOptionSelect: OnOptionSelect
+  order: OrderWithMenuOptionsAndShifts
 }
 
 export function OrderMenuOptions(props: OrderMenuOptionsProps) {
@@ -26,6 +29,8 @@ export function OrderMenuOptions(props: OrderMenuOptionsProps) {
       </div>
       <div style={$styles.listContainer}>
         <MenuList
+          order={props.order}
+          onOptionSelect={props.onOptionSelect}
           updateMenuPositions={props.handleUpdateMealPositions}
           possibleMenus={props.possibleMenus}
           setMenus={props.setSelectedMenus}

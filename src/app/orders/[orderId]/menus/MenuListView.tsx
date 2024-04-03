@@ -9,6 +9,7 @@ import { Customer, Event } from "@prisma/client"
 import React from 'react'
 import { useMenuListView } from './useMenuListView'
 import { useStyles } from './styles'
+import { OnOptionSelect } from '@/components/molecules/menuListItem'
 
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -77,6 +78,8 @@ function renderDesktopLayout(menuListView: ReturnType<typeof useMenuListView>, p
 function renderOrderMenuOptions(menuListView: ReturnType<typeof useMenuListView>) {
   return (
     <OrderMenuOptions
+      order={menuListView.order}
+      onOptionSelect={menuListView.onOptionSelect}
       handleUpdateMealPositions={menuListView.handleUpdateMealPositions}
       editing={menuListView.editing}
       handleButtonClick={menuListView.handleButtonClick}

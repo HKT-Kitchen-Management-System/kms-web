@@ -176,8 +176,7 @@ model Order {
   numberOfPeople      Int
   request             Request?
   shifts              Shift[]
-  selectedMenu        Menu?                @relation(fields: [selectedMenuId], references: [id]) // An order can only have one selected menu
-  selectedMenuId      Int?
+  selectedMenus        Menu[]                
   customerId          Int
   lastModified        DateTime             @default(now()) @updatedAt
   menuOptions         Menu[]               @relation("OrderMenuOptions")

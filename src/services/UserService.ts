@@ -26,6 +26,15 @@ export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include:
   });
 }
 
+export async function generateMagicLink(mealArtist: Prisma.UserGetPayload<{}>, shiftId: number) {
+  const token = await clerkClient.signInTokens.createSignInToken({
+    userId: `${mealArtist.clerkId}`,
+    expiresInSeconds: 2592000,
+  })
+  return `${process.env.BASE_URL}/verify?token=${token.token}&shiftId=${shiftId}`
+}
+
+
 export async function getMealArtistById(Id: number) {
   return await prisma.user.findUnique({
     where: { id: Id },

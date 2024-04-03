@@ -4,6 +4,9 @@ import { useSignIn } from "@clerk/nextjs";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LoadingScreen } from "@/components/molecules/loadingScreen";
 
+function onSuccessfulSignIn(router: any, shiftId: any) {
+  router.push(`/availability/${shiftId}`)
+}
 
 export function Verification() {
   const [isClient, setIsClient] = useState(false)
@@ -13,9 +16,6 @@ export function Verification() {
   const { signIn, setActive } = useSignIn();
   const router = useRouter()
 
-  function onSuccessfulSignIn() {
-    router.push(`/availability/${shiftId}`)
-  }
 
   useEffect(() => {
     setIsClient(true)
@@ -32,10 +32,10 @@ export function Verification() {
       })
       setActive({
         session: res.createdSessionId,
-        beforeEmit: () => onSuccessfulSignIn(),
+        beforeEmit: () => onSuccessfulSignIn(router, shiftId),
       });
     })()
-  }, [signIn, setActive])
+  }, [signIn, setActive, isClient, signInToken, router, shiftId])
 
 
   return <LoadingScreen />

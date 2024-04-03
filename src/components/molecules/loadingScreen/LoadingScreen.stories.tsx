@@ -1,7 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { LoadingScreen, LoadingScreenProps } from '.';
-import { fakeShiftComplete } from '../../../../types/fake-data1';
+import { LoadingScreen } from '.';
 
 export default {
   title: 'Molecules/LoadingScreen',
@@ -9,7 +8,7 @@ export default {
   tags: ['autodocs'],
 } as Meta;
 
-const Template: StoryFn<LoadingScreenProps> = (args) => <LoadingScreen {...args} />;
+const Template: StoryFn<{}> = (args) => <LoadingScreen {...args} />;
 
 export const Primary = Template.bind({});
 Primary.args = {

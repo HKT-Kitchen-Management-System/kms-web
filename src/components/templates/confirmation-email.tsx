@@ -22,7 +22,7 @@ type ConfirmationEmailProps = {
 };
 
 const ConfirmationEmail = ({ name, email, date, time, quantity, dietary_requirements, message }: ConfirmationEmailProps) => {
-    const previewText = `Thank you for your enquiry!`;
+    const previewText = `Thank you for your order enquiry!`;
 
     return (
         <Html>

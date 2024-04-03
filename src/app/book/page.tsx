@@ -17,6 +17,7 @@ export default function Page() {
   if (!order.pageLoaded) return (<div>Loading...</div>)
 
   async function sendConfirmationEmail() {
+    const type = 'confirmation';
     // @ts-ignore
     await fetch('/api/send', {
       method: 'POST',
@@ -32,6 +33,7 @@ export default function Page() {
         quantity: order.quantity,
         dietary_requirements: order.dietaryRequirements,
         message: order.message,
+        type: type,
       }),
     });
 

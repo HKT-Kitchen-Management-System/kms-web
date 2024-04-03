@@ -10,6 +10,7 @@ import { useOrder } from "./useOrder";
 import { ToolTip } from "@/components/molecules/toolTip";
 import { useStyles } from "./styles";
 import { Completed, Terminated } from "@/utils/order";
+import { OrderStatusToolTip } from "@/components/molecules/orderStatusToolTip"
 export interface OrderProps {
   order: OrderWithMenuOptionsAndShifts
   onOpenMenuOptions: () => void
@@ -25,9 +26,9 @@ export function Order(props: OrderProps) {
         <div className="pl-4">
           <Text disabled={Terminated(order.order) || Completed(order.order)} text={`Status`} variant='body1' color='black' />
         </div>
-        <TT minMealArtistsRequired={order.order.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={order.order.status} totalMealArtists={order.totalMealArtists}>
+        <OrderStatusToolTip minMealArtistsRequired={order.order.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={order.order.status} totalMealArtists={order.totalMealArtists}>
           <Chip disabled={Terminated(order.order) || Completed(order.order)} fullWidth left label={`${order.order.status}`} size="large" type={order.order.status == 'NEW' ? 'blue' : order.order.status == 'WAITING' ? 'gray' : order.order.status == 'COMPLETED' ? 'purple' : order.order.status == 'TERMINATED' ? 'red' : order.order.status == 'IN_PROGRESS' ? 'orange' : 'green'} />
-        </TT>
+        </OrderStatusToolTip>
       </div>
       <div className="flex w-full gap-8">
         <div className="w-full">
@@ -72,43 +73,5 @@ export function Order(props: OrderProps) {
         </div>
       </div>
     </div>
-  )
-}
-
-function TT(props: { children: React.ReactNode, minMealArtistsRequired: number, currentlyAvailableMealArtists: number, status: string, totalMealArtists: number }) {
-  if (props.status === 'WAITING') {
-    return <WaitingToolTip {...props} />
-  }
-  if (props.status === 'IN_PROGRESS') {
-    return <InProgressToolTip {...props} />
-  }
-
-  if (props.status === 'READY') {
-    return <ReadyToolTip {...props} />
-  }
-  return <>{props.children}</>
-}
-
-function WaitingToolTip(props: { children: React.ReactNode, minMealArtistsRequired: number, currentlyAvailableMealArtists: number, status: string }) {
-  return (
-    <ToolTip idNoSpaces="status" disabled={props.status !== 'WAITING'} fullWidth text={[`This order is waiting because ${props.minMealArtistsRequired} `, 'meal artists are needed.', `Current Available: ${props.currentlyAvailableMealArtists}`]}>
-      {props.children}
-    </ToolTip>
-  )
-}
-
-function InProgressToolTip(props: { children: React.ReactNode, minMealArtistsRequired: number, currentlyAvailableMealArtists: number, status: string }) {
-  return (
-    <ToolTip idNoSpaces="status" disabled={props.status !== 'IN_PROGRESS'} fullWidth text={[`message go here`, 'and here', `and maybe here`]}>
-      {props.children}
-    </ToolTip>
-  )
-}
-
-function ReadyToolTip(props: { children: React.ReactNode, minMealArtistsRequired: number, currentlyAvailableMealArtists: number, status: string, totalMealArtists: number }) {
-  return (
-    <ToolTip idNoSpaces="status" disabled={props.status !== 'READY'} fullWidth text={[`${props.currentlyAvailableMealArtists} out of ${props.totalMealArtists} meal`, 'artists are ready', `to prepare the order`]}>
-      {props.children}
-    </ToolTip>
   )
 }

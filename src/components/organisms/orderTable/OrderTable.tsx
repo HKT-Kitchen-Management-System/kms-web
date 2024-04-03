@@ -9,6 +9,7 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 import { ChipCell } from '../../molecules/chipCell/ChipCell';
 import { MealArtistAvailabilityCell } from '../../molecules/mealArtistAvailabilityCell/MealArtistAvailabilityCell';
+import { OrderStatusCell } from "@/components/molecules/orderStatusCell"
 
 export interface OrderTableProps {
   orders: OrderWithMenuOptionsAndShifts[]
@@ -34,7 +35,7 @@ export function OrderTable(props: OrderTableProps) {
       {
         name: 'Status',
         selector: (row: OrderWithMenuOptionsAndShifts) => row.id,
-        cell: ChipCell,
+        cell: OrderStatusCell,
       },
       {
         name: 'Name',

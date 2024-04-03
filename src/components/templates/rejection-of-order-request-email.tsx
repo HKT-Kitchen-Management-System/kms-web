@@ -11,13 +11,13 @@ import {
 } from '@react-email/components';
 import * as React from 'react';
 
-type ConfirmationOfOrderRequestEmailProps = {
+type RejectionOfOrderRequestEmailProps = {
     name: string;
     email: string;
 };
 
-const ConfirmationOfOrderRequestEmail = ({ name, email }: ConfirmationOfOrderRequestEmailProps) => {
-    const previewText = `Your order has progressed!`;
+const RejectionOfOrderRequestEmail = ({ name, email }: RejectionOfOrderRequestEmailProps) => {
+    const previewText = `Unfortunately, your order could not be fulfilled.`;
 
     return (
         <Html>
@@ -35,8 +35,8 @@ const ConfirmationOfOrderRequestEmail = ({ name, email }: ConfirmationOfOrderReq
                         <Heading className='text-black text-[20px] font-normal text-left'>
                             <strong>Hello {name},</strong>
                         </Heading>
-                        <Text className='text-black text-[14px] leading-[24px]'> Unfortunately, your order could not be fulfilled. </Text>
-                        <Text className='text-black text-[14px] leading-[24px]'> We apologise for the inconvenience, we do not have the capability to fulfil your order. </Text>
+                        <Text className='text-black text-[14px] leading-[24px]'> We are sorry but we were unable to fulfil your order. </Text>
+                        <Text className='text-black text-[14px] leading-[24px]'> Please accept our apologies for any inconvenience caused.</Text>
 
                         <Text className='text-black text-[14px] leading-[24px]'>
                             If you have any questions, please reach out to our
@@ -56,4 +56,4 @@ const ConfirmationOfOrderRequestEmail = ({ name, email }: ConfirmationOfOrderReq
     );
 };
 
-export default ConfirmationOfOrderRequestEmail;
+export default RejectionOfOrderRequestEmail;

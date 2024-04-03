@@ -10,6 +10,7 @@ import { useOrder } from "./useOrder";
 import { ToolTip } from "@/components/molecules/toolTip";
 import { useStyles } from "./styles";
 import { Completed, Terminated } from "@/utils/order";
+import { OrderStatusCell } from "@/components/molecules/orderStatusCell"
 import { OrderStatusToolTip } from "@/components/molecules/orderStatusToolTip"
 export interface OrderProps {
   order: OrderWithMenuOptionsAndShifts
@@ -26,9 +27,7 @@ export function Order(props: OrderProps) {
         <div className="pl-4">
           <Text disabled={Terminated(order.order) || Completed(order.order)} text={`Status`} variant='body1' color='black' />
         </div>
-        <OrderStatusToolTip minMealArtistsRequired={order.order.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={order.order.status} totalMealArtists={order.totalMealArtists}>
-          <Chip disabled={Terminated(order.order) || Completed(order.order)} fullWidth left label={`${order.order.status}`} size="large" type={order.order.status == 'NEW' ? 'blue' : order.order.status == 'WAITING' ? 'gray' : order.order.status == 'COMPLETED' ? 'purple' : order.order.status == 'TERMINATED' ? 'red' : order.order.status == 'IN_PROGRESS' ? 'orange' : 'green'} />
-        </OrderStatusToolTip>
+        <OrderStatusCell row={props.order} rowIndex={0} column={0} id={props.order.id} />
       </div>
       <div className="flex w-full gap-8">
         <div className="w-full">

@@ -27,11 +27,18 @@ export const optionMapReverse: { [key: string]: 'Selected' | 'Not Selected' } = 
   '1': 'Selected',
   '2': 'Not Selected',
 }
+
+function onOptionSelect(option: string, menu: OrderWithMenuOptionsAndShifts['menuOptions']['0'], cb: OnOptionSelect) {
+  cb(optionMapReverse[option], menu)
+}
+
 export function MenuListItem(props: MenuListItemProps) {
   const $styles = useStyles()
   const [value, setValue] = React.useState(props.order.selectedMenus.map(t => t.id).includes(props.menu.id) ? optionMap['Selected'] : optionMap['Not Selected'])
 
-  useEffect(() => { props.onOptionSelect(optionMapReverse[value], props.menu) }, [value])
+  useEffect(() => {
+    onOptionSelect(value, props.menu, props.onOptionSelect)
+  }, [value, props.menu, props.onOptionSelect])
 
   const options = useMemo(() => {
     return [{ label: 'Not Selected', value: '2', bg: colors.gray }, { label: 'Selected', value: '1', bg: colors.success },]

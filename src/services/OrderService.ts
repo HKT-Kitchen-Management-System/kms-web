@@ -17,6 +17,7 @@ export async function getOrders() {
     include: {
       event: true,
       MenuOptionPositions: true,
+      selectedMenus: true,
       customer: true,
       menuOptions: {
         include: {

@@ -28,6 +28,7 @@ const fakeOrderWithShifts = fakeOrders.map((order) => {
     customer: fakeCustomerComplete(),
     ...order,
     shifts: fakeShifts,
+    selectedMenus: [],
     event: fakeEventComplete(),
     MenuOptionPositions: [],
     menuOptions: [],

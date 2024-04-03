@@ -1,39 +1,35 @@
+import { Services } from "@/services";
 import { Playground } from "./Playground";
+import { clerkClient } from "@clerk/nextjs";
+import { usePathname, useSearchParams, useRouter } from "next/navigation";
+import { NextRequest } from "next/server";
+import { prisma } from "@/prisma";
 
+const BASE_URL = 'http://localhost:3000'
 export default async function Page() {
-  // const { userId } = auth()
-  // let user: User | null = null
-  // if (userId) {
-  //   try {
-  //     user = await Services.User.getOrCreateOrUpdateUser()
-  //   } catch (error) {
-  //     const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
-  //     console.error("application error", e);
-  //   }
-  // }
-  //
-  // if (!user) {
-  //   return (
-  //     <div>
-  //       Something went wrong
-  //     </div>
-  //   )
-  // }
-  //
-  //
-  // if (user.role != "ADMINISTRATOR") {
-  //   return (
-  //     <div>
-  //       Unauthorized
-  //     </div>
-  //   )
-  // }
-  //
-  //
-  // await Services.Order.getOrders()
+
+  const mealArtist = await Services.User.getUserById(11)
+  if (!mealArtist) {
+    return (
+      <div>
+        Meal Artist not found
+      </div>
+    )
+  }
+
+  console.log(mealArtist)
+  const magicLink = await Services.User.generateMagicLink(mealArtist, 91)
+  console.log(magicLink)
 
   return (
-    <Playground />
+    <div>
+      {magicLink}
+    </div>
   )
+  //
+  // return (
+  //
+  //   <Playground mealArtist={mealArtist} />
+  // )
 }
 

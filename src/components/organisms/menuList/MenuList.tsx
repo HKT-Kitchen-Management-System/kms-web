@@ -20,8 +20,7 @@ export interface MenuListProps {
   setMenus: (menus: OrderWithMenuOptionsAndShifts['menuOptions']['0'][]) => void
   possibleMenus: OrderWithMenuOptionsAndShifts['menuOptions']
   updateMenuPositions: (menuId: number, betweenMenuIds: (number | null)[]) => void
-  onOptionSelect: OnOptionSelect
-  order: OrderWithMenuOptionsAndShifts
+  orderId: number
 }
 
 export function MenuList(props: MenuListProps) {
@@ -53,8 +52,7 @@ export function MenuList(props: MenuListProps) {
           <SortableList.Item id={item.id}>
             <div className='flex w-full'>
               <MenuListItem
-                order={props.order}
-                onOptionSelect={props.onOptionSelect}
+                orderId={props.orderId}
                 dragHandle={<SortableList.DragHandle />}
                 editing={props.editing}
                 onClick={props.onMenuClick}

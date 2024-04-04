@@ -32,23 +32,6 @@ export function useMenuListView(props: MenuListViewProps) {
   const $styles = useStyles()
   const router = useRouter()
 
-  function onOptionSelect(option: 'Selected' | 'Not Selected', menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
-    (async () => {
-      if (option === 'Selected') {
-        await Services.Order.addSelectedMenuOptionToOrder(menu.id, order.id)
-        const newOrder = await Services.Order.getById(order.id)
-        if (!newOrder) return
-        setOrder(newOrder)
-      } else {
-        await Services.Order.removeMenuFromOrder(menu.id, order.id)
-        const newOrder = await Services.Order.getById(order.id)
-        if (!newOrder) return
-        setOrder(newOrder)
-
-      }
-    })()
-  }
-
   function handleMenuClick(menu: Menu) {
     if (!editing) {
       router.push(`/orders/${order.id}/menus/${menu.id}`)
@@ -128,7 +111,7 @@ export function useMenuListView(props: MenuListViewProps) {
     setShowCreateMealModal,
     selectedMenuIds,
     setSelectedMenus,
-    onOptionSelect
+    orderId: props.order.id,
   }
 
 }

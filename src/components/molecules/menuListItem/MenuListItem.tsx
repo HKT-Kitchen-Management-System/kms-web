@@ -8,6 +8,7 @@ import { colors } from "@/theme";
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { useMemo } from "react";
 import SelectInput from "@/components/atoms/selectinput/SelectInput";
+import { Services } from "@/services";
 
 export type OnOptionSelect = (option: 'Selected' | 'Not Selected', menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
 export interface MenuListItemProps {
@@ -16,8 +17,7 @@ export interface MenuListItemProps {
   onClick: (order: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
   dragHandle?: React.ReactNode
   editing: boolean
-  onOptionSelect: OnOptionSelect
-  order: OrderWithMenuOptionsAndShifts
+  orderId: number
 }
 export const optionMap: { [key: string]: string } = {
   'Selected': '1',
@@ -28,17 +28,52 @@ export const optionMapReverse: { [key: string]: 'Selected' | 'Not Selected' } = 
   '2': 'Not Selected',
 }
 
-function onOptionSelect(option: string, menu: OrderWithMenuOptionsAndShifts['menuOptions']['0'], cb: OnOptionSelect) {
-  cb(optionMapReverse[option], menu)
+function onOptionSelect(option: 'Selected' | 'Not Selected', menu: OrderWithMenuOptionsAndShifts['menuOptions']['0'], orderId: number) {
+  (async () => {
+    console.log('option', option)
+    if (option === 'Selected') {
+      await Services.Order.addSelectedMenuOptionToOrder(menu.id, orderId)
+      const newOrder = await Services.Order.getById(orderId)
+      console.log('newOrder', newOrder)
+      if (!newOrder) return
+    } else {
+      await Services.Order.removeMenuFromOrder(menu.id, orderId)
+      const newOrder = await Services.Order.getById(orderId)
+      if (!newOrder) return
+    }
+  })()
 }
 
 export function MenuListItem(props: MenuListItemProps) {
   const $styles = useStyles()
-  const [value, setValue] = React.useState(props.order.selectedMenus.map(t => t.id).includes(props.menu.id) ? optionMap['Selected'] : optionMap['Not Selected'])
+  const [order, setOrder] = React.useState<OrderWithMenuOptionsAndShifts | null>(null)
+  const [value, setValue] = React.useState('')
+  const [loading, setLoading] = React.useState(false)
 
   useEffect(() => {
-    onOptionSelect(value, props.menu, props.onOptionSelect)
-  }, [value, props.menu, props.onOptionSelect])
+    if (value === '') return
+    onOptionSelect(optionMapReverse[value], props.menu, props.orderId)
+  }, [value, props.menu])
+
+  useEffect(() => {
+    if (!order) return
+    setValue(order?.selectedMenus.map(t => t.id).includes(props.menu.id) ? optionMap['Selected'] : optionMap['Not Selected'])
+  }, [order])
+
+  useEffect(() => {
+    (async () => {
+      try {
+        setLoading(true)
+        const order = await Services.Order.getById(props.orderId)
+        console.log('order', order)
+        setOrder(order)
+        setLoading(false)
+      } catch (e) {
+        console.error(e)
+        setLoading(false)
+      }
+    })()
+  }, [props.orderId])
 
   const options = useMemo(() => {
     return [{ label: 'Not Selected', value: '2', bg: colors.gray }, { label: 'Selected', value: '1', bg: colors.success },]
@@ -66,8 +101,8 @@ export function MenuListItem(props: MenuListItemProps) {
         </div>
       </div>
       {
-        props.editing ||
-        <div>
+        props.editing && !loading ||
+        <div className="w-1/3">
           <SelectInput options={options} value={value} setValue={setValue} fullWidth={true} name='name' />
         </div>
       }

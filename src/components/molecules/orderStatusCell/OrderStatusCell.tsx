@@ -4,6 +4,7 @@ import { OrderWithMenuOptionsAndShifts } from '@/types';
 import { OrderStatusToolTip } from '@/components/molecules/orderStatusToolTip';
 import * as React from 'react';
 import { useOrder } from "./useOrder";
+import { ChipCell } from "@/components/molecules/chipCell";
 
 export interface OrderStatusCellProps {
   row: OrderWithMenuOptionsAndShifts,
@@ -13,12 +14,12 @@ export interface OrderStatusCellProps {
 }
 
 export function OrderStatusCell(props: OrderStatusCellProps) {
-  const row = useOrder(props)
+  const order = useOrder(props)
   return (
-    <OrderStatusToolTip minMealArtistsRequired={row.order.minMealArtistsRequired} currentlyAvailableMealArtists={row.currentlyAvailableMealArtists.length} status={row.order.status} totalMealArtists={row.totalMealArtists}>
-      <div key={`${props.id}-${props.rowIndex}-chip`}>
-        <Chip label={props.row.status} type={props.row.status == 'NEW' ? 'blue' : props.row.status == 'WAITING' ? 'gray' : props.row.status == 'COMPLETED' ? 'purple' : props.row.status == 'TERMINATED' ? 'red' : props.row.status == 'IN_PROGRESS' ? 'orange' : 'green'} size='large' />
-      </div>
-    </OrderStatusToolTip>
+    <div key={`${props.id}-${props.rowIndex}-chip`}>
+      <OrderStatusToolTip key={`${props.id}-${props.rowIndex}-tooltip`} minMealArtistsRequired={props.row.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={order.order.status} totalMealArtists={order.totalMealArtists}>
+          <ChipCell key={`${props.id}-${props.rowIndex}-chipcell`} row={props.row} rowIndex={props.rowIndex} column={props.column} id={props.id} />
+      </OrderStatusToolTip>
+    </div>
   );
 }

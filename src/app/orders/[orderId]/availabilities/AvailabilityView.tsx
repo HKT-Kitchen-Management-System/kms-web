@@ -5,7 +5,7 @@ import { MealArtistAvailabilityTable } from '@/components/organisms/mealArtistAv
 import { Prisma } from '@prisma/client'
 import { Services } from '@/services'
 
-type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true } }>
+type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 export interface AvailabilityViewProps {
   order: OrderWithMenuOptionsAndShifts
 }
@@ -29,7 +29,7 @@ export function AvailabilityView(props: AvailabilityViewProps) {
 
   return (
     <div className='w-full h-full p-4'>
-      <MealArtistAvailabilityTable handleAvailabilityChange={handleAvailabilityChange} orderId={`${props.order.id}`} shifts={props.order.shifts} onRowClicked={handleShiftClick} />
+      <MealArtistAvailabilityTable viewer='admin' handleAvailabilityChange={handleAvailabilityChange} orderId={`${props.order.id}`} shifts={props.order.shifts} onRowClicked={handleShiftClick} />
     </div>
   )
 }

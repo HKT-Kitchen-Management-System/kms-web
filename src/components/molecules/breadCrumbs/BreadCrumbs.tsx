@@ -12,7 +12,9 @@ const breadCrumbMap: Record<string, string> = {
   home: 'Home',
   menus: 'Menus',
   availabilities: 'Meal Artists Availabilities',
-  events: 'Event Order Fulfillment'
+  events: 'Event Order Fulfillment',
+  'my-orders': 'My Orders',
+  availability: 'My Availability',
 }
 
 function getBreadCrumbName(path: string, previousPath: string) {

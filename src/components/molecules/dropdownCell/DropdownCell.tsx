@@ -22,7 +22,7 @@ const statusMapReverse: { [key: string]: Shift['request']['status'] } = {
   '1': 'PENDING'
 }
 
-type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true } }>
+type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 
 export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status: Shift['request']['status']) => void) {
 

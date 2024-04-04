@@ -26,6 +26,15 @@ export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include:
   });
 }
 
+export async function generateMagicLink(mealArtist: Prisma.UserGetPayload<{}>, shiftId: number) {
+  const token = await clerkClient.signInTokens.createSignInToken({
+    userId: `${mealArtist.clerkId}`,
+    expiresInSeconds: 2592000,
+  })
+  return `${process.env.BASE_URL}/verify?token=${token.token}&shiftId=${shiftId}`
+}
+
+
 export async function getMealArtistById(Id: number) {
   return await prisma.user.findUnique({
     where: { id: Id },
@@ -45,9 +54,9 @@ export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | nul
   });
 }
 
-export async function getUserById(clerkId: string) {
+export async function getUserById(id: number) {
   return await prisma.user.findUnique({
-    where: { clerkId }
+    where: { id: id }
   });
 }
 
@@ -98,12 +107,29 @@ export async function createClerkUser(firstName: string, lastName: string, email
   return user
 }
 
+export async function getCurrentUserType() {
+  const { userId } = auth()
+  if (userId) {
+    const user = await getUserByClerkId(userId)
+    if (user)
+      return user?.type
+  }
+  return null
+}
+
+export async function getUserByClerkId(clerkId: string) {
+  return await prisma.user.findUnique({
+    where: { clerkId }
+  });
+}
+
 export async function getOrCreateOrUpdateUser() {
   const { userId } = auth()
+  console.log('userId', userId)
   if (userId) {
     const clerkUser: any = await currentUser()
     let user
-    user = await getUserById(userId)
+    user = await getUserByClerkId(userId)
     const clerkUserTypeFromMetadata = clerkUser?.publicMetadata['UserType']
     let userType: Prisma.UserCreateInput['type'] = 'USER'
     if (clerkUserTypeFromMetadata == 'SYSTEM') {

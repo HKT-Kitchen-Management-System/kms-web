@@ -1,7 +1,7 @@
 import { OrderProps } from "@/components/templates/order"
 
 export function selectedMenu(order: OrderProps['order']) {
-  return order.selectedMenuId !== null
+  return order.selectedMenus.length > 0
 }
 
 export function InProgress(order: OrderProps['order']): boolean {

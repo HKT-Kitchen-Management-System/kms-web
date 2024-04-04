@@ -29,12 +29,14 @@ export default async function Page() {
 
   const orders = await Services.Order.getOrdersRaw({
     where: {
-      selectedMenu: {
-        items: {
-          some: {
-            mealArtists: {
-              some: {
-                clerkId: userId
+      selectedMenus: {
+        some: {
+          items: {
+            some: {
+              mealArtists: {
+                some: {
+                  clerkId: userId
+                }
               }
             }
           }

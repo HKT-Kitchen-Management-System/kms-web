@@ -30,7 +30,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
       },
       {
         name: 'Name',
-        selector: (row: User) => `${row.firstName ?? nanoid()}`
+        selector: (row: User) => `${row.firstName ?? nanoid()} ${row.lastName}`
       },
       {
         name: 'Specialty',

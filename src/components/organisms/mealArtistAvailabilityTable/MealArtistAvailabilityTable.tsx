@@ -28,7 +28,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
     const cols: TableColumn<Shift>[] = [
       {
         name: props.viewer === 'mealArtist' ? 'Number' : 'Name',
-        selector: (row: Shift) => props.viewer === 'mealArtist' ? `ORD_${row.orderId}` : `${row.mealArtist.firstName ?? 'Unknown'}`
+        selector: (row: Shift) => props.viewer === 'mealArtist' ? `ORD_${row.orderId}` : `${row.mealArtist.firstName ?? 'Unknown'} ${row.mealArtist.lastName}`
       },
       {
         name: props.viewer === 'mealArtist' ? 'Cook Date' : 'Specialty',

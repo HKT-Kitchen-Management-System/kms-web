@@ -7,9 +7,11 @@ import TextInput from "@/components/atoms/textinput/TextInput";
 import TimeInput from "@/components/atoms/timePicker/TimeInput";
 import { useStyles } from "./styles";
 import { useOrder } from "./useOrder";
-import React from "react";
-import FormControl from '@mui/material/FormControl';
+import * as React from 'react';
+import { FormControl } from '@mui/base/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
+import { useFormControlContext } from '@mui/base/FormControl';
+import { Input, inputClasses } from '@mui/base/Input';
 
 export default function Page() {
   const order = useOrder()
@@ -79,17 +81,19 @@ export default function Page() {
       <div style={$styles.formContainer}>
         <div style={$styles.topContainer}>
           <div style={$styles.topLeftContainer}>
-            <FormControl error variant="standard">
-            <TextInput fullWidth label="Name *" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name."  />
-              {order.isNameValid || order.name == '' ?  null : (
-                  <FormHelperText id="component-error-text">Invalid name</FormHelperText>
-              )}
+            <FormControl error defaultValue="">
+            {({ filled }) => (
+              <React.Fragment>
+                <TextInput fullWidth label="Name *" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." filled={filled} required={true}  />
+              </React.Fragment>
+            )}
             </FormControl>
-              <FormControl error variant="standard">
-              <TextInput fullWidth type="email" label="Email *" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text"/>
-              {order.isEmailValid || order.email == '' ?  null : (
-                  <FormHelperText id="component-error-text">Invalid email address</FormHelperText>
-              )}
+            <FormControl error>
+            <React.Fragment>
+              <TextInput fullWidth type="email" label="Email *" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email." />
+              <script>console.log{order.isEmailValid}</script>
+              
+            </React.Fragment>
             </FormControl>
             <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} placeholder="Enter the quantity." />
             <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />

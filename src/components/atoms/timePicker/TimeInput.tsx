@@ -13,6 +13,8 @@ export interface TimeInputProps {
   filled?: boolean
   required?: boolean
   isValid?: boolean
+  maxTime: Dayjs;
+  minTime: Dayjs;
 }
 
 
@@ -28,6 +30,8 @@ export default function TimeInput(props: TimeInputProps) {
         onChange={props.setValue}
         referenceDate={dayjs(Date.now())}
         label={props.label}
+        maxTime={props.maxTime}
+        minTime={props.minTime}
       />
     </LocalizationProvider>
   );

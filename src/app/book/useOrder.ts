@@ -31,6 +31,7 @@ function validateQuantity(input: string): boolean {
   if (input.includes('.')) return false;
   const int = parseInt(input);
   if (isNaN(int)) return false;
+  if (int < 20) return false;
   return /^[1-9]\d*$/.test(input);
 }
 
@@ -62,9 +63,8 @@ function handleResize(params: HandleResizeParams) {
     params.setTitleVariant('h5');
   }
 }
-
-const morningTime = 9
-const eveningTime = 21
+const minStart = dayjs().set('hour', 9).startOf('hour');
+const maxStart = dayjs().set('hour', 21).startOf('hour');
 const beforeDate = dayjs().add(10, 'day');
 
 export function useOrder() {
@@ -76,15 +76,6 @@ export function useOrder() {
   const [message, setMessage] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
-  const isTimeValid = useMemo(() => {
-    if (!time) {
-      return false;
-    }
-    if (time.hour() < morningTime || time.hour() > eveningTime) {
-      return false;
-    }
-    return true;
-  }, [time])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
@@ -126,7 +117,6 @@ export function useOrder() {
 
   const orderValid = useMemo(() => {
     if (!dateTime) return false;
-    if (!isTimeValid) return false;
     const order: Prisma.OrderCreateInput = {
       numberOfPeople: parseInt(quantity),
       status: 'NEW',
@@ -246,5 +236,7 @@ export function useOrder() {
     success,
     pageLoaded,
     beforeDate,
+    maxStart,
+    minStart
   }
 }

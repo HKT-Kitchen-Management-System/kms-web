@@ -91,7 +91,7 @@ export default function Page() {
             <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
           </div>
           <div style={$styles.topRightContainer}>
-            <TimeInput fullWidth value={order.time} setValue={order.setTime} isValid={order.isTimeValid} required={true} label="Delivery Time" />
+            <TimeInput fullWidth value={order.time} setValue={order.setTime} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time" />
             <Calendar value={order.date} setValue={order.setDate}  minDate={order.beforeDate} />
           </div>
         </div>

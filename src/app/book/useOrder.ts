@@ -139,6 +139,7 @@ export function useOrder() {
   const orderValid = useMemo(() => {
     if (!dateTime) return false;
     if (!isDateValid) return false;
+    if (!isTimeValid) return false;
     const order: Prisma.OrderCreateInput = {
       numberOfPeople: parseInt(quantity),
       status: 'NEW',

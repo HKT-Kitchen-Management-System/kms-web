@@ -92,7 +92,7 @@ export default function Page() {
           </div>
           <div style={$styles.topRightContainer}>
             <TimeInput fullWidth value={order.time} setValue={order.setTime} isValid={order.isTimeValid} required={true} label="Delivery Time" />
-            <Calendar value={order.date} setValue={order.setDate} />
+            <Calendar value={order.date} setValue={order.setDate}  minDate={order.beforeDate} />
           </div>
         </div>
         <div style={$styles.bottomContainer}>

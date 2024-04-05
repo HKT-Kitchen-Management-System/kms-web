@@ -82,9 +82,7 @@ export default function Page() {
         <div style={$styles.topContainer}>
           <div style={$styles.topLeftContainer}>
             <FormControl error defaultValue="">
-            {({ filled }) => (
-                <TextInput fullWidth label="Name *" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." filled={filled} required={true}  />
-            )}
+              <TextInput fullWidth label="Name *" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." required={true} helperText="Please give a valid name" />
             </FormControl>
             <FormControl error>
               <TextInput fullWidth type="email" label="Email *" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email." />

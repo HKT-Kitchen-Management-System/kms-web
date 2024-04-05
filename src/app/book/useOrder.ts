@@ -9,6 +9,8 @@ import { useEffect, useMemo, useState } from "react";
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
 
+const dayjs = require('dayjs')
+
 function validateName(input: string): boolean {
   // Allow letters, spaces, dashes, accented characters, and apostrophes in the name
   const regex = /^[A-Za-z\u00C0-\u017F'-]+([ -][A-Za-z\u00C0-\u017F'-]+)*[ ]?$/
@@ -60,6 +62,8 @@ function handleResize(params: HandleResizeParams) {
 
 const MIN_DATE = Date.now() + 1000 * 60 * 60 * 24 * 10; // 10 days from now
 const beforeDate = new Date(MIN_DATE);
+const morningTime = 9
+const eveningTime = 21
 
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
@@ -84,6 +88,15 @@ export function useOrder() {
     console.log("date is valid", date.format('YYYY-MM-DD'));
     return true;
   }, [date])
+    const isTimeValid = useMemo(() => {
+      if (!time) {
+        return false;
+      }
+      if (time.hour() < morningTime || time.hour() > eveningTime) {
+        return false;
+      }
+      return true;
+    }, [time])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])

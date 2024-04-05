@@ -30,7 +30,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
       },
       {
         name: 'Name',
-        selector: (row: User) => `${row.firstName ?? nanoid()}`
+        selector: (row: User) => `${row.firstName ?? nanoid()} ${row.lastName}`
       },
       {
         name: 'Specialty',
@@ -78,17 +78,6 @@ export function MealArtistTable(props: MealArtistTableProps) {
 
   }, [props.users, filterText]);
 
-  const filteredItems = React.useMemo(() => {
-    // return searchedItems with out duplicates
-    const uniqueItems: any = []
-    for (const item of searchedItems) {
-      if (!uniqueItems.find((i: any) => i.id === item.id)) {
-        uniqueItems.push(item);
-      }
-      return uniqueItems;
-    }
-  }, [searchedItems]);
-
 
   return (
     <div>
@@ -109,7 +98,7 @@ export function MealArtistTable(props: MealArtistTableProps) {
           key={nanoid()}
           onRowClicked={props.onRowClicked}
           columns={columns}
-          data={filteredItems}
+          data={searchedItems}
           pagination
         />
       </div>

@@ -5,7 +5,6 @@ import { prisma } from '@/prisma';
 import type * as Types from '@/types';
 import { Prisma } from '@prisma/client';
 
-type test = Prisma.OrderCreateInput
 export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
     data: { ...params }
@@ -167,8 +166,6 @@ export async function moveMenuPosition(orderId: number, menuId: number, betweenM
   const menuPosB = MenuOptionPositions.find(mp => mp.menuId === betweenMenus[1])
   let a = isNull(betweenMenus[0]) ? null : menuPosA ? menuPosA.position : null
   let b = isNull(betweenMenus[1]) ? null : menuPosB ? menuPosB.position : null
-  console.log('a', a)
-  console.log('b', b)
 
   if (a != null && b != null && a >= b) {
     const c = b

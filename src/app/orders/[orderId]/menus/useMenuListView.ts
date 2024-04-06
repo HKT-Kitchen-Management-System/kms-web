@@ -1,6 +1,6 @@
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal'
 import { Services } from '@/services'
-import { OrderWithMenuOptionsAndShifts } from '@/types'
+import { OrderWithMenuOptionsAndShifts, PossibleMeals } from '@/types'
 import { Menu } from "@prisma/client"
 import { useWindowSize } from "@uidotdev/usehooks"
 import { useRouter } from 'next/navigation'
@@ -13,7 +13,6 @@ function sortMenus(menus: OrderWithMenuOptionsAndShifts['menuOptions'], order: O
     const aPos = order.MenuOptionPositions.find((mp) => mp.menuId === a.id)
     const bPos = order.MenuOptionPositions.find((mp) => mp.menuId === b.id)
     if (!aPos || !bPos) {
-      console.log('no position', aPos, bPos)
       return 0
     }
     return aPos.position.localeCompare(bPos.position)
@@ -31,23 +30,6 @@ export function useMenuListView(props: MenuListViewProps) {
   const ws = useWindowSize()
   const $styles = useStyles()
   const router = useRouter()
-
-  function onOptionSelect(option: 'Selected' | 'Not Selected', menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
-    (async () => {
-      if (option === 'Selected') {
-        await Services.Order.addSelectedMenuOptionToOrder(menu.id, order.id)
-        const newOrder = await Services.Order.getById(order.id)
-        if (!newOrder) return
-        setOrder(newOrder)
-      } else {
-        await Services.Order.removeMenuFromOrder(menu.id, order.id)
-        const newOrder = await Services.Order.getById(order.id)
-        if (!newOrder) return
-        setOrder(newOrder)
-
-      }
-    })()
-  }
 
   function handleMenuClick(menu: Menu) {
     if (!editing) {
@@ -68,6 +50,32 @@ export function useMenuListView(props: MenuListViewProps) {
   function handleSaveClick() {
     (async () => {
       await Services.Order.updateOrderMenuOptions(selectedMenuIds, order.id)
+      const newOrder = await Services.Order.getById(order.id)
+      if (!newOrder) return
+      setOrder(newOrder)
+      // remove dups
+      const tmpMenus = sortMenus(newOrder.menuOptions, newOrder)
+      const newMenus = []
+      for (let menu of tmpMenus) {
+        if (newMenus.find((m) => m.id === menu.id) == null) {
+          newMenus.push(menu)
+        }
+      }
+      setSelectedMenus(newMenus)
+      const menus = order?.menuOptions ?? []
+      const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
+      const possibleMenusRes = await Services.Menu.getPossibleMenus(availableMealArtists?.map(m => m.id) ?? [])
+      const possibleMenus = possibleMenusRes.filter((menu) => menus.find((m) => m.id === menu.id) == null)
+      const possibleMeals: PossibleMeals = []
+      if (availableMealArtists) {
+        for (let mealArtist of availableMealArtists) {
+          for (let meal of mealArtist.meals) {
+            if (possibleMeals.find((m) => m.id === meal.id) == null)
+              possibleMeals.push(meal)
+          }
+        }
+      }
+      setPossibleMenus(possibleMenus)
     })()
   }
 
@@ -85,18 +93,27 @@ export function useMenuListView(props: MenuListViewProps) {
   function handleCreateNewClick() {
     setShowCreateMealModal(true)
   }
+
   function handleSubmitMenu(params: SubmitMenuParams) {
     (async () => {
       try {
         setLoading(true)
-        await Services.Order.addMenuToOrder(params, order.id)
+        const menu = await Services.Order.addMenuToOrder(params, order.id)
         const fullOrder: OrderWithMenuOptionsAndShifts | null = await Services.Order.getById(order.id)
         if (!fullOrder) return
+        const fullMenu = fullOrder.menuOptions.find((m) => m.id === menu.id)
+        if (!fullMenu) return
         const menus = fullOrder?.menuOptions
         setSelectedMenus(menus)
+        setSelectedMenuIds(menus.map(m => m.id))
         setOrder(fullOrder)
+        // if the new menu is not in the possible menus, add it
+        if (!possibleMenus.find((m) => m.id === fullMenu.id)) {
+          const newPossibleMenus = [...possibleMenus, fullMenu]
+          setPossibleMenus(newPossibleMenus)
+          console.log('added new menu to possible menus', possibleMenus)
+        }
         setShowCreateMealModal(false)
-
       } catch (error) { console.log(error) } finally { setLoading(false) }
     })()
   }
@@ -128,7 +145,7 @@ export function useMenuListView(props: MenuListViewProps) {
     setShowCreateMealModal,
     selectedMenuIds,
     setSelectedMenus,
-    onOptionSelect
+    orderId: props.order.id,
   }
 
 }

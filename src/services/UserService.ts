@@ -101,9 +101,7 @@ export async function createClerkUser(firstName: string, lastName: string, email
     //   UserType: userType
     // }
   }
-  console.log("user data", data)
   const user = await clerkClient.users.createUser(data);
-  console.log(user)
   return user
 }
 
@@ -125,7 +123,6 @@ export async function getUserByClerkId(clerkId: string) {
 
 export async function getOrCreateOrUpdateUser() {
   const { userId } = auth()
-  console.log('userId', userId)
   if (userId) {
     const clerkUser: any = await currentUser()
     let user

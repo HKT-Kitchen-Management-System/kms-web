@@ -63,7 +63,6 @@ export async function createShifts(orderId: number) {
         type: 'SHIFT',
       },
     });
-    console.log('event', event)
     if (!event) {
       throw new Error('Failed to create event')
     }

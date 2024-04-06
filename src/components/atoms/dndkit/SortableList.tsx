@@ -71,7 +71,6 @@ export function SortableList<T extends BaseItem>({
             betweenItemIds.push(reorderedItems[overIndex - 1].id as number)
             betweenItemIds.push(reorderedItems[overIndex + 1].id as number)
           }
-          console.log('reorderedItems', reorderedItems.map((item) => (item as any).name))
 
           onChange(reorderedItems, items[activeIndex].id as number, betweenItemIds);
         }

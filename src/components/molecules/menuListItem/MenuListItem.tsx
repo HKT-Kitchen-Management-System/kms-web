@@ -81,7 +81,6 @@ export function MenuListItem(props: MenuListItemProps) {
 
   function handleClick() {
     props.onClick(props.menu)
-    props.menu
   }
 
   return (

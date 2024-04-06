@@ -9,7 +9,6 @@ export async function addEvent(params: Prisma.EventCreateInput) {
 }
 
 export async function updateEvent(id: number, params: Prisma.EventUpdateInput) {
-  console.log("Update Event", id, params)
   return await prisma.event.update({
     where: { id },
     data: { ...params }

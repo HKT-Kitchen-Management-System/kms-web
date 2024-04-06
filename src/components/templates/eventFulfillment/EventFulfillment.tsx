@@ -51,10 +51,6 @@ export function EventFulfillment(props: EventFulfillmentProps) {
     const startChanged = start.date !== props.order.event?.start
     const endChanged = end.date !== props.order?.event?.end
     const notesChanged = notes !== props.order?.event?.notes
-    console.log("event", props.order?.event)
-    console.log('start', start.date, props.order?.event?.start)
-    console.log('end', end.date, props.order?.event?.end)
-    console.log('notes', notes, props.order?.event?.notes)
 
     if (startChanged || endChanged || notesChanged) {
       setChanges(true)

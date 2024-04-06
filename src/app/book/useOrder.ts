@@ -71,6 +71,9 @@ export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [eventEventDescription, setEventDescription] = useState("");
+  const [preferredCusine, setPreferredCusine] = useState("");
+  const [mealTimeCat, setMealTimeCatmealTimeCat] = useState("");
   const [quantity, setQuantity] = useState('20');
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");

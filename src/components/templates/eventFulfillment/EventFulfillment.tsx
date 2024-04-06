@@ -45,7 +45,7 @@ export function EventFulfillment(props: EventFulfillmentProps) {
       end.set(dayjs(props.order?.event?.end))
     if (props.order?.event?.notes)
       setNotes(props.order?.event?.notes)
-  }, [props.order, end, start])
+  }, [props.order])
 
   useEffect(() => {
     const startChanged = start.date !== props.order.event?.start

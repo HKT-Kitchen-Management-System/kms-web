@@ -24,6 +24,7 @@ export default function TimeInput(props: TimeInputProps) {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
+    <p>Please note, our working time is between {props.minTime.format("hh:mm A")} and {props.maxTime.format("hh:mm A")}</p>
       <TimePicker
         className={props.fullWidth ? 'w-full' : ''}
         value={props.value}

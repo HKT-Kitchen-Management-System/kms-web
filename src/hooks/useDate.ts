@@ -1,8 +1,13 @@
 import dayjs, { Dayjs } from "dayjs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function useDate(initial: Date | undefined | null) {
   const [date, setDate] = useState<Dayjs>(dayjs(initial))
+
+  useEffect(() => {
+    setDate(dayjs(initial))
+  }, [initial])
+
   return {
     get: date,
     set: setDate,

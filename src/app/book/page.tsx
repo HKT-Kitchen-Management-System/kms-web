@@ -70,6 +70,9 @@ export default function Page() {
           </div>
           <div style={$styles.topRightContainer}>
             <TimeInput fullWidth value={order.time} setValue={order.setTime} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time" />
+            <div style={$styles.submitButtonHelperText}>
+              <p>{order.date === null ? "Please enter a delivery date *" : ""}</p>
+            </div>
             <Calendar value={order.date} setValue={order.setDate}  minDate={order.beforeDate} />
           </div>
         </div>
@@ -80,6 +83,9 @@ export default function Page() {
               <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
             </div>
           </div>
+            <div style={$styles.submitButtonHelperText}>
+              <p>{order.loading || !order.canSubmit ? "Please fill in the required fields with valid information *" : ""}</p>
+            </div>
         </div>
       </div>
     </div>

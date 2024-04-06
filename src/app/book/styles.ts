@@ -86,5 +86,11 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
     submitButton: {
       width: 'auto',
     } as React.CSSProperties,
+    submitButtonHelperText: {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      color: '#D32F2F',
+    } as React.CSSProperties,
   };
 }

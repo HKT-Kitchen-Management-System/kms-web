@@ -10,6 +10,7 @@ import { useOrder } from "./useOrder";
 import * as React from 'react';
 import { FormControl } from '@mui/base/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
+import { Services } from "@/services";
 import { useFormControlContext } from '@mui/base/FormControl';
 import { Input, inputClasses } from '@mui/base/Input';
 
@@ -18,56 +19,33 @@ export default function Page() {
   const $styles = useStyles(order.isMobile, order.windowSize)
   if (!order.pageLoaded) return (<div>Loading...</div>)
 
-  async function sendConfirmationEmail() {
-    const type = 'confirmation';
-    // @ts-ignore
-    await fetch('/api/send', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-
-      body: JSON.stringify({
-        name: order.name,
-        email: order.email,
-        date: order.date?.format('DD/MM/YYYY'),
-        time: order.time?.format('h:mm a'),
-        quantity: order.quantity,
-        dietary_requirements: order.dietaryRequirements,
-        message: order.message,
-        type: type,
-      }),
-    });
-
-  }
-
   async function submitOrder() {
     order.submit();
-    await sendConfirmationEmail();
+    await Services.Order.sendConfirmationEmail(order);
   }
 
   if (order.success) {
     return (
-        <div style={$styles.root}>
-          <div style={$styles.headerContainer}>
-            <Image image='hktLogo' alt="Her Kitchen Table Logo" size='lg'/>
-          </div>
-
-          <div style={$styles.titleImageContainer}>
-            <Image image='hktLogo' alt="Her Kitchen Table Logo" size={order.imageSize}/>
-          </div>
-          <div className="w-screen h-screen flex flex-col justify-center items-center">
-            <Text align={'center'} color={'white'} text="Thank you for your order!" variant={order.titleVariant}/>
-            <Text align={'center'} color={'white'} text="We will get back to you in 3-5 business days." variant={order.titleVariant}/>
-          </div>
+      <div style={$styles.root}>
+        <div style={$styles.headerContainer}>
+          <Image image='hktLogo' alt="Her Kitchen Table Logo" size='lg' />
         </div>
+
+        <div style={$styles.titleImageContainer}>
+          <Image image='hktLogo' alt="Her Kitchen Table Logo" size={order.imageSize} />
+        </div>
+        <div className="w-screen h-screen flex flex-col justify-center items-center">
+          <Text align={'center'} color={'white'} text="Thank you for your order!" variant={order.titleVariant} />
+          <Text align={'center'} color={'white'} text="We will get back to you in 3-5 business days." variant={order.titleVariant} />
+        </div>
+      </div>
     )
   }
 
   return (
-      <div style={$styles.root}>
-        <div style={$styles.headerContainer}>
-          <Image image='hktLogo' alt="Her Kitchen Table Logo" size='lg' />
+    <div style={$styles.root}>
+      <div style={$styles.headerContainer}>
+        <Image image='hktLogo' alt="Her Kitchen Table Logo" size='lg' />
       </div>
       <div style={$styles.titleWrapper}>
         <div style={$styles.titleImageContainer}>

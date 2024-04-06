@@ -7,7 +7,6 @@ import { MealArtistTable } from "@/components/organisms/mealArtistTable";
 import { Button } from "@/components/atoms/button";
 import DateTimeInput from "@/components/atoms/datetimeinput/DateTimeInput";
 import { useDate } from "@/hooks/useDate";
-import dayjs from "dayjs";
 
 export type EventParams = {
   start: Date
@@ -37,15 +36,6 @@ export function EventFulfillment(props: EventFulfillmentProps) {
   }, [props.order])
 
   const [changes, setChanges] = React.useState(false)
-
-  useEffect(() => {
-    if (props.order?.event?.start)
-      start.set(dayjs(props.order?.event?.start))
-    if (props.order?.event?.end)
-      end.set(dayjs(props.order?.event?.end))
-    if (props.order?.event?.notes)
-      setNotes(props.order?.event?.notes)
-  }, [props.order])
 
   useEffect(() => {
     const startChanged = start.date !== props.order.event?.start

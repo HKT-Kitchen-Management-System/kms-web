@@ -15,7 +15,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
       if (!latestOrder) return
       setOrder(latestOrder)
     })()
-  }, [])
+  }, [orderInitial.id])
 
   function onOpenMenuOptions() {
     router.push(`/orders/${order.id}/menus`)

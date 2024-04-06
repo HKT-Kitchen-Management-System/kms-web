@@ -35,11 +35,12 @@ function validateQuantity(input: string): boolean {
   return /^[1-9]\d*$/.test(input);
 }
 
-function validateDietaryRequirements(input: string): boolean {
+function validateRequiredTextbox(input: string): boolean {
+  if (input.length === 0) return false;
   return input.length <= 1000;
 }
 
-function validateMessage(input: string): boolean {
+function validateTextbox(input: string): boolean {
   return input.length <= 1000;
 }
 

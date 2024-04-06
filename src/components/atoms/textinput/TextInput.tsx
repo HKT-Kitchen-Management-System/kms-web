@@ -23,6 +23,7 @@ export interface TextInputProps {
   disabled?: boolean
   filled?: boolean
   required?: boolean
+  maxCharacters?: number
   helperText?: string
 }
 
@@ -52,6 +53,9 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         variant={props.variant}
         placeholder={props.placeholder}
         helperText={!props.isValid ? props.helperText ?? "Please enter in valid information" : ""}
+        inputProps={{
+          maxLength: props.maxCharacters ?? 1000
+        }}
       />
       {props.iconRight && (
         <div>

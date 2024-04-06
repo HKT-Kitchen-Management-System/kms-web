@@ -65,7 +65,7 @@ export default function Page() {
             <FormControl error>
               <TextInput fullWidth type="email" label="Email *" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email." />
             </FormControl>
-            <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} placeholder="Enter the quantity." />
+            <TextInput fullWidth type='number' label="Quantity of People *" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="The minimum amount of people for a catering order, is 20" />
             <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
           </div>
           <div style={$styles.topRightContainer}>

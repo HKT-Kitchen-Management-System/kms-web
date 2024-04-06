@@ -65,7 +65,7 @@ function handleResize(params: HandleResizeParams) {
 }
 const minStart = dayjs().set('hour', 9).startOf('hour');
 const maxStart = dayjs().set('hour', 21).startOf('hour');
-const beforeDate = dayjs().add(10, 'day');
+const beforeDate = dayjs().add(14, 'day');
 
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');

@@ -5,7 +5,7 @@ import TextInput from "@/components/atoms/textinput/TextInput";
 import { Modal } from "@/components/molecules/modal";
 import { Prisma, User } from "@prisma/client";
 import { useWindowSize } from "@uidotdev/usehooks";
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { MealArtistTable } from "../mealArtistTable";
 import { nanoid } from 'nanoid';
 import { ImageInput } from "@/components/molecules/imageInput/ImageInput";
@@ -45,6 +45,15 @@ export function MealModal(props: MealModalProps) {
     }
     return true
   }, [selectedMealArtists, props.mealArtists])
+
+  useEffect(() => {
+    setName(props.name ?? '')
+    setDescription(props.description ?? '')
+    setQuantity(props.quantity?.toString() ?? '1')
+    setOrigin(props.origin ?? '')
+    setImage(props.picture ?? '')
+    setSelectedMealArtists(props.selectedMealArtistIds ? props.mealArtists.filter((ma) => props.selectedMealArtistIds?.includes(ma.id)) : [])
+  }, [props.name, props.description, props.picture, props.quantity, props.origin, props.selectedMealArtistIds])
 
   function addMealArtist(user: User) {
     setSelectedMealArtists((prev) => {

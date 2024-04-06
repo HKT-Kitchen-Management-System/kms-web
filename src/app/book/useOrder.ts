@@ -72,10 +72,8 @@ export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [eventEventDescription, setEventDescription] = useState("");
-  const [preferredCusine, setPreferredCusine] = useState("");
-  const [mealTimeCat, setMealTimeCatmealTimeCat] = useState("");
-  const [quantity, setQuantity] = useState('20');
+  const [eventDescription, setEventDescription] = useState("");
+  const [quantity, setQuantity] = useState('0');
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
@@ -83,8 +81,9 @@ export function useOrder() {
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
-  const isDietaryRequirementsValid = useMemo(() => { return validateDietaryRequirements(dietaryRequirements) }, [dietaryRequirements])
-  const isMessageValid = useMemo(() => { return validateMessage(message) }, [message])
+  const isDietaryRequirementsValid = useMemo(() => { return validateTextbox(dietaryRequirements) }, [dietaryRequirements])
+  const isEventDescriptionValid = useMemo(() => { return validateRequiredTextbox(eventDescription) }, [eventDescription])
+  const isMessageValid = useMemo(() => { return validateTextbox(message) }, [message])
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const windowSize = useWindowSize();
@@ -104,6 +103,7 @@ export function useOrder() {
     setEmail("");
     setQuantity('1');
     setDietaryRequirements("");
+    setEventDescription("");
     setMessage("");
     setDate(null);
     setTime(null);
@@ -128,6 +128,7 @@ export function useOrder() {
       event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
       message: message,
       dietaryRequirements,
+      eventDescription,
       request: { create: request },
     }
     const orderSchema = z.object({
@@ -161,14 +162,14 @@ export function useOrder() {
       console.log(result.error);
       console.log(order);
     }
-  }, [message, dietaryRequirements, request, quantity, dateTime, email, name])
+  }, [message, dietaryRequirements, request, quantity, dateTime, email, name, eventDescription])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
     if (!time) return false;
-    if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid) return false;
+    if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
     return true;
-  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time])
+  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
 
   function submit() {
     (async () => {
@@ -183,6 +184,7 @@ export function useOrder() {
           event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
           message: message,
           dietaryRequirements,
+          eventDescription,
           request: { create: request },
         }
         if (!orderValid) {
@@ -214,6 +216,7 @@ export function useOrder() {
     quantity,
     setQuantity,
     dietaryRequirements,
+    eventDescription,
     setDietaryRequirements,
     message,
     setMessage,
@@ -223,6 +226,7 @@ export function useOrder() {
     isEmailValid,
     isQuantityValid,
     isDietaryRequirementsValid,
+    isEventDescriptionValid,
     isMessageValid,
     isDateValid: true,
     isTimeValid: true,
@@ -230,6 +234,7 @@ export function useOrder() {
     setTime,
     isMobile,
     setTitleVariant,
+    setEventDescription,
     titleVariant,
     setLoading,
     setIsMobile,

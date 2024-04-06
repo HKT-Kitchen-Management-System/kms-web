@@ -114,7 +114,8 @@ function renderQuotePreview(menuListView: ReturnType<typeof useMenuListView>, pr
       <QuotePreview
         order={menuListView.order}
         menus={menuListView.selectedMenus}
-        event={props.event} customer={props.customer}
+        event={props.event}
+        customer={props.customer}
       />
     </QuotePreviewWrapper>
   )

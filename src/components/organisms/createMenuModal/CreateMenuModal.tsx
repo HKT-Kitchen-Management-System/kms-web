@@ -53,7 +53,9 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
           <TextInput variant="outlined" setValue={setDescription} placeholder="Enter menu description" value={description} isValid={true} multiline rows={3} fullWidth label="description" />
         </div>
         <div className={`flex flex-col pt-8 ${ws.width < 800 ? 'w-full' : 'w-1/2'} gap-2`}>
-          <Text text='Available Meals' variant="h5" />
+        <hr className={`flex flex-col pt-8 gap-2`} />
+          <Text text='Add Meal to Menu' variant="h5" />
+          <Text text='Available Meals' variant="h6" />
           <TextInput placeholder="Search meals" setValue={setSearch} value={search} variant="outlined" isValid={true} fullWidth label="Search" />
         </div>
         <div className={`flex flex-col ${ws.width < 800 ? 'w-full' : 'w-1/2'} flex-1 overflow-scroll mt-4 rounded-2xl gap-2 p-2`}>

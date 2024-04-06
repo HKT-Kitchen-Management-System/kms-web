@@ -21,6 +21,9 @@ export interface TextInputProps {
   iconRight?: IconType
   onIconRightClick?: () => void
   disabled?: boolean
+  filled?: boolean
+  required?: boolean
+  helperText?: string
 }
 
 const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
@@ -45,6 +48,7 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         label={props.label}
         variant={props.variant}
         placeholder={props.placeholder}
+        helperText={!props.isValid ? props.helperText ?? "This field is required" : ""}
       />
       {props.iconRight && (
         <div>

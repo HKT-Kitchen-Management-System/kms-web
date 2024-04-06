@@ -53,12 +53,12 @@ export function MenuListItem(props: MenuListItemProps) {
   useEffect(() => {
     if (value === '') return
     onOptionSelect(optionMapReverse[value], props.menu, props.orderId)
-  }, [value, props.menu])
+  }, [value, props.menu, props.orderId])
 
   useEffect(() => {
     if (!order) return
     setValue(order?.selectedMenus.map(t => t.id).includes(props.menu.id) ? optionMap['Selected'] : optionMap['Not Selected'])
-  }, [order])
+  }, [order, props.menu.id])
 
   useEffect(() => {
     (async () => {

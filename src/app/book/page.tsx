@@ -60,25 +60,20 @@ export default function Page() {
         <div style={$styles.topContainer}>
           <div style={$styles.topLeftContainer}>
             <FormControl error defaultValue="">
-            {({ filled }) => (
-              <React.Fragment>
-                <TextInput fullWidth label="Name *" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." filled={filled} required={true}  />
-              </React.Fragment>
-            )}
+              <TextInput fullWidth label="Name *" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." required={true} helperText="Please give a valid name" />
             </FormControl>
             <FormControl error>
-            <React.Fragment>
               <TextInput fullWidth type="email" label="Email *" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email." />
-              <script>console.log{order.isEmailValid}</script>
-              
-            </React.Fragment>
             </FormControl>
-            <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} placeholder="Enter the quantity." />
+            <TextInput fullWidth type='number' label="Quantity of People *" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="The minimum amount of people for a catering order, is 20" />
             <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
           </div>
           <div style={$styles.topRightContainer}>
-            <TimeInput fullWidth value={order.time} setValue={order.setTime} />
-            <Calendar value={order.date} setValue={order.setDate} />
+            <TimeInput fullWidth value={order.time} setValue={order.setTime} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time" />
+            <Calendar value={order.date} setValue={order.setDate}  minDate={order.beforeDate} />
+            <div style={$styles.submitButtonHelperText}>
+              <p>{order.date === null ? "Please enter a delivery date *" : ""}</p>
+            </div>
           </div>
         </div>
         <div style={$styles.bottomContainer}>
@@ -88,6 +83,9 @@ export default function Page() {
               <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
             </div>
           </div>
+            <div style={$styles.submitButtonHelperText}>
+              <p>{order.loading || !order.canSubmit ? "Please fill in the required fields with valid information *" : ""}</p>
+            </div>
         </div>
       </div>
     </div>

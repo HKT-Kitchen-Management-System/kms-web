@@ -9,6 +9,7 @@ export interface CalendarProps {
   value: Dayjs | null;
   setValue: (value: Dayjs | null) => void;
   fullWidth?: boolean;
+  minDate?: Dayjs;
 }
 
 // https://mui.com/x/react-date-pickers/date-calendar/
@@ -18,6 +19,8 @@ export default function Calendar(props: CalendarProps) {
       <DateCalendar
         value={props.value}
         onChange={props.setValue}
+        disablePast
+        minDate={props.minDate}
         className={props.fullWidth ? 'w-full' : 'flex w-fit'}
       />
     </LocalizationProvider>

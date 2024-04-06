@@ -4,10 +4,11 @@ import { useRouter } from 'next/navigation'
 import { TextProps } from "@/components/atoms/text";
 import { Services } from "@/services";
 import { useWindowSize } from "@uidotdev/usehooks";
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import { useEffect, useMemo, useState } from "react";
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
+
 
 function validateName(input: string): boolean {
   // Allow letters, spaces, dashes, accented characters, and apostrophes in the name
@@ -25,15 +26,19 @@ function validateEmail(input: string): boolean {
   const emailSchema = z.string().email();
   return emailSchema.safeParse(input).success;
 }
+
 function validateQuantity(input: string): boolean {
   if (input.includes('.')) return false;
   const int = parseInt(input);
   if (isNaN(int)) return false;
+  if (int < 20) return false;
   return /^[1-9]\d*$/.test(input);
 }
+
 function validateDietaryRequirements(input: string): boolean {
   return input.length <= 1000;
 }
+
 function validateMessage(input: string): boolean {
   return input.length <= 1000;
 }
@@ -43,6 +48,7 @@ interface HandleResizeParams {
   setIsMobile: (isMobile: boolean) => void;
   setImageSize: (size: ImageProps['size']) => void;
 }
+
 function handleResize(params: HandleResizeParams) {
   params.setIsMobile(window.innerWidth <= 1312); // Adjust breakpoint according to your needs
   if (window.innerWidth <= 728) {
@@ -57,33 +63,19 @@ function handleResize(params: HandleResizeParams) {
     params.setTitleVariant('h5');
   }
 }
-
-const MIN_DATE = Date.now() + 1000 * 60 * 60 * 24 * 10; // 10 days from now
-const beforeDate = new Date(MIN_DATE);
+const minStart = dayjs().set('hour', 9).startOf('hour');
+const maxStart = dayjs().set('hour', 21).startOf('hour');
+const beforeDate = dayjs().add(14, 'day');
 
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [quantity, setQuantity] = useState('1');
+  const [quantity, setQuantity] = useState('20');
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
-  // date must be in the future
-  const isDateValid = useMemo(() => {
-    // date must be 10 business days in the future
-    if (!date) {
-      console.log("date is null");
-      return false;
-    }
-    if (date.isBefore(beforeDate)) {
-      console.log("date is before", date.format('YYYY-MM-DD'));
-      return false;
-    }
-    console.log("date is valid", date.format('YYYY-MM-DD'));
-    return true;
-  }, [date])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
@@ -125,7 +117,6 @@ export function useOrder() {
 
   const orderValid = useMemo(() => {
     if (!dateTime) return false;
-    if (!isDateValid) return false;
     const order: Prisma.OrderCreateInput = {
       numberOfPeople: parseInt(quantity),
       status: 'NEW',
@@ -166,7 +157,7 @@ export function useOrder() {
       console.log(result.error);
       console.log(order);
     }
-  }, [message, dietaryRequirements, request, quantity, isDateValid, dateTime, email, name])
+  }, [message, dietaryRequirements, request, quantity, dateTime, email, name])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
@@ -244,5 +235,8 @@ export function useOrder() {
     canSubmit,
     success,
     pageLoaded,
+    beforeDate,
+    maxStart,
+    minStart
   }
 }

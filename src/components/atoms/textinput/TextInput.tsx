@@ -48,7 +48,7 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         label={props.label}
         variant={props.variant}
         placeholder={props.placeholder}
-        helperText={!props.isValid ? props.helperText ?? "This field is required" : ""}
+        helperText={!props.isValid ? props.helperText ?? "Please enter in valid information" : ""}
       />
       {props.iconRight && (
         <div>

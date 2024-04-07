@@ -168,6 +168,10 @@ function onAccept(id: number, order: OrderProps['order']) {
 }
 
 async function createMessage(order: OrderProps['order']) {
+  if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
+    console.log('SMS_DISABLED')
+    return
+  }
   console.log('createMessage')
   console.log('order', order)
   console.log("shifts", order.shifts)

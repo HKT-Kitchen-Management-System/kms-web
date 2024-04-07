@@ -76,6 +76,7 @@ export function useOrder() {
   const [quantity, setQuantity] = useState('0');
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
+  const [cuisine, setCuisine] = useState("Any");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
@@ -84,6 +85,7 @@ export function useOrder() {
   const isDietaryRequirementsValid = useMemo(() => { return validateTextbox(dietaryRequirements) }, [dietaryRequirements])
   const isEventDescriptionValid = useMemo(() => { return validateRequiredTextbox(eventDescription) }, [eventDescription])
   const isMessageValid = useMemo(() => { return validateTextbox(message) }, [message])
+  const isCuisineValid = useMemo(() => { return validateRequiredTextbox(cuisine) }, [cuisine])
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const windowSize = useWindowSize();
@@ -105,6 +107,7 @@ export function useOrder() {
     setDietaryRequirements("");
     setEventDescription("");
     setMessage("");
+    setCuisine("");
     setDate(null);
     setTime(null);
   }
@@ -127,6 +130,7 @@ export function useOrder() {
       customer: { create: { name, email } },
       event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
       message: message,
+      preferedCuisine: cuisine,
       dietaryRequirements,
       eventDescription,
       request: { create: request },
@@ -162,14 +166,14 @@ export function useOrder() {
       console.log(result.error);
       console.log(order);
     }
-  }, [message, dietaryRequirements, request, quantity, dateTime, email, name, eventDescription])
+  }, [message, dietaryRequirements, request, quantity, dateTime, email, name, eventDescription, cuisine])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
     if (!time) return false;
-    if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
+    if (!isNameValid || !isEmailValid || !isQuantityValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
     return true;
-  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
+  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
 
   function submit() {
     (async () => {
@@ -183,6 +187,7 @@ export function useOrder() {
           customer: { create: { name, email } },
           event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
           message: message,
+          preferedCuisine: cuisine,
           dietaryRequirements,
           eventDescription,
           request: { create: request },
@@ -219,7 +224,9 @@ export function useOrder() {
     eventDescription,
     setDietaryRequirements,
     message,
+    cuisine,
     setMessage,
+    setCuisine,
     date,
     setDate,
     isNameValid,
@@ -228,6 +235,7 @@ export function useOrder() {
     isDietaryRequirementsValid,
     isEventDescriptionValid,
     isMessageValid,
+    isCuisineValid,
     isDateValid: true,
     isTimeValid: true,
     time,

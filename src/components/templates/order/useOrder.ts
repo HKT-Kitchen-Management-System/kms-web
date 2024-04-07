@@ -1,4 +1,4 @@
-import { useMemo, useState, BaseSyntheticEvent } from "react";
+import { useMemo, useState } from "react";
 import { OrderProps } from ".";
 import { Completed, InProgress, New, Terminated, selectedMenu } from "@/utils/order";
 import { Services } from "@/services";

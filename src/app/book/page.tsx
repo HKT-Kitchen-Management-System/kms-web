@@ -72,7 +72,6 @@ export default function Page() {
                 <TextInput fullWidth type="cuisine" label="Cusine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid} filled={order.isCuisineValid} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
             </FormControl>
             <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
-            <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
           </div>
           <div style={$styles.topRightContainer}>
             <FormControl error>
@@ -88,6 +87,8 @@ export default function Page() {
           </div>
         </div>
         <div style={$styles.bottomContainer}>
+          
+        <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
           <TextInput fullWidth multiline rows={3} maxRows={3} type="Message" label="Message" value={order.message} setValue={order.setMessage} variant="outlined" isValid={order.isMessageValid} placeholder="Enter your message." />
           <p>{`${order.message.length}/1000`} Characters allowed</p>
           <div style={$styles.submitButtonContainer}>

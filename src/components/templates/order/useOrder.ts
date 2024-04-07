@@ -177,7 +177,7 @@ async function createMessage(order: OrderProps['order']) {
     const mealArtist = shift.mealArtist
     console.log('mealArtist', mealArtist)
     if (mealArtist.internationalPhone) {
-      const magicLink = await generateMagicLink(mealArtist, mealArtist.id)
+      const magicLink = await generateMagicLink(mealArtist, shift.id)
       const message = `Hello ${mealArtist.firstName}, you have a new request. ${magicLink}`
       await sendMessage(mealArtist.internationalPhone, message)
     }

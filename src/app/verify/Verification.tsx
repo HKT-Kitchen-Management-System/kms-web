@@ -26,14 +26,19 @@ export function Verification() {
       if (!signIn) return
       if (!setActive) return
       if (!isClient) return
-      const res = await signIn.create({
-        strategy: "ticket",
-        ticket: `${signInToken}`,
-      })
-      setActive({
-        session: res.createdSessionId,
-        beforeEmit: () => onSuccessfulSignIn(router, shiftId),
-      });
+      try {
+        const res = await signIn.create({
+          strategy: "ticket",
+          ticket: `${signInToken}`,
+        })
+
+        setActive({
+          session: res.createdSessionId,
+          beforeEmit: () => onSuccessfulSignIn(router, shiftId),
+        });
+      } catch (error) {
+        console.error("Error signing in:", error);
+      }
     })()
   }, [signIn, setActive, isClient, signInToken, router, shiftId])
 

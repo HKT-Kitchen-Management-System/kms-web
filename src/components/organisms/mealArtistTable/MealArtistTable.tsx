@@ -1,8 +1,6 @@
 'use client'
-import { Avatar } from '@/components/atoms/avatar';
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
-import TextInput from '@/components/atoms/textinput/TextInput';
 import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { Prisma, User } from '@prisma/client';
 import Fuse from 'fuse.js';
@@ -10,6 +8,7 @@ import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 import { nanoid } from 'nanoid';
+import { uniqBy } from '@/utils/array';
 
 export interface MealArtistTableProps {
   users: Prisma.UserGetPayload<{ include: { meals: true } }>[]
@@ -25,12 +24,12 @@ export function MealArtistTable(props: MealArtistTableProps) {
     const cols: TableColumn<Prisma.UserGetPayload<{ include: { meals: true } }>>[] = [
       {
         name: 'Profile',
-        selector: (row: Prisma.UserGetPayload<{ include: { meals: true } }>) => `ORD${row.id}`,
-        cell: AvatarCell
+        selector: (row: Prisma.UserGetPayload<{ include: { meals: true } }>) => `ORD${row.id}${nanoid()}`,
+        cell: AvatarCell,
       },
       {
         name: 'Name',
-        selector: (row: User) => `${row.firstName ?? nanoid()} ${row.lastName}`
+        selector: (row: User, rowIndex) => `${row.firstName ?? nanoid()} ${row.lastName}`
       },
       {
         name: 'Specialty',
@@ -78,6 +77,10 @@ export function MealArtistTable(props: MealArtistTableProps) {
 
   }, [props.users, filterText]);
 
+  const filterItems = React.useMemo(() => {
+    return uniqBy(searchedItems, (i: any) => i.id)
+  }, [searchedItems])
+
 
   return (
     <div>
@@ -95,10 +98,9 @@ export function MealArtistTable(props: MealArtistTableProps) {
       <div>
         <DataTable
           highlightOnHover
-          key={nanoid()}
           onRowClicked={props.onRowClicked}
           columns={columns}
-          data={searchedItems}
+          data={filterItems}
           pagination
         />
       </div>

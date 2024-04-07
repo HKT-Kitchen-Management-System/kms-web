@@ -1,11 +1,10 @@
-import { SubmitMealParams } from '@/components/organisms/editMealModal';
+import { MealParams } from '@/components/organisms/mealModal';
 import { Services } from '@/services';
 import { MenuWithItems } from '@/types';
 import { useWindowSize } from "@uidotdev/usehooks";
 import { useRouter } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { MealListViewProps } from './MealListView';
-import { MealParams } from '@/components/organisms/mealModal';
 
 function sortMeals(meals: MenuWithItems['items'], menu: MenuWithItems) {
   return meals.sort((a, b) => {
@@ -39,7 +38,7 @@ export function useMealListView(props: MealListViewProps) {
   }, [meals, selectedMealIds])
 
   function handleMealClick(meal: MenuWithItems['items']['0']) {
-
+    console.log("MEal", meal.name)
     if (!editing) {
       setMeal(meal)
       setShowEditMealModal(true)

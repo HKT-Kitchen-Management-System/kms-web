@@ -98,7 +98,6 @@ export function MealArtistModal(props: MealArtistModalProps) {
   }
 
   if (!ws.width || !ws.height) {
-    console.log('waiting for window size')
     return null
   }
 

@@ -94,8 +94,6 @@ export async function moveMealPosition(menuId: number, mealId: number, betweenMe
   const mealPosB = MealPosition.find(mp => mp.mealId === betweenMeals[1])
   let a = isNull(betweenMeals[0]) ? null : mealPosA ? mealPosA.position : null
   let b = isNull(betweenMeals[1]) ? null : mealPosB ? mealPosB.position : null
-  console.log('a', a)
-  console.log('b', b)
 
   if (a != null && b != null && a >= b) {
     const c = b
@@ -103,7 +101,6 @@ export async function moveMealPosition(menuId: number, mealId: number, betweenMe
     a = c
   }
   const newPosition = generateKeyBetween(a, b)
-  console.log('newPosition', newPosition)
 
   const mp = menu.MealPosition.find(mp => mp.mealId === mealId)
   if (!mp) {

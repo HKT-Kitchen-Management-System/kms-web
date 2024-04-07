@@ -3,13 +3,17 @@ import { SortableList } from '@/components/atoms/dndkit/SortableList';
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
 import { MenuListItem, OnOptionSelect } from "@/components/molecules/menuListItem";
 import { OrderWithMenuOptionsAndShifts } from '@/types';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useStyles } from "./styles";
+import { uniqBy } from '@/utils/array';
 
 function isItemSelected(menu: OrderWithMenuOptionsAndShifts['menuOptions'][0], selectedMenuIds: number[]) {
   return selectedMenuIds.includes(menu.id)
 }
 
+function hasDuplictes(arr: any[]) {
+  return new Set(arr).size !== arr.length
+}
 
 export interface MenuListProps {
   menus: OrderWithMenuOptionsAndShifts['menuOptions']
@@ -20,26 +24,30 @@ export interface MenuListProps {
   setMenus: (menus: OrderWithMenuOptionsAndShifts['menuOptions']['0'][]) => void
   possibleMenus: OrderWithMenuOptionsAndShifts['menuOptions']
   updateMenuPositions: (menuId: number, betweenMenuIds: (number | null)[]) => void
-  onOptionSelect: OnOptionSelect
-  order: OrderWithMenuOptionsAndShifts
+  orderId: number
 }
 
 export function MenuList(props: MenuListProps) {
   const $styles = useStyles()
 
   const visibleItems = useMemo(() => {
-    if (props.editing) {
-      return [...props.menus, ...props.possibleMenus]
-    }
-    return [...props.menus, ...props.possibleMenus].filter((menu) => isItemSelected(menu, props.selectedMenuIds))
+    let items
+    if (!props.editing)
+      items = [...props.menus, ...props.possibleMenus].filter((menu) => isItemSelected(menu, props.selectedMenuIds)).filter((menu, index, self) => self.findIndex((m) => m.id === menu.id) === index)
+    else
+      items = [...props.menus, ...props.possibleMenus].filter((menu, index, self) => self.findIndex((m) => m.id === menu.id) === index)
+    return uniqBy(items, (item: any) => item.id)
   }, [props.editing, props.menus, props.possibleMenus, props.selectedMenuIds])
-
 
   if (!props.menus) return null
 
   function handleChangedItems(items: MenuListProps['menus'], movedItemId: number, betweenItemIds: (number | null)[]) {
     props.setMenus(items)
     props.updateMenuPositions(movedItemId, betweenItemIds)
+  }
+
+  function handleMenuClick(menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) {
+    props.onMenuClick(menu)
   }
 
 
@@ -53,11 +61,10 @@ export function MenuList(props: MenuListProps) {
           <SortableList.Item id={item.id}>
             <div className='flex w-full'>
               <MenuListItem
-                order={props.order}
-                onOptionSelect={props.onOptionSelect}
+                orderId={props.orderId}
                 dragHandle={<SortableList.DragHandle />}
                 editing={props.editing}
-                onClick={props.onMenuClick}
+                onClick={handleMenuClick}
                 menu={item}
                 checked={props.selectedMenuIds.includes(item.id)}
               />

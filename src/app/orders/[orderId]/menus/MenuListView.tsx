@@ -78,8 +78,7 @@ function renderDesktopLayout(menuListView: ReturnType<typeof useMenuListView>, p
 function renderOrderMenuOptions(menuListView: ReturnType<typeof useMenuListView>) {
   return (
     <OrderMenuOptions
-      order={menuListView.order}
-      onOptionSelect={menuListView.onOptionSelect}
+      orderId={menuListView.orderId}
       handleUpdateMealPositions={menuListView.handleUpdateMealPositions}
       editing={menuListView.editing}
       handleButtonClick={menuListView.handleButtonClick}
@@ -115,7 +114,8 @@ function renderQuotePreview(menuListView: ReturnType<typeof useMenuListView>, pr
       <QuotePreview
         order={menuListView.order}
         menus={menuListView.selectedMenus}
-        event={props.event} customer={props.customer}
+        event={props.event}
+        customer={props.customer}
       />
     </QuotePreviewWrapper>
   )

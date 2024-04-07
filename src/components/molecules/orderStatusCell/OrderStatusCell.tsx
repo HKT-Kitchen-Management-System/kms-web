@@ -1,5 +1,4 @@
 'use client';
-import { Chip } from '@/components/atoms/chip';
 import { OrderWithMenuOptionsAndShifts } from '@/types';
 import { OrderStatusToolTip } from '@/components/molecules/orderStatusToolTip';
 import * as React from 'react';
@@ -18,7 +17,7 @@ export function OrderStatusCell(props: OrderStatusCellProps) {
   return (
     <div key={`${props.id}-${props.rowIndex}-chip`}>
       <OrderStatusToolTip key={`${props.id}-${props.rowIndex}-tooltip`} minMealArtistsRequired={props.row.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={order.order.status} totalMealArtists={order.totalMealArtists}>
-          <ChipCell key={`${props.id}-${props.rowIndex}-chipcell`} row={props.row} rowIndex={props.rowIndex} column={props.column} id={props.id} />
+        <ChipCell key={`${props.id}-${props.rowIndex}-chipcell`} row={props.row} rowIndex={props.rowIndex} column={props.column} id={props.id} />
       </OrderStatusToolTip>
     </div>
   );

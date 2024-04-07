@@ -15,7 +15,6 @@ export function OrderListView(props: OrderListViewProps) {
   useEffect(() => {
     setIsClient(true)
   }, [])
-  console.log(query.get('filter'))
 
   if (!isClient) {
     return null

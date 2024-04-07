@@ -16,8 +16,7 @@ export interface OrderMenuOptionsProps {
   selectedMenuIds: number[]
   selectedMenus: OrderWithMenuOptionsAndShifts['menuOptions']
   handleMenuClick: (menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
-  onOptionSelect: OnOptionSelect
-  order: OrderWithMenuOptionsAndShifts
+  orderId: number
 }
 
 export function OrderMenuOptions(props: OrderMenuOptionsProps) {
@@ -29,8 +28,7 @@ export function OrderMenuOptions(props: OrderMenuOptionsProps) {
       </div>
       <div style={$styles.listContainer}>
         <MenuList
-          order={props.order}
-          onOptionSelect={props.onOptionSelect}
+          orderId={props.orderId}
           updateMenuPositions={props.handleUpdateMealPositions}
           possibleMenus={props.possibleMenus}
           setMenus={props.setSelectedMenus}

@@ -41,7 +41,6 @@ export function useOrder(props: OrderProps) {
         type: type,
       }),
     });
-
   }
 
   const currentlyAvailableMealArtists = useMemo(() => {
@@ -178,8 +177,13 @@ async function createMessage(order: OrderProps['order']) {
   for (const shift of order.shifts) {
     const mealArtist = shift.mealArtist
     console.log('mealArtist', mealArtist)
+    if (process.env.NEXT_PUBLIC_TEST_PHONE && process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID) {
+      if (mealArtist.id !== parseInt(process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID)) continue
+      mealArtist.internationalPhone = process.env.NEXT_PUBLIC_TEST_PHONE
+    }
     if (mealArtist.internationalPhone) {
       const magicLink = await generateMagicLink(mealArtist, shift.id)
+      console.log('magicLink', magicLink)
       const message = `Hello ${mealArtist.firstName}, you have a new request. ${magicLink}`
       await sendMessage(mealArtist.internationalPhone, message)
     }

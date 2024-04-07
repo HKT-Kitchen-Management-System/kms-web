@@ -1,7 +1,6 @@
-import { OrderWithMenuOptionsAndShifts } from '@/types';
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { fakeCustomerComplete, fakeEventComplete, fakeOrderComplete, fakeShiftComplete, fakeUserWithMeals } from '../../../../types/fake-data1';
+import { fakeUserWithMeals } from '../../../../types/fake-data1';
 import { UserTable, UserTableProps } from './userTable';
 
 export default {

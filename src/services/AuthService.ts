@@ -20,17 +20,24 @@ const pages = [
   'myOrders',
   'myMeals',
   'myAvailability',
+  'book',
+  'shift',
 ] as const
 
 export type Page = typeof pages[number]
 
 const RoleMap: Record<Role, Page[]> = {
-  ADMINISTRATOR: ['home', 'mealArtists', 'meals', 'orders', 'users', '/'],
-  MANAGER: ['home', 'mealArtists', 'meals', 'orders', '/'],
-  MEMBER: ['home', 'mealArtists', 'meals', '/'],
-  GUEST: ['/'],
+  ADMINISTRATOR: ['home', 'mealArtists', 'meals', 'orders', 'users', '/', 'shift'],
+  MANAGER: ['home', 'mealArtists', 'meals', 'orders', '/', 'shift'],
+  MEMBER: ['home', 'mealArtists', 'meals', '/', 'shift'],
+  GUEST: ['/', 'book'],
 }
 
+const TypeMap: Record<User['type'], Page[]> = {
+  MEAL_ARTIST: ['/', 'shift', 'book', 'myOrders', 'myMeals', 'myAvailability'],
+  USER: ['home', 'mealArtists', 'meals', 'orders', '/', 'users'],
+  SYSTEM: ['home', 'mealArtists', 'meals', '/', 'shift', 'users', 'orders', 'myOrders', 'myMeals', 'myAvailability', 'book'],
+}
 export async function handlePage(page: Page) {
   const { userId } = auth()
   let user: User | null = null
@@ -44,7 +51,7 @@ export async function handlePage(page: Page) {
   }
   let authorized = false
   if (user) {
-    authorized = RoleMap[user.role].includes(page)
+    authorized = RoleMap[user.role].includes(page) && TypeMap[user.type].includes(page)
   }
 
   return { user, authenticated: !!userId, authorized }

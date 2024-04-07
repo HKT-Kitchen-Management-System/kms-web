@@ -99,12 +99,13 @@ export default function Page() {
         <div style={$styles.bottomContainer}>
           
         <TextInput fullWidth label="Dietary Requirements" multiline rows={3} maxRows={3} value={order.dietaryRequirements} setValue={order.setDietaryRequirements} variant="outlined" isValid={order.isDietaryRequirementsValid} placeholder="Enter your dietary requirements." />
-          <TextInput fullWidth multiline rows={3} maxRows={3} type="Message" label="Message" value={order.message} setValue={order.setMessage} variant="outlined" isValid={order.isMessageValid} placeholder="Enter your message." />
-          <p>{`${order.message.length}/1000`} Characters allowed</p>
-          <div style={$styles.submitButtonContainer}>
-            <div style={$styles.submitButton}>
-              <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
-            </div>
+        <p>{`${order.dietaryRequirements.length}/1000`} Characters allowed</p>
+        <TextInput fullWidth multiline rows={3} maxRows={3} type="Message" label="Message" value={order.message} setValue={order.setMessage} variant="outlined" isValid={order.isMessageValid} placeholder="Enter your message." />
+        <p>{`${order.message.length}/1000`} Characters allowed</p>
+        <div style={$styles.submitButtonContainer}>
+          <div style={$styles.submitButton}>
+            <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
+          </div>
           </div>
             <div style={$styles.submitButtonHelperText}>
               <p>{order.loading || !order.canSubmit ? "Please fill in the required fields with valid information *" : ""}</p>

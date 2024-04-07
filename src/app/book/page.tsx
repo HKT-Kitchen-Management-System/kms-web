@@ -73,8 +73,8 @@ export default function Page() {
                 <TextInput fullWidth type="cuisine" label="Cusine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
             </FormControl>
             <FormControl>
-              <FormLabel id="meal-time-cat-label">Meal Time Category</FormLabel>
-              <Select required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
+              <FormLabel error={order.mealTimeCat ? false : true} id="meal-time-cat-label">Meal Time Category</FormLabel>
+              <Select error={order.mealTimeCat ? false : true} required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
                 <MenuItem value="">
                   <em>Please Select...</em>
                 </MenuItem>
@@ -87,13 +87,13 @@ export default function Page() {
             <FormControl error>
               <TimeInput fullWidth value={order.time} setValue={order.setTime} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time" />
             </FormControl>
-            <InputLabel style={order.date === null ? $styles.submitButtonHelperText : $styles.titleWrapper}>Delivery Date</InputLabel>
-            <div style={order.date === null ? $styles.errorBorder : $styles.normalBorder}>
-              <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
-            </div>
-            <div style={$styles.submitButtonHelperText}>
-              <p>{order.date === null ? "Please enter a delivery date *" : ""}</p>
-            </div>
+            <FormControl>
+              <InputLabel style={order.date === null ? $styles.submitButtonHelperText : $styles.titleWrapper}>Delivery Date</InputLabel>
+              <div style={order.date === null ? $styles.errorBorder : $styles.normalBorder}>
+                <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
+              </div>
+              <FormHelperText error>{order.date === null ? "Please enter a delivery date *" : ""}</FormHelperText>
+            </FormControl>
           </div>
         </div>
         <div style={$styles.bottomContainer}>

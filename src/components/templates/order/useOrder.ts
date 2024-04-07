@@ -46,17 +46,6 @@ export function useOrder(props: OrderProps) {
 
   }
 
-  async function createMessage(order: OrderProps['order']) {
-    for (const shift of order.shifts) {
-      const mealArtist = shift.mealArtist
-      if (mealArtist.internationalPhone) {
-        const magicLink = generateMagicLink(mealArtist, mealArtist.id)
-        const message = `Hello ${mealArtist.firstName}, you have a new request. ${magicLink}`
-        await sendMessage(mealArtist.internationalPhone, message)
-      }
-    }
-  }
-
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
   }, [order])
@@ -99,7 +88,6 @@ export function useOrder(props: OrderProps) {
         case 'accept':
           onAccept(order.id, order)
           sendConfirmationOfOrderRequestEmail(order)
-          createMessage(order)
           setOrder({ ...order, status: 'WAITING' })
           break
         case 'reject':
@@ -175,8 +163,27 @@ function onAccept(id: number, order: OrderProps['order']) {
     console.log("onAccept")
     await Services.Order.updateOrderState(id, 'WAITING')
     await Services.Shift.createShifts(id)
+    const newOrder = await Services.Order.getById(order.id)
+    if (!newOrder) return
+    await createMessage(newOrder)
   })()
 }
+
+async function createMessage(order: OrderProps['order']) {
+  console.log('createMessage')
+  console.log('order', order)
+  console.log("shifts", order.shifts)
+  for (const shift of order.shifts) {
+    const mealArtist = shift.mealArtist
+    console.log('mealArtist', mealArtist)
+    if (mealArtist.internationalPhone) {
+      const magicLink = await generateMagicLink(mealArtist, mealArtist.id)
+      const message = `Hello ${mealArtist.firstName}, you have a new request. ${magicLink}`
+      await sendMessage(mealArtist.internationalPhone, message)
+    }
+  }
+}
+
 function onReject(id: number, order: OrderProps['order']) {
   (async () => {
     console.log("onReject")

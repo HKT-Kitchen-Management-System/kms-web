@@ -11,6 +11,7 @@ import * as Menu from './MenuService';
 import * as PdfService from './PdfService';
 import * as Auth from './AuthService';
 import * as Image from './ImageService';
+import * as URLShortener from './URLShortenerService';
 
 export const Services = {
   Location,
@@ -26,4 +27,5 @@ export const Services = {
   PdfService,
   Auth,
   Image,
+  URLShortener,
 };

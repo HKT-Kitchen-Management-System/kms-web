@@ -2,9 +2,10 @@
 import ApplicationError from "@/error";
 import { prisma } from '@/prisma';
 import { auth, clerkClient } from "@clerk/nextjs";
-import { EmailAddress, PhoneNumber, createClerkClient, currentUser, } from "@clerk/nextjs/server";
+import { EmailAddress, PhoneNumber, currentUser, } from "@clerk/nextjs/server";
 import { Prisma } from "@prisma/client";
 import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
+import { Services } from ".";
 
 export async function addUser(params: Prisma.UserCreateInput) {
   return await prisma.user.create({
@@ -31,7 +32,9 @@ export async function generateMagicLink(mealArtist: Prisma.UserGetPayload<{}>, s
     userId: `${mealArtist.clerkId}`,
     expiresInSeconds: 2592000,
   })
-  return `${process.env.BASE_URL}/verify?token=${token.token}&shiftId=${shiftId}`
+  const longUrl = `/verify?token=${token.token}&shiftId=${shiftId}`
+  const url = await Services.URLShortener.shortenURL(longUrl)
+  return `${process.env.BASE_URL}/u/${url.shortURL}`
 }
 
 

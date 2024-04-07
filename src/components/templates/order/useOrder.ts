@@ -12,7 +12,6 @@ export function useOrder(props: OrderProps) {
 
   async function sendConfirmationOfOrderRequestEmail(order: OrderProps['order']) {
     const type = 'confirmation-of-order-request';
-    // @ts-ignore
     await fetch('/api/send', {
       method: 'POST',
       headers: {
@@ -30,7 +29,6 @@ export function useOrder(props: OrderProps) {
 
   async function sendRejectionOfOrderRequestEmail(order: OrderProps['order']) {
     const type = 'rejection-of-order-request';
-    // @ts-ignore
     await fetch('/api/send', {
       method: 'POST',
       headers: {

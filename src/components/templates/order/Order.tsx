@@ -42,6 +42,9 @@ export function Order(props: OrderProps) {
       <Field disabled={Terminated(order.order) || Completed(order.order)} label="Quantity" value={`${order.order.numberOfPeople}`} size="large" left />
       <Field disabled={Terminated(order.order) || Completed(order.order)} label="Dietary Requirements" value={`${order.order.dietaryRequirements ?? 'Nil'}`} size="large" left />
       <Field disabled={Terminated(order.order) || Completed(order.order)} label="Message" value={`${order.order.message ?? 'Nil'}`} size="large" left />
+      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Meal Time Category" value={`${order.order.mealTimeCategory ?? 'Nil'}`} size="large" left />
+      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Event Name/Type" value={`${order.order.eventDescription ?? 'Nil'}`} size="large" left />
+      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Cuisine Preference" value={`${order.order.preferedCuisine ?? 'Nil'}`} size="large" left />
       {order.order.status !== 'NEW' && <Field disabled={Terminated(order.order) || Completed(order.order)} label="HKT Notes" value={`${order.order.notes ?? 'Nil'}`} size="large" left />}
 
       <div style={$styles.buttonContainer}>

@@ -81,7 +81,7 @@ export default function Page() {
                 <MenuItem value={"lunch"}>Lunch</MenuItem>
               </Select>
             </FormControl>
-            <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
+            <TextInput fullWidth type='number' label="Estimated Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
           </div>
           <div style={$styles.topRightContainer}>
             <FormControl error>

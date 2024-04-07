@@ -39,7 +39,7 @@ export function Order(props: OrderProps) {
           <Field disabled={Terminated(order.order) || Completed(order.order)} label="Delivery Date" value={`${DateUtils.getDateTimeString(order.order.event?.start)}`} size="large" left />
         </div>
       </div>
-      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Quantity" value={`${order.order.numberOfPeople}`} size="large" left />
+      <Field disabled={Terminated(order.order) || Completed(order.order)} label="Estimated Quantity" value={`${order.order.numberOfPeople}`} size="large" left />
       <Field disabled={Terminated(order.order) || Completed(order.order)} label="Dietary Requirements" value={`${order.order.dietaryRequirements ?? 'Nil'}`} size="large" left />
       <Field disabled={Terminated(order.order) || Completed(order.order)} label="Message" value={`${order.order.message ?? 'Nil'}`} size="large" left />
       <Field disabled={Terminated(order.order) || Completed(order.order)} label="Meal Time Category" value={`${order.order.mealTimeCategory ?? 'Nil'}`} size="large" left />

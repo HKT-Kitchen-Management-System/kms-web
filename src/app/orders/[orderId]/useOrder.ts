@@ -1,14 +1,27 @@
-import { useMemo, useState } from "react";
-import { OrderProps } from ".";
+import { useEffect, useMemo, useState } from "react";
+import { OrderProps } from "../../../components/templates/order";
 import { Completed, InProgress, New, Terminated, selectedMenu } from "@/utils/order";
 import { Services } from "@/services";
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { sendMessage } from "@/services/TwilioService";
 import { generateMagicLink } from "@/services/UserService";
 
-export function useOrder(props: OrderProps) {
-  const [order, setOrder] = useState<OrderProps['order']>(props.order)
+export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
+  const [order, setOrder] = useState<OrderProps['order']>(orderInitial)
   const router = useRouter()
+
+  useEffect(() => {
+    (async () => {
+      const latestOrder = await Services.Order.getById(orderInitial.id)
+      if (!latestOrder) return
+      setOrder(latestOrder)
+    })()
+  }, [orderInitial.id])
+
+  function onOpenMenuOptions() {
+    router.push(`/orders/${order.id}/menus`)
+  }
 
   async function sendConfirmationOfOrderRequestEmail(order: OrderProps['order']) {
     const type = 'confirmation-of-order-request';
@@ -76,6 +89,7 @@ export function useOrder(props: OrderProps) {
 
   return {
     order,
+    onOpenMenuOptions,
     currentlyAvailableMealArtists,
     availabeMeals,
     isDisabled,
@@ -96,7 +110,7 @@ export function useOrder(props: OrderProps) {
           router.push(`/orders/${order.id}/availabilities`)
           break
         case 'seeMenuOptions':
-          props.onOpenMenuOptions()
+          onOpenMenuOptions()
           break
         case 'addEvent':
           router.push(`/orders/${order.id}/events`)

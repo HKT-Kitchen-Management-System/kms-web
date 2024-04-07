@@ -1,37 +1,13 @@
-import ApplicationError from "@/error";
 import { Services } from "@/services";
 import { PossibleMeals } from "@/types";
-import { auth } from "@clerk/nextjs";
-import { User } from "@prisma/client";
 import { MenuListView } from "./MenuListView";
+import { HandlePageError } from "@/components/molecules/handlePageError";
+import { handlePage } from "@/services/AuthService";
 
 export default async function Page({ params }: { params: { orderId: string } }) {
-  const { userId } = auth()
-  let user: User | null = null
-  if (userId) {
-    try {
-      user = await Services.User.getOrCreateOrUpdateUser()
-    } catch (error) {
-      const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
-      console.error("application error", e);
-    }
-  }
-
-  if (!user) {
-    return (
-      <div>
-        Something went wrong
-      </div>
-    )
-  }
-
-
-  if (user.role != "ADMINISTRATOR") {
-    return (
-      <div>
-        Unauthorized
-      </div>
-    )
+  const { authorized, authenticated, user } = await handlePage('orders')
+  if (!authorized || !authenticated) {
+    return <HandlePageError handlePageError={{ authorized, authenticated, user }} />
   }
 
   const orderId = parseInt(params.orderId)

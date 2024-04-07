@@ -8,7 +8,13 @@ import { TimePicker, TimePickerProps } from '@mui/x-date-pickers/TimePicker';
 export interface TimeInputProps {
   value: Dayjs | null;
   setValue: (value: Dayjs | null) => void;
+  label: string
   fullWidth?: boolean;
+  filled?: boolean
+  required?: boolean
+  isValid?: boolean
+  maxTime: Dayjs;
+  minTime: Dayjs;
 }
 
 
@@ -23,7 +29,11 @@ export default function TimeInput(props: TimeInputProps) {
         value={props.value}
         onChange={props.setValue}
         referenceDate={dayjs(Date.now())}
+        label={props.label}
+        maxTime={props.maxTime}
+        minTime={props.minTime}
       />
+      <p>Please note, our working time is between {props.minTime.format("hh:mm A")} and {props.maxTime.format("hh:mm A")}</p>
     </LocalizationProvider>
   );
 }

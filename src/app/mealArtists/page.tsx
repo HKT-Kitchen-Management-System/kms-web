@@ -4,7 +4,7 @@ import { handlePageRespose } from "@/services/AuthService"
 import MealsArtistsView from "./MealsArtistsView"
 
 export default async function Page() {
-  const { authorized, authenticated, user }: handlePageRespose = await Services.Auth.handlePage('meals')
+  const { authorized, authenticated, user }: handlePageRespose = await Services.Auth.handlePage('mealArtists')
 
   if (!authorized || !authenticated) {
     return <HandlePageError handlePageError={{ authorized, authenticated, user }} />

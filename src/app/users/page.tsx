@@ -1,38 +1,14 @@
 
 import React from "react";
-import { auth } from "@clerk/nextjs";
-import { User } from "@prisma/client";
-import ApplicationError from "@/error";
 import { Services } from "@/services";
 import { UserTableView } from "./userTableView";
+import { handlePage } from "@/services/AuthService";
+import { HandlePageError } from "@/components/molecules/handlePageError";
 
 export default async function Page() {
-  const { userId } = auth()
-  let user: User | null = null
-  if (userId) {
-    try {
-      user = await Services.User.getOrCreateOrUpdateUser()
-    } catch (error) {
-      const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
-      console.error("application error", e);
-    }
-  }
-
-  if (!user) {
-    return (
-      <div>
-        Something went wrong
-      </div>
-    )
-  }
-
-
-  if (user.role != "ADMINISTRATOR") {
-    return (
-      <div>
-        Unauthorized
-      </div>
-    )
+  const { authorized, authenticated, user } = await handlePage('users')
+  if (!authorized || !authenticated) {
+    return <HandlePageError handlePageError={{ authorized, authenticated, user }} />
   }
 
   const users = await Services.User.getNormalUser()

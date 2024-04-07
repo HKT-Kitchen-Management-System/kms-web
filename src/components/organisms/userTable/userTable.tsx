@@ -1,5 +1,4 @@
 'use client'
-import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
 import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { UserListSummary } from "@/types"
@@ -17,7 +16,6 @@ export interface UserTableProps {
   onCreate: () => void
 }
 
-let rolesToExclude: Array<string> = ["SYSTEM"]
 function handleRoleChange(row: UserListSummary, role: UserListSummary['role']) {
   (async () => {
     await Services.User.updateUser({
@@ -114,7 +112,6 @@ export function UserTable(props: UserTableProps) {
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
               <Text text={`User Accounts`} variant='h5' />
-              <Button onClick={props.onCreate} type='tertiary' text='Create User' />
             </div>
           </div>
         </div>

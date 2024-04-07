@@ -8,6 +8,7 @@ import dayjs, { Dayjs } from "dayjs";
 import { useEffect, useMemo, useState } from "react";
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
 
 
 function validateName(input: string): boolean {
@@ -77,6 +78,7 @@ export function useOrder() {
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
   const [cuisine, setCuisine] = useState("Any");
+  const [mealTimeCat, setMealTimeCat] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
@@ -86,6 +88,7 @@ export function useOrder() {
   const isEventDescriptionValid = useMemo(() => { return validateRequiredTextbox(eventDescription) }, [eventDescription])
   const isMessageValid = useMemo(() => { return validateTextbox(message) }, [message])
   const isCuisineValid = useMemo(() => { return validateRequiredTextbox(cuisine) }, [cuisine])
+  const isMealCatValid = useMemo(() => { return validateRequiredTextbox(mealTimeCat) }, [mealTimeCat])
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const windowSize = useWindowSize();
@@ -107,10 +110,15 @@ export function useOrder() {
     setDietaryRequirements("");
     setEventDescription("");
     setMessage("");
+    setMealTimeCat("");
     setCuisine("");
     setDate(null);
     setTime(null);
   }
+
+  const handleSelect = (event: SelectChangeEvent) => {
+    setMealTimeCat(event.target.value as string);
+  };
 
   const request: Prisma.RequestCreateNestedOneWithoutOrderInput['create'] = useMemo(() => {
     const request: Prisma.RequestCreateNestedOneWithoutOrderInput['create'] = { type: 'ORDER', status: 'PENDING' }
@@ -131,6 +139,7 @@ export function useOrder() {
       event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
       message: message,
       preferedCuisine: cuisine,
+      mealTimeCategory: mealTimeCat,
       dietaryRequirements,
       eventDescription,
       request: { create: request },
@@ -166,14 +175,14 @@ export function useOrder() {
       console.log(result.error);
       console.log(order);
     }
-  }, [message, dietaryRequirements, request, quantity, dateTime, email, name, eventDescription, cuisine])
+  }, [message, dietaryRequirements, request, quantity, dateTime, email, name, eventDescription, cuisine, mealTimeCat])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
     if (!time) return false;
-    if (!isNameValid || !isEmailValid || !isQuantityValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
+    if (!isNameValid || !isEmailValid || !isQuantityValid || !isMealCatValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
     return true;
-  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
+  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
 
   function submit() {
     (async () => {
@@ -181,6 +190,7 @@ export function useOrder() {
         setLoading(true);
         if (!canSubmit) throw new Error("canSubmit is false");
         if (!dateTime) return false;
+        console.log(mealTimeCat)
         const order: Prisma.OrderCreateInput = {
           numberOfPeople: parseInt(quantity),
           status: 'NEW',
@@ -188,6 +198,7 @@ export function useOrder() {
           event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
           message: message,
           preferedCuisine: cuisine,
+          mealTimeCategory: mealTimeCat,
           dietaryRequirements,
           eventDescription,
           request: { create: request },
@@ -225,8 +236,10 @@ export function useOrder() {
     setDietaryRequirements,
     message,
     cuisine,
+    mealTimeCat,
     setMessage,
     setCuisine,
+    setMealTimeCat,
     date,
     setDate,
     isNameValid,
@@ -236,6 +249,7 @@ export function useOrder() {
     isEventDescriptionValid,
     isMessageValid,
     isCuisineValid,
+    isMealCatValid,
     isDateValid: true,
     isTimeValid: true,
     time,
@@ -254,6 +268,7 @@ export function useOrder() {
     pageLoaded,
     beforeDate,
     maxStart,
-    minStart
+    minStart,
+    handleSelect
   }
 }

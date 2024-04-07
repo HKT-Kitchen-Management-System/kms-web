@@ -9,7 +9,8 @@ import { useStyles } from "./styles";
 import { useOrder } from "./useOrder";
 import * as React from 'react';
 import { FormControl } from '@mui/base/FormControl';
-import { FormHelperText, Select, InputLabel } from '@mui/material';
+import { FormHelperText, Select, InputLabel, FormLabel, MenuItem } from '@mui/material';
+import { SelectChangeEvent } from '@mui/material/Select';
 import { Services } from "@/services";
 import { Input, inputClasses } from '@mui/base/Input';
 
@@ -69,7 +70,16 @@ export default function Page() {
             </FormControl>
             <FormControl error>
               {/* <Select error fullWidth value={order.cu} variant="outlined" defaultValue="test" required={true}> */}
-                <TextInput fullWidth type="cuisine" label="Cusine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid} filled={order.isCuisineValid} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
+                <TextInput fullWidth type="cuisine" label="Cusine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
+            </FormControl>
+            <FormControl>
+              <FormLabel id="meal-time-cat-label">Meal Time Category</FormLabel>
+              <Select required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
+                <MenuItem value="">
+                  <em>Please Select...</em>
+                </MenuItem>
+                <MenuItem value={"lunch"}>Lunch</MenuItem>
+              </Select>
             </FormControl>
             <TextInput fullWidth type='number' label="Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
           </div>

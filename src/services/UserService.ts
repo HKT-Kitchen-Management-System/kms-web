@@ -120,7 +120,6 @@ export async function getUserByClerkId(clerkId: string) {
     where: { clerkId }
   });
 }
-
 export async function getOrCreateOrUpdateUser() {
   const { userId } = auth()
   if (userId) {

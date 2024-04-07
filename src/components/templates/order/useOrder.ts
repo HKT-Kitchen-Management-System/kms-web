@@ -1,8 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, BaseSyntheticEvent } from "react";
 import { OrderProps } from ".";
 import { Completed, InProgress, New, Terminated, selectedMenu } from "@/utils/order";
 import { Services } from "@/services";
 import { useRouter, useSearchParams } from 'next/navigation';
+import { sendMessage } from "@/services/TwilioService";
+import { generateMagicLink } from "@/services/UserService";
 
 export function useOrder(props: OrderProps) {
   const [order, setOrder] = useState<OrderProps['order']>(props.order)
@@ -42,6 +44,17 @@ export function useOrder(props: OrderProps) {
       }),
     });
 
+  }
+
+  async function createMessage(order: OrderProps['order']) {
+    for (const shift of order.shifts) {
+      const mealArtist = shift.mealArtist
+      if (mealArtist.internationalPhone) {
+        const magicLink = generateMagicLink(mealArtist, mealArtist.id)
+        const message = `Hello ${mealArtist.firstName}, you have a new request. ${magicLink}`
+        await sendMessage(mealArtist.internationalPhone, message)
+      }
+    }
   }
 
   const currentlyAvailableMealArtists = useMemo(() => {
@@ -86,6 +99,7 @@ export function useOrder(props: OrderProps) {
         case 'accept':
           onAccept(order.id, order)
           sendConfirmationOfOrderRequestEmail(order)
+          createMessage(order)
           setOrder({ ...order, status: 'WAITING' })
           break
         case 'reject':

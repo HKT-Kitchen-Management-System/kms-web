@@ -59,7 +59,7 @@
     "react-pro-sidebar": "^1.1.0",
     "react-tooltip": "^5.26.3",
     "resend": "^3.2.0",
-    "twilio": "^5.0.1",
+    "twilio": "^5.0.3",
     "uploadthing": "^6.7.0",
     "zod": "^3.22.4"
   },

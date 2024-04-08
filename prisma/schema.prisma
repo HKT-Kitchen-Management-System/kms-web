@@ -180,8 +180,11 @@ model Order {
   lastModified           DateTime             @default(now()) @updatedAt
   menuOptions            Menu[]               @relation("OrderMenuOptions")
   status                 OrderStatus
-  message                String
-  dietaryRequirements    String
+  message                String?
+  dietaryRequirements    String?
+  eventDescription       String?
+  preferedCuisine        String?
+  mealTimeCategory       String?
   MenuOptionPositions    MenuOptionPosition[]
   minMealArtistsRequired Int                  @default(2)
   notes                  String?

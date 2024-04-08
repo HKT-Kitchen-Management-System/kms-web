@@ -22,13 +22,13 @@ const Template: StoryFn<MealArtistConfirmedOrdersTableProps> = (args) => {
 
 const fakeOrders = Array.from({ length: 10 }, (_, i) => fakeOrderCompleteWithEventAndShifts())
 export const Primary = Template.bind({});
-Primary.args = {
-  orders: fakeOrders,
-  orderId: '123',
-  onRowClicked: (row) => {
-    alert('Row clicked')
-  },
-  onCreate: () => {
-    alert('Create clicked')
-  }
-};
+// Primary.args = {
+//   orders: fakeOrders,
+//   orderId: '123',
+//   onRowClicked: (row) => {
+//     alert('Row clicked')
+//   },
+//   onCreate: () => {
+//     alert('Create clicked')
+//   }
+// };

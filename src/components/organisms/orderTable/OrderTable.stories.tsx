@@ -23,42 +23,42 @@ const Template: StoryFn<OrderTableProps> = (args) => {
 
 const fakeOrders = Array.from({ length: 100 }, (_, i) => fakeOrderComplete())
 const fakeShifts: OrderWithMenuOptionsAndShifts['shifts'] = Array.from({ length: 100 }, (_, i) => fakeShiftComplete() as any)
-const fakeOrderWithShifts = fakeOrders.map((order) => {
-  const orderWithShifts: OrderWithMenuOptionsAndShifts = {
-    customer: fakeCustomerComplete(),
-    ...order,
-    shifts: fakeShifts,
-    selectedMenus: [],
-    event: fakeEventComplete(),
-    MenuOptionPositions: [],
-    menuOptions: [],
-  }
-  return orderWithShifts
-})
+// const fakeOrderWithShifts = fakeOrders.map((order) => {
+//   const orderWithShifts: OrderWithMenuOptionsAndShifts = {
+//     customer: fakeCustomerComplete(),
+//     ...order,
+//     shifts: fakeShifts,
+//     selectedMenus: [],
+//     event: fakeEventComplete(),
+//     MenuOptionPositions: [],
+//     menuOptions: [],
+//   }
+//   return orderWithShifts
+// })
 export const Past = Template.bind({});
-Past.args = {
-  orders: fakeOrderWithShifts as OrderWithMenuOptionsAndShifts[],
-  type: 'Past',
-  onRowClicked(row) {
-    alert('Row clicked')
-  },
-};
+// Past.args = {
+//   orders: fakeOrderWithShifts as OrderWithMenuOptionsAndShifts[],
+//   type: 'Past',
+//   onRowClicked(row) {
+//     alert('Row clicked')
+//   },
+// };
 
-export const New = Template.bind({});
-New.args = {
-  orders: fakeOrderWithShifts as OrderWithMenuOptionsAndShifts[],
-  onRowClicked(row) {
-    alert('Row clicked')
-  },
-  type: 'New'
-};
+// export const New = Template.bind({});
+// New.args = {
+//   orders: fakeOrderWithShifts as OrderWithMenuOptionsAndShifts[],
+//   onRowClicked(row) {
+//     alert('Row clicked')
+//   },
+//   type: 'New'
+// };
 
-export const Active = Template.bind({});
-Active.args = {
-  orders: fakeOrderWithShifts as OrderWithMenuOptionsAndShifts[],
-  onRowClicked(row) {
-    alert('Row clicked')
-  },
-  type: 'Active'
-};
+// export const Active = Template.bind({});
+// Active.args = {
+//   orders: fakeOrderWithShifts as OrderWithMenuOptionsAndShifts[],
+//   onRowClicked(row) {
+//     alert('Row clicked')
+//   },
+//   type: 'Active'
+// };
 

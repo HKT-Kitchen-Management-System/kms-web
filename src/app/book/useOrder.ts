@@ -8,6 +8,7 @@ import dayjs, { Dayjs } from "dayjs";
 import { useEffect, useMemo, useState } from "react";
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
 
 
 function validateName(input: string): boolean {
@@ -35,11 +36,12 @@ function validateQuantity(input: string): boolean {
   return /^[1-9]\d*$/.test(input);
 }
 
-function validateDietaryRequirements(input: string): boolean {
+function validateRequiredTextbox(input: string): boolean {
+  if (input.length === 0) return false;
   return input.length <= 1000;
 }
 
-function validateMessage(input: string): boolean {
+function validateTextbox(input: string): boolean {
   return input.length <= 1000;
 }
 
@@ -71,16 +73,22 @@ export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [quantity, setQuantity] = useState('20');
+  const [eventDescription, setEventDescription] = useState("");
+  const [quantity, setQuantity] = useState('0');
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
+  const [cuisine, setCuisine] = useState("Any");
+  const [mealTimeCat, setMealTimeCat] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
-  const isDietaryRequirementsValid = useMemo(() => { return validateDietaryRequirements(dietaryRequirements) }, [dietaryRequirements])
-  const isMessageValid = useMemo(() => { return validateMessage(message) }, [message])
+  const isDietaryRequirementsValid = useMemo(() => { return validateTextbox(dietaryRequirements) }, [dietaryRequirements])
+  const isEventDescriptionValid = useMemo(() => { return validateRequiredTextbox(eventDescription) }, [eventDescription])
+  const isMessageValid = useMemo(() => { return validateTextbox(message) }, [message])
+  const isCuisineValid = useMemo(() => { return validateRequiredTextbox(cuisine) }, [cuisine])
+  const isMealCatValid = useMemo(() => { return validateRequiredTextbox(mealTimeCat) }, [mealTimeCat])
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const windowSize = useWindowSize();
@@ -100,10 +108,17 @@ export function useOrder() {
     setEmail("");
     setQuantity('1');
     setDietaryRequirements("");
+    setEventDescription("");
     setMessage("");
+    setMealTimeCat("");
+    setCuisine("");
     setDate(null);
     setTime(null);
   }
+
+  const handleSelect = (event: SelectChangeEvent) => {
+    setMealTimeCat(event.target.value as string);
+  };
 
   const request: Prisma.RequestCreateNestedOneWithoutOrderInput['create'] = useMemo(() => {
     const request: Prisma.RequestCreateNestedOneWithoutOrderInput['create'] = { type: 'ORDER', status: 'PENDING' }
@@ -123,7 +138,10 @@ export function useOrder() {
       customer: { create: { name, email } },
       event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
       message: message,
+      preferedCuisine: cuisine,
+      mealTimeCategory: mealTimeCat,
       dietaryRequirements,
+      eventDescription,
       request: { create: request },
     }
     const orderSchema = z.object({
@@ -157,14 +175,14 @@ export function useOrder() {
       console.log(result.error);
       console.log(order);
     }
-  }, [message, dietaryRequirements, request, quantity, dateTime, email, name])
+  }, [message, dietaryRequirements, request, quantity, dateTime, email, name, eventDescription, cuisine, mealTimeCat])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
     if (!time) return false;
-    if (!isNameValid || !isEmailValid || !isQuantityValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid) return false;
+    if (!isNameValid || !isEmailValid || !isQuantityValid || !isMealCatValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
     return true;
-  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time])
+  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
 
   function submit() {
     (async () => {
@@ -172,13 +190,17 @@ export function useOrder() {
         setLoading(true);
         if (!canSubmit) throw new Error("canSubmit is false");
         if (!dateTime) return false;
+        console.log(mealTimeCat)
         const order: Prisma.OrderCreateInput = {
           numberOfPeople: parseInt(quantity),
           status: 'NEW',
           customer: { create: { name, email } },
           event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
           message: message,
+          preferedCuisine: cuisine,
+          mealTimeCategory: mealTimeCat,
           dietaryRequirements,
+          eventDescription,
           request: { create: request },
         }
         if (!orderValid) {
@@ -210,22 +232,31 @@ export function useOrder() {
     quantity,
     setQuantity,
     dietaryRequirements,
+    eventDescription,
     setDietaryRequirements,
     message,
+    cuisine,
+    mealTimeCat,
     setMessage,
+    setCuisine,
+    setMealTimeCat,
     date,
     setDate,
     isNameValid,
     isEmailValid,
     isQuantityValid,
     isDietaryRequirementsValid,
+    isEventDescriptionValid,
     isMessageValid,
+    isCuisineValid,
+    isMealCatValid,
     isDateValid: true,
     isTimeValid: true,
     time,
     setTime,
     isMobile,
     setTitleVariant,
+    setEventDescription,
     titleVariant,
     setLoading,
     setIsMobile,
@@ -237,6 +268,7 @@ export function useOrder() {
     pageLoaded,
     beforeDate,
     maxStart,
-    minStart
+    minStart,
+    handleSelect
   }
 }

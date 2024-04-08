@@ -39,9 +39,12 @@ export function Order(props: OrderProps) {
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Delivery Date" value={`${DateUtils.getDateTimeString(props.order.event?.start)}`} size="large" left />
         </div>
       </div>
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Quantity" value={`${props.order.numberOfPeople}`} size="large" left />
+      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Estimated Quantity" value={`${props.order.numberOfPeople}`} size="large" left />
       <Field disabled={Terminated(props.order) || Completed(props.order)} label="Dietary Requirements" value={`${props.order.dietaryRequirements ?? 'Nil'}`} size="large" left />
       <Field disabled={Terminated(props.order) || Completed(props.order)} label="Message" value={`${props.order.message ?? 'Nil'}`} size="large" left />
+      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Meal Time Category" value={`${props.order.mealTimeCategory ?? 'Nil'}`} size="large" left />
+      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Event Name/Type" value={`${props.order.eventDescription ?? 'Nil'}`} size="large" left />
+      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Cuisine Preference" value={`${props.order.preferedCuisine ?? 'Nil'}`} size="large" left />
       {props.order.status !== 'NEW' && <Field disabled={Terminated(props.order) || Completed(props.order)} label="HKT Notes" value={`${props.order.notes ?? 'Nil'}`} size="large" left />}
 
       <div style={$styles.buttonContainer}>

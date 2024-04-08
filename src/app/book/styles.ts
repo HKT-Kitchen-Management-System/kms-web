@@ -90,7 +90,15 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      color: '#D32F2F',
+      color: colors.error[500],
+    } as React.CSSProperties,
+    errorBorder: {
+      border: '2px solid '+colors.error[500],
+      borderRadius: "0.25rem",
+    } as React.CSSProperties,
+    normalBorder: {
+      border: '2px solid ' + colors.neutralGrey[200],
+      borderRadius: "0.25rem",
     } as React.CSSProperties,
   };
 }

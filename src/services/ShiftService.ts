@@ -41,8 +41,23 @@ export async function getShiftsByMealArtistId(clerkId: string) {
         order: {
           status: {
             in: ['WAITING']
+          },
+          AND: {
+            selectedMenus: {
+              none: {
+                items: {
+                  some: {
+                    mealArtists: {
+                      some: {
+                        clerkId: clerkId
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-        }
+        },
       },
     },
     include: {

@@ -19,6 +19,7 @@ export interface UserModalProps {
   onSubmit: (params: UserParams) => void
   loading: boolean
   title: string
+  submitable: boolean
   firstName?: string
   lastName?: string
   email?: string
@@ -85,7 +86,7 @@ export function UserModal(props: UserModalProps) {
           <TextInput placeholder="Enter phone" setValue={setPhone} value={formattedPhone} variant="outlined" isValid={isValidPhone} fullWidth label="Phone" />
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
-          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+          <Button disabled={props.submitable} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
         </div>
       </div>
     </Modal>

@@ -30,6 +30,7 @@ export interface MealModalProps {
   quantity?: number
   origin?: string
   title: string
+  submitable: boolean
 }
 export function MealModal(props: MealModalProps) {
   const [name, setName] = React.useState<string>(props.name ?? '')
@@ -95,7 +96,7 @@ export function MealModal(props: MealModalProps) {
         {selectedMealArtists.length > 0 && (<MealArtistTable title="Selected Meal Artists" disableSearch onRowClicked={removeMealArtist} users={selectedMealArtists as any} />)}
         {!noNewMealArtists && <MealArtistTable title="Add Meal Artists" onRowClicked={addMealArtist} users={props.mealArtists.filter((ma) => !selectedMealArtists.includes(ma)) as any} />}
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
-          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+          <Button disabled={props.submitable} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
         </div>
       </div>
     </Modal>

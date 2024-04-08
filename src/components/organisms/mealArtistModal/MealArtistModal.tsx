@@ -27,6 +27,7 @@ export interface MealArtistModalProps {
   onSubmit: (params: MealArtistParams) => void
   loading: boolean
   meals: Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]
+  submitable: boolean
   selectedMealIds?: number[]
   picture?: string
   title: string
@@ -128,7 +129,7 @@ export function MealArtistModal(props: MealArtistModalProps) {
         )}
         {!noNewMealArtists && <MealTable title="Add Meals" onRowClicked={addMeal} meals={props.meals.filter((t) => !selectedMeals.includes(t)) as any} />}
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
-          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+          <Button disabled={props.submitable} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
         </div>
       </div>
     </Modal>

@@ -24,9 +24,12 @@ export interface MealArtistConfirmedOrdersTableProps {
 }
 
 export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersTableProps) {
+  const router = useRouter()
 
   const MenuButton = React.useMemo(() => {
-    return ButtonCellWithCb({ type: 'tertiary', text: 'Menu', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => { })
+    return ButtonCellWithCb({ type: 'tertiary', text: 'Menu', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => {
+      router.push(`/my-orders/${row.id}`)
+    })
   }, [])
 
   const WithdrawButton = React.useMemo(() => {

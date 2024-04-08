@@ -1,31 +1,24 @@
 
-import React from "react";
-import { auth } from "@clerk/nextjs";
-import { Prisma, User } from "@prisma/client";
-import ApplicationError from "@/error";
+import { Prisma } from "@prisma/client";
 import { Services } from "@/services";
 import { MyOrdersView } from "./MyOrdersView";
+import { HandlePageError } from "@/components/molecules/handlePageError";
+import { handlePage } from "@/services/AuthService";
 
 export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
 export default async function Page() {
-  const { userId } = auth()
-  let user: User | null = null
-  if (userId) {
-    try {
-      user = await Services.User.getOrCreateOrUpdateUser()
-    } catch (error) {
-      const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
-      console.error("application error", e);
-    }
+  const { authorized, authenticated, user } = await handlePage('myOrders')
+  if (!authorized || !authenticated) {
+    return <HandlePageError handlePageError={{ authorized, authenticated, user }} />
   }
-
   if (!user) {
     return (
       <div>
-        Something went wrong
+        No user found
       </div>
     )
   }
+  const userId = user?.clerkId
 
   const orders = await Services.Order.getOrdersRaw({
     where: {

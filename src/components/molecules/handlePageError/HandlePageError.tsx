@@ -16,7 +16,7 @@ export function HandlePageError({ handlePageError, dataError }: { handlePageErro
   return (
     <div className="transform -translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2">
       <div>
-        <Text text={messageMap[!handlePageError.authenticated ? 'UNAUTHENTICATED' : !handlePageError.authorized ? 'UNAUTHORIZED' : 'DATA_ERROR']} variant="h1" />
+        <Text text={messageMap[!handlePageError.authenticated ? 'UNAUTHENTICATED' : !handlePageError.authorized ? 'UNAUTHORIZED' : 'DATA_ERROR']} variant="h5" color={'snow'} />
       </div>
     </div>
   )

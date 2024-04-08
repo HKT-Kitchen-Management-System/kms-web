@@ -224,3 +224,10 @@ model MealPosition {
   mealId   Int
   menuId   Int
 }
+
+model URL {
+  id          Int      @id @default(autoincrement())
+  originalURL String   @unique
+  shortURL    Int      @unique @default(autoincrement())
+  createdAt   DateTime @default(now())
+}

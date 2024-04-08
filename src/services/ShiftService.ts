@@ -2,6 +2,7 @@
 import { prisma } from '@/prisma'
 import { Prisma } from '@prisma/client'
 import { Services } from '.'
+import { auth } from '@clerk/nextjs'
 
 export async function getShiftsByOrderId(orderId: number) {
   return prisma.shift.findMany({
@@ -9,6 +10,25 @@ export async function getShiftsByOrderId(orderId: number) {
       orderId
     }
   })
+}
+
+export async function withdrawCurrentUserFromOrder(orderId: number) {
+  const clerkId = auth().userId
+  if (!clerkId) {
+    throw new Error('User not authenticated')
+  }
+  const shift = await prisma.shift.findFirst({
+    where: {
+      orderId,
+      mealArtist: {
+        clerkId: clerkId
+      }
+    }
+  })
+  if (!shift) {
+    throw new Error('Shift not found')
+  }
+  await Services.Request.updateRequestStatus(shift?.requestId, 'WITHDRAWN')
 }
 
 export async function getShiftsByMealArtistId(clerkId: string) {
@@ -21,8 +41,23 @@ export async function getShiftsByMealArtistId(clerkId: string) {
         order: {
           status: {
             in: ['WAITING']
+          },
+          AND: {
+            selectedMenus: {
+              none: {
+                items: {
+                  some: {
+                    mealArtists: {
+                      some: {
+                        clerkId: clerkId
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-        }
+        },
       },
     },
     include: {

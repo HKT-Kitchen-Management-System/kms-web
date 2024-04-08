@@ -4,6 +4,8 @@ import { Completed, InProgress, New, Terminated, selectedMenu } from "@/utils/or
 import { Services } from "@/services";
 import { useRouter } from 'next/navigation';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
+import { sendMessage } from "@/services/TwilioService";
+import { generateMagicLink } from "@/services/UserService";
 
 export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
   const [order, setOrder] = useState<OrderProps['order']>(orderInitial)
@@ -52,7 +54,6 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
         type: type,
       }),
     });
-
   }
 
   const currentlyAvailableMealArtists = useMemo(() => {
@@ -173,8 +174,36 @@ function onAccept(id: number, order: OrderProps['order']) {
     console.log("onAccept")
     await Services.Order.updateOrderState(id, 'WAITING')
     await Services.Shift.createShifts(id)
+    const newOrder = await Services.Order.getById(order.id)
+    if (!newOrder) return
+    await createMessage(newOrder)
   })()
 }
+
+async function createMessage(order: OrderProps['order']) {
+  if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
+    console.log('SMS_DISABLED')
+    return
+  }
+  console.log('createMessage')
+  console.log('order', order)
+  console.log("shifts", order.shifts)
+  for (const shift of order.shifts) {
+    const mealArtist = shift.mealArtist
+    console.log('mealArtist', mealArtist)
+    // if (process.env.NEXT_PUBLIC_TEST_PHONE && process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID) {
+    //   if (mealArtist.id !== parseInt(process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID)) continue
+    //   mealArtist.internationalPhone = process.env.NEXT_PUBLIC_TEST_PHONE
+    // }
+    if (mealArtist.internationalPhone) {
+      const magicLink = await generateMagicLink(mealArtist, shift.id)
+      console.log('magicLink', magicLink)
+      const message = `Hi ${mealArtist.firstName}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
+      await sendMessage(mealArtist.internationalPhone, message)
+    }
+  }
+}
+
 function onReject(id: number, order: OrderProps['order']) {
   (async () => {
     console.log("onReject")

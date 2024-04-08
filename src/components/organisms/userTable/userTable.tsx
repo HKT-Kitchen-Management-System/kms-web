@@ -1,15 +1,14 @@
 'use client'
-import { Avatar } from '@/components/atoms/avatar';
-import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
-import TextInput from '@/components/atoms/textinput/TextInput';
 import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { UserListSummary } from "@/types"
-import { User } from '@prisma/client';
 import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
+import { UserRoleDropdownCellWithCb } from '@/components/molecules/userRoleDopdownCell';
+import { UserTypeDropdownCellWithCb } from '@/components/molecules/userTypeDopdownCell';
+import { Services } from '@/services';
 
 export interface UserTableProps {
   users: UserListSummary[]
@@ -17,10 +16,27 @@ export interface UserTableProps {
   onCreate: () => void
 }
 
-let rolesToExclude: Array<string> = ["SYSTEM"]
+function handleRoleChange(row: UserListSummary, role: UserListSummary['role']) {
+  (async () => {
+    await Services.User.updateUser({
+      role: role,
+    }, row.id)
+  })()
+}
+function handleTypeChange(row: UserListSummary, type: UserListSummary['type']) {
+  (async () => {
+    await Services.User.updateUser({
+      type: type,
+    }, row.id)
+  })()
+}
 
 export function UserTable(props: UserTableProps) {
   const [filterText, setFilterText] = React.useState('');
+  const UserRoleDropdownCell = UserRoleDropdownCellWithCb(handleRoleChange)
+  const UserTypeDropdownCell = UserTypeDropdownCellWithCb(handleTypeChange)
+  console.log(props.users)
+
   const columns: TableColumn<UserListSummary>[] = React.useMemo(() => {
     const cols: TableColumn<UserListSummary>[] = [
       {
@@ -38,11 +54,13 @@ export function UserTable(props: UserTableProps) {
       },
       {
         name: 'Role',
-        selector: (row: UserListSummary) => `${row.role ?? 'Unknown'}`
+        selector: (row: UserListSummary) => `${row.role ?? 'Unknown'}`,
+        cell: UserRoleDropdownCell
       },
       {
         name: 'Type',
-        selector: (row: UserListSummary) => `${row.type ?? 'Unknown'}`
+        selector: (row: UserListSummary) => `${row.type ?? 'Unknown'}`,
+        cell: UserTypeDropdownCell
       },
     ];
 
@@ -94,7 +112,6 @@ export function UserTable(props: UserTableProps) {
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
               <Text text={`User Accounts`} variant='h5' />
-              <Button onClick={props.onCreate} type='tertiary' text='Create User' />
             </div>
           </div>
         </div>

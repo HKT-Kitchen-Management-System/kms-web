@@ -54,7 +54,7 @@ export function MealModal(props: MealModalProps) {
     setOrigin(props.origin ?? '')
     setImage(props.picture ?? '')
     setSelectedMealArtists(props.selectedMealArtistIds ? props.mealArtists.filter((ma) => props.selectedMealArtistIds?.includes(ma.id)) : [])
-  }, [props.name, props.description, props.picture, props.quantity, props.origin, props.selectedMealArtistIds])
+  }, [props.name, props.description, props.picture, props.quantity, props.origin, props.selectedMealArtistIds, props.mealArtists])
 
   function addMealArtist(user: User) {
     setSelectedMealArtists((prev) => {

@@ -42,7 +42,6 @@ export function MenuPreview(props: MenuPreviewProps) {
               order={props.order}
               event={props.event}
               menu={menu}
-              customer={props.customer}
             />
           </Document>
         </PDFViewer>

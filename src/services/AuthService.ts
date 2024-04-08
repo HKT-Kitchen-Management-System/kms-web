@@ -29,7 +29,7 @@ export type Page = typeof pages[number]
 const RoleMap: Record<Role, Page[]> = {
   ADMINISTRATOR: ['home', 'mealArtists', 'meals', 'orders', 'users', '/', 'shift'],
   MANAGER: ['home', 'mealArtists', 'meals', 'orders', '/', 'shift'],
-  MEMBER: ['home', 'mealArtists', 'meals', '/', 'shift'],
+  MEMBER: ['home', 'mealArtists', 'meals', '/', 'shift', 'myAvailability', 'myOrders'],
   GUEST: ['/', 'book'],
 }
 

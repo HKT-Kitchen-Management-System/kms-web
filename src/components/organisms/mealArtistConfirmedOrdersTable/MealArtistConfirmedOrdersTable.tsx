@@ -5,6 +5,12 @@ import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { DateUtils } from '@/utils';
 import { ButtonCellWithCb } from '@/components/molecules/buttonCell';
+import { MenuOptionsPdf } from '@/components/atoms/menuOptionsPdf';
+import { MenuWithItems } from '@/types';
+import { Services } from '@/services';
+import { Document, PDFViewer } from '@react-pdf/renderer';
+import { PdfView } from '@/components/atoms/pdfView';
+import { useRouter } from 'next/navigation';
 
 export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
 export interface MealArtistConfirmedOrdersTableProps {
@@ -14,16 +20,20 @@ export interface MealArtistConfirmedOrdersTableProps {
   disableSearch?: boolean
   title?: string
   orderId?: string
+  onWithdraw?: (order: Order) => void
 }
 
 export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersTableProps) {
+  const router = useRouter()
 
   const MenuButton = React.useMemo(() => {
-    return ButtonCellWithCb({ type: 'tertiary', text: 'Menu', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => { })
+    return ButtonCellWithCb({ type: 'tertiary', text: 'Menu', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => {
+      router.push(`/my-orders/${row.id}`)
+    })
   }, [])
 
   const WithdrawButton = React.useMemo(() => {
-    return ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { } }, (row: Order) => { })
+    return ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { props.onWithdraw } }, (row: Order) => { })
   }, [])
 
   const columns: TableColumn<Order>[] = React.useMemo(() => {
@@ -54,7 +64,6 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
 
     return cols
   }, [MenuButton, WithdrawButton])
-
 
   return (
     <div>

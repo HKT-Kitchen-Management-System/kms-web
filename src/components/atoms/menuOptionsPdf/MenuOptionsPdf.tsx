@@ -8,8 +8,8 @@ import { useStyles } from "./styles";
 
 export interface MenuOptionsPdfProps {
   order: Order
-  event: Event
-  customer: Customer
+  event: Event | null
+  customer?: Customer
   menus: MenuWithItems[]
 }
 

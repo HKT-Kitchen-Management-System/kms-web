@@ -33,6 +33,23 @@ export async function getById(id: number): Promise<MenuWithItems | null> {
     }
   });
 }
+export async function getByManyById(ids: number[]): Promise<MenuWithItems[] | null> {
+  return await prisma.menu.findMany({
+    where: {
+      id: {
+        in: ids
+      }
+    },
+    include: {
+      items: {
+        include: {
+          mealArtists: true
+        },
+      },
+      MealPosition: true
+    }
+  });
+}
 
 export async function updateMenu(newMenu: MenuWithItems) {
   return await prisma.menu.update({

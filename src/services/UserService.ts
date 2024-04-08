@@ -2,9 +2,10 @@
 import ApplicationError from "@/error";
 import { prisma } from '@/prisma';
 import { auth, clerkClient } from "@clerk/nextjs";
-import { EmailAddress, PhoneNumber, createClerkClient, currentUser, } from "@clerk/nextjs/server";
+import { EmailAddress, PhoneNumber, currentUser, } from "@clerk/nextjs/server";
 import { Prisma } from "@prisma/client";
 import { isValidPhoneNumber, parsePhoneNumber } from "libphonenumber-js";
+import { Services } from ".";
 
 export async function addUser(params: Prisma.UserCreateInput) {
   return await prisma.user.create({
@@ -31,7 +32,9 @@ export async function generateMagicLink(mealArtist: Prisma.UserGetPayload<{}>, s
     userId: `${mealArtist.clerkId}`,
     expiresInSeconds: 2592000,
   })
-  return `${process.env.BASE_URL}/verify?token=${token.token}&shiftId=${shiftId}`
+  const longUrl = `/verify?token=${token.token}&shiftId=${shiftId}`
+  const url = await Services.URLShortener.shortenURL(longUrl)
+  return `${process.env.BASE_URL}/u/${url.shortURL}`
 }
 
 
@@ -115,12 +118,21 @@ export async function getCurrentUserType() {
   return null
 }
 
+export async function getCurrentUserRole() {
+  const { userId } = auth()
+  if (userId) {
+    const user = await getUserByClerkId(userId)
+    if (user)
+      return user?.role
+  }
+  return null
+}
+
 export async function getUserByClerkId(clerkId: string) {
   return await prisma.user.findUnique({
     where: { clerkId }
   });
 }
-
 export async function getOrCreateOrUpdateUser() {
   const { userId } = auth()
   if (userId) {
@@ -138,7 +150,7 @@ export async function getOrCreateOrUpdateUser() {
     const clerkEmail: EmailAddress | undefined = clerkUser?.emailAddresses[0]
     const clerkPhone: PhoneNumber | undefined = clerkUser?.phoneNumbers[0]
     const clerkRoleFromMetadata = clerkUser?.publicMetadata['Role']
-    let role: Prisma.UserCreateInput['role'] = 'MEMBER'
+    let role: Prisma.UserCreateInput['role'] = 'GUEST'
 
     if (clerkRoleFromMetadata == 'ADMINISTRATOR') {
       role = 'ADMINISTRATOR'

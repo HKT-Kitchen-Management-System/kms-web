@@ -11,12 +11,13 @@ export interface DropdownCellProps {
 }
 
 const statusMap: { [key: string]: string } = {
+  'WITHDRAWN': '4',
   'APPROVED': '3',
   'REJECTED': '2',
   'PENDING': '1',
-  'WITHDRAWN': '2'
 }
 const statusMapReverse: { [key: string]: Shift['request']['status'] } = {
+  '4': 'WITHDRAWN',
   '3': 'APPROVED',
   '2': 'REJECTED',
   '1': 'PENDING'
@@ -27,7 +28,7 @@ type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true
 export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status: Shift['request']['status']) => void) {
 
 
-  function DropdownCell(row: Shift, rowIndex: number, column: any, id: any) {
+  function DropdownCell(row: Shift) {
     const [value, setValue] = React.useState(statusMap[row.request.status])
 
     useEffect(() => {
@@ -35,7 +36,7 @@ export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status
     }, [value, row])
 
     const options = useMemo(() => {
-      return [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }]
+      return [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }, { label: 'Withdrawn', value: '4', bg: colors.red }]
     }, [])
 
     return (

@@ -23,7 +23,6 @@ export function CreateMealArtistModal(props: CreateMealArtistModalProps) {
       onSubmit={(params) => props.onSubmit(params)}
       loading={props.loading}
       meals={props.meals}
-      submitable={}
     />
   )
 }

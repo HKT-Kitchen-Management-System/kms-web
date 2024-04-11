@@ -52,7 +52,7 @@ export function MealListView(props: MealListViewProps) {
             : renderDesktopLayout(mealListView, props, $styles)
         }
         <div className='flex justify-center items-center my-8 w-1/2'>
-          <Button fullWidth iconLeft='Save' text="Save" onClick={mealListView.handleSubmitMenu} />
+          <Button disabled={mealListView.menuName === ''} fullWidth iconLeft='Save' text="Save" onClick={mealListView.handleSubmitMenu} />
         </div>
 
       </div>

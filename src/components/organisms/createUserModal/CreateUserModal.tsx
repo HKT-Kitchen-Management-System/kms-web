@@ -20,7 +20,6 @@ export function CreateUserModal(props: CreateUserModalProps) {
       setOpen={props.setOpen}
       onSubmit={(params) => props.onSubmit(params)}
       loading={props.loading}
-      submitable={}
     />
   )
 }

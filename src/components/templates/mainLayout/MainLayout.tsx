@@ -1,10 +1,11 @@
 "use client"
-import React from 'react';
+import React, { Suspense } from 'react';
 import { SidebarTopbarLayout } from "@/components/atoms/sidebarTopbarLayout";
 import { BreadCrumbs } from "@/components/molecules/breadCrumbs";
 import { TopBar } from "@/components/molecules/topBar";
 import { Sidebar } from "@/components/organisms/sidebar/Sidebar";
 import { UserButton } from "@clerk/nextjs";
+import { LoadingScreen } from '@/components/molecules/loadingScreen';
 
 export default function MainLayout({
   children,
@@ -16,19 +17,25 @@ export default function MainLayout({
   function onBreakPoint(broken: boolean) { }
 
   return (
-    <SidebarTopbarLayout
-      sidebar={<Sidebar toggled={toggled} broken={broken} setBroken={setBroken} onBreakPoint={onBreakPoint} setToggled={setToggled} />}
-      topbar={
-        <TopBar
-          setSidebarToggled={setToggled}
-          sidebarToggled={toggled}
-          leftComponent={<BreadCrumbs />}
-          rightComponent={<UserButton />}
-        />
-      }
-      mobile={false}
-    >
-      {children}
-    </SidebarTopbarLayout>
+    <Suspense fallback={<LoadingScreen />}>
+      <SidebarTopbarLayout
+        sidebar={<Suspense fallback={<div>Loading...</div>}><Sidebar toggled={toggled} broken={broken} setBroken={setBroken} onBreakPoint={onBreakPoint} setToggled={setToggled} /></Suspense>}
+        topbar={
+          <Suspense fallback={<div className='w-full bg-background px-4 flex justify-between items-center h-[50px] text-white'>Loading...</div>}>
+            <TopBar
+              setSidebarToggled={setToggled}
+              sidebarToggled={toggled}
+              leftComponent={<BreadCrumbs />}
+              rightComponent={<UserButton />}
+            />
+          </Suspense>
+        }
+        mobile={false}
+      >
+        <Suspense fallback={<LoadingScreen />}>
+          {children}
+        </Suspense>
+      </SidebarTopbarLayout>
+    </Suspense>
   );
 }

@@ -6,6 +6,7 @@ import { AdminSidebar } from './AdminSidebar';
 import { Services } from '@/services';
 import { Prisma } from '@prisma/client';
 import { AdminMealArtistSidebar } from './AdminMealArtistSidebar';
+import { EmptySidebar } from './EmptySidebar';
 
 export interface SidebarProps {
   toggled: boolean
@@ -36,8 +37,6 @@ export function Sidebar(props: SidebarProps) {
     setRendered(true)
   }, [])
 
-  if (!userType) return null
-  if (!userRole) return null
   if (userRole === 'GUEST') return null
   if ((userRole === 'MANAGER' || userRole === 'ADMINISTRATOR') && userType === 'MEAL_ARTIST') return <AdminMealArtistSidebar />
   if (userType === 'MEAL_ARTIST') return <MealArtistSidebar {...props} />

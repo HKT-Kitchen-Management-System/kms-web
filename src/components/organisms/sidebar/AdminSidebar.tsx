@@ -6,45 +6,10 @@ import { Image } from '@/components/atoms/image/Image';
 import { usePathname, useSearchParams, useParams } from 'next/navigation'
 import { useEffect } from 'react';
 import { SidebarProps } from './Sidebar';
+import { SubMenu } from './SubMenu';
+import { MenuItem } from './MenuItem';
 
 
-interface SubMenuProps {
-  label: string
-  children: React.ReactNode
-  open: boolean
-}
-
-function SubMenu(props: SubMenuProps) {
-  return (
-    <RPSubMenu defaultOpen={props.open} label={props.label}>
-      {props.children}
-    </RPSubMenu>
-  )
-}
-
-interface MenuItemProps {
-  label: string
-  active: boolean
-  href?: string
-}
-function MenuItem(props: MenuItemProps) {
-  return (
-    <RPMenuItem
-      href={props.href}
-      active={props.active}
-      rootStyles={props.active ? {
-        boxShadow: `inset 10px 0 0 0 ${colors.teal};`,
-        backgroundColor: 'transparent',
-      } : {}}
-      style={props.active ? {
-        fontWeight: "bold",
-        color: "#07A991"
-      } : {}}
-    >
-      {props.label}
-    </RPMenuItem>
-  )
-}
 
 export function AdminSidebar(props: SidebarProps) {
   const [rendered, setRendered] = React.useState(false)

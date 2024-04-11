@@ -59,40 +59,47 @@ export default function Page() {
       <div style={$styles.formContainer}>
         <div style={$styles.topContainer}>
           <div style={$styles.topLeftContainer}>
-            <FormControl error defaultValue="">
-              <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." required={true} helperText="Please give a valid name *" />
+            <FormControl>
+              <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." required={true} />
+              <FormHelperText>Please give a valid name *</FormHelperText>
             </FormControl>
             <FormControl error>
               <TextInput fullWidth type="email" label="Email" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email. *" />
+              <FormHelperText>Please give a valid name *</FormHelperText>
             </FormControl>
             <FormControl error>
               <TextInput fullWidth type="eventDescription" label="Event Name and/or Type Catering For" value={order.eventDescription} setValue={order.setEventDescription} variant="outlined" isValid={order.isEventDescriptionValid} filled={order.isEventDescriptionValid} placeholder="Enter in either the event name, type or both" aria-describedby="component-error-text" required={true} helperText="Please give an event name/type *" />
             </FormControl>
             <FormControl error>
               {/* <Select error fullWidth value={order.cu} variant="outlined" defaultValue="test" required={true}> */}
-                <TextInput fullWidth type="cuisine" label="Cusine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
+                <TextInput fullWidth type="cuisine" label="Cuisine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
+                <FormHelperText>Please give a valid name *</FormHelperText>
             </FormControl>
             <FormControl>
-              <FormLabel error={order.mealTimeCat ? false : true} id="meal-time-cat-label">Meal Time Category</FormLabel>
-              <Select error={order.mealTimeCat ? false : true} required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
+              <FormLabel  id="meal-time-cat-label">Meal Time Category</FormLabel>
+              <Select required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
                 <MenuItem value="">
                   <em>Please Select...</em>
                 </MenuItem>
-                <MenuItem value={"lunch"}>Lunch</MenuItem>
+                <MenuItem value={"Breakfast"}>Breakfast</MenuItem>
+                <MenuItem value={"Lunch"}>Lunch</MenuItem>
+                <MenuItem value={"Dinner"}>Dinner</MenuItem>
+                <MenuItem value={"Morning Tea"}>Morning Tea</MenuItem>
+                <MenuItem value={"Afternoon Tea"}>Morning Tea</MenuItem>
               </Select>
+              <FormHelperText> Please select an option *</FormHelperText>
             </FormControl>
             <TextInput fullWidth type='number' label="Estimated Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
           </div>
           <div style={$styles.topRightContainer}>
-            <FormControl error>
+            <FormControl className={`w-full`}>
               <TimeInput fullWidth value={order.time} setValue={order.setTime} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time" />
+              <FormHelperText>Please give a valid name *</FormHelperText>
             </FormControl>
-            <FormControl>
-              <InputLabel style={order.date === null ? $styles.submitButtonHelperText : $styles.titleWrapper}>Delivery Date</InputLabel>
-              <div style={order.date === null ? $styles.errorBorder : $styles.normalBorder}>
-                <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
-              </div>
-              <FormHelperText error>{order.date === null ? "Please enter a delivery date *" : ""}</FormHelperText>
+            <FormControl className={`content-center`}>
+              <InputLabel>Delivery Date</InputLabel>
+              <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
+              <FormHelperText>{order.date === null ? "Please enter a delivery date *" : ""}</FormHelperText>
             </FormControl>
           </div>
         </div>
@@ -104,7 +111,7 @@ export default function Page() {
         <p>{`${order.message.length}/1000`} Characters allowed</p>
         <div style={$styles.submitButtonContainer}>
           <div style={$styles.submitButton}>
-            <Button disabled={order.loading || !order.canSubmit} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
+            <Button disabled={(order.loading || !order.canSubmit)} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
           </div>
           </div>
             <div style={$styles.submitButtonHelperText}>

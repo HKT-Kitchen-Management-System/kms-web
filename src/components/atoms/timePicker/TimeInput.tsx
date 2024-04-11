@@ -50,7 +50,7 @@ export default function TimeInput(props: TimeInputProps) {
           //   openPickerIcon: { fontSize: 'large' },
           // }}
         />
-        <p>Please note, our working time is between {props.minTime.format("hh:mm A")} and {props.maxTime.format("hh:mm A")}</p>
+        {/* <p>Please note, our working time is between {props.minTime.format("hh:mm A")} and {props.maxTime.format("hh:mm A")}</p> */}
       </LocalizationProvider>  
   );
 }

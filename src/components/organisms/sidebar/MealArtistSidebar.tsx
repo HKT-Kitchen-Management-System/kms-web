@@ -5,9 +5,7 @@ import { colors } from '@/theme';
 import { Image } from '@/components/atoms/image/Image';
 import { usePathname, useSearchParams, useParams } from 'next/navigation'
 import { useEffect } from 'react';
-
-export interface SidebarProps {
-}
+import { SidebarProps } from './Sidebar';
 
 interface SubMenuProps {
   label: string
@@ -58,7 +56,14 @@ export function MealArtistSidebar(props: SidebarProps) {
 
   if (!rendered) return null
   return (
-    <RPSidebar style={{ border: 'none' }} backgroundColor={'#014D45'}>
+    <RPSidebar
+      style={{ border: 'none' }}
+      backgroundColor={'#014D45'}
+      onBackdropClick={() => props.setToggled(false)}
+      toggled={props.toggled}
+      customBreakPoint='800px'
+      onBreakPoint={props.setBroken}
+    >
       <div className=' w-full flex justify-center items-center py-5'>
         <Image alt='hkt logo' image='hktLogo' size='lg' />
       </div>

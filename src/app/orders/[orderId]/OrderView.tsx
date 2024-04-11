@@ -5,6 +5,7 @@ import { DateUtils } from '@/utils';
 import { Order } from '@/components/templates/order';
 import { OrderWithMenuOptionsAndShifts } from '@/types';
 import { useOrder } from './useOrder';
+import { LoadingScreen } from "@/components/molecules/loadingScreen";
 
 export interface OrderViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -20,7 +21,7 @@ export function OrderView({ order, customer, event }: OrderViewProps) {
     setDateString(`Due date: ${event.start.toLocaleDateString("en-au")}  -  ${DateUtils.getRelativeTimeString(event.start)}`)
   }, [event.start])
 
-  if (!order || !customer || !event) return <div>Loading...</div>
+  if (!order || !customer || !event) return <LoadingScreen />
 
   return (
     <div className='w-full h-full p-4'>

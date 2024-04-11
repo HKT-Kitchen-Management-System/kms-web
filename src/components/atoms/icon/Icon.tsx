@@ -25,6 +25,7 @@ import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import SaveIcon from '@mui/icons-material/Save';
 import SaveAltIcon from '@mui/icons-material/SaveAlt';
 import SearchIcon from '@mui/icons-material/Search';
+import MenuIcon from '@mui/icons-material/Menu';
 import HelpIcon from '@mui/icons-material/Help';
 import React from 'react';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
@@ -39,6 +40,7 @@ export interface IconProps {
 }
 export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconProps) {
   const iconComponents: Record<IconType, JSX.Element> = {
+    MenuIcon: <MenuIcon sx={{ color }} fontSize={size} />,
     SaveAlt: <SaveAltIcon sx={{ color }} fontSize={size} />,
     WarningAmber: <WarningAmberIcon sx={{ color }} fontSize={size} />,
     Edit: <EditIcon sx={{ color }} fontSize={size} />,
@@ -94,5 +96,6 @@ export const iconRegistry = [
   "InfoIcon",
   "SearchIcon",
   "LocalDiningIcon",
+  "MenuIcon",
 
 ] as const;

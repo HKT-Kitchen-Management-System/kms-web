@@ -17,7 +17,7 @@ export function PdfView(props: PdfViewProps) {
       const url = await getMergedPdfUrl([blob])
       return setPdfUrl(url);
     })()
-  }, [])
+  }, [props.children])
 
 
 

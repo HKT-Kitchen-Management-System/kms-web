@@ -33,8 +33,9 @@ export async function generateMagicLink(mealArtist: Prisma.UserGetPayload<{}>, s
     expiresInSeconds: 2592000,
   })
   const longUrl = `/verify?token=${token.token}&shiftId=${shiftId}`
-  const url = await Services.URLShortener.shortenURL(longUrl)
-  return `${process.env.BASE_URL}/u/${url.shortURL}`
+  // const url = await Services.URLShortener.shortenURL(longUrl)
+  // return `${process.env.BASE_URL}/u/${url.shortURL}`
+  return `${process.env.BASE_URL}${longUrl}`
 }
 
 

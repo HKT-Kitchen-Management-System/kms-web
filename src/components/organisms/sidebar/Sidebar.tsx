@@ -37,7 +37,9 @@ export function Sidebar(props: SidebarProps) {
     setRendered(true)
   }, [])
 
-  if (userRole === 'GUEST') return null
+  if (!userType) return <EmptySidebar {...props} />
+  if (!userRole) return <EmptySidebar {...props} />
+  if (userRole === 'GUEST') return <EmptySidebar {...props} />
   if ((userRole === 'MANAGER' || userRole === 'ADMINISTRATOR') && userType === 'MEAL_ARTIST') return <AdminMealArtistSidebar />
   if (userType === 'MEAL_ARTIST') return <MealArtistSidebar {...props} />
   return <AdminSidebar {...props} />

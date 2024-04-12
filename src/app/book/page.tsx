@@ -61,23 +61,24 @@ export default function Page() {
         <div style={$styles.topContainer}>
           <div style={$styles.topLeftContainer}>
             <FormControl>
-              <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid || (order.firstSubmit && order.name === '')} placeholder="Enter your name." required={true} />
-              <FormHelperText>Please give a valid name *</FormHelperText>
+              <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={isRequiredFieldValid(order.isNameValid, order.firstSubmit, order.name)} placeholder="Enter your name." required={true} />
+              {!isRequiredFieldValid(order.isNameValid, order.firstSubmit, order.name) ? <FormHelperText error>Please give a valid name *</FormHelperText> : <FormHelperText>Your Full Name</FormHelperText>}
             </FormControl>
             <FormControl>
-              <TextInput fullWidth type="email" label="Email" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid || (order.firstSubmit)} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email. *" />
-              <FormHelperText>Please give a valid name *</FormHelperText>
+              <TextInput fullWidth type="email" label="Email" value={order.email} setValue={order.setEmail} variant="outlined" isValid={isNonCheckedFieldValid(order.isEmailValid, order.firstSubmit)} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} />
+              {!isNonCheckedFieldValid(order.isEmailValid, order.firstSubmit) ? <FormHelperText error>Please give a valid email *</FormHelperText> : <FormHelperText>Your email, this will be used for updates</FormHelperText>}
             </FormControl>
             <FormControl>
-              <TextInput fullWidth type="eventDescription" label="Event Name and/or Type Catering For" value={order.eventDescription} setValue={order.setEventDescription} variant="outlined" isValid={order.isEventDescriptionValid || (order.firstSubmit && order.eventDescription !== '')} filled={order.isEventDescriptionValid} placeholder="Enter in either the event name, type or both" aria-describedby="component-error-text" required={true} helperText="Please give an event name/type *" />
+              <TextInput fullWidth type="eventDescription" label="Event Name and/or Type Catering For" value={order.eventDescription} setValue={order.setEventDescription} variant="outlined" isValid={isRequiredFieldValid(order.isEventDescriptionValid, order.firstSubmit, order.eventDescription)} filled={order.isEventDescriptionValid} placeholder="Enter in either the event name, type or both" aria-describedby="component-error-text" required={true} />
+              {!isRequiredFieldValid(order.isEventDescriptionValid, order.firstSubmit, order.eventDescription) ? <FormHelperText error>Please give a valid event *</FormHelperText> : <FormHelperText>The event name/type we are catering for</FormHelperText>}
             </FormControl>
             <FormControl>
               {/* <Select error fullWidth value={order.cu} variant="outlined" defaultValue="test" required={true}> */}
-                <TextInput fullWidth type="cuisine" label="Cuisine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid || (order.firstSubmit && order.cuisine !== '')} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
-                <FormHelperText>Please give a valid name *</FormHelperText>
+                <TextInput fullWidth type="cuisine" label="Cuisine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine)} placeholder="EG Any, Fillipino, Turkish." aria-describedby="component-error-text" required={true} />
+                {!isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine) ? <FormHelperText error>Please give a valid cuisine *</FormHelperText> : <FormHelperText>The preferred cuisine/s</FormHelperText>}
             </FormControl>
             <FormControl>
-              <FormLabel  id="meal-time-cat-label">Meal Time Category</FormLabel>
+              <FormLabel error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} id="meal-time-cat-label">Meal Time Category</FormLabel>
               <Select required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
                 <MenuItem value="">
                   <em>Please Select...</em>
@@ -88,20 +89,22 @@ export default function Page() {
                 <MenuItem value={"Morning Tea"}>Morning Tea</MenuItem>
                 <MenuItem value={"Afternoon Tea"}>Morning Tea</MenuItem>
               </Select>
-              <FormHelperText> Please select an option *</FormHelperText>
+              {!isRequiredFieldValid(order.isMealCatValid, order.firstSubmit, order.mealTimeCat) ? <FormHelperText error>Please select an option *</FormHelperText> : <FormHelperText>The category of meal</FormHelperText>}
             </FormControl>
-            <TextInput fullWidth type='number' label="Estimated Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid || (order.firstSubmit && order.quantity !== '0')} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
+            <TextInput fullWidth type='number' label="Estimated Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid || (order.firstSubmit && order.quantity !== '0')} required placeholder="Enter the quantity." />
           </div>
           <div style={$styles.topRightContainer}>
             <FormControl className={`w-full`}>
-              <TimeInput fullWidth value={order.time} setValue={order.setTime} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time" />
-              <FormHelperText>Please give a valid name *</FormHelperText>
+              <TimeInput fullWidth value={order.time} setValue={order.setTime} isValid={isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit)} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time" />
+              {!isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit) ? <FormHelperText error>Please select a time *</FormHelperText> : <FormHelperText>The time of when the food is delivered</FormHelperText>}
             </FormControl>
             <FormControl className={`content-center`}>
-              <InputLabel>Delivery Date</InputLabel>
-              <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
-              <FormHelperText>{order.date === null ? "Please enter a delivery date *" : ""}</FormHelperText>
-            </FormControl>
+              <InputLabel error={!isRequiredSelectValid((order.date !== null), order.firstSubmit)}>Delivery Date</InputLabel>
+              <div style={!isRequiredSelectValid((order.date !== null), order.firstSubmit) ? $styles.errorBorder : $styles.normalBorder}>
+                <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
+              </div>
+              {!isNonCheckedFieldValid((order.date !== null), order.firstSubmit) ? <FormHelperText error>Please select a date *</FormHelperText> : <FormHelperText>The date of when the food is delivered</FormHelperText>}
+              </FormControl>
           </div>
         </div>
         <div style={$styles.bottomContainer}>
@@ -116,7 +119,7 @@ export default function Page() {
           </div>
           </div>
             <div style={$styles.submitButtonHelperText}>
-              <p>{order.loading || !order.canSubmit ? "Please fill in the required fields with valid information *" : ""}</p>
+              <p>{(order.loading || !order.canSubmit) && !order.firstSubmit ? "Please fill in the required fields with valid information *" : ""}</p>
             </div>
         </div>
       </div>

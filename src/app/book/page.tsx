@@ -106,7 +106,7 @@ export default function Page() {
               <div style={!isRequiredSelectValid((order.date !== null), order.firstSubmit) ? $styles.errorBorder : $styles.normalBorder}>
                 <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
               </div>
-              {!isNonCheckedFieldValid((order.date !== null), order.firstSubmit) ? <FormHelperText error>Please select a date *</FormHelperText> : <FormHelperText>The date of when the food is delivered</FormHelperText>}
+              {!isNonCheckedFieldValid((order.date !== null), order.firstSubmit) ? <FormHelperText error>Please select a date *</FormHelperText> : <FormHelperText><Text text={'The date of when the food is delivered - MUST BE 14 CALANDER DAYS FROM'} variant={'body2'} /></FormHelperText>}
               </FormControl>
           </div>
         </div>

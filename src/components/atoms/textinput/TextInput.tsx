@@ -25,6 +25,7 @@ export interface TextInputProps {
   required?: boolean
   maxCharacters?: number
   helperText?: string
+  error?: boolean
 }
 
 const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
@@ -52,7 +53,6 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         label={props.label}
         variant={props.variant}
         placeholder={props.placeholder}
-        helperText={!props.isValid ? props.helperText ?? "Please enter in valid information" : ""}
         inputProps={{
           maxLength: props.maxCharacters ?? 1000
         }}

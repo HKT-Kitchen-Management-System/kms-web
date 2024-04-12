@@ -23,6 +23,12 @@ function validateName(input: string): boolean {
   return regex.test(input) && isLastCharValid;
 }
 
+function validateTime(input: Dayjs | null): boolean {
+  return !(input === null ||
+  input.hour() > maxStart.hour() ||
+  input.hour() < minStart.hour())
+}
+
 function validateEmail(input: string): boolean {
   const emailSchema = z.string().email();
   return emailSchema.safeParse(input).success;
@@ -71,16 +77,18 @@ const beforeDate = dayjs().add(14, 'day');
 
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
+  const [firstSubmit, setFirstSubmit] = useState(true);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [eventDescription, setEventDescription] = useState("");
-  const [quantity, setQuantity] = useState('0');
+  const [quantity, setQuantity] = useState("");
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
-  const [cuisine, setCuisine] = useState("Any");
+  const [cuisine, setCuisine] = useState("");
   const [mealTimeCat, setMealTimeCat] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
+  const isTimeValid = useMemo(() => {return validateTime(time) }, [time])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
@@ -180,9 +188,9 @@ export function useOrder() {
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
     if (!time) return false;
-    if (!isNameValid || !isEmailValid || !isQuantityValid || !isMealCatValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
+    if (!isNameValid || !isTimeValid || !isEmailValid || !isQuantityValid || !isMealCatValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
     return true;
-  }, [dateTime, isDietaryRequirementsValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
+  }, [isTimeValid, dateTime, isDietaryRequirementsValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
 
   function submit() {
     (async () => {
@@ -212,12 +220,12 @@ export function useOrder() {
         // await prisma.order.create({ data: order })
         await Services.Order.addOrder(order);
         setSuccess(true);
+        reset();
       } catch (error) {
         console.log("Failed to submit order", error);
         alert("Failed to submit order");
       } finally {
         setLoading(false);
-        reset();
       }
 
     })();
@@ -251,7 +259,7 @@ export function useOrder() {
     isCuisineValid,
     isMealCatValid,
     isDateValid: true,
-    isTimeValid: true,
+    isTimeValid,
     time,
     setTime,
     isMobile,
@@ -269,6 +277,8 @@ export function useOrder() {
     beforeDate,
     maxStart,
     minStart,
-    handleSelect
+    handleSelect,
+    firstSubmit,
+    setFirstSubmit
   }
 }

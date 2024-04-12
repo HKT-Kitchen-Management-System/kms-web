@@ -23,6 +23,7 @@ export function MyOrdersView(props: MyOrdersViewProps) {
 
 function handleWithdraw(order: Order) {
   (async () => {
+    console.log('withdrawing')
     await Services.Shift.withdrawCurrentUserFromOrder(order.id).catch(console.error)
   })()
 }

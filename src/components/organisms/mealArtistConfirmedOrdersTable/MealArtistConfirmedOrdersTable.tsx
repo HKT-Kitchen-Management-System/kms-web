@@ -28,7 +28,7 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
   }, [router])
 
   const WithdrawButton = React.useMemo(() => {
-    return ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { props.onWithdraw } }, (row: Order) => { })
+    return ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { props.onWithdraw } }, (row: Order) => { if (props.onWithdraw) props.onWithdraw(row) })
   }, [props.onWithdraw])
 
   const columns: TableColumn<Order>[] = React.useMemo(() => {
@@ -59,6 +59,8 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
 
     return cols
   }, [MenuButton, WithdrawButton])
+
+  console.log("ORDERS ", props.orders)
 
   return (
     <div>

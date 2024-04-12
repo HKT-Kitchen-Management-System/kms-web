@@ -18,8 +18,8 @@ export default function Page() {
   const order = useOrder()
   const $styles = useStyles(order.isMobile, order.windowSize)
   if (!order.pageLoaded) return (<div>Loading...</div>)
-
   async function submitOrder() {
+    order.setFirstSubmit(false)
     order.submit();
     await Services.Order.sendConfirmationEmail(order);
   }
@@ -60,19 +60,19 @@ export default function Page() {
         <div style={$styles.topContainer}>
           <div style={$styles.topLeftContainer}>
             <FormControl>
-              <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid} placeholder="Enter your name." required={true} />
+              <TextInput fullWidth label="Name" value={order.name} setValue={order.setName} variant="outlined" isValid={order.isNameValid || (order.firstSubmit && order.name === '')} placeholder="Enter your name." required={true} />
               <FormHelperText>Please give a valid name *</FormHelperText>
             </FormControl>
-            <FormControl error>
-              <TextInput fullWidth type="email" label="Email" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email. *" />
+            <FormControl>
+              <TextInput fullWidth type="email" label="Email" value={order.email} setValue={order.setEmail} variant="outlined" isValid={order.isEmailValid || (order.firstSubmit)} filled={order.isEmailValid} placeholder="Enter your email." aria-describedby="component-error-text" required={true} helperText="Please give a valid email. *" />
               <FormHelperText>Please give a valid name *</FormHelperText>
             </FormControl>
-            <FormControl error>
-              <TextInput fullWidth type="eventDescription" label="Event Name and/or Type Catering For" value={order.eventDescription} setValue={order.setEventDescription} variant="outlined" isValid={order.isEventDescriptionValid} filled={order.isEventDescriptionValid} placeholder="Enter in either the event name, type or both" aria-describedby="component-error-text" required={true} helperText="Please give an event name/type *" />
+            <FormControl>
+              <TextInput fullWidth type="eventDescription" label="Event Name and/or Type Catering For" value={order.eventDescription} setValue={order.setEventDescription} variant="outlined" isValid={order.isEventDescriptionValid || (order.firstSubmit && order.eventDescription !== '')} filled={order.isEventDescriptionValid} placeholder="Enter in either the event name, type or both" aria-describedby="component-error-text" required={true} helperText="Please give an event name/type *" />
             </FormControl>
-            <FormControl error>
+            <FormControl>
               {/* <Select error fullWidth value={order.cu} variant="outlined" defaultValue="test" required={true}> */}
-                <TextInput fullWidth type="cuisine" label="Cuisine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
+                <TextInput fullWidth type="cuisine" label="Cuisine Selection" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={order.isCuisineValid || (order.firstSubmit && order.cuisine !== '')} placeholder="EG Fillipino, Turkish." aria-describedby="component-error-text" required={true} helperText="Please give a cuisine *" />
                 <FormHelperText>Please give a valid name *</FormHelperText>
             </FormControl>
             <FormControl>
@@ -89,7 +89,7 @@ export default function Page() {
               </Select>
               <FormHelperText> Please select an option *</FormHelperText>
             </FormControl>
-            <TextInput fullWidth type='number' label="Estimated Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
+            <TextInput fullWidth type='number' label="Estimated Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid || (order.firstSubmit && order.quantity !== '0')} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />
           </div>
           <div style={$styles.topRightContainer}>
             <FormControl className={`w-full`}>
@@ -111,7 +111,7 @@ export default function Page() {
         <p>{`${order.message.length}/1000`} Characters allowed</p>
         <div style={$styles.submitButtonContainer}>
           <div style={$styles.submitButton}>
-            <Button disabled={(order.loading || !order.canSubmit)} fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
+            <Button fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
           </div>
           </div>
             <div style={$styles.submitButtonHelperText}>

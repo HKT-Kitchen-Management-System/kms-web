@@ -9,5 +9,5 @@ export function isNonCheckedFieldValid(isInputValid: boolean, firstSubmit: boole
   return (isInputValid || firstSubmit)
 }
 export function isRequiredSelectValid(isInputValid: boolean, firstSubmit: boolean) {
-  return (!isInputValid || !firstSubmit)
+  return (isInputValid || firstSubmit)
 }

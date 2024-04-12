@@ -4,3 +4,10 @@ export function isEmtpyStr(str: string) {
 export function isRequiredFieldValid(isInputValid: boolean, firstSubmit: boolean, inputString: string): boolean {
   return (isInputValid || (firstSubmit && inputString === ''))
 }
+
+export function isEmailFieldValid(isInputValid: boolean, firstSubmit: boolean): boolean {
+  return (isInputValid || firstSubmit)
+}
+export function isRequiredSelectValid(isInputValid: boolean, firstSubmit: boolean) {
+  return (!isInputValid || !firstSubmit)
+}

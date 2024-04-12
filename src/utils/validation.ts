@@ -5,7 +5,7 @@ export function isRequiredFieldValid(isInputValid: boolean, firstSubmit: boolean
   return (isInputValid || (firstSubmit && inputString === ''))
 }
 
-export function isEmailFieldValid(isInputValid: boolean, firstSubmit: boolean): boolean {
+export function isNonCheckedFieldValid(isInputValid: boolean, firstSubmit: boolean): boolean {
   return (isInputValid || firstSubmit)
 }
 export function isRequiredSelectValid(isInputValid: boolean, firstSubmit: boolean) {

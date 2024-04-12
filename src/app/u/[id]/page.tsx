@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 
 
 export default async function Page({ params }: { params: { id: string } }) {
-  const id = parseInt(params.id)
+  const id = params.id
 
   if (!id) {
     return (
@@ -23,5 +23,5 @@ export default async function Page({ params }: { params: { id: string } }) {
     )
   }
 
-  redirect(`${url.originalURL}`)
+  redirect(`${url}`)
 }

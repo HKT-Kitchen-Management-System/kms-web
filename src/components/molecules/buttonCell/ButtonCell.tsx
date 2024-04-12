@@ -12,11 +12,12 @@ export interface ButtonCellProps {
 export function ButtonCellWithCb(params: ButtonProps, handleButtonClick: (row: Order) => void) {
   function ButtonCell(row: any, rowIndex: number, column: any, id: any) {
     function onClick() {
+      console.log('button clicked row', row)
       handleButtonClick(row)
     }
     return (
       <div className='p-2 w-full'>
-        <Button {...params} onClick={onClick} />
+        <Button {...{ ...params, onClick: onClick }} />
       </div>
     )
   }

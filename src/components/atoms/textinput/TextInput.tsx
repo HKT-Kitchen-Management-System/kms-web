@@ -25,6 +25,7 @@ export interface TextInputProps {
   required?: boolean
   maxCharacters?: number
   helperText?: string
+  error?: boolean
 }
 
 const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
@@ -41,11 +42,11 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         style={{ ...theme[props.theme ?? 'default'], ...props.style }}
         type={props.type ?? 'text'}
         multiline={props.multiline}
-        // sx={!props.isValid ? {
-        //   "& input": { color: '#D32F2F' },
-        // } : {}}
+        sx={!props.isValid ? {
+          "& input": { color: '#D32F2F' },
+        } : {}}
         rows={props.rows}
-        // error={!props.isValid}
+        error={!props.isValid}
         value={props.value}
         onChange={handleChange}
         id="outlined-basic"

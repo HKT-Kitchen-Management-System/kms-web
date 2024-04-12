@@ -71,6 +71,7 @@ const beforeDate = dayjs().add(14, 'day');
 
 export function useOrder() {
   const [imageSize, setImageSize] = useState<ImageProps['size']>('lg');
+  const [firstSubmit, setFirstSubmit] = useState(true);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [eventDescription, setEventDescription] = useState("");
@@ -212,12 +213,12 @@ export function useOrder() {
         // await prisma.order.create({ data: order })
         await Services.Order.addOrder(order);
         setSuccess(true);
+        reset();
       } catch (error) {
         console.log("Failed to submit order", error);
         alert("Failed to submit order");
       } finally {
         setLoading(false);
-        reset();
       }
 
     })();
@@ -269,6 +270,8 @@ export function useOrder() {
     beforeDate,
     maxStart,
     minStart,
-    handleSelect
+    handleSelect,
+    firstSubmit,
+    setFirstSubmit
   }
 }

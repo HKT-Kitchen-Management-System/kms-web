@@ -10,6 +10,8 @@ import React from 'react'
 import { useMenuListView } from './useMenuListView'
 import { useStyles } from './styles'
 import { OnOptionSelect } from '@/components/molecules/menuListItem'
+import { MenuOptionsTable } from '@/components/organisms/menuOptionsTable'
+import { Button } from "@/components/atoms/button"
 
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -41,39 +43,52 @@ export function MenuListView(props: MenuListViewProps) {
         <div style={$styles.titleContainer}>
           <Text text={`Selected Menus for ${props.customer.name} - Order ${props.order.id}`} variant="h3" />
         </div>
-        {
-          menuListView.ws?.width && menuListView.ws?.width < 1100
-            ? renderMobileLayout(menuListView, props)
-            : renderDesktopLayout(menuListView, props)
-        }
+        
+        <div style={$styles.table}>
+          <MenuOptionsTable
+            menus={menuListView.possibleMenus}
+            onRowClicked={menuListView.handleMenuClick}
+            handleUpdateMealPositions={menuListView.handleUpdateMealPositions}
+            editing={menuListView.editing}
+            handleButtonClick={menuListView.handleButtonClick}
+            possibleMenus={menuListView.possibleMenus}
+            setSelectedMenus={menuListView.setSelectedMenus}
+            handleCreateNewClick={menuListView.handleCreateNewClick}
+            selectedMenuIds={menuListView.selectedMenuIds}
+            selectedMenus={menuListView.selectedMenus}
+            handleMenuClick={menuListView.handleMenuClick}
+            orderId={menuListView.orderId}
+            title="Menus"
+          />
+        </div>
       </div>
     </>
   )
 }
 
-function renderMobileLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
-  return (
-    <div style={menuListView.$styles.mobileLayout}>
-      <Tabs
-        labelSize="h3"
-        textColor="snow"
-        tabs={{
-          "Preview": renderQuotePreview(menuListView, props),
-          "Menu Options": renderOrderMenuOptions(menuListView),
-        }}
-      />
-    </div>
-  )
-}
+// function renderMobileLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
+//   return (
+//     <div style={menuListView.$styles.mobileLayout}>
+//       <Tabs
+//         labelSize="h3"
+//         textColor="snow"
+//         tabs={{
+//           "Preview": renderQuotePreview(menuListView, props),
+//           "Menu Options": renderOrderMenuOptions(menuListView),
+//         }}
+//       />
+//     </div>
+//   )
+// }
 
-function renderDesktopLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
-  return (
-    <div style={menuListView.$styles.desktopLayout}>
-      {renderOrderMenuOptions(menuListView)}
-      {renderQuotePreview(menuListView, props)}
-    </div>
-  )
-}
+// function renderDesktopLayout(menuListView: ReturnType<typeof useMenuListView>, props: MenuListViewProps) {
+//   return (
+//     <div style={menuListView.$styles.desktopLayout}>
+//       {renderOrderMenuOptions(menuListView)}
+//       {renderQuotePreview(menuListView, props)}
+//     </div>
+//   )
+// }
 
 function renderOrderMenuOptions(menuListView: ReturnType<typeof useMenuListView>) {
   return (

@@ -181,10 +181,6 @@ function onAccept(id: number, order: OrderProps['order']) {
 }
 
 async function createMessage(order: OrderProps['order']) {
-  if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
-    console.log('SMS_DISABLED')
-    return
-  }
   console.log('createMessage')
   console.log('order', order)
   console.log("shifts", order.shifts)
@@ -198,8 +194,14 @@ async function createMessage(order: OrderProps['order']) {
     if (mealArtist.internationalPhone) {
       const magicLink = await generateMagicLink(mealArtist, shift.id)
       console.log('magicLink', magicLink)
-      const message = `Hi ${mealArtist.firstName}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
-      await sendMessage(mealArtist.internationalPhone, message)
+      if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
+        console.log('SMS_DISABLED')
+        return
+      } else {
+        console.log('SMS_ENABLED')
+        const message = `Hi ${mealArtist.firstName}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
+        await sendMessage(mealArtist.internationalPhone, message)
+      }
     }
   }
 }

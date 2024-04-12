@@ -3,12 +3,13 @@ import { Button } from "@/components/atoms/button";
 import { Field } from "@/components/atoms/field";
 import { Text } from "@/components/atoms/text";
 import { OrderWithMenuOptionsAndShifts } from "@/types";
-import { DateUtils } from "@/utils";
+import { DateUtils, ValidationUtils } from "@/utils";
 import { ToolTip } from "@/components/molecules/toolTip";
 import { useStyles } from "./styles";
 import { Completed, Terminated } from "@/utils/order";
 import { OrderStatusCell } from "@/components/molecules/orderStatusCell";
-import { isEmtpyStr } from "@/utils/validation";
+const { isEmtpyStr } = ValidationUtils
+
 export interface OrderProps {
   order: OrderWithMenuOptionsAndShifts
   onOpenMenuOptions: () => void

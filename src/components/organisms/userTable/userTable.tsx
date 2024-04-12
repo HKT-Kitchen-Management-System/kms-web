@@ -65,7 +65,7 @@ export function UserTable(props: UserTableProps) {
     ];
 
     return cols
-  }, []);
+  }, [UserTypeDropdownCell, UserRoleDropdownCell]);
 
 
 

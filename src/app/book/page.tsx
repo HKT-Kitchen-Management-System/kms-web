@@ -85,7 +85,11 @@ export default function Page() {
                 <MenuItem value={"Lunch"}>Lunch</MenuItem>
                 <MenuItem value={"Dinner"}>Dinner</MenuItem>
                 <MenuItem value={"Morning Tea"}>Morning Tea</MenuItem>
+<<<<<<< HEAD
                 <MenuItem value={"Afternoon Tea"}>Morning Tea</MenuItem>
+=======
+                <MenuItem value={"Afternoon Tea"}>Afternoon Tea</MenuItem>
+>>>>>>> origin/staging
               </Select>
               <FormHelperText> Please select an option *</FormHelperText>
             </FormControl>

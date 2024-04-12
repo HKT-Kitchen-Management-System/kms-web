@@ -1,4 +1,5 @@
 "use client"
+import { LoadingScreen } from "@/components/molecules/loadingScreen"
 import { CreateMealModal, CreateMealParams } from "@/components/organisms/createMealModal"
 import { EditMealModal, SubmitMealParams } from "@/components/organisms/editMealModal"
 import { MealParams } from "@/components/organisms/mealModal"
@@ -56,7 +57,7 @@ export default function MealsView(props: MealViewProps) {
   }
 
   if (!isClient) {
-    return <div>Loading...</div>
+    return <LoadingScreen />
   }
 
   return (

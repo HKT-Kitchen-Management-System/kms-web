@@ -78,7 +78,11 @@ export default function Page() {
                 <MenuItem value="">
                   <em>Please Select...</em>
                 </MenuItem>
-                <MenuItem value={"lunch"}>Lunch</MenuItem>
+                <MenuItem value={"Breakfast"}>Breakfast</MenuItem>
+                <MenuItem value={"Lunch"}>Lunch</MenuItem>
+                <MenuItem value={"Dinner"}>Dinner</MenuItem>
+                <MenuItem value={"Morning Tea"}>Morning Tea</MenuItem>
+                <MenuItem value={"Afternoon Tea"}>Afternoon Tea</MenuItem>
               </Select>
             </FormControl>
             <TextInput fullWidth type='number' label="Estimated Quantity of People" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid} required placeholder="Enter the quantity." helperText="Please enter in at least 20 *" />

@@ -53,7 +53,6 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         label={props.label}
         variant={props.variant}
         placeholder={props.placeholder}
-        helperText={!props.isValid ? props.helperText ?? "Please enter in valid information" : ""}
         inputProps={{
           maxLength: props.maxCharacters ?? 1000
         }}

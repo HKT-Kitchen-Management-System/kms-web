@@ -81,10 +81,10 @@ export function useOrder() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [eventDescription, setEventDescription] = useState("");
-  const [quantity, setQuantity] = useState('0');
+  const [quantity, setQuantity] = useState("");
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
-  const [cuisine, setCuisine] = useState("Any");
+  const [cuisine, setCuisine] = useState("");
   const [mealTimeCat, setMealTimeCat] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);

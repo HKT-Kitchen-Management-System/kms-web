@@ -4,10 +4,14 @@ import { useEffect } from "react";
 import { useStyles } from "./styles";
 import { Services } from "@/services";
 import { Prisma } from '@prisma/client';
+import { ButtonWrapper } from '@/components/atoms/buttonWrapper';
+import { Icon } from '@/components/atoms/icon';
 
 export interface TopBarProps {
   leftComponent: React.ReactNode
   rightComponent: React.ReactNode
+  sidebarToggled?: boolean
+  setSidebarToggled?: (toggled: boolean) => void
 }
 
 export function TopBar(props: TopBarProps) {
@@ -41,9 +45,14 @@ export function TopBar(props: TopBarProps) {
     return null
   }
   return (
-    <div style={$styles.root}>
-      <div className="w-full">
-        {props.leftComponent}
+    <div className='w-full bg-background px-4 flex justify-between items-center h-[50px]'>
+      <div className="w-full flex items-center gap-9">
+        <div>
+          <Icon icon="MenuIcon" onClick={() => props.setSidebarToggled && props.setSidebarToggled(!props.sidebarToggled)} />
+        </div>
+        <div>
+          {props.leftComponent}
+        </div>
       </div>
       <div>
         {props.rightComponent}

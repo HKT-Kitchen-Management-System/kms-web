@@ -7,7 +7,7 @@ export function useStyles() {
       overflow: 'auto',
     } as React.CSSProperties,
     island: {
-      height: '5vh',
+      minHeight: '5vh',
     } as React.CSSProperties,
     content: {
       flex: '1',

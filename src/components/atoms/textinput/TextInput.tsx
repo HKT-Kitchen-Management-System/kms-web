@@ -41,18 +41,18 @@ const TextInput: FC<TextInputProps> = (props: TextInputProps) => {
         style={{ ...theme[props.theme ?? 'default'], ...props.style }}
         type={props.type ?? 'text'}
         multiline={props.multiline}
-        // sx={!props.isValid ? {
-        //   "& input": { color: '#D32F2F' },
-        // } : {}}
+        sx={!props.isValid ? {
+          "& input": { color: '#D32F2F' },
+        } : {}}
         rows={props.rows}
-        // error={!props.isValid}
+        error={!props.isValid}
         value={props.value}
         onChange={handleChange}
         id="outlined-basic"
         label={props.label}
         variant={props.variant}
         placeholder={props.placeholder}
-        // helperText={!props.isValid ? props.helperText ?? "Please enter in valid information" : ""}
+        helperText={!props.isValid ? props.helperText ?? "Please enter in valid information" : ""}
         inputProps={{
           maxLength: props.maxCharacters ?? 1000
         }}

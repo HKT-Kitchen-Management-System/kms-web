@@ -26,6 +26,8 @@ export interface MenuDetailsProps {
   setMenu: (menu: MenuWithItems) => void
 }
 
+
+
 export function MenuDetails(props: MenuDetailsProps) {
   const $styles = useStyles()
   return (
@@ -39,7 +41,7 @@ export function MenuDetails(props: MenuDetailsProps) {
             <Image fill alt='graphic' objectFit='cover' height={'150px'} width={'80%'} image='graphic6' />
           </div>
           <div className='flex flex-col justify-center w-full gap-4 mb-4'>
-            <TextInput fullWidth label="Name" value={props.menuName} setValue={props.setMenuName} variant="outlined" isValid={true} placeholder="Enter menu name." />
+            <TextInput fullWidth label="Name" value={props.menuName} setValue={props.setMenuName} variant="outlined" isValid={props.menuName !== ''} placeholder="Enter menu name." />
             <TextInput fullWidth label="Description" value={props.menuDescription} setValue={props.setMenuDescription} variant="outlined" isValid={true} placeholder="Enter menu description." />
             <TextInput fullWidth type='number' label="Price" value={`${props.menuPrice}`} setValue={(v) => props.setMenuPrice(parseFloat(v))} variant="outlined" isValid={true} placeholder="Enter menu price." />
           </div>

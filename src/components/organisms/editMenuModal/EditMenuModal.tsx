@@ -42,7 +42,7 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
           <Text text='Add New Menu' variant="h3" />
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} items-center flex flex-col gap-4 justify-center`}>
-          <TextInput placeholder="Enter menu name" setValue={setName} value={name} variant="outlined" isValid={true} fullWidth label="Name" />
+          <TextInput isValid={name !== ''} placeholder="Enter menu name" setValue={setName} value={name} variant="outlined" fullWidth label="Name" />
           <TextInput variant="outlined" setValue={setDescription} placeholder="Enter menu description" value={description} isValid={true} multiline rows={3} fullWidth label="description" />
         </div>
         <div className={`flex flex-col pt-8 ${ws.width < 800 ? 'w-full' : 'w-1/2'} gap-2`}>
@@ -73,7 +73,7 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
           }
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
-          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+          <Button disabled={name !== ''} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
         </div>
       </div>
     </Modal>

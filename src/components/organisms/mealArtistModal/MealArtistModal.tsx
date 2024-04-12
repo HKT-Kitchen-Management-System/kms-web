@@ -112,7 +112,7 @@ export function MealArtistModal(props: MealArtistModalProps) {
           <ImageInput image={image} setImage={(img) => setImage(img)} id={nanoid()} />
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} items-center flex flex-col gap-4 justify-center`}>
-          <TextInput placeholder="Enter first name" setValue={setFirstName} value={firstName} variant="outlined" isValid={true} fullWidth label="First Name" />
+          <TextInput placeholder="Enter first name" setValue={setFirstName} value={firstName} variant="outlined" isValid={firstName !== ''} fullWidth label="First Name" />
           <TextInput placeholder="Enter last name" setValue={setLastName} value={lastName} variant="outlined" isValid={true} fullWidth label="Last Name" />
           <TextInput placeholder="Enter email" setValue={setEmail} value={email} variant="outlined" isValid={!isEmailValid} fullWidth label="Email" />
           <TextInput placeholder="Enter phone" setValue={setPhone} value={formattedPhone} variant="outlined" isValid={isValidPhone} fullWidth label="Phone" />
@@ -128,7 +128,7 @@ export function MealArtistModal(props: MealArtistModalProps) {
         )}
         {!noNewMealArtists && <MealTable title="Add Meals" onRowClicked={addMeal} meals={props.meals.filter((t) => !selectedMeals.includes(t)) as any} />}
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
-          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+          <Button disabled={isEmailValid || !isValidPhone || firstName === ''} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
         </div>
       </div>
     </Modal>

@@ -30,8 +30,7 @@ export default function TimeInput(props: TimeInputProps) {
           onChange={props.setValue}
           maxTime={props.maxTime}
           label={props.label}
-          minTime={props.minTime} 
-
+          minTime={props.minTime}
           sx={props.value === null ||
             props.value.hour() > props.maxTime.hour() || 
             props.value.hour() < props.minTime.hour()
@@ -40,7 +39,7 @@ export default function TimeInput(props: TimeInputProps) {
             "& input": { color: '#D32F2F' },
             "& fieldset": { borderColor: '#D32F2F' },
             "& p": { color: '#D32F2F' },
-          } : {}}
+            } : {}}
           slotProps={props.value === null ? {
             openPickerIcon: { fontSize: 'large' },
             openPickerButton: { color: 'error' },

@@ -9,6 +9,8 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 import { nanoid } from 'nanoid';
 import { uniqBy } from '@/utils/array';
+import { OrderWithMenuOptionsAndShifts } from "@/types";
+import { CreateNewListItem } from '@/components/molecules/createNewListItem';
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -16,6 +18,16 @@ export interface MenuOptionsTableProps {
   onCreate?: () => void
   disableSearch?: boolean
   title?: string
+  editing: boolean,
+  handleUpdateMealPositions: (mealId: number, between: (number | null)[]) => void,
+  handleButtonClick: () => void
+  possibleMenus: OrderWithMenuOptionsAndShifts['menuOptions']
+  setSelectedMenus: (menus: OrderWithMenuOptionsAndShifts['menuOptions']) => void
+  handleCreateNewClick: () => void
+  selectedMenuIds: number[]
+  selectedMenus: OrderWithMenuOptionsAndShifts['menuOptions']
+  handleMenuClick: (menu: OrderWithMenuOptionsAndShifts['menuOptions']['0']) => void
+  orderId: number
 }
 
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
@@ -95,6 +107,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
         </div>
         {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       </div>
+      <CreateNewListItem onClick={props.handleCreateNewClick} />
       <div>
         <DataTable
           highlightOnHover

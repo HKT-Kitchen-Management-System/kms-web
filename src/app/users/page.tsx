@@ -11,7 +11,7 @@ export default async function Page() {
     return <HandlePageError handlePageError={{ authorized, authenticated, user }} />
   }
 
-  const users = await Services.User.getNormalUser()
+  const users = await Services.User.getUsers()
   if (!users) {
     return null
   }

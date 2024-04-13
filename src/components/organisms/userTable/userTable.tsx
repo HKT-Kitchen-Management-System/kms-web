@@ -11,6 +11,7 @@ import { UserTypeDropdownCellWithCb } from '@/components/molecules/userTypeDopdo
 import { Services } from '@/services';
 
 export interface UserTableProps {
+  title?: string
   users: UserListSummary[]
   onRowClicked: (row: UserListSummary) => void
   onCreate: () => void
@@ -111,7 +112,7 @@ export function UserTable(props: UserTableProps) {
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={`User Accounts`} variant='h5' />
+              <Text text={props.title ?? `User Accounts`} variant='h5' />
             </div>
           </div>
         </div>

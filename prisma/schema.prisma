@@ -228,6 +228,6 @@ model MealPosition {
 model URL {
   id          Int      @id @default(autoincrement())
   originalURL String   @unique
-  shortURL    Int      @unique @default(autoincrement())
+  shortURL    String      @unique
   createdAt   DateTime @default(now())
 }

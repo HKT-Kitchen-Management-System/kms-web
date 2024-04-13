@@ -1,6 +1,6 @@
 "use client"
 import React, { useState, useEffect } from "react";
-import { useSignIn } from "@clerk/nextjs";
+import { useSignIn, useSession } from "@clerk/nextjs";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LoadingScreen } from "@/components/molecules/loadingScreen";
 
@@ -15,6 +15,7 @@ export function Verification() {
   const shiftId = params.get("shiftId")
   const { signIn, setActive } = useSignIn();
   const router = useRouter()
+  const session = useSession()
 
 
   useEffect(() => {
@@ -23,11 +24,30 @@ export function Verification() {
 
   useEffect(() => {
     (async () => {
-      if (!signIn) return
-      if (!setActive) return
-      if (!isClient) return
+      if (!signIn) {
+        console.log("No signIn object found")
+        return
+      }
+      if (!setActive) {
+        console.log("No setActive object found")
+        return
+      }
+      if (!isClient) {
+        console.log("No isClient object found")
+        return
+      }
+      if (!session) {
+        console.log("No session object found")
+        return
+      }
+      let res = null
       try {
-        const res = await signIn.create({
+
+        if (session.isSignedIn) {
+          return onSuccessfulSignIn(router, shiftId)
+        }
+
+        res = await signIn.create({
           strategy: "ticket",
           ticket: `${signInToken}`,
         })
@@ -38,9 +58,14 @@ export function Verification() {
         });
       } catch (error) {
         console.error("Error signing in:", error);
+        console.error("res", res)
+        console.error("signIn", signIn)
+        console.error("setActive", setActive)
+        console.error("isClient", isClient)
+        console.error("signInToken", signInToken)
       }
     })()
-  }, [signIn, setActive, isClient, signInToken, router, shiftId])
+  }, [signIn, setActive, isClient, signInToken, router, shiftId, session])
 
 
   return <LoadingScreen />

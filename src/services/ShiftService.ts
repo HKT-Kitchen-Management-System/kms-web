@@ -86,14 +86,20 @@ export async function getById(id: number) {
 }
 
 export async function createShifts(orderId: number) {
+  const order = await Services.Order.getById(orderId)
+  if (!order) {
+    throw new Error('Order not found')
+  }
   const mealArtists = await Services.User.getMealArtists()
   if (!mealArtists) {
     return []
   }
   return await Promise.all(mealArtists.map(async (mealArtist) => {
+    const orderEventStartDate = new Date(order?.event?.start ?? new Date());
+    const twoHoursBeforeStartDate = new Date(orderEventStartDate.getTime() - (2 * 60 * 60 * 1000));
     const event = await prisma.event.create({
       data: {
-        start: new Date(),
+        start: twoHoursBeforeStartDate,
         end: new Date(),
         type: 'SHIFT',
       },

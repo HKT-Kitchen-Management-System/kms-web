@@ -56,6 +56,23 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
     });
   }
 
+  async function sendCancellationOfOrderEmail(order: OrderProps['order']) {
+    const type = 'cancellation-of-order';
+    await fetch('/api/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        name: order.customer.name,
+        email: order.customer.email,
+        type: type,
+      }),
+    });
+  }
+
+
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
   }, [order])
@@ -121,6 +138,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
           break
         case 'terminateOrder':
           onTerminateOrder(order.id)
+          sendCancellationOfOrderEmail(order)
           setOrder({ ...order, status: 'TERMINATED' })
         default:
           break
@@ -181,10 +199,6 @@ function onAccept(id: number, order: OrderProps['order']) {
 }
 
 async function createMessage(order: OrderProps['order']) {
-  if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
-    console.log('SMS_DISABLED')
-    return
-  }
   console.log('createMessage')
   console.log('order', order)
   console.log("shifts", order.shifts)
@@ -198,8 +212,14 @@ async function createMessage(order: OrderProps['order']) {
     if (mealArtist.internationalPhone) {
       const magicLink = await generateMagicLink(mealArtist, shift.id)
       console.log('magicLink', magicLink)
-      const message = `Hi ${mealArtist.firstName}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
-      await sendMessage(mealArtist.internationalPhone, message)
+      if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
+        console.log('SMS_DISABLED')
+        return
+      } else {
+        console.log('SMS_ENABLED')
+        const message = `Hi ${mealArtist.firstName}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
+        await sendMessage(mealArtist.internationalPhone, message)
+      }
     }
   }
 }
@@ -232,6 +252,7 @@ function onCompleteOrder(id: number) {
 function onTerminateOrder(id: number) {
   (async () => {
     console.log("onTerminateOrder")
+
     await Services.Order.updateOrderState(id, 'TERMINATED')
   })()
 }

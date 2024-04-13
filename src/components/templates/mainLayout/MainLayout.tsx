@@ -14,7 +14,9 @@ export default function MainLayout({
 }>) {
   const [toggled, setToggled] = React.useState(false)
   const [broken, setBroken] = React.useState(false)
-  function onBreakPoint(broken: boolean) { }
+  function onBreakPoint(broken: boolean) {
+    setBroken(broken)
+  }
 
   return (
     <Suspense fallback={<LoadingScreen />}>
@@ -23,6 +25,7 @@ export default function MainLayout({
         topbar={
           <Suspense fallback={<div className='w-full bg-background px-4 flex justify-between items-center h-[50px] text-white'>Loading...</div>}>
             <TopBar
+              broken={broken}
               setSidebarToggled={setToggled}
               sidebarToggled={toggled}
               leftComponent={<BreadCrumbs />}

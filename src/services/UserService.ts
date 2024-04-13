@@ -69,6 +69,14 @@ export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | nul
   });
 }
 
+export async function getUnregisteredUsers(): Promise<Prisma.UserGetPayload<{}>[] | null> {
+  return await prisma.user.findMany({
+    where: {
+      role: 'GUEST',
+    },
+  });
+}
+
 export async function getUserById(id: number) {
   return await prisma.user.findUnique({
     where: { id: id }

@@ -19,9 +19,32 @@ export default function Page() {
   const $styles = useStyles(order.isMobile, order.windowSize)
   if (!order.pageLoaded) return (<div>Loading...</div>)
 
+  function sendConfirmationEmail(order: any) {
+    const type = 'confirmation';
+    // @ts-ignore
+      fetch('/api/send', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        name: order.name,
+        email: order.email,
+        date: order.date?.format('DD/MM/YYYY'),
+        time: order.time?.format('h:mm a'),
+        quantity: order.quantity,
+        dietary_requirements: order.dietaryRequirements,
+        message: order.message,
+        type: type,
+      }),
+    });
+  }
+
+
   async function submitOrder() {
     order.submit();
-    await Services.Order.sendConfirmationEmail(order);
+    sendConfirmationEmail(order);
   }
 
   if (order.success) {

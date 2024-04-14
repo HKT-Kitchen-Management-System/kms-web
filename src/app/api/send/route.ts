@@ -16,27 +16,27 @@ export async function POST(req: NextRequest) {
     switch (type) {
         case 'confirmation':
             emailTemplate = ConfirmationEmail({name, email, date, time, quantity, dietary_requirements, message});
-            to = "${email}"
+            to = `${email}`
             subject = `Thank you for your order, ${name}!`;
             break;
         case 'confirmation-of-order-request':
             emailTemplate = ConfirmationOfOrderRequestEmail({name, email});
-            to = "${email}"
+            to = `${email}`
             subject = `Your order has progressed, ${name}!`
             break;
         case 'rejection-of-order-request':
             emailTemplate = RejectionOfOrderRequestEmail({name, email});
-            to = "${email}"
+            to = `${email}`
             subject = `Sorry, your order could not be fulfilled, ${name}`
             break;
         case 'cancellation-of-order':
             emailTemplate = RejectionOfOrderRequestEmail({name, email});
-            to = "${email}"
+            to = `${email}`
             subject = `Sorry, your order was cancelled, ${name}`
             break;
         case 'withdraw-from-order':
             emailTemplate = WithdrawFromOrderEmail({mealArtistName, orderNo});
-            to = "dannyrapheng@gmail.com"
+            to = `${process.env.COORDINATOR_EMAIL}`
             subject = `A meal artist has withdrawn`
             break;
         default:

@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { sendMessage } from "@/services/TwilioService";
 import { generateMagicLink } from "@/services/UserService";
-import {MyOrdersView} from "@/app/my-orders/MyOrdersView";
 
 export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
   const [order, setOrder] = useState<OrderProps['order']>(orderInitial)
@@ -56,24 +55,6 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
       }),
     });
   }
-
-  async function sendCancellationOfOrderEmail(order: OrderProps['order']) {
-    const type = 'cancellation-of-order';
-    await fetch('/api/send', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-
-      body: JSON.stringify({
-        name: order.customer.name,
-        email: order.customer.email,
-        type: type,
-      }),
-    });
-  }
-
-
 
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
@@ -140,7 +121,6 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
           break
         case 'terminateOrder':
           onTerminateOrder(order.id)
-          sendCancellationOfOrderEmail(order)
           setOrder({ ...order, status: 'TERMINATED' })
         default:
           break
@@ -254,7 +234,6 @@ function onCompleteOrder(id: number) {
 function onTerminateOrder(id: number) {
   (async () => {
     console.log("onTerminateOrder")
-
     await Services.Order.updateOrderState(id, 'TERMINATED')
   })()
 }

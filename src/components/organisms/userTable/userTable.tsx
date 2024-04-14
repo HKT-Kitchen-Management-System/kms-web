@@ -16,8 +16,8 @@ import { User } from '@prisma/client';
 export interface UserTableProps {
   title?: string
   users: UserListSummary[]
-  onRowClicked: (row: UserListSummary) => void
-  onCreate: () => void
+  onRowClicked?: (row: UserListSummary) => void
+  onCreate?: () => void
   handleRoleChange: (row: User, type: User['role']) => void
   handleTypeChange: (row: User, role: User['type']) => void
 }

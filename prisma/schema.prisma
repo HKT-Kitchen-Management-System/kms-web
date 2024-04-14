@@ -70,19 +70,6 @@ enum EventType {
   SHIFT
 }
 
-model Location {
-  id           Int      @id @default(autoincrement())
-  description  String
-  city         String
-  postCode     Int
-  state        State
-  street       String
-  lat          Float
-  lng          Float
-  lastModified DateTime @default(now()) @updatedAt
-  events       Event[]
-}
-
 model Notification {
   id           Int      @id @default(autoincrement())
   message      String
@@ -131,8 +118,6 @@ model User {
 model Event {
   id           Int       @id @default(autoincrement())
   end          DateTime?
-  location     Location? @relation(fields: [locationId], references: [id])
-  locationId   Int?
   start        DateTime
   notes        String?
   order        Order?    @relation(fields: [orderId], references: [id])
@@ -185,6 +170,7 @@ model Order {
   dietaryRequirements    String?
   eventDescription       String?
   preferedCuisine        String?
+  location               String?
   mealTimeCategory       String?
   MenuOptionPositions    MenuOptionPosition[]
   minMealArtistsRequired Int                  @default(2)
@@ -229,6 +215,6 @@ model MealPosition {
 model URL {
   id          Int      @id @default(autoincrement())
   originalURL String   @unique
-  shortURL    String      @unique
+  shortURL    String   @unique
   createdAt   DateTime @default(now())
 }

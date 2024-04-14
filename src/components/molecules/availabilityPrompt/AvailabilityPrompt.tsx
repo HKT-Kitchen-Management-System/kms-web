@@ -6,7 +6,7 @@ import { Text } from '@/components/atoms/text';
 import { DateUtils } from '@/utils';
 
 export interface AvailabilityPromptProps {
-  shift: Prisma.ShiftGetPayload<{ include: { event: { include: { location: true } } } }>
+  shift: Prisma.ShiftGetPayload<{ include: { event: true } }>
   onSubmit: (accept: boolean) => void
 }
 

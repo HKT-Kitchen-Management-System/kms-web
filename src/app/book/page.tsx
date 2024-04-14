@@ -79,7 +79,7 @@ export default function Page() {
             </FormControl>
             <FormControl>
               <FormLabel error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} id="meal-time-cat-label">Meal Time - REQUIRED *</FormLabel>
-              <Select required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
+              <Select error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
                 <MenuItem value="">
                   <em>Please Select...</em>
                 </MenuItem>
@@ -87,7 +87,7 @@ export default function Page() {
                 <MenuItem value={"Lunch"}>Lunch</MenuItem>
                 <MenuItem value={"Dinner"}>Dinner</MenuItem>
                 <MenuItem value={"Morning Tea"}>Morning Tea</MenuItem>
-                <MenuItem value={"Afternoon Tea"}>Morning Tea</MenuItem>
+                <MenuItem value={"Afternoon Tea"}>Afternoon Tea</MenuItem>
               </Select>
               {!isRequiredFieldValid(order.isMealCatValid, order.firstSubmit, order.mealTimeCat) ? <FormHelperText error>Please select an option *</FormHelperText> : <FormHelperText>The time of meal</FormHelperText>}
             </FormControl>
@@ -99,7 +99,7 @@ export default function Page() {
           <div style={$styles.topRightContainer}>
             <FormControl className={`w-full`}>
               <TimeInput fullWidth value={order.time} setValue={order.setTime} isValid={isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit)} minTime={order.minStart} maxTime={order.maxStart} required={true} label="Delivery Time - REQUIRED *" />
-              {!isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit) ? <FormHelperText error>Please select a time *</FormHelperText> : <FormHelperText>The time of when the food is delivered</FormHelperText>}
+              {!isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit) ? <FormHelperText error>Please select a time between 8:30AM to 9:00PM *</FormHelperText> : <FormHelperText>The time of when the food is delivered, which must be between 8:30AM and 9:00PM</FormHelperText>}
             </FormControl>
             <FormControl className={`content-center`}>
               <InputLabel error={!isRequiredSelectValid((order.date !== null), order.firstSubmit)}>Delivery Date - REQUIRED *</InputLabel>
@@ -109,6 +109,10 @@ export default function Page() {
               <div >
                 {!isNonCheckedFieldValid((order.date !== null), order.firstSubmit) ? <FormHelperText error>Please select a date *</FormHelperText> : <FormHelperText><Text text={'The date of when the food is delivered - MUST BE 14 CALANDER DAYS FROM TODAY'} variant={'body2'} /></FormHelperText>}
               </div>
+              </FormControl>
+              <FormControl className={`w-full`}>
+                <TextInput fullWidth type="location" label="Delivery Address - REQUIRED *" value={order.location} setValue={order.setLocation} variant="outlined" isValid={isRequiredFieldValid(order.isLocationValid, order.firstSubmit, order.location)} placeholder="22 Your address, 2600 ACT" aria-describedby="component-error-text" required={true} />
+                {!isRequiredFieldValid(order.isLocationValid, order.firstSubmit, order.location) ? <FormHelperText error>Please give a valid location *</FormHelperText> : <FormHelperText>The delivery location</FormHelperText>}
               </FormControl>
           </div>
         </div>

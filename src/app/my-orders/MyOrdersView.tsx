@@ -10,7 +10,7 @@ export interface MyOrdersViewProps {
   orders: Order[]
 }
 
-export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
+export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: true } }>
 export function MyOrdersView(props: MyOrdersViewProps) {
   const [isClient, setIsClient] = React.useState(false)
   const [orders, setOrders] = React.useState<Order[]>(props.orders)

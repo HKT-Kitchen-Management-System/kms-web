@@ -1,33 +1,9 @@
-import { Role, UserType, State, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
+import { Role, UserType, Status, OrderStatus, RequestType, EventType } from '@prisma/client';
 import { faker } from '@faker-js/faker';
 import Decimal from 'decimal.js';
 
 
 
-export function fakeLocation() {
-  return {
-    description: faker.lorem.words(5),
-    city: faker.lorem.words(5),
-    postCode: faker.number.int(),
-    state: faker.helpers.arrayElement([State.ACT, State.NSW] as const),
-    street: faker.lorem.words(5),
-    lat: faker.number.float(),
-    lng: faker.number.float(),
-  };
-}
-export function fakeLocationComplete() {
-  return {
-    id: faker.number.int(),
-    description: faker.lorem.words(5),
-    city: faker.lorem.words(5),
-    postCode: faker.number.int(),
-    state: faker.helpers.arrayElement([State.ACT, State.NSW] as const),
-    street: faker.lorem.words(5),
-    lat: faker.number.float(),
-    lng: faker.number.float(),
-    lastModified: new Date(),
-  };
-}
 export function fakeNotification() {
   return {
     message: faker.lorem.words(5),

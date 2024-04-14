@@ -7,7 +7,7 @@ import { DateUtils } from '@/utils';
 import { ButtonCellWithCb } from '@/components/molecules/buttonCell';
 import { useRouter } from 'next/navigation';
 
-export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
+export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: true } }>
 export interface MealArtistConfirmedOrdersTableProps {
   orders: Order[]
   onRowClicked: (row: Order) => void
@@ -43,7 +43,7 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
       },
       {
         name: 'Cook Location',
-        selector: (row: Order) => `${row?.event?.location?.street} ${row?.event?.location?.city}`,
+        selector: (row: Order) => `${row?.location}`,
       },
       {
         name: 'Chosen Menu',
@@ -52,7 +52,7 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
       },
       {
         name: 'Withdraw',
-        selector: (row: Order) => `${row?.event?.location}`,
+        selector: (row: Order) => `${row?.location}`,
         cell: WithdrawButton
       },
     ];

@@ -100,11 +100,6 @@ export function AdminSidebar(props: SidebarProps) {
           />
         </SubMenu>
         <MenuItem
-          href={'/mealArtists'}
-          active={pathname === '/mealArtists'}
-          label="Meal Artists"
-        />
-        <MenuItem
           href={'/meals'}
           active={pathname === '/meals'}
           label="Meals"
@@ -116,7 +111,12 @@ export function AdminSidebar(props: SidebarProps) {
           <MenuItem
             href={'/users'}
             active={pathname === '/users'}
-            label="All Users"
+            label="Active Users"
+          />
+          <MenuItem
+            href={'/users//disabled-users'}
+            active={pathname === '/users/disabled-users'}
+            label="Disabled Users"
           />
           <MenuItem
             href={'/users/meal-artists'}

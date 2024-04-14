@@ -35,16 +35,8 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const columns: TableColumn<Prisma.MenuGetPayload<{}>>[] = React.useMemo(() => {
     const cols: TableColumn<Prisma.MenuGetPayload<{}>>[] = [
       {
-        name: 'Menu',
-        selector: (row: Prisma.MenuGetPayload<{}>) => `ORD${row.id}${nanoid()}`,
-      },
-      {
         name: 'Name',
         selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
-      },
-      {
-        name: '',
-        selector: (row: Menu) => `${row.lastModified ?? nanoid()}`
       },
       {
         name: 'Last Modified',

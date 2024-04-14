@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { sendMessage } from "@/services/TwilioService";
 import { generateMagicLink } from "@/services/UserService";
+import {MyOrdersView} from "@/app/my-orders/MyOrdersView";
 
 export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
   const [order, setOrder] = useState<OrderProps['order']>(orderInitial)
@@ -71,6 +72,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
       }),
     });
   }
+
 
 
   const currentlyAvailableMealArtists = useMemo(() => {

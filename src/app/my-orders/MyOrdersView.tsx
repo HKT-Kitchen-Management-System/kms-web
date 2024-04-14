@@ -5,6 +5,7 @@ import { Prisma } from "@prisma/client";
 import { LoadingScreen } from "@/components/molecules/loadingScreen";
 import { Services } from "@/services";
 import { useRouter } from "next/navigation";
+import {OrderProps} from "@/components/templates/order";
 
 export interface MyOrdersViewProps {
   orders: Order[]

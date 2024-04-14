@@ -36,18 +36,19 @@ export function Order(props: OrderProps) {
         <div className="w-full">
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Name" value={props.order.customer.name} size="large" left />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Email" value={props.order.customer.email} size="large" left />
+          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Event Name/Type" value={`${props.order.eventDescription ?? 'Nil'}`} size="large" left />
+          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Estimated Quantity" value={`${props.order.numberOfPeople}`} size="large" left />
         </div>
         <div className="w-full">
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Created" value={props.order.customer.lastModified.toLocaleDateString()} size="large" left />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Delivery Date" value={`${DateUtils.getDateTimeString(props.order.event?.start)}`} size="large" left />
+          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Cuisine Preference" value={`${props.order.preferedCuisine ?? 'Nil'}`} size="large" left />
+          <Field disabled={Terminated(props.order) || Completed(props.order)} label="Meal Time Category" value={!isEmtpyStr(props.order.mealTimeCategory ?? '') ? `${props.order.mealTimeCategory}` : 'Nil'} size="large" left />
         </div>
       </div>
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Estimated Quantity" value={`${props.order.numberOfPeople}`} size="large" left />
+      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Delivery Location" value={`${props.order.location ?? 'Nil'}`} size="large" left />
       <Field disabled={Terminated(props.order) || Completed(props.order)} label="Dietary Requirements" value={isEmtpyStr(`${props.order.dietaryRequirements}`) ? 'Nil' : `${props.order.dietaryRequirements}`} size="large" left />
       <Field disabled={Terminated(props.order) || Completed(props.order)} label="Message" value={isEmtpyStr(`${props.order.message}`) ? 'Nil' : `${props.order.message}`} size="large" left />
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Meal Time Category" value={!isEmtpyStr(props.order.mealTimeCategory ?? '') ? `${props.order.mealTimeCategory}` : 'Nil'} size="large" left />
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Event Name/Type" value={`${props.order.eventDescription ?? 'Nil'}`} size="large" left />
-      <Field disabled={Terminated(props.order) || Completed(props.order)} label="Cuisine Preference" value={`${props.order.preferedCuisine ?? 'Nil'}`} size="large" left />
       {props.order.status !== 'NEW' && <Field disabled={Terminated(props.order) || Completed(props.order)} label="HKT Notes" value={`${props.order.notes ?? 'Nil'}`} size="large" left />}
 
       <div style={$styles.buttonContainer}>

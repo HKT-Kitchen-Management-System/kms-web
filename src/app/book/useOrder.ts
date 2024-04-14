@@ -71,7 +71,7 @@ function handleResize(params: HandleResizeParams) {
     params.setTitleVariant('h5');
   }
 }
-const minStart = dayjs().set('hour', 9).startOf('hour');
+const minStart = dayjs().set('hour', 8).set('minute', 30).startOf('minute');
 const maxStart = dayjs().set('hour', 21).startOf('hour');
 const beforeDate = dayjs().add(14, 'day');
 

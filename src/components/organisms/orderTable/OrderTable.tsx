@@ -46,7 +46,7 @@ export function OrderTable(props: OrderTableProps) {
     if (props.type === 'Past' || props.type === 'New') {
       cols.push({
         name: 'Created',
-        selector: (row: OrderWithMenuOptionsAndShifts) => `${row.customer.lastModified?.toLocaleTimeString('en-AU', { hour12: false, hour: 'numeric', minute: 'numeric' } as any)} ${row.event?.start.toLocaleDateString('en-AU')}`,
+        selector: (row: OrderWithMenuOptionsAndShifts) => `${row.customer.lastModified?.toLocaleTimeString('en-AU', { hour12: false, hour: 'numeric', minute: 'numeric' } as any)} ${row.customer?.lastModified.toLocaleDateString('en-AU')}`,
       })
       cols.push({
         name: 'Delivery Date',
@@ -116,48 +116,48 @@ export function OrderTable(props: OrderTableProps) {
   }, [searchedItems, statusFilters]);
 
   return (
-    <div>
       <div>
         <div>
-          <Text fontWeight={700} text={`${props.type} Orders`} variant='h5' />
-          <div className='flex gap-2 my-8'>
-            {
-              props.type === 'New' && (
-                <div className='flex gap-4 justify-center items-center'>
-                  <Icon icon='LocalDiningIcon' color='black' size='large' />
-                  <Text text={`${filteredItems.length} new order proposals`} variant='h5' />
-                </div>
-              )
-            }
-            {
-              props.type !== 'New' && statusFilters.map((status, index) => {
-                return (
-                  <Chip
-                    key={`${status}-${index}`}
-                    onRightIconClick={() => setStatusFilters(prev => prev.filter(i => i !== status))}
-                    rightIcon='Close'
-                    label={`${status}`}
-                    type={status == 'NEW' ? 'blue' : status == 'WAITING' ? 'gray' : status == 'COMPLETED' ? 'purple' : status == 'TERMINATED' ? 'red' : status == 'IN_PROGRESS' ? 'orange' : 'green'}
-                    size='large'
-                  />
-                )
+          <div>
+            <Text fontWeight={700} text={`${props.type} Orders`} variant='h5' />
+            <div className='flex gap-2 my-8'>
+              {
+                  props.type === 'New' && (
+                      <div className='flex gap-4 justify-center items-center'>
+                        <Icon icon='LocalDiningIcon' color='black' size='large' />
+                        <Text text={`${filteredItems.length} new order proposals`} variant='h5' />
+                      </div>
+                  )
+              }
+              {
+                  props.type !== 'New' && statusFilters.map((status, index) => {
+                    return (
+                        <Chip
+                            key={`${status}-${index}`}
+                            onRightIconClick={() => setStatusFilters(prev => prev.filter(i => i !== status))}
+                            rightIcon='Close'
+                            label={`${status}`}
+                            type={status == 'NEW' ? 'blue' : status == 'WAITING' ? 'gray' : status == 'COMPLETED' ? 'purple' : status == 'TERMINATED' ? 'red' : status == 'IN_PROGRESS' ? 'orange' : 'green'}
+                            size='large'
+                        />
+                    )
 
-              })
-            }
+                  })
+              }
+            </div>
           </div>
+          <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
         </div>
-        <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
+        <div>
+          <DataTable
+              highlightOnHover
+              onRowClicked={props.onRowClicked}
+              columns={columns}
+              data={filteredItems}
+              pagination
+          />
+        </div>
       </div>
-      <div>
-        <DataTable
-          highlightOnHover
-          onRowClicked={props.onRowClicked}
-          columns={columns}
-          data={filteredItems}
-          pagination
-        />
-      </div>
-    </div>
   )
 }
 

@@ -105,6 +105,10 @@ export default function Page() {
               </div>
               {!isNonCheckedFieldValid((order.date !== null), order.firstSubmit) ? <FormHelperText error>Please select a date *</FormHelperText> : <FormHelperText>The date of when the food is delivered</FormHelperText>}
               </FormControl>
+              <FormControl className={`w-full`}>
+                <TextInput fullWidth type="location" label="Delivery Address" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine)} placeholder="EG Any, Fillipino, Turkish." aria-describedby="component-error-text" required={true} />
+                {!isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine) ? <FormHelperText error>Please give a valid cuisine *</FormHelperText> : <FormHelperText>The preferred cuisine/s</FormHelperText>}
+              </FormControl>
           </div>
         </div>
         <div style={$styles.bottomContainer}>

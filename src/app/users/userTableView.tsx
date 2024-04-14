@@ -13,6 +13,7 @@ import { CreateUserModal } from "@/components/organisms/createUserModal";
 
 export interface UserTableProps {
   users: UserListSummary[];
+  currentUserId: number
 }
 
 export function UserTableView(props: UserTableProps) {
@@ -66,6 +67,14 @@ export function UserTableView(props: UserTableProps) {
     setUserOpen(true)
   }
 
+  function handleDisableUser(id: number) {
+    setUserOpen(false)
+    Services.User.disableUser(id).catch((e) => {
+      console.error("Error disabling user by id: ", id, e)
+    })
+    setUsers([...users.filter((m) => m.id !== id)])
+  }
+
   function handleDeleteUser(id: number) {
     setUserOpen(false)
     Services.User.deleteUser(id).catch((e) => {
@@ -99,6 +108,7 @@ export function UserTableView(props: UserTableProps) {
   return (
     <div className="p-4">
       <UserTable
+        title="Active Users"
         handleRoleChange={handleRoleChange}
         handleTypeChange={handleTypeChange}
         onCreate={handleCreateClick}
@@ -108,6 +118,8 @@ export function UserTableView(props: UserTableProps) {
       {
         userOpen && selectedUser && (
           <EditUserModal
+            isCurrentUser={selectedUser.id === props.currentUserId}
+            onDisable={handleDisableUser}
             onDelete={handleDeleteUser}
             user={selectedUser}
             open={userOpen}

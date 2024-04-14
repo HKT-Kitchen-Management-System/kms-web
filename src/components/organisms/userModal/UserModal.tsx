@@ -24,7 +24,7 @@ export interface UserModalProps {
   lastName?: string
   email?: string
   phone?: string
-  onDelete: () => void
+  onDelete?: () => void
 }
 
 
@@ -73,6 +73,7 @@ export function UserModal(props: UserModalProps) {
   }
 
   function handleDelete() {
+    if (!props.onDelete) return
     props.onDelete()
     setShowConfirmDelete(false)
   }
@@ -94,7 +95,7 @@ export function UserModal(props: UserModalProps) {
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8 flex flex-col gap-8`}>
           <Button disabled={firstName === '' || isEmailValid || isValidPhone} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
-          <Button type='danger' disabled={firstName === '' || isEmailValid || isValidPhone} loading={props.loading} text="Delete" fullWidth onClick={() => setShowConfirmDelete(true)} />
+          {props.onDelete && <Button type='danger' disabled={firstName === '' || isEmailValid || isValidPhone} loading={props.loading} text="Delete" fullWidth onClick={() => setShowConfirmDelete(true)} />}
         </div>
       </div>
       <ConfirmationModal

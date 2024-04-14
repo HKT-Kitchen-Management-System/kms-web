@@ -83,6 +83,7 @@ export function fakeUser() {
 }
 export function fakeUserWithMeals() {
   return {
+    active: true,
     id: faker.number.int(),
     clerkId: faker.lorem.words(5),
     firstName: faker.person.firstName(),
@@ -99,6 +100,7 @@ export function fakeUserWithMeals() {
 }
 export function fakeUserComplete() {
   return {
+    active: true,
     id: faker.number.int(),
     clerkId: faker.lorem.words(5),
     firstName: faker.person.firstName(),

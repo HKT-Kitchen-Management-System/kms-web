@@ -125,6 +125,7 @@ model User {
   shifts             Shift[]
   specialty          String? 
   type               UserType
+  active             Boolean        @default(true)
 }
 
 model Event {

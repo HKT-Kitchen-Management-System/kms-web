@@ -16,7 +16,7 @@ export interface ButtonProps {
   iconRight?: IconType
   iconSize?: IconSizeType
   size?: SizeMapType
-  type?: 'primary' | 'danger' | 'secondary' | 'tertiary'
+  type?: 'primary' | 'danger' | 'secondary' | 'tertiary' | 'warning'
   fullHeight?: boolean
 }
 export function Button(props: ButtonProps) {

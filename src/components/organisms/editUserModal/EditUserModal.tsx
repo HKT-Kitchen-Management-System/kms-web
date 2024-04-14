@@ -8,6 +8,7 @@ export interface EditUserModalProps {
   onSubmit: (params: UserParams, id: number) => void
   loading: boolean
   user: Prisma.UserGetPayload<{}>
+  onDelete: (userId: number) => void
 }
 
 export function EditUserModal(props: EditUserModalProps) {
@@ -16,6 +17,7 @@ export function EditUserModal(props: EditUserModalProps) {
   if (!ws.width || !ws.height) return null
   return (
     <UserModal
+      onDelete={() => props.onDelete(props.user.id)}
       title="Edit User"
       open={props.open}
       setOpen={props.setOpen}

@@ -57,6 +57,8 @@ export function UserTableView(props: UserTableProps) {
     })()
   }
 
+  function handleDeleteUser() { }
+
   function handleCreateClick() {
     setCreateOpen(true)
   }
@@ -77,6 +79,7 @@ export function UserTableView(props: UserTableProps) {
       {
         userOpen && selectedUser && (
           <EditUserModal
+            onDelete={handleDeleteUser}
             user={selectedUser}
             open={userOpen}
             setOpen={setMealOpen}

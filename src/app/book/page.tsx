@@ -79,7 +79,7 @@ export default function Page() {
             </FormControl>
             <FormControl>
               <FormLabel error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} id="meal-time-cat-label">Meal Time - REQUIRED *</FormLabel>
-              <Select required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
+              <Select error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
                 <MenuItem value="">
                   <em>Please Select...</em>
                 </MenuItem>
@@ -111,8 +111,8 @@ export default function Page() {
               </div>
               </FormControl>
               <FormControl className={`w-full`}>
-                <TextInput fullWidth type="location" label="Delivery Address - REQUIRED *" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine)} placeholder="22 Your address, 2600 ACT" aria-describedby="component-error-text" required={true} />
-                {!isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine) ? <FormHelperText error>Please give a valid location *</FormHelperText> : <FormHelperText>The delivery location</FormHelperText>}
+                <TextInput fullWidth type="location" label="Delivery Address - REQUIRED *" value={order.location} setValue={order.setLocation} variant="outlined" isValid={isRequiredFieldValid(order.isLocationValid, order.firstSubmit, order.location)} placeholder="22 Your address, 2600 ACT" aria-describedby="component-error-text" required={true} />
+                {!isRequiredFieldValid(order.isLocationValid, order.firstSubmit, order.location) ? <FormHelperText error>Please give a valid location *</FormHelperText> : <FormHelperText>The delivery location</FormHelperText>}
               </FormControl>
           </div>
         </div>

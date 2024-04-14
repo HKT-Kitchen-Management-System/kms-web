@@ -82,6 +82,7 @@ export function useOrder() {
   const [email, setEmail] = useState("");
   const [eventDescription, setEventDescription] = useState("");
   const [quantity, setQuantity] = useState("");
+  const [location, setLocation] = useState("");
   const [dietaryRequirements, setDietaryRequirements] = useState("");
   const [message, setMessage] = useState("");
   const [cuisine, setCuisine] = useState("");
@@ -92,6 +93,7 @@ export function useOrder() {
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
+  const isLocationValid = useMemo(() => { return validateRequiredTextbox(location) }, [location])
   const isDietaryRequirementsValid = useMemo(() => { return validateTextbox(dietaryRequirements) }, [dietaryRequirements])
   const isEventDescriptionValid = useMemo(() => { return validateRequiredTextbox(eventDescription) }, [eventDescription])
   const isMessageValid = useMemo(() => { return validateTextbox(message) }, [message])
@@ -114,7 +116,8 @@ export function useOrder() {
   function reset() {
     setName("");
     setEmail("");
-    setQuantity('1');
+    setQuantity('');
+    setLocation('');
     setDietaryRequirements("");
     setEventDescription("");
     setMessage("");
@@ -151,6 +154,7 @@ export function useOrder() {
       dietaryRequirements,
       eventDescription,
       request: { create: request },
+      location,
     }
     const orderSchema = z.object({
       numberOfPeople: z.number(),
@@ -183,14 +187,14 @@ export function useOrder() {
       console.log(result.error);
       console.log(order);
     }
-  }, [message, dietaryRequirements, request, quantity, dateTime, email, name, eventDescription, cuisine, mealTimeCat])
+  }, [message, dietaryRequirements, request, location, quantity, dateTime, email, name, eventDescription, cuisine, mealTimeCat])
 
   const canSubmit = useMemo(() => {
     if (!dateTime) return false;
     if (!time) return false;
-    if (!isNameValid || !isTimeValid || !isEmailValid || !isQuantityValid || !isMealCatValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
+    if (!isNameValid || !isTimeValid || !isEmailValid || !isLocationValid || !isQuantityValid || !isMealCatValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
     return true;
-  }, [isTimeValid, dateTime, isDietaryRequirementsValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
+  }, [isTimeValid, dateTime, isDietaryRequirementsValid, isLocationValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
 
   function submit() {
     (async () => {
@@ -210,6 +214,7 @@ export function useOrder() {
           dietaryRequirements,
           eventDescription,
           request: { create: request },
+          location: location,
         }
         if (!orderValid) {
           console.log(order);
@@ -237,7 +242,9 @@ export function useOrder() {
     setName,
     email,
     setEmail,
+    location,
     quantity,
+    setLocation,
     setQuantity,
     dietaryRequirements,
     eventDescription,
@@ -253,6 +260,7 @@ export function useOrder() {
     isNameValid,
     isEmailValid,
     isQuantityValid,
+    isLocationValid,
     isDietaryRequirementsValid,
     isEventDescriptionValid,
     isMessageValid,

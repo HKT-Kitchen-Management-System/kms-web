@@ -21,7 +21,7 @@ const roleMapReverse: { [key: string]: User['type'] } = {
   '1': 'MEAL_ARTIST',
 }
 
-export function UserTypeDropdownCellWithCb(handleChange: (row: User, role: User['type']) => void) {
+export function UserTypeDropdownCellWithCb(handleChange: (row: User, type: User['type']) => void) {
   function UserTypeDropDownCell(row: User, rowIndex: number, column: any, id: any) {
     const [value, setValue] = React.useState(roleMap[row.type])
 

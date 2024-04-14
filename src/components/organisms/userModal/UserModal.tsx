@@ -7,6 +7,7 @@ import TextInput from "@/components/atoms/textinput/TextInput";
 import { Modal } from "@/components/molecules/modal";
 import { useWindowSize } from "@uidotdev/usehooks";
 import React, { useMemo } from 'react';
+import { ConfirmationModal } from '../confirmationModal';
 export type UserParams = {
   firstName: string;
   lastName: string;
@@ -23,6 +24,7 @@ export interface UserModalProps {
   lastName?: string
   email?: string
   phone?: string
+  onDelete: () => void
 }
 
 
@@ -38,6 +40,7 @@ export function UserModal(props: UserModalProps) {
   const [lastName, setLastName] = React.useState<string>(props.lastName ?? '')
   const [email, setEmail] = React.useState<string>(props.email ?? '')
   const [phone, setPhone] = React.useState<string>(props.phone ?? '')
+  const [showConfirmDelete, setShowConfirmDelete] = React.useState<boolean>(false)
   const ws = useWindowSize()
   const formattedPhone = useMemo(() => {
     try {
@@ -69,6 +72,11 @@ export function UserModal(props: UserModalProps) {
     return null
   }
 
+  function handleDelete() {
+    props.onDelete()
+    setShowConfirmDelete(false)
+  }
+
   return (
     <Modal
       open={props.open}
@@ -84,10 +92,17 @@ export function UserModal(props: UserModalProps) {
           <TextInput placeholder="Enter email" setValue={setEmail} value={email} variant="outlined" isValid={!isEmailValid} fullWidth label="Email" />
           <TextInput placeholder="Enter phone" setValue={setPhone} value={formattedPhone} variant="outlined" isValid={isValidPhone} fullWidth label="Phone" />
         </div>
-        <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
+        <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8 flex flex-col gap-8`}>
           <Button disabled={firstName === '' || isEmailValid || isValidPhone} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+          <Button type='danger' disabled={firstName === '' || isEmailValid || isValidPhone} loading={props.loading} text="Delete" fullWidth onClick={() => setShowConfirmDelete(true)} />
         </div>
       </div>
+      <ConfirmationModal
+        open={showConfirmDelete}
+        setOpen={setShowConfirmDelete}
+        prompt="Are you sure you want to delete this user?"
+        actions={[{ text: 'Yes', onClick: () => { handleDelete() }, type: 'danger' }, { text: 'No', type: 'secondary', onClick: () => { setShowConfirmDelete(false) } }]}
+      />
     </Modal>
   )
 }

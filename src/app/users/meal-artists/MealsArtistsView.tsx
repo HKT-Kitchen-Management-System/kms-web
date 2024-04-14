@@ -9,16 +9,37 @@ import { Prisma } from "@prisma/client"
 import { nanoid } from "nanoid"
 import * as React from "react"
 
+
+type MealArtist = Prisma.UserGetPayload<{
+  include: { meals: true },
+  where: {
+    AND: [
+      {
+        type: 'MEAL_ARTIST',
+      },
+      {
+        clerkId: {
+          not: { contains: ' ' }
+        }
+      },
+      {
+        clerkId: {
+          startsWith: 'user_'
+        }
+      }
+    ]
+  }
+}>
 export interface MealArtistsViewProps {
   meals: Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]
-  mealArtists: Prisma.UserGetPayload<{ include: { meals: true } }>[]
+  mealArtists: MealArtist[]
 }
 export default function MealsArtistsView(props: MealArtistsViewProps) {
   const [isClient, setIsClient] = React.useState(false)
   const [mealArtistOpen, setMealOpen] = React.useState(false)
   const [selectedMealArtist, setSelectedMealArtist] = React.useState<Prisma.UserGetPayload<{ include: { meals: true } }> | null>(null)
   const [createOpen, setCreateOpen] = React.useState(false)
-  const [mealArtists, setMealArtists] = React.useState<Prisma.UserGetPayload<{ include: { meals: true } }>[]>(props.mealArtists)
+  const [mealArtists, setMealArtists] = React.useState<MealArtist[]>(props.mealArtists)
   React.useEffect(() => {
     setIsClient(true)
   }, [])
@@ -44,7 +65,7 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
         email: params.email,
       })
       await Services.User.addMealsToUser(mealArtist.id, params.mealIds)
-      const userWithMeals = await Services.User.getMealArtistById(mealArtist.id)
+      const userWithMeals: MealArtist | null = await Services.User.getMealArtistById(mealArtist.id)
       if (!userWithMeals) return
       setMealArtists([...mealArtists, userWithMeals])
     })()

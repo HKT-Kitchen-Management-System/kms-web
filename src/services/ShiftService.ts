@@ -75,11 +75,7 @@ export async function getById(id: number) {
       id
     },
     include: {
-      event: {
-        include: {
-          location: true
-        }
-      },
+      event: true
 
     }
   })

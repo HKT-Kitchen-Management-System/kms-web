@@ -5,7 +5,7 @@ import { Prisma } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 export interface AvailabilityPromptProps {
-  shift: Prisma.ShiftGetPayload<{ include: { event: { include: { location: true } } } }>
+  shift: Prisma.ShiftGetPayload<{ include: { event: true } }>
 }
 export function AvailabilityPromptView(props: AvailabilityPromptProps) {
   const [isClient, setIsClient] = useState(false)

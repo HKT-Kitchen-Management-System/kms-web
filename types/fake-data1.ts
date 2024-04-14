@@ -1,30 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { EventType, OrderStatus, RequestType, Role, State, Status, UserType } from '@prisma/client';
+import { EventType, OrderStatus, RequestType, Role, Status, UserType } from '@prisma/client';
 
-export function fakeLocation() {
-  return {
-    description: faker.lorem.words(5),
-    city: faker.lorem.words(5),
-    postCode: faker.number.int(),
-    state: faker.helpers.arrayElement([State.ACT, State.NSW] as const),
-    street: faker.lorem.words(5),
-    lat: faker.number.float(),
-    lng: faker.number.float(),
-  };
-}
-export function fakeLocationComplete() {
-  return {
-    id: faker.number.int(),
-    description: faker.lorem.words(5),
-    city: faker.lorem.words(5),
-    postCode: faker.number.int(),
-    state: faker.helpers.arrayElement([State.ACT, State.NSW] as const),
-    street: faker.lorem.words(5),
-    lat: faker.number.float(),
-    lng: faker.number.float(),
-    lastModified: new Date(),
-  };
-}
 export function fakeNotification() {
   return {
     message: faker.lorem.words(5),
@@ -129,7 +105,7 @@ export function fakeEventComplete() {
     orderId: faker.number.int(),
     lastModified: new Date(),
     type: faker.helpers.arrayElement([EventType.ORDER, EventType.SHIFT] as const),
-    location: fakeLocationComplete(),
+    location: faker.location.streetAddress(),
   };
 }
 export function fakeMeal() {

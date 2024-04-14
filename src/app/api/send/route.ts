@@ -24,6 +24,10 @@ export async function POST(req: NextRequest) {
             emailTemplate = RejectionOfOrderRequestEmail({name, email});
             subject = `Sorry, your order could not be fulfilled, ${name}`
             break;
+        case 'cancellation-of-order':
+            emailTemplate = RejectionOfOrderRequestEmail({name, email});
+            subject = `Sorry, your order was cancelled, ${name}`
+            break;
         default:
             throw new Error('Invalid email type');
     }

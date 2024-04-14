@@ -4,6 +4,7 @@ import { Services } from "@/services";
 import { MyOrdersView } from "./MyOrdersView";
 import { HandlePageError } from "@/components/molecules/handlePageError";
 import { handlePage } from "@/services/AuthService";
+import { OrderWithMenuOptionsAndShifts } from "@/types";
 
 export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
 export default async function Page() {
@@ -20,7 +21,7 @@ export default async function Page() {
   }
   const userId = user?.clerkId
 
-  const orders = await Services.Order.getOrdersRaw({
+  let orders = await Services.Order.getOrdersRaw({
     where: {
       selectedMenus: {
         some: {
@@ -54,6 +55,13 @@ export default async function Page() {
     )
   }
 
+  const ordersWithShifts: OrderWithMenuOptionsAndShifts[] = []
+  for (const order of orders) {
+    const orderWithShifts = await Services.Order.getById(order.id)
+    if (orderWithShifts)
+      ordersWithShifts.push(orderWithShifts)
+  }
+
 
   if (user.type !== 'MEAL_ARTIST' || !userId) {
     return (
@@ -62,6 +70,11 @@ export default async function Page() {
       </div>
     )
   }
+
+  orders = ordersWithShifts.filter(o => {
+    const shift = o.shifts.find(s => s.mealArtistId === user.id)
+    return shift && shift.request.status === 'APPROVED'
+  })
 
   return (
     <div>

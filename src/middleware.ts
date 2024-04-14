@@ -1,8 +1,8 @@
 import { authMiddleware } from "@clerk/nextjs";
 
 export default authMiddleware({
-  ignoredRoutes: ["/((?!api|trpc))(_next.*|.+\.[\w]+$)", "/api/uploadthing", '/u/(.*)'],
-  publicRoutes: ["/book", "/", "/verify", '/sign-in', '/sign-up'],
+  ignoredRoutes: ["/((?!api|trpc))(_next.*|.+\.[\w]+$)", "/api/uploadthing"],
+  publicRoutes: ["/book", "/", "/verify", '/sign-in', '/sign-up', '/u/(.*)'],
 
 });
 

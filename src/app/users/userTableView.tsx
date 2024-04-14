@@ -17,7 +17,7 @@ export interface UserTableProps {
 
 export function UserTableView(props: UserTableProps) {
   const [isClient, setIsClient] = useState(false)
-  const [userOpen, setMealOpen] = React.useState(false)
+  const [userOpen, setUserOpen] = React.useState(false)
   const [selectedUser, setSelectedUser] = React.useState<Prisma.UserGetPayload<{}> | null>(null)
   const [users, setUsers] = React.useState<Prisma.UserGetPayload<{}>[]>(props.users)
   const [createOpen, setCreateOpen] = React.useState(false)
@@ -46,7 +46,7 @@ export function UserTableView(props: UserTableProps) {
   function handleUpdateUser(params: UserParams, id: number) {
     (async () => {
       console.log(params)
-      setMealOpen(false)
+      setUserOpen(false)
       const user = await Services.User.updateUser({
         firstName: params.firstName,
         lastName: params.lastName,
@@ -63,22 +63,55 @@ export function UserTableView(props: UserTableProps) {
 
   function handleRowClick(row: Prisma.UserGetPayload<{}>) {
     setSelectedUser(row)
-    setMealOpen(true)
+    setUserOpen(true)
+  }
+
+  function handleDeleteUser(id: number) {
+    setUserOpen(false)
+    Services.User.deleteUser(id).catch((e) => {
+      console.error("Error deleting user by id: ", id, e)
+    })
+    setUsers([...users.filter((m) => m.id !== id)])
+  }
+
+
+  function handleRoleChange(row: UserListSummary, role: UserListSummary['role']) {
+    (async () => {
+      const currentRole = users.find((m) => m.id === row.id)?.role
+      const updatedRole = role
+      if (currentRole === 'GUEST' && updatedRole !== 'GUEST') {
+        setUsers([...users.filter((m) => m.id !== row.id)])
+      }
+      await Services.User.updateUser({
+        role: role,
+      }, row.id)
+    })()
+  }
+
+  function handleTypeChange(row: UserListSummary, type: UserListSummary['type']) {
+    (async () => {
+      await Services.User.updateUser({
+        type: type,
+      }, row.id)
+    })()
   }
 
   return (
     <div className="p-4">
       <UserTable
+        handleRoleChange={handleRoleChange}
+        handleTypeChange={handleTypeChange}
         onCreate={handleCreateClick}
         onRowClicked={handleRowClick}
-        users={props.users}
+        users={users}
       />
       {
         userOpen && selectedUser && (
           <EditUserModal
+            onDelete={handleDeleteUser}
             user={selectedUser}
             open={userOpen}
-            setOpen={setMealOpen}
+            setOpen={setUserOpen}
             onSubmit={handleUpdateUser}
             loading={false}
           />

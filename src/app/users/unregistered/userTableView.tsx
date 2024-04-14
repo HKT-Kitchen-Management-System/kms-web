@@ -57,6 +57,8 @@ export function UserTableView(props: UserTableProps) {
     })()
   }
 
+  function handleDeleteUser() { }
+
   function handleCreateClick() {
     setCreateOpen(true)
   }
@@ -66,17 +68,42 @@ export function UserTableView(props: UserTableProps) {
     setMealOpen(true)
   }
 
+  function handleRoleChange(row: UserListSummary, role: UserListSummary['role']) {
+    (async () => {
+      const currentRole = users.find((m) => m.id === row.id)?.role
+      const updatedRole = role
+      console.log(currentRole, updatedRole)
+      if (currentRole === 'GUEST' && updatedRole !== 'GUEST') {
+        console.log('removing user from list')
+        setUsers([...users.filter((m) => m.id !== row.id)])
+      }
+      await Services.User.updateUser({
+        role: role,
+      }, row.id)
+    })()
+  }
+  function handleTypeChange(row: UserListSummary, type: UserListSummary['type']) {
+    (async () => {
+      await Services.User.updateUser({
+        type: type,
+      }, row.id)
+    })()
+  }
+
   return (
     <div className="p-4">
       <UserTable
+        handleRoleChange={handleRoleChange}
+        handleTypeChange={handleTypeChange}
         title="Unregistered Users"
         onCreate={handleCreateClick}
         onRowClicked={handleRowClick}
-        users={props.users}
+        users={users}
       />
       {
         userOpen && selectedUser && (
           <EditUserModal
+            onDelete={handleDeleteUser}
             user={selectedUser}
             open={userOpen}
             setOpen={setMealOpen}

@@ -29,7 +29,7 @@ export function ImageInput(props: ImageInputProps) {
       {props.image && (
         <ButtonWrapper onClick={handleImageChange}>
           <ToolTip text={['Click image to change']} idNoSpaces='ImageInput'>
-            <Image alt='' fill url={props.image} size="huge" />
+            <Image alt='' fill url={props.image} placeholder='placeholderAvatar' size="huge" />
           </ToolTip>
         </ButtonWrapper>
       )}

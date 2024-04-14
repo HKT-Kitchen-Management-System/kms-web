@@ -59,6 +59,14 @@ export async function getMealArtistById(Id: number) {
   })
 }
 
+export async function deleteUser(id: number) {
+  const user = await getUserById(id)
+  await clerkClient.users.deleteUser(user?.clerkId)
+  return await prisma.user.delete({
+    where: { id: id }
+  })
+}
+
 export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | null> {
   return await prisma.user.findMany({
     where: {

@@ -18,6 +18,7 @@ const bgMap = {
   danger: colors.red,
   secondary: colors.gray,
   tertiary: colors.teal,
+  warning: colors.warning,
 }
 
 export function useStyles(props: ButtonProps) {

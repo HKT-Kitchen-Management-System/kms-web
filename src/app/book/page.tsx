@@ -111,7 +111,7 @@ export default function Page() {
               </div>
               </FormControl>
               <FormControl className={`w-full`}>
-                <TextInput fullWidth type="location" label="Delivery Address - REQUIRED *" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine)} placeholder="EG Any, Fillipino, Turkish." aria-describedby="component-error-text" required={true} />
+                <TextInput fullWidth type="location" label="Delivery Address - REQUIRED *" value={order.cuisine} setValue={order.setCuisine} variant="outlined" isValid={isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine)} placeholder="22 Your address, 2600 ACT" aria-describedby="component-error-text" required={true} />
                 {!isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine) ? <FormHelperText error>Please give a valid location *</FormHelperText> : <FormHelperText>The delivery location</FormHelperText>}
               </FormControl>
           </div>

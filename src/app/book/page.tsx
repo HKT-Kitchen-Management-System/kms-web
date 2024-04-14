@@ -78,7 +78,7 @@ export default function Page() {
                 {!isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine) ? <FormHelperText error>Please give a valid cuisine *</FormHelperText> : <FormHelperText>The preferred cuisine/s</FormHelperText>}
             </FormControl>
             <FormControl>
-              <FormLabel error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} id="meal-time-cat-label">Meal Time Category - REQUIRED *</FormLabel>
+              <FormLabel error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} id="meal-time-cat-label">Meal Time - REQUIRED *</FormLabel>
               <Select required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
                 <MenuItem value="">
                   <em>Please Select...</em>
@@ -89,11 +89,11 @@ export default function Page() {
                 <MenuItem value={"Morning Tea"}>Morning Tea</MenuItem>
                 <MenuItem value={"Afternoon Tea"}>Morning Tea</MenuItem>
               </Select>
-              {!isRequiredFieldValid(order.isMealCatValid, order.firstSubmit, order.mealTimeCat) ? <FormHelperText error>Please select an option *</FormHelperText> : <FormHelperText>The category of meal</FormHelperText>}
+              {!isRequiredFieldValid(order.isMealCatValid, order.firstSubmit, order.mealTimeCat) ? <FormHelperText error>Please select an option *</FormHelperText> : <FormHelperText>The time of meal</FormHelperText>}
             </FormControl>
             <FormControl>
               <TextInput fullWidth type='number' label="Estimated Quantity of People - REQUIRED *" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid || (order.firstSubmit && order.quantity !== '0')} required placeholder="Enter the quantity." />
-              {!isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit) ? <FormHelperText error>Please enter in a number greater than 20 *</FormHelperText> : <FormHelperText>The amount of people being catered for (At least 20)</FormHelperText>}
+              {!isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit) ? <FormHelperText error>Please enter in a number greater than 20 *</FormHelperText> : <FormHelperText>The amount of people being catered for (Minimum order quantity is 20 people)</FormHelperText>}
             </FormControl>
           </div>
           <div style={$styles.topRightContainer}>
@@ -106,7 +106,9 @@ export default function Page() {
               <div style={!isRequiredSelectValid((order.date !== null), order.firstSubmit) ? $styles.errorBorder : $styles.normalBorder}>
                 <Calendar value={order.date} setValue={order.setDate} minDate={order.beforeDate} />
               </div>
-              {!isNonCheckedFieldValid((order.date !== null), order.firstSubmit) ? <FormHelperText error>Please select a date *</FormHelperText> : <FormHelperText><Text text={'The date of when the food is delivered - MUST BE 14 CALANDER DAYS FROM'} variant={'body2'} /></FormHelperText>}
+              <div >
+                {!isNonCheckedFieldValid((order.date !== null), order.firstSubmit) ? <FormHelperText error>Please select a date *</FormHelperText> : <FormHelperText><Text text={'The date of when the food is delivered - MUST BE 14 CALANDER DAYS FROM TODAY'} variant={'body2'} /></FormHelperText>}
+              </div>
               </FormControl>
           </div>
         </div>

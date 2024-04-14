@@ -16,10 +16,13 @@ export default async function Page() {
     return null
   }
 
+  if (!user) {
+    return null
+  }
 
   return (
     <div>
-      <UserTableView users={users} />
+      <UserTableView users={users} currentUserId={user?.id} />
     </div>
   )
 }

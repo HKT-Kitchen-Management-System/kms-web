@@ -53,26 +53,26 @@ export function UserModal(props: UserModalProps) {
     if (props.isCurrentUser) return false
     if (!props.onDelete) return false
     return true
-  }, [props.onDelete, props.isCurrentUser])
+  }, [props.onDelete, props.isCurrentUser, props.active])
 
   const canDisable = useMemo(() => {
     if (!props.active) return false
     if (props.isCurrentUser) return false
     if (!props.onDisable) return false
     return true
-  }, [props.onDisable, props.isCurrentUser])
+  }, [props.onDisable, props.isCurrentUser, props.active])
 
   const canEnable = useMemo(() => {
     if (props.active) return false
     if (props.isCurrentUser) return false
     if (!props.onDisable) return false
     return true
-  }, [props.onDisable, props.isCurrentUser])
+  }, [props.onDisable, props.isCurrentUser, props.active])
 
   const canEdit = useMemo(() => {
     if (!props.active) return false
     return true
-  }, [props.isCurrentUser])
+  }, [props.active])
 
   const formattedPhone = useMemo(() => {
     try {

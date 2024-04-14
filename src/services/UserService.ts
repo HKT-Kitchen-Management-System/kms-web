@@ -31,6 +31,36 @@ export async function getUsers() {
           role: {
             not: 'GUEST'
           }
+        },
+        {
+          active: true
+        }
+      ]
+    }
+  });
+}
+
+export async function getDisabledUsers() {
+  return await prisma.user.findMany({
+    where: {
+      AND: [
+        {
+          clerkId: {
+            not: { contains: ' ' }
+          }
+        },
+        {
+          clerkId: {
+            startsWith: 'user_'
+          }
+        },
+        {
+          role: {
+            not: 'GUEST'
+          }
+        },
+        {
+          active: false
         }
       ]
     }
@@ -53,6 +83,9 @@ export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include:
           clerkId: {
             startsWith: 'user_'
           }
+        },
+        {
+          active: true
         }
       ]
     },
@@ -104,6 +137,9 @@ export async function getMealArtistById(Id: number) {
           clerkId: {
             startsWith: 'user_'
           }
+        },
+        {
+          active: true
         }
       ]
     },
@@ -111,6 +147,20 @@ export async function getMealArtistById(Id: number) {
       meals: true
     }
   })
+}
+
+export async function disableUser(id: number) {
+  return await prisma.user.update({
+    where: { id: id },
+    data: { active: false }
+  });
+}
+
+export async function enableUser(id: number) {
+  return await prisma.user.update({
+    where: { id: id },
+    data: { active: true }
+  });
 }
 
 export async function deleteUser(id: number) {
@@ -140,16 +190,6 @@ export async function deleteUser(id: number) {
   return await prisma.user.delete({
     where: { id: id }
   })
-}
-
-export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | null> {
-  return await prisma.user.findMany({
-    where: {
-      type: {
-        not: 'SYSTEM',
-      },
-    },
-  });
 }
 
 export async function getUnregisteredUsers(): Promise<Prisma.UserGetPayload<{}>[] | null> {

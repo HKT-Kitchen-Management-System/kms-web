@@ -59,6 +59,23 @@ enum OrderStatus {
   READY
 }
 
+enum WaitingSubStatus {
+  AWAITING_MEALS
+  AWAITING_MEAL_ARTISTS
+}
+
+enum ReadySubStatus {
+  AWAITING_CUSTOMER
+  AWAITING_HKT
+  BLOCKED
+}
+
+enum InProgressSubStatus {
+  DELIVERY_UNCONFIRMED
+  DELIVERY_CONFIRMED
+  DELIVERY_BLOCKED
+}
+
 enum RequestType {
   ORDER
   SHIFT
@@ -110,7 +127,7 @@ model User {
   meals              Meal[]
   picture            String?
   shifts             Shift[]
-  specialty          String? 
+  specialty          String?
   type               UserType
   active             Boolean        @default(true)
 }

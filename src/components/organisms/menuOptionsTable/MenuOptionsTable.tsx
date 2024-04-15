@@ -40,7 +40,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       },
       {
         name: 'Last Modified',
-        selector: (row: Menu) => `${row.lastModified ?? nanoid()}`
+        selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
       },
     ];
 

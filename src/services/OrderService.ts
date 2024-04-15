@@ -3,7 +3,7 @@ import { generateKeyBetween } from 'fractional-indexing';
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
-import { Prisma } from '@prisma/client';
+import { OrderStatus, Prisma, Status, SubStatus } from '@prisma/client';
 
 export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
@@ -208,7 +208,18 @@ export async function moveMenuPosition(orderId: number, menuId: number, betweenM
 
 }
 
-export async function updateOrderState(orderId: number, state: Prisma.OrderGetPayload<{}>['status']) {
+export async function updateOrderState(orderId: number, state: Prisma.OrderGetPayload<{}>['status'], SubState: Prisma.OrderGetPayload<{}>['substatus']) {
+  if (
+    (state === OrderStatus.WAITING &&
+      ![SubStatus.AWAITING_MEALS, SubStatus.AWAITING_MEAL_ARTISTS]) || (
+      state === OrderStatus.READY &&
+      ![SubStatus.AWAITING_CUSTOMER, SubStatus.AWAITING_HKT]) || (
+      state === OrderStatus.IN_PROGRESS &&
+      ![SubStatus.DELIVERY_CONFIRMED, SubStatus.DELIVERY_UNCONFIRMED]) 
+  ) {
+    throw new Error('Invalid combination of status and substatus.');
+  }
+  
   return await prisma.order.update({
     where: { id: orderId },
     data: {

@@ -59,21 +59,14 @@ enum OrderStatus {
   READY
 }
 
-enum WaitingSubStatus {
+enum SubStatus {
   AWAITING_MEALS
   AWAITING_MEAL_ARTISTS
-}
-
-enum ReadySubStatus {
   AWAITING_CUSTOMER
   AWAITING_HKT
   BLOCKED
-}
-
-enum InProgressSubStatus {
   DELIVERY_UNCONFIRMED
   DELIVERY_CONFIRMED
-  DELIVERY_BLOCKED
 }
 
 enum RequestType {
@@ -183,6 +176,7 @@ model Order {
   lastModified           DateTime             @default(now()) @updatedAt
   menuOptions            Menu[]               @relation("OrderMenuOptions")
   status                 OrderStatus
+  substatus              SubStatus?
   message                String?
   dietaryRequirements    String?
   eventDescription       String?

@@ -8,6 +8,7 @@ import { ToolTip } from "@/components/molecules/toolTip";
 import { useStyles } from "./styles";
 import { Completed, Terminated } from "@/utils/order";
 import { OrderStatusCell } from "@/components/molecules/orderStatusCell";
+import { OrderSubStatusDropDown } from "@/components/molecules/orderSubStatusDropDown"
 const { isEmtpyStr } = ValidationUtils
 
 export interface OrderProps {
@@ -30,16 +31,17 @@ export function Order(props: OrderProps) {
         <div className="pl-4">
           <Text disabled={Terminated(props.order) || Completed(props.order)} text={`Status`} variant='body1' color='black' />
         </div>
-        <OrderStatusCell left row={props.order} rowIndex={0} column={0} id={props.order.id} />
       </div>
       <div className="flex w-full gap-8">
         <div className="w-full">
+          <OrderStatusCell left row={props.order} rowIndex={0} column={0} id={props.order.id} />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Name" value={props.order.customer.name} size="large" left />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Email" value={props.order.customer.email} size="large" left />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Event Name/Type" value={`${props.order.eventDescription ?? 'Nil'}`} size="large" left />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Estimated Quantity" value={`${props.order.numberOfPeople}`} size="large" left />
         </div>
         <div className="w-full">
+          <OrderSubStatusDropDown left row={props.order} rowIndex={0} column={0} id={props.order.id} />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Created" value={props.order.customer.lastModified.toLocaleDateString()} size="large" left />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Delivery Date" value={`${DateUtils.getDateTimeString(props.order.event?.start)}`} size="large" left />
           <Field disabled={Terminated(props.order) || Completed(props.order)} label="Cuisine Preference" value={`${props.order.preferedCuisine ?? 'Nil'}`} size="large" left />

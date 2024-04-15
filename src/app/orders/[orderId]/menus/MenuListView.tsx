@@ -41,7 +41,7 @@ export function MenuListView(props: MenuListViewProps) {
       />
       <div style={$styles.root}>
         <div style={$styles.titleContainer}>
-          <Text text={`Selected Menus for ${props.customer.name} - Order ${props.order.id}`} variant="h3" />
+          <Text text={`Menu Options Chosen For Customer: "${props.customer.name}" Order: "${props.order.id}"`} variant="h4" />
         </div>
         
         <div style={$styles.table}>
@@ -58,7 +58,7 @@ export function MenuListView(props: MenuListViewProps) {
             selectedMenus={menuListView.selectedMenus}
             handleMenuClick={menuListView.handleMenuClick}
             orderId={menuListView.orderId}
-            title="Menus"
+            title="Selected Menus"
           />
         </div>
       </div>

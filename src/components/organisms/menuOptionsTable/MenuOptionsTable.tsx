@@ -4,6 +4,7 @@ import { Text } from '@/components/atoms/text';
 import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { Prisma, Menu } from '@prisma/client';
 import Fuse from 'fuse.js';
+import { useStyles } from "./styles";
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
@@ -32,6 +33,7 @@ export interface MenuOptionsTableProps {
 
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
+  const $styles = useStyles()
   const columns: TableColumn<Prisma.MenuGetPayload<{}>>[] = React.useMemo(() => {
     const cols: TableColumn<Prisma.MenuGetPayload<{}>>[] = [
       {
@@ -97,9 +99,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
             </div>
           </div>
         </div>
-        {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       </div>
-      <CreateNewListItem onClick={props.handleCreateNewClick} />
       <div>
         <DataTable
           highlightOnHover
@@ -107,8 +107,16 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
           columns={columns}
           data={searchedItems}
           pagination
+          customStyles={$styles.selectedMenuTableHead}
         />
       </div>
+      <CreateNewListItem onClick={props.handleCreateNewClick} />
+      <div className='flex gap-2 my-8'>
+        <div className='flex gap-4 w-full justify-between items-center'>
+          <Text text="Available Menus" variant='h5' />
+        </div>
+      </div>
+      {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       <div>
         <DataTable
           highlightOnHover
@@ -116,6 +124,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
           columns={columns}
           data={searchedItems}
           pagination
+          customStyles={$styles.availableMenuTableHead}
         />
       </div>
     </div>

@@ -100,20 +100,35 @@ export function AdminSidebar(props: SidebarProps) {
           />
         </SubMenu>
         <MenuItem
-          href={'/mealArtists'}
-          active={pathname === '/mealArtists'}
-          label="Meal Artists"
-        />
-        <MenuItem
           href={'/meals'}
           active={pathname === '/meals'}
           label="Meals"
         />
-        <MenuItem
-          href={'/users'}
-          active={pathname === '/users'}
-          label="Account Management"
-        />
+        <SubMenu
+          label='User Management'
+          open={true}
+        >
+          <MenuItem
+            href={'/users'}
+            active={pathname === '/users'}
+            label="Active Users"
+          />
+          <MenuItem
+            href={'/users//disabled-users'}
+            active={pathname === '/users/disabled-users'}
+            label="Disabled Users"
+          />
+          <MenuItem
+            href={'/users/meal-artists'}
+            active={pathname === '/users/meal-artists'}
+            label="Meal Artists"
+          />
+          <MenuItem
+            href={'/users/unregistered'}
+            active={pathname === '/users/unregistered'}
+            label="Unregistered Users"
+          />
+        </SubMenu>
       </Menu>
     </RPSidebar>
   )

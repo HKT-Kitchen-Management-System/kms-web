@@ -14,12 +14,80 @@ export async function addUser(params: Prisma.UserCreateInput) {
 }
 
 export async function getUsers() {
-  return await prisma.user.findMany();
+  return await prisma.user.findMany({
+    where: {
+      AND: [
+        {
+          clerkId: {
+            not: { contains: ' ' }
+          }
+        },
+        {
+          clerkId: {
+            startsWith: 'user_'
+          }
+        },
+        {
+          role: {
+            not: 'GUEST'
+          }
+        },
+        {
+          active: true
+        }
+      ]
+    }
+  });
 }
+
+export async function getDisabledUsers() {
+  return await prisma.user.findMany({
+    where: {
+      AND: [
+        {
+          clerkId: {
+            not: { contains: ' ' }
+          }
+        },
+        {
+          clerkId: {
+            startsWith: 'user_'
+          }
+        },
+        {
+          role: {
+            not: 'GUEST'
+          }
+        },
+        {
+          active: false
+        }
+      ]
+    }
+  });
+}
+
 export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include: { meals: true } }>[] | null> {
   return await prisma.user.findMany({
     where: {
-      type: 'MEAL_ARTIST',
+      AND: [
+        {
+          type: 'MEAL_ARTIST',
+        },
+        {
+          clerkId: {
+            not: { contains: ' ' }
+          }
+        },
+        {
+          clerkId: {
+            startsWith: 'user_'
+          }
+        },
+        {
+          active: true
+        }
+      ]
     },
     include: {
       meals: true
@@ -49,22 +117,106 @@ export async function generateMagicLink(mealArtist: Prisma.UserGetPayload<{}>, s
   }
 }
 
-
 export async function getMealArtistById(Id: number) {
   return await prisma.user.findUnique({
-    where: { id: Id },
+    where: {
+      id: Id,
+      AND: [
+        {
+          id: Id,
+        },
+        {
+          type: 'MEAL_ARTIST',
+        },
+        {
+          clerkId: {
+            not: { contains: ' ' }
+          }
+        },
+        {
+          clerkId: {
+            startsWith: 'user_'
+          }
+        },
+        {
+          active: true
+        }
+      ]
+    },
     include: {
       meals: true
     }
   })
 }
 
-export async function getNormalUser(): Promise<Prisma.UserGetPayload<{}>[] | null> {
+export async function disableUser(id: number) {
+  return await prisma.user.update({
+    where: { id: id },
+    data: { active: false }
+  });
+}
+
+export async function enableUser(id: number) {
+  return await prisma.user.update({
+    where: { id: id },
+    data: { active: true }
+  });
+}
+
+export async function deleteUser(id: number) {
+  const user = await getUserById(id)
+  if (!user) {
+    console.log('User not found')
+    return null
+  }
+  if (!user.clerkId) {
+    console.log('User does not have a clerkId')
+    return
+  }
+
+  console.log('Attempting to delete clerk user', user?.clerkId)
+  await clerkClient.users.deleteUser(user?.clerkId).catch((error) => {
+    console.error('Error deleting clerk user', user?.clerkId, error)
+  })
+  console.log('Deleted clerk user', user?.clerkId)
+  await prisma.user.update({
+    where: { id: id },
+    data: {
+      meals: {
+        set: []
+      },
+    }
+  })
+  return await prisma.user.delete({
+    where: { id: id }
+  })
+}
+
+export async function getUnregisteredUsers(): Promise<Prisma.UserGetPayload<{}>[] | null> {
   return await prisma.user.findMany({
     where: {
-      type: {
-        not: 'SYSTEM',
-      },
+      OR: [
+        {
+          clerkId: {
+            equals: null,
+          },
+        },
+        {
+          clerkId: {
+            not: {
+              startsWith: 'user_',
+            }
+          },
+        },
+        {
+          clerkId: {
+            contains: ' '
+          }
+        },
+        {
+          role: 'GUEST'
+        }
+      ],
     },
   });
 }
@@ -145,6 +297,7 @@ export async function getUserByClerkId(clerkId: string) {
     where: { clerkId }
   });
 }
+
 export async function getOrCreateOrUpdateUser() {
   const { userId } = auth()
   if (userId) {
@@ -158,7 +311,6 @@ export async function getOrCreateOrUpdateUser() {
     } else if (clerkUserTypeFromMetadata == 'MEAL_ARTIST') {
       userType = 'MEAL_ARTIST'
     }
-
     const clerkEmail: EmailAddress | undefined = clerkUser?.emailAddresses[0]
     const clerkPhone: PhoneNumber | undefined = clerkUser?.phoneNumbers[0]
     const clerkRoleFromMetadata = clerkUser?.publicMetadata['Role']
@@ -171,8 +323,6 @@ export async function getOrCreateOrUpdateUser() {
     } else if (clerkRoleFromMetadata == 'GUEST') {
       role = 'GUEST'
     }
-
-
     let phone: string | undefined = undefined
     if (isValidPhoneNumber(`${clerkPhone?.phoneNumber}`)) {
       const parsedPhone = parsePhoneNumber(`${clerkPhone?.phoneNumber}`, 'AU')
@@ -180,7 +330,6 @@ export async function getOrCreateOrUpdateUser() {
         phone = parsedPhone.formatInternational()
       }
     }
-
     if (!user) {
       user = await addUser({
         clerkId: userId,
@@ -192,7 +341,6 @@ export async function getOrCreateOrUpdateUser() {
         role,
       })
     }
-
     return user
   } else {
     throw new ApplicationError({ name: 'PARAM_ERROR', errorMessage: 'userId is required to get user from clerk' })

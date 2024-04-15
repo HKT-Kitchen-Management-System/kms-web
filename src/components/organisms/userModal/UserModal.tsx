@@ -6,7 +6,8 @@ import { Text } from "@/components/atoms/text";
 import TextInput from "@/components/atoms/textinput/TextInput";
 import { Modal } from "@/components/molecules/modal";
 import { useWindowSize } from "@uidotdev/usehooks";
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import { ConfirmationModal } from '../confirmationModal';
 export type UserParams = {
   firstName: string;
   lastName: string;
@@ -23,22 +24,56 @@ export interface UserModalProps {
   lastName?: string
   email?: string
   phone?: string
+  isCurrentUser: boolean
+  onDelete?: () => void
+  onDisable?: () => void
+  onEnable?: () => void
+  active: boolean
 }
 
-
-// let phone: string | undefined = undefined
-// if (isValidPhoneNumber(`${clerkPhone?.phoneNumber}`)) {
-//   const parsedPhone = parsePhoneNumber(`${clerkPhone?.phoneNumber}`, 'AU')
-//   if (parsedPhone) {
-//     phone = parsedPhone.formatInternational()
-//   }
-// }
 export function UserModal(props: UserModalProps) {
   const [firstName, setFirstName] = React.useState<string>(props.firstName ?? '')
   const [lastName, setLastName] = React.useState<string>(props.lastName ?? '')
   const [email, setEmail] = React.useState<string>(props.email ?? '')
   const [phone, setPhone] = React.useState<string>(props.phone ?? '')
+  const [showConfirmDelete, setShowConfirmDelete] = React.useState<boolean>(false)
+  const [showConfirmDisable, setShowConfirmDisable] = React.useState<boolean>(false)
+  const [showConfirmEnable, setShowConfirmEnable] = React.useState<boolean>(false)
   const ws = useWindowSize()
+
+  useEffect(() => {
+    setFirstName(props.firstName ?? '')
+    setLastName(props.lastName ?? '')
+    setEmail(props.email ?? '')
+    setPhone(props.phone ?? '')
+  }, [props.firstName, props.lastName, props.email, props.phone])
+
+  const canDelete = useMemo(() => {
+    if (!props.active) return false
+    if (props.isCurrentUser) return false
+    if (!props.onDelete) return false
+    return true
+  }, [props.onDelete, props.isCurrentUser, props.active])
+
+  const canDisable = useMemo(() => {
+    if (!props.active) return false
+    if (props.isCurrentUser) return false
+    if (!props.onDisable) return false
+    return true
+  }, [props.onDisable, props.isCurrentUser, props.active])
+
+  const canEnable = useMemo(() => {
+    if (props.active) return false
+    if (props.isCurrentUser) return false
+    if (!props.onDisable) return false
+    return true
+  }, [props.onDisable, props.isCurrentUser, props.active])
+
+  const canEdit = useMemo(() => {
+    if (!props.active) return false
+    return true
+  }, [props.active])
+
   const formattedPhone = useMemo(() => {
     try {
       if (phone.length === 0) return ''
@@ -56,8 +91,9 @@ export function UserModal(props: UserModalProps) {
       return false
     }
   }, [formattedPhone])
+
   const isEmailValid = useMemo(() => {
-    return email.length === 0 || !z.string().email().safeParse(email).success
+    return email.length !== 0 || !z.string().email().safeParse(email).success
   }, [email])
 
   function handleSubmit() {
@@ -67,6 +103,24 @@ export function UserModal(props: UserModalProps) {
   if (!ws.width || !ws.height) {
     console.log('waiting for window size')
     return null
+  }
+
+  function handleDisable() {
+    if (!props.onDisable) return
+    props.onDisable()
+    setShowConfirmDisable(false)
+  }
+
+  function handleDelete() {
+    if (!props.onDelete) return
+    props.onDelete()
+    setShowConfirmDelete(false)
+  }
+
+  function handleEnable() {
+    if (!props.onEnable) return
+    props.onEnable()
+    setShowConfirmEnable(false)
   }
 
   return (
@@ -79,15 +133,37 @@ export function UserModal(props: UserModalProps) {
           <Text text={props.title} variant="h3" />
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} items-center flex flex-col gap-4 justify-center`}>
-          <TextInput placeholder="Enter first name" setValue={setFirstName} value={firstName} variant="outlined" isValid={true} fullWidth label="First Name" />
-          <TextInput placeholder="Enter last name" setValue={setLastName} value={lastName} variant="outlined" isValid={true} fullWidth label="Last Name" />
-          <TextInput placeholder="Enter email" setValue={setEmail} value={email} variant="outlined" isValid={!isEmailValid} fullWidth label="Email" />
-          <TextInput placeholder="Enter phone" setValue={setPhone} value={formattedPhone} variant="outlined" isValid={isValidPhone} fullWidth label="Phone" />
+          <TextInput disabled={!canEdit} placeholder="Enter first name" setValue={setFirstName} value={firstName} variant="outlined" isValid={firstName !== ''} fullWidth label="First Name" />
+          <TextInput disabled={!canEdit} placeholder="Enter last name" setValue={setLastName} value={lastName} variant="outlined" isValid={lastName !== ''} fullWidth label="Last Name" />
+          <TextInput disabled={!canEdit} placeholder="Enter email" setValue={setEmail} value={email} variant="outlined" isValid={isEmailValid} fullWidth label="Email" />
+          <TextInput disabled={!canEdit} placeholder="Enter phone" setValue={setPhone} value={formattedPhone} variant="outlined" isValid={isValidPhone} fullWidth label="Phone" />
         </div>
-        <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
-          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+        <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8 flex flex-col gap-8`}>
+          {canEdit && <Button disabled={firstName === '' || !isEmailValid || !isValidPhone} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />}
+          {canDelete && <Button type='danger' loading={props.loading} text="Delete" fullWidth onClick={() => setShowConfirmDelete(true)} />}
+          {canDisable && <Button type='warning' loading={props.loading} text="Disable" fullWidth onClick={() => setShowConfirmDisable(true)} />}
+          {canEnable && <Button loading={props.loading} text="Enable" fullWidth onClick={() => setShowConfirmEnable(true)} />}
         </div>
       </div>
+      <ConfirmationModal
+        open={showConfirmDisable}
+        setOpen={setShowConfirmDisable}
+        prompt="Are you sure you want to disable this user?"
+
+        actions={[{ text: 'Yes', onClick: () => { handleDisable() }, type: 'danger' }, { text: 'No', type: 'secondary', onClick: () => { setShowConfirmDisable(false) } }]}
+      />
+      <ConfirmationModal
+        open={showConfirmDelete}
+        setOpen={setShowConfirmDelete}
+        prompt="Are you sure you want to delete this user?"
+        actions={[{ text: 'Yes', onClick: () => { handleDelete() }, type: 'danger' }, { text: 'No', type: 'secondary', onClick: () => { setShowConfirmDelete(false) } }]}
+      />
+      <ConfirmationModal
+        open={showConfirmEnable}
+        setOpen={setShowConfirmEnable}
+        prompt="Are you sure you want to enable this user?"
+        actions={[{ text: 'Yes', onClick: () => { handleEnable() } }, { text: 'No', type: 'secondary', onClick: () => { setShowConfirmEnable(false) } }]}
+      />
     </Modal>
   )
 }

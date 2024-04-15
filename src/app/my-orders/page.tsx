@@ -6,7 +6,7 @@ import { HandlePageError } from "@/components/molecules/handlePageError";
 import { handlePage } from "@/services/AuthService";
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 
-export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
+export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: true } }>
 export default async function Page() {
   const { authorized, authenticated, user } = await handlePage('myOrders')
   if (!authorized || !authenticated) {
@@ -38,11 +38,7 @@ export default async function Page() {
       }
     },
     include: {
-      event: {
-        include: {
-          location: true
-        }
-      },
+      event: true,
       shifts: true,
     }
   })

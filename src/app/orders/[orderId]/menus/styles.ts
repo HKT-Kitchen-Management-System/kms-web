@@ -86,5 +86,9 @@ export function useStyles() {
       backgroundColor: colors.background,
       width: '100%',
     } as React.CSSProperties,
+    table: {
+      alignItems: 'center',
+      width: '100%',
+    } as React.CSSProperties,
   }
 }

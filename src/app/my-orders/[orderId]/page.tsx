@@ -5,7 +5,7 @@ import { OrderMenuPreview } from "./OrderMenuPreview";
 import { HandlePageError } from "@/components/molecules/handlePageError";
 import { handlePage } from "@/services/AuthService";
 
-export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
+export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: true } }>
 export default async function Page({ params }: { params: { orderId: string } }) {
   const { authorized, authenticated, user } = await handlePage('myOrders')
   const orderId: number = parseInt(params.orderId)

@@ -87,15 +87,15 @@ export function MealModal(props: MealModalProps) {
           <ImageInput image={image} setImage={(img) => setImage(img)} id={nanoid()} />
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} items-center flex flex-col gap-4 justify-center`}>
-          <TextInput placeholder="Enter meal name" setValue={setName} value={name} variant="outlined" isValid={true} fullWidth label="Name" />
-          <TextInput placeholder="Enter meal quantity" setValue={setQuantity} value={quantity} variant="outlined" type="number" isValid={true} fullWidth label="Quantity" />
-          <TextInput placeholder="Enter meal origin" setValue={setOrigin} value={origin} variant="outlined" isValid={true} fullWidth label="Origin" />
+          <TextInput placeholder="Enter meal name" setValue={setName} value={name} variant="outlined" isValid={name !== ''} fullWidth label="Name" />
+          <TextInput placeholder="Enter meal quantity" setValue={setQuantity} value={quantity} variant="outlined" type="number" isValid={quantity !== ''} fullWidth label="Quantity" />
+          <TextInput placeholder="Enter meal origin" setValue={setOrigin} value={origin} variant="outlined" isValid={origin !== ''} fullWidth label="Origin" />
           <TextInput variant="outlined" setValue={setDescription} placeholder="Enter meal description" value={description} isValid={true} multiline rows={3} fullWidth label="description" />
         </div>
         {selectedMealArtists.length > 0 && (<MealArtistTable title="Selected Meal Artists" disableSearch onRowClicked={removeMealArtist} users={selectedMealArtists as any} />)}
         {!noNewMealArtists && <MealArtistTable title="Add Meal Artists" onRowClicked={addMealArtist} users={props.mealArtists.filter((ma) => !selectedMealArtists.includes(ma)) as any} />}
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8`}>
-          <Button loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
+          <Button disabled={name === '' || quantity === '' || origin === ''} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />
         </div>
       </div>
     </Modal>

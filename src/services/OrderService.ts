@@ -227,25 +227,4 @@ export async function updateOrderState(orderId: number, state: Prisma.OrderGetPa
     }
   });
 }
-export async function sendConfirmationEmail(order: any) {
-  const type = 'confirmation';
-  // @ts-ignore
-  await fetch('/api/send', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-
-    body: JSON.stringify({
-      name: order.name,
-      email: order.email,
-      date: order.date?.format('DD/MM/YYYY'),
-      time: order.time?.format('h:mm a'),
-      quantity: order.quantity,
-      dietary_requirements: order.dietaryRequirements,
-      message: order.message,
-      type: type,
-    }),
-  });
-}
 

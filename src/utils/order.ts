@@ -1,4 +1,5 @@
 import { OrderProps } from "@/components/templates/order"
+import { OrderWithMenuOptionsAndShifts } from "@/types"
 
 export function selectedMenu(order: OrderProps['order']) {
   return order.selectedMenus.length > 0
@@ -23,3 +24,20 @@ export function Terminated(order: OrderProps['order']): boolean {
 }
 
 
+export function getAvailableCounts(row: OrderWithMenuOptionsAndShifts): { available: number, unavailable: number, noResponse: number } {
+  let available = 0;
+  let unavailable = 0;
+  let noResponse = 0;
+  for (const shift of row.shifts) {
+    if (shift.request.status === 'APPROVED') {
+      available++;
+    }
+    if (shift.request.status === 'REJECTED') {
+      unavailable++;
+    }
+    if (shift.request.status === 'PENDING') {
+      noResponse++;
+    }
+  }
+  return { available, unavailable, noResponse };
+}

@@ -67,6 +67,7 @@ enum SubStatus {
   BLOCKED
   DELIVERY_UNCONFIRMED
   DELIVERY_CONFIRMED
+  NONE
 }
 
 enum RequestType {
@@ -176,7 +177,7 @@ model Order {
   lastModified           DateTime             @default(now()) @updatedAt
   menuOptions            Menu[]               @relation("OrderMenuOptions")
   status                 OrderStatus
-  substatus              SubStatus?
+  substatus              SubStatus            @default(NONE)
   message                String?
   dietaryRequirements    String?
   eventDescription       String?

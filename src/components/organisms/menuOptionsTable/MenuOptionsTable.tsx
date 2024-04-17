@@ -95,7 +95,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
               <Text text={props.title ?? `Meal Artist Profiles`} variant='h5' />
-              {props.onCreate && <Button onClick={props.onCreate} type='tertiary' text='Create Menu' />}
+              {props.handleCreateNewClick && <Button onClick={props.handleCreateNewClick} type='tertiary' text='Create Menu' />}
             </div>
           </div>
         </div>
@@ -110,7 +110,6 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
           customStyles={$styles.selectedMenuTableHead}
         />
       </div>
-      <CreateNewListItem onClick={props.handleCreateNewClick} />
       <div className='flex gap-2 my-8'>
         <div className='flex gap-4 w-full justify-between items-center'>
           <Text text="Available Menus" variant='h5' />

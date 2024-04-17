@@ -84,7 +84,7 @@ export function MealTable(props: MealTableProps) {
             </div>
           </div>
         </div>
-        {!props.disableSearch && (<FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />)}
+        {!props.disableSearch && (<FilterComponent placeholder={'Search by Meal Name, or Origin'} onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />)}
       </div>
       <div>
         <DataTable

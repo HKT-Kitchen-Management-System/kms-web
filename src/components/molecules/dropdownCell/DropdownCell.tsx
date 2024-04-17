@@ -28,7 +28,7 @@ type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true
 export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status: Shift['request']['status']) => void) {
   function DropdownCell(row: Shift) {
     const [value, setValue] = React.useState(statusMap[row.request.status])
-    const [prevValue, setPrevValue] = React.useState(statusMap[row.request.status])
+    const [prevValue, setPrevValue] = React.useState('')
     useEffect(() => {
       // prevent running on first render
       if (value === prevValue) {

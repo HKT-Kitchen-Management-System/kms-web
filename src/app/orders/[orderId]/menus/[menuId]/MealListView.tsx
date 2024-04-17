@@ -16,7 +16,7 @@ export interface MealListViewProps {
   menu: MenuWithItems
   customer: Customer
   event: Event
-  possibleMeals: PossibleMeals
+  possibleMeals: Set<PossibleMeals>
   mealArtists: Prisma.UserGetPayload<{ include: { meals: true } }>[]
 }
 

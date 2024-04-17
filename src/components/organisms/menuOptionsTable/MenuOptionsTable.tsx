@@ -31,11 +31,15 @@ export interface MenuOptionsTableProps {
   orderId: number
 }
 
+function handleAddMenu(menu: Menu) {
+
+}
+
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
   const $styles = useStyles()
-  const columns: TableColumn<Prisma.MenuGetPayload<{}>>[] = React.useMemo(() => {
-    const cols: TableColumn<Prisma.MenuGetPayload<{}>>[] = [
+  const columns: TableColumn<Menu>[] = React.useMemo(() => {
+    const cols: TableColumn<Menu>[] = [
       {
         name: 'Name',
         selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
@@ -44,6 +48,11 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
         name: 'Last Modified',
         selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
       },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button onClick={() => handleAddMenu(row)} text='Add to options' />
+      }
     ];
 
     return cols

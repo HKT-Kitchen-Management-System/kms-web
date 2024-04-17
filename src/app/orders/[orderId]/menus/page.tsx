@@ -27,6 +27,7 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   }
   
   const mealsArray: PossibleMeals[] = Array.from(possibleMeals.values());
+  console.log("Possible Meals", mealsArray)
 
   if (!order) {
     return (

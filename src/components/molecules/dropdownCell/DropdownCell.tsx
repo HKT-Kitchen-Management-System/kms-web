@@ -32,6 +32,8 @@ export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status
     const [value, setValue] = React.useState(statusMap[row.request.status])
 
     useEffect(() => {
+      // prevent running on first render
+      if (value === statusMap[row.request.status]) return
       handleAvailabilityChange(row, statusMapReverse[value])
     }, [value, row])
 

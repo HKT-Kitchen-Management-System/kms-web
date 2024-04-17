@@ -105,7 +105,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
           highlightOnHover
           onRowClicked={props.onRowClicked}
           columns={columns}
-          data={searchedItems}
+          data={props.selectedMenus}
           pagination
           customStyles={$styles.selectedMenuTableHead}
         />

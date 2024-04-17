@@ -11,6 +11,19 @@ export interface AvailabilityViewProps {
 }
 export function AvailabilityView(props: AvailabilityViewProps) {
   const [isClient, setIsClient] = React.useState(false)
+  const [order, setOrder] = React.useState<OrderWithMenuOptionsAndShifts>(props.order)
+
+  useEffect(() => {
+    (async () => {
+      setOrder(props.order)
+      const latestOrder = await Services.Order.getById(props.order.id)
+      if (!latestOrder) {
+        console.error('Order not found')
+        return
+      }
+      setOrder(latestOrder)
+    })()
+  }, [props.order])
 
   useEffect(() => {
     setIsClient(true)

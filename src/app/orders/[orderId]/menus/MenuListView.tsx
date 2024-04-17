@@ -40,10 +40,6 @@ export function MenuListView(props: MenuListViewProps) {
         onSubmit={menuListView.handleSubmitMenu}
       />
       <div style={$styles.root}>
-        <div style={$styles.titleContainer}>
-          <Text text={`Menu Options Chosen For Customer: "${props.customer.name}" Order: "${props.order.id}"`} variant="h4" />
-        </div>
-        
         <div style={$styles.table}>
           <MenuOptionsTable
             menus={menuListView.possibleMenus}

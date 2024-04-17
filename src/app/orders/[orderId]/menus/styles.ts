@@ -6,13 +6,9 @@ export function useStyles() {
     root: {
       width: '100%',
       height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
       alignItems: 'center',
       paddingRight: 30,
       paddingLeft: 30,
-      paddingTop: 30,
     } as React.CSSProperties,
     desktopLayout: {
       width: '100%',
@@ -20,7 +16,6 @@ export function useStyles() {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'flex-start',
-      gap: 50,
       flex: 1,
     } as React.CSSProperties,
     quoteContainer: {
@@ -87,7 +82,6 @@ export function useStyles() {
       width: '100%',
     } as React.CSSProperties,
     table: {
-      alignItems: 'center',
       width: '100%',
     } as React.CSSProperties,
   }

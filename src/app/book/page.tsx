@@ -117,7 +117,7 @@ export default function Page() {
             </FormControl>
             <FormControl>
               <TextInput fullWidth type='number' label="Estimated Quantity of People - REQUIRED *" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid || (order.firstSubmit && order.quantity !== '0')} required placeholder="Enter the quantity." />
-              {!isNonCheckedFieldValid(order.isTimeValid, order.firstSubmit) ? <FormHelperText error>Please enter in a number greater than 20 *</FormHelperText> : <FormHelperText>The amount of people being catered for (Minimum order quantity is 20 people)</FormHelperText>}
+              {!(order.isQuantityValid || (order.firstSubmit && order.quantity !== '0')) ? <FormHelperText error>Please enter in a number greater than 20 *</FormHelperText> : <FormHelperText>The amount of people being catered for (Minimum order quantity is 20 people)</FormHelperText>}
             </FormControl>
           </div>
           <div style={$styles.topRightContainer}>

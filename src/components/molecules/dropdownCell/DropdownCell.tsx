@@ -36,7 +36,7 @@ export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status
         return
       }
       handleAvailabilityChange(row, statusMapReverse[value])
-    }, [value, row])
+    }, [value, row, prevValue])
     const options = useMemo(() => {
       return [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }, { label: 'Withdrawn', value: '4', bg: colors.red }]
     }, [])

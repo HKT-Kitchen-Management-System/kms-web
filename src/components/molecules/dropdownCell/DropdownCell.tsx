@@ -28,15 +28,10 @@ type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true
 export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status: Shift['request']['status']) => void) {
   function DropdownCell(row: Shift) {
     const [value, setValue] = React.useState(statusMap[row.request.status])
-    const [prevValue, setPrevValue] = React.useState('')
+
     useEffect(() => {
-      // prevent running on first render
-      if (value === prevValue) {
-        console.log('returning because value is the same')
-        return
-      }
-      handleAvailabilityChange(row, statusMapReverse[value])
-    }, [value, row, prevValue])
+      setValue(statusMap[row.request.status])
+    }, [row])
     const options = useMemo(() => {
       return [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }, { label: 'Withdrawn', value: '4', bg: colors.red }]
     }, [])
@@ -45,7 +40,7 @@ export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status
         <SelectInput
           options={options}
           value={value}
-          setValue={(v) => { setValue(prev => { setPrevValue(prev); return v }) }}
+          setValue={(v) => { handleAvailabilityChange(row, statusMapReverse[v]); setValue(v) }}
 
           fullWidth={true}
           name='name'

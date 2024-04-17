@@ -17,14 +17,16 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
   const possibleMenusRes = await Services.Menu.getPossibleMenus(availableMealArtists?.map(m => m.id) ?? [])
   const possibleMenus = possibleMenusRes.filter((menu) => menus.find((m) => m.id === menu.id) == null)
-  const possibleMeals: Set<PossibleMeals> = new Set();
+  const possibleMeals: Map<number, PossibleMeals> = new Map();
   if (availableMealArtists) {
     for (let mealArtist of availableMealArtists) {
       for (let meal of mealArtist.meals) {
-        possibleMeals.add(meal)
+        possibleMeals.set(meal.id, meal)
       }
     }
   }
+  
+  const mealsArray: PossibleMeals[] = Array.from(possibleMeals.values());
 
   if (!order) {
     return (
@@ -48,7 +50,7 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   return (
     <MenuListView
       possibleMenus={possibleMenus}
-      possibleMeals={possibleMeals}
+      possibleMeals={mealsArray}
       customer={customer}
       order={order}
       selectedMenus={menus}

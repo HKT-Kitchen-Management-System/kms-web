@@ -17,7 +17,7 @@ export interface CreateMenuModalProps {
   setOpen: (open: boolean) => void
   onSubmit: (params: SubmitMenuParams) => void
   loading: boolean
-  meals: PossibleMeals
+  meals: Set<PossibleMeals>
 }
 export function CreateMenuModal(props: CreateMenuModalProps) {
   const [name, setName] = React.useState<string>('')
@@ -37,6 +37,7 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
   function handleSubmit() {
     props.onSubmit({ name, description, mealIds: selectedMeals })
   }
+  const mealsArray: PossibleMeals[] = Array.from(props.meals);
 
   if (!ws.width || !ws.height) return null
   return (
@@ -62,9 +63,9 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
           {
             props.meals
             &&
-            props.meals
-              .filter((meal) => meal.name.toLowerCase().includes(search.toLowerCase()) || meal.description.toLowerCase().includes(search.toLowerCase()))
-              .map((meal, index: number) => (
+            mealsArray
+              .filter((meal: PossibleMeals) => meal.name.toLowerCase().includes(search.toLowerCase()) || meal.description.toLowerCase().includes(search.toLowerCase()))
+              .map((meal: PossibleMeals, index: number) => (
                 <MealListItem
                   key={`${meal.id} ${index} ${meal.name}`}
                   checked={selectedMeals.includes(meal.id)}

@@ -19,7 +19,7 @@ export interface MenuListViewProps {
   possibleMenus: OrderWithMenuOptionsAndShifts['menuOptions']
   customer: Customer
   event: Event
-  possibleMeals: PossibleMeals
+  possibleMeals: Set<PossibleMeals>
 }
 export function MenuListView(props: MenuListViewProps) {
   const menuListView = useMenuListView(props)

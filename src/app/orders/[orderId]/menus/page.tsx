@@ -17,11 +17,11 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
   const possibleMenusRes = await Services.Menu.getPossibleMenus(availableMealArtists?.map(m => m.id) ?? [])
   const possibleMenus = possibleMenusRes.filter((menu) => menus.find((m) => m.id === menu.id) == null)
-  const possibleMeals: PossibleMeals = []
+  const possibleMeals: Set<PossibleMeals> = new Set();
   if (availableMealArtists) {
     for (let mealArtist of availableMealArtists) {
       for (let meal of mealArtist.meals) {
-        possibleMeals.push(meal)
+        possibleMeals.add(meal)
       }
     }
   }

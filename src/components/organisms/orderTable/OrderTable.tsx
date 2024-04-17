@@ -37,6 +37,11 @@ export function OrderTable(props: OrderTableProps) {
         cell: (row: OrderWithMenuOptionsAndShifts, rowIndex: number, column: any, id: string | number) => <OrderStatusCell row={row} rowIndex={rowIndex} column={column} id={row.id} />,
       },
       {
+        name: 'SubStatus',
+        selector: (row: OrderWithMenuOptionsAndShifts) => row.id,
+        cell: (row: OrderWithMenuOptionsAndShifts, rowIndex: number, column: any, id: string | number) => <OrderStatusCell row={row} rowIndex={rowIndex} column={column} id={row.id} />,
+      },
+      {
         name: 'Name',
         selector: (row: OrderWithMenuOptionsAndShifts) => row.customer.name,
       },

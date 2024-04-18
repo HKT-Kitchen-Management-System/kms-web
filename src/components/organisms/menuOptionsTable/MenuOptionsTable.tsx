@@ -53,7 +53,7 @@ React.useEffect(() => {
   }
   
   const $styles = useStyles()
-  const columns: TableColumn<Menu>[] = React.useMemo(() => {
+  const columnsAvailable: TableColumn<Menu>[] = React.useMemo(() => {
     const cols: TableColumn<Menu>[] = [
       {
         name: 'Name',
@@ -67,6 +67,25 @@ React.useEffect(() => {
         name: '',
         selector: (row: Menu) => row.id,
         cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add to options' />
+      }
+    ];
+
+    return cols
+  }, []);
+  const columnsSelected: TableColumn<Menu>[] = React.useMemo(() => {
+    const cols: TableColumn<Menu>[] = [
+      {
+        name: 'Name',
+        selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
+      },
+      {
+        name: 'Last Modified',
+        selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
+      },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuToOptions(row)} text='Remove from options' />
       }
     ];
 
@@ -125,7 +144,7 @@ React.useEffect(() => {
         <DataTable
           highlightOnHover
           onRowClicked={removeMenuToOptions}
-          columns={columns}
+          columns={columnsSelected}
           data={selectedOption}
           pagination
           customStyles={$styles.selectedMenuTableHead}
@@ -141,8 +160,8 @@ React.useEffect(() => {
         <DataTable
           highlightOnHover
           onRowClicked={addMenuToOptions}
-          columns={columns}
-          data={searchedItems.filter((ma) => !selectedOption.includes(ma))}
+          columns={columnsAvailable}
+          data={searchedItems.filter((mo) => !selectedOption.includes(mo))}
           pagination
           customStyles={$styles.availableMenuTableHead}
         />

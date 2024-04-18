@@ -3,13 +3,13 @@ import * as React from "react"
 import { UserTable } from "@/components/organisms/userTable";
 import { useEffect, useState } from "react";
 import { UserListSummary } from "@/types";
-import { Prisma } from "@prisma/client";
+import { Prisma, User } from "@prisma/client";
 import { Services } from "@/services";
 import { UserParams } from "@/components/organisms/userModal";
 import { nanoid } from "nanoid";
 import { EditUserModal } from "@/components/organisms/editUserModal";
 import { CreateUserModal } from "@/components/organisms/createUserModal";
-import { userHasActiveShifts } from "@/utils/order";
+import { sendAvailabilityQueries, sendAvailabilityQueriesToMealArtist, userHasActiveShifts } from "@/utils/order";
 
 
 export interface UserTableProps {
@@ -114,11 +114,27 @@ export function UserTableView(props: UserTableProps) {
     })()
   }
 
+  async function handleOnCreateMealArtist(user: User) {
+    console.log('creating meal artist')
+    const orders = await Services.Order.getOrdersByStatus(['WAITING', 'READY'])
+    for (const order of orders) {
+      const shift = await Services.Shift.createShiftForMealArtist(order, user)
+      if (!shift) {
+        console.error('Failed to create shift for meal artist')
+        return
+      }
+      await sendAvailabilityQueriesToMealArtist(shift)
+    }
+  }
+
   function handleTypeChange(row: UserListSummary, type: UserListSummary['type']) {
     (async () => {
-      await Services.User.updateUser({
+      const updatedUser = await Services.User.updateUser({
         type: type,
       }, row.id)
+      if (type === 'MEAL_ARTIST') {
+        await handleOnCreateMealArtist(updatedUser)
+      }
     })()
   }
 

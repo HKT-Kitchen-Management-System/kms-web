@@ -53,36 +53,37 @@ export async function sendAvailabilityQueries(order: OrderWithMenuOptionsAndShif
     .then((o: OrderWithMenuOptionsAndShifts | null) => sendAvailabilityQuerySmsMessages(o))
 }
 
-async function sendAvailabilityQuerySmsMessages(order: OrderProps['order'] | null): Promise<void> {
+export async function sendAvailabilityQuerySmsMessages(order: OrderProps['order'] | null): Promise<void> {
   if (!order) {
     console.log('sendAvailabilityQuerySmsMessages: order is null')
     return
   }
-  console.log('createMessage')
-  console.log('order', order)
-  console.log("shifts", order.shifts)
   for (const shift of order.shifts) {
-    const mealArtist = shift.mealArtist
-    if (!mealArtist.active) {
-      console.log('mealArtist is not active, skipping', mealArtist)
-      continue
-    }
-    console.log('mealArtist', mealArtist)
-    if (process.env.NEXT_PUBLIC_TEST_PHONE && process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID) {
-      console.log('Test phone and meal artist id detected')
-      if (mealArtist.id !== parseInt(process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID)) continue
-      mealArtist.internationalPhone = process.env.NEXT_PUBLIC_TEST_PHONE
-    }
-    if (mealArtist.internationalPhone) {
-      const magicLink = await generateMagicLink(mealArtist, shift.id)
-      console.log('magicLink', magicLink)
-      if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
-        console.log('SMS_DISABLED')
-        return
-      } else {
-        console.log('SMS_ENABLED')
-        await sendMessage(mealArtist.internationalPhone, buildSmsMessage(magicLink, mealArtist.firstName))
-      }
+    sendAvailabilityQueriesToMealArtist(shift)
+  }
+}
+
+export async function sendAvailabilityQueriesToMealArtist(shift: OrderProps['order']['shifts'][0]) {
+  const mealArtist = shift.mealArtist
+  if (!mealArtist.active) {
+    console.log('mealArtist is not active, skipping', mealArtist)
+    return
+  }
+  console.log('mealArtist', mealArtist)
+  if (process.env.NEXT_PUBLIC_TEST_PHONE && process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID) {
+    console.log('Test phone and meal artist id detected')
+    if (mealArtist.id !== parseInt(process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID)) return
+    mealArtist.internationalPhone = process.env.NEXT_PUBLIC_TEST_PHONE
+  }
+  if (mealArtist.internationalPhone) {
+    const magicLink = await generateMagicLink(mealArtist, shift.id)
+    console.log('magicLink', magicLink)
+    if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
+      console.log('SMS_DISABLED')
+      return
+    } else {
+      console.log('SMS_ENABLED')
+      await sendMessage(mealArtist.internationalPhone, buildSmsMessage(magicLink, mealArtist.firstName))
     }
   }
 }

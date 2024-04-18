@@ -3,6 +3,7 @@ import { generateKeyBetween } from 'fractional-indexing';
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
+import { Services } from '.';
 import { Menu, Prisma } from '@prisma/client';
 
 export async function addOrder(params: Prisma.OrderCreateInput) {
@@ -305,3 +306,18 @@ export async function getOrdersByStatus(statuses: Prisma.OrderGetPayload<{}>['st
     }
   });
 }
+export async function onSetMealArtistAvailable(orderId: number) {
+  console.log('onSetMealArtistAvailable', orderId)
+  const order = await Services.Order.getById(orderId)
+  if (!order) {
+    console.error('Order not found')
+    return
+  }
+  const availableMealArtists = order.shifts.filter(shift => shift.request?.status === 'APPROVED').map(shift => shift.mealArtist)
+  const numAvailableMealArtists = availableMealArtists.length
+  const enoughMealArtists = numAvailableMealArtists >= order.minMealArtistsRequired
+  if (enoughMealArtists) {
+    await updateOrderState(orderId, 'READY')
+  }
+}
+

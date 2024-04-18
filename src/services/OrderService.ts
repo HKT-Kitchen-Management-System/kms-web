@@ -3,7 +3,6 @@ import { generateKeyBetween } from 'fractional-indexing';
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
-import { Prisma } from '@prisma/client';
 import { Services } from '.';
 import { Menu, Prisma } from '@prisma/client';
 

@@ -31,6 +31,44 @@ export async function withdrawCurrentUserFromOrder(orderId: number) {
   await Services.Request.updateRequestStatus(shift?.requestId, 'WITHDRAWN')
 }
 
+export async function getActiveShiftsByMealArtistId(clerkId: string) {
+  return prisma.shift.findMany({
+    where: {
+      mealArtist: {
+        clerkId: clerkId
+      },
+      AND: {
+        order: {
+          status: {
+            notIn: ['COMPLETED', 'TERMINATED', 'NEW']
+          },
+          AND: {
+            selectedMenus: {
+              none: {
+                items: {
+                  some: {
+                    mealArtists: {
+                      some: {
+                        clerkId: clerkId
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+      },
+    },
+    include: {
+      request: true,
+      event: true,
+      mealArtist: true,
+    }
+
+  })
+}
+
 export async function getShiftsByMealArtistId(clerkId: string) {
   return prisma.shift.findMany({
     where: {

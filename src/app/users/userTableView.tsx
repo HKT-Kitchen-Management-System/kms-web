@@ -9,6 +9,7 @@ import { UserParams } from "@/components/organisms/userModal";
 import { nanoid } from "nanoid";
 import { EditUserModal } from "@/components/organisms/editUserModal";
 import { CreateUserModal } from "@/components/organisms/createUserModal";
+import { userHasActiveShifts } from "@/utils/order";
 
 
 export interface UserTableProps {
@@ -20,11 +21,27 @@ export function UserTableView(props: UserTableProps) {
   const [isClient, setIsClient] = useState(false)
   const [userOpen, setUserOpen] = React.useState(false)
   const [selectedUser, setSelectedUser] = React.useState<Prisma.UserGetPayload<{}> | null>(null)
+  const [selectedUserHasActiveShifts, setSelectedUserHasActiveShifts] = React.useState(false)
   const [users, setUsers] = React.useState<Prisma.UserGetPayload<{}>[]>(props.users)
   const [createOpen, setCreateOpen] = React.useState(false)
+
   useEffect(() => {
     setIsClient(true)
   }, [])
+
+  useEffect(() => {
+    (async () => {
+      if (!selectedUser) return
+      if (!selectedUser.clerkId) {
+        console.error('Selected user does not have a clerkId')
+        return
+      }
+      const activeShifts = await userHasActiveShifts(selectedUser.clerkId)
+      console.log('activeShifts', activeShifts)
+      setSelectedUserHasActiveShifts(activeShifts)
+    })()
+  }, [selectedUser])
+
   if (!isClient) {
     return null
   }
@@ -118,6 +135,7 @@ export function UserTableView(props: UserTableProps) {
       {
         userOpen && selectedUser && (
           <EditUserModal
+            hasActiveShifts={selectedUserHasActiveShifts}
             isCurrentUser={selectedUser.id === props.currentUserId}
             onDisable={handleDisableUser}
             onDelete={handleDeleteUser}

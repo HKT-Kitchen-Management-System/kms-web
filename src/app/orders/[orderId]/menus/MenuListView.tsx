@@ -12,7 +12,6 @@ import { useStyles } from './styles'
 import { OnOptionSelect } from '@/components/molecules/menuListItem'
 import { MenuOptionsTable } from '@/components/organisms/menuOptionsTable'
 import { Button } from "@/components/atoms/button"
-
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
   selectedMenus: OrderWithMenuOptionsAndShifts['menuOptions']

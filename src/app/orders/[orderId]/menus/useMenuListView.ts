@@ -97,7 +97,7 @@ export function useMenuListView(props: MenuListViewProps) {
     (async () => {
       try {
         setLoading(true)
-        const menu = await Services.Order.addMenuToOrder(params, order.id)
+        const menu = await Services.Order.addNewMenuToOrder(params, order.id)
         const fullOrder: OrderWithMenuOptionsAndShifts | null = await Services.Order.getById(order.id)
         if (!fullOrder) return
         const fullMenu = fullOrder.menuOptions.find((m) => m.id === menu.id)

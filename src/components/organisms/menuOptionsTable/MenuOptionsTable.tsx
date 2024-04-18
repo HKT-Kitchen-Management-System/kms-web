@@ -12,6 +12,7 @@ import { nanoid } from 'nanoid';
 import { uniqBy } from '@/utils/array';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
+import { Services } from "@/services"
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -40,16 +41,23 @@ React.useEffect(() => {
 }, [props.selectedMenuIds, props.selectedMenus])
 
   function addMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
-    setSelectedOption((prev) => {
+    (async () => {
+    await Services.Order.addProposedMenuOptionToOrder(menu, props.orderId)
+    await setSelectedOption((prev) => {
       if (prev.includes(menu)) return prev
       return [...prev, menu]
     })
+    })()
   }
 
   function removeMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
-    setSelectedOption((prev) => {
+    (async () => {
+    await Services.Order.removeProposedMenuFromOrder(menu, props.orderId)
+    await setSelectedOption((prev) => {
       return prev.filter((mo) => mo.id !== menu.id)
     })
+    })()
+
   }
   
   const $styles = useStyles()

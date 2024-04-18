@@ -7,6 +7,7 @@ import React from 'react'
 import { useMenuListView } from './useMenuListView'
 import { useStyles } from './styles'
 import { MenuOptionsTable } from '@/components/organisms/menuOptionsTable'
+import { Button } from '@/components/atoms/button'
 
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
@@ -51,6 +52,9 @@ export function MenuListView(props: MenuListViewProps) {
             orderId={menuListView.orderId}
             title="Selected Menus"
           />
+        </div>
+        <div className='flex items-end w-full justify-center'>
+          <Button text='See Preview' onClick={menuListView.onSeePreviewClick} />
         </div>
       </div>
     </>

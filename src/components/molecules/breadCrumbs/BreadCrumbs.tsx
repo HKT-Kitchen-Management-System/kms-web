@@ -18,6 +18,7 @@ const breadCrumbMap: Record<string, string> = {
   'disabled-users': 'Disabled Users',
   'unregistered': 'Unregistered Users',
   'meal-artists': 'Meal Artists',
+  'quote': 'Quote Preview',
 }
 
 function getBreadCrumbName(path: string, previousPath: string) {

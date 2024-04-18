@@ -1,4 +1,7 @@
 import { OrderProps } from "@/components/templates/order"
+import { Services } from "@/services"
+import { sendMessage } from "@/services/TwilioService"
+import { generateMagicLink } from "@/services/UserService"
 import { OrderWithMenuOptionsAndShifts } from "@/types"
 
 export function selectedMenu(order: OrderProps['order']) {
@@ -41,3 +44,52 @@ export function getAvailableCounts(row: OrderWithMenuOptionsAndShifts): { availa
   }
   return { available, unavailable, noResponse };
 }
+
+export async function sendAvailabilityQueries(order: OrderWithMenuOptionsAndShifts): Promise<void> {
+  console.log('sendAvailabilityQueries')
+  return Services.Shift.deleteShifts(order.id)
+    .then(() => Services.Shift.createShifts(order.id))
+    .then(() => Services.Order.getById(order.id))
+    .then((o: OrderWithMenuOptionsAndShifts | null) => sendAvailabilityQuerySmsMessages(o))
+}
+
+async function sendAvailabilityQuerySmsMessages(order: OrderProps['order'] | null): Promise<void> {
+  if (!order) {
+    console.log('sendAvailabilityQuerySmsMessages: order is null')
+    return
+  }
+  console.log('createMessage')
+  console.log('order', order)
+  console.log("shifts", order.shifts)
+  for (const shift of order.shifts) {
+    const mealArtist = shift.mealArtist
+    if (!mealArtist.active) {
+      console.log('mealArtist is not active, skipping', mealArtist)
+      continue
+    }
+    console.log('mealArtist', mealArtist)
+    if (process.env.NEXT_PUBLIC_TEST_PHONE && process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID) {
+      console.log('Test phone and meal artist id detected')
+      if (mealArtist.id !== parseInt(process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID)) continue
+      mealArtist.internationalPhone = process.env.NEXT_PUBLIC_TEST_PHONE
+    }
+    if (mealArtist.internationalPhone) {
+      const magicLink = await generateMagicLink(mealArtist, shift.id)
+      console.log('magicLink', magicLink)
+      if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
+        console.log('SMS_DISABLED')
+        return
+      } else {
+        console.log('SMS_ENABLED')
+        await sendMessage(mealArtist.internationalPhone, buildSmsMessage(magicLink, mealArtist.firstName))
+      }
+    }
+  }
+}
+
+function buildSmsMessage(magicLink: string | null, name: string | null) {
+  if (!magicLink) return `Hi, you have a new availability request. Please Sign in here to respond ${process.env.BASE_URL}/sign-in. Thanks, Her Kitchen Table`
+  if (!name) return `Hi, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
+  return `Hi ${name}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
+}
+

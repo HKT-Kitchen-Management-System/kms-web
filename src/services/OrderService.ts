@@ -109,7 +109,7 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
   });
 }
 
-export async function addMenuToOrder(params: SubmitMenuParams, orderId: number) {
+export async function addNewMenuToOrder(params: SubmitMenuParams, orderId: number) {
   return await prisma.menu.create({
     data: {
       name: params.name,

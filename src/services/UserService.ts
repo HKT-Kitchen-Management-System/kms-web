@@ -235,6 +235,7 @@ export async function updateUser(params: Prisma.UserUpdateInput, userId: number 
 }
 
 export async function updateMealsAttachedToUser(userId: number, mealIds: number[]) {
+  console.log('mealIds', mealIds)
   return await prisma.user.update({
     where: { id: userId },
     data: {

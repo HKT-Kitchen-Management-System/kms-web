@@ -93,3 +93,10 @@ function buildSmsMessage(magicLink: string | null, name: string | null) {
   return `Hi ${name}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
 }
 
+export async function userHasActiveShifts(clerkId: string | null): Promise<boolean> {
+  if (!clerkId) return false
+  const shifts = await Services.Shift.getActiveShiftsByMealArtistId(clerkId).catch((e) => { console.error(e) })
+  if (!shifts) return false
+  console.log('shifts', shifts)
+  return shifts.length > 0
+}

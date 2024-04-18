@@ -5,6 +5,7 @@ import { prisma } from '@/prisma';
 import type * as Types from '@/types';
 import { Prisma } from '@prisma/client';
 import { Services } from '.';
+import { Menu, Prisma } from '@prisma/client';
 
 export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
@@ -59,7 +60,28 @@ export async function getOrders() {
     }
   });
 }
-
+export async function addProposedMenuOptionToOrder(menu: Menu, orderId: number) {
+  return await prisma.menu.update({
+    where: {
+      id: menu.id
+    },
+    data: {
+      ordersProposedIn: {
+        connect: [{ id: orderId }]
+      },
+    },
+  });
+}
+export async function removeProposedMenuFromOrder(menu: Menu, orderId: number) {
+  return await prisma.menu.update({
+    where: { id: menu.id },
+    data: {
+      ordersProposedIn: {
+        disconnect: [{ id: orderId }]
+      }
+    }
+  });
+}
 export async function removeMenuFromOrder(menuId: number, orderId: number) {
   return await prisma.order.update({
     where: { id: orderId },
@@ -130,7 +152,7 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
   });
 }
 
-export async function addMenuToOrder(params: SubmitMenuParams, orderId: number) {
+export async function addNewMenuToOrder(params: SubmitMenuParams, orderId: number) {
   return await prisma.menu.create({
     data: {
       name: params.name,

@@ -12,6 +12,7 @@ import { nanoid } from 'nanoid';
 import { uniqBy } from '@/utils/array';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
+import { Services } from "@/services"
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -33,9 +34,35 @@ export interface MenuOptionsTableProps {
 
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
+  const [selectedOption, setSelectedOption] = React.useState<Menu[]>(props.selectedMenuIds ? props.selectedMenus.filter((ma) => props.selectedMenuIds?.includes(ma.id)) : [])
+
+React.useEffect(() => {
+  setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
+}, [props.selectedMenuIds, props.selectedMenus])
+
+  function addMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+    (async () => {
+    await Services.Order.addProposedMenuOptionToOrder(menu, props.orderId)
+    await setSelectedOption((prev) => {
+      if (prev.includes(menu)) return prev
+      return [...prev, menu]
+    })
+    })()
+  }
+
+  function removeMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+    (async () => {
+    await Services.Order.removeProposedMenuFromOrder(menu, props.orderId)
+    await setSelectedOption((prev) => {
+      return prev.filter((mo) => mo.id !== menu.id)
+    })
+    })()
+
+  }
+  
   const $styles = useStyles()
-  const columns: TableColumn<Prisma.MenuGetPayload<{}>>[] = React.useMemo(() => {
-    const cols: TableColumn<Prisma.MenuGetPayload<{}>>[] = [
+  const columnsAvailable: TableColumn<Menu>[] = React.useMemo(() => {
+    const cols: TableColumn<Menu>[] = [
       {
         name: 'Name',
         selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
@@ -44,6 +71,30 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
         name: 'Last Modified',
         selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
       },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add to options' />
+      }
+    ];
+
+    return cols
+  }, []);
+  const columnsSelected: TableColumn<Menu>[] = React.useMemo(() => {
+    const cols: TableColumn<Menu>[] = [
+      {
+        name: 'Name',
+        selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
+      },
+      {
+        name: 'Last Modified',
+        selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
+      },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuToOptions(row)} text='Remove from options' />
+      }
     ];
 
     return cols
@@ -71,10 +122,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       // ignoreFieldNorm: false,
       // fieldNormWeight: 1,
       keys: [
-        "firstName",
-        "lastName",
-        "specialty",
-        "email"
+        "name",
       ]
     };
 
@@ -103,9 +151,9 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={props.onRowClicked}
-          columns={columns}
-          data={props.selectedMenus}
+          onRowClicked={removeMenuToOptions}
+          columns={columnsSelected}
+          data={selectedOption}
           pagination
           customStyles={$styles.selectedMenuTableHead}
         />
@@ -119,9 +167,9 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={props.onRowClicked}
-          columns={columns}
-          data={searchedItems}
+          onRowClicked={addMenuToOptions}
+          columns={columnsAvailable}
+          data={searchedItems.filter((mo) => !selectedOption.includes(mo))}
           pagination
           customStyles={$styles.availableMenuTableHead}
         />

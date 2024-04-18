@@ -7,8 +7,7 @@ import React from 'react'
 import { useMenuListView } from './useMenuListView'
 import { useStyles } from './styles'
 import { MenuOptionsTable } from '@/components/organisms/menuOptionsTable'
-import { Button } from '@/components/atoms/button'
-
+import { Button } from "@/components/atoms/button"
 export interface MenuListViewProps {
   order: OrderWithMenuOptionsAndShifts
   selectedMenus: OrderWithMenuOptionsAndShifts['menuOptions']

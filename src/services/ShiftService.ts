@@ -1,8 +1,9 @@
 "use server"
 import { prisma } from '@/prisma'
-import { Prisma } from '@prisma/client'
+import { Prisma, User } from '@prisma/client'
 import { Services } from '.'
 import { auth } from '@clerk/nextjs'
+import { OrderWithMenuOptionsAndShifts } from '@/types'
 
 export async function getShiftsByOrderId(orderId: number) {
   return prisma.shift.findMany({
@@ -136,34 +137,45 @@ export async function createShifts(orderId: number) {
     return true
   })
   return await Promise.all(mealArtists.map(async (mealArtist) => {
-    const orderEventStartDate = new Date(order?.event?.start ?? new Date());
-    const twoHoursBeforeStartDate = new Date(orderEventStartDate.getTime() - (2 * 60 * 60 * 1000));
-    const event = await prisma.event.create({
-      data: {
-        start: twoHoursBeforeStartDate,
-        end: new Date(),
-        type: 'SHIFT',
-      },
-    });
-    if (!event) {
-      throw new Error('Failed to create event')
-    }
-
-    const request = await prisma.request.create({
-      data: {
-        type: 'SHIFT',
-        status: 'PENDING',
-      }
-    })
-    const input: Prisma.ShiftCreateInput = {
-      event: { connect: { id: event.id } },
-      request: { connect: { id: request.id } },
-      order: { connect: { id: orderId } },
-      mealArtist: { connect: { id: mealArtist.id } },
-      maxResponseTime: 10
-    }
-    return await prisma.shift.create({ data: input })
+    return await createShiftForMealArtist(order, mealArtist)
   }))
+}
+
+export async function createShiftForMealArtist(order: OrderWithMenuOptionsAndShifts, mealArtist: User) {
+  const orderId = order.id
+  const orderEventStartDate = new Date(order?.event?.start ?? new Date());
+  const twoHoursBeforeStartDate = new Date(orderEventStartDate.getTime() - (2 * 60 * 60 * 1000));
+  const event = await prisma.event.create({
+    data: {
+      start: twoHoursBeforeStartDate,
+      end: new Date(),
+      type: 'SHIFT',
+    },
+  });
+  if (!event) {
+    throw new Error('Failed to create event')
+  }
+
+  const request = await prisma.request.create({
+    data: {
+      type: 'SHIFT',
+      status: 'PENDING',
+    }
+  })
+  const input: Prisma.ShiftCreateInput = {
+    event: { connect: { id: event.id } },
+    request: { connect: { id: request.id } },
+    order: { connect: { id: orderId } },
+    mealArtist: { connect: { id: mealArtist.id } },
+    maxResponseTime: 10
+  }
+  const newShift = await prisma.shift.create({ data: input })
+  const newOrder = await Services.Order.getById(newShift.orderId)
+  if (!newOrder) {
+    throw new Error('Failed to create shift')
+  }
+  return newOrder.shifts.find((shift) => shift.id === newShift.id)
+
 }
 
 export async function deleteShifts(orderId: number) {

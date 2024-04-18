@@ -73,6 +73,10 @@ React.useEffect(() => {
         selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
       },
       {
+        name: 'Price PP',
+        selector: (row: Menu) => `${row.price ?? nanoid()}`,
+      },
+      {
         name: '',
         selector: (row: Menu) => row.id,
         cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add' />

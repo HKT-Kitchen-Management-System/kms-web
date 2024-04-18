@@ -19,7 +19,6 @@ export function validateClerkId(clerkId: any): boolean {
 }
 
 export function validateImageUrl(url: any): boolean {
-  console.log('validateImageUrl', url)
   if (url === null || url === undefined) {
     return false
   }

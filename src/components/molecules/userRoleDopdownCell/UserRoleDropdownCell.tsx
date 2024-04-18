@@ -21,7 +21,6 @@ const roleMapReverse: { [key: string]: User['role'] } = {
   '3': 'MANAGER',
   '2': 'MEMBER',
   '1': 'GUEST',
-
 }
 
 export function UserRoleDropdownCellWithCb(handleChange: (row: User, role: User['role']) => void) {
@@ -29,8 +28,8 @@ export function UserRoleDropdownCellWithCb(handleChange: (row: User, role: User[
     const [value, setValue] = React.useState(roleMap[row.role])
 
     useEffect(() => {
-      handleChange(row, roleMapReverse[value])
-    }, [value, row])
+      setValue(roleMap[row.role])
+    }, [row])
 
     const options = useMemo(() => {
       return [{ label: 'GUEST', value: '1', bg: colors.gray }, { label: 'MEMBER', value: '2', bg: colors.gray }, { label: 'MANAGER', value: '3', bg: colors.gray }, { label: 'ADMINISTRATOR', value: '4', bg: colors.gray }]
@@ -38,7 +37,13 @@ export function UserRoleDropdownCellWithCb(handleChange: (row: User, role: User[
 
     return (
       <div className='p-2 w-full'>
-        <SelectInput options={options} value={value} setValue={setValue} fullWidth={true} name='name' />
+        <SelectInput
+          options={options}
+          value={value}
+          setValue={(v) => { handleChange(row, roleMapReverse[v]); setValue(v) }}
+          fullWidth={true}
+          name='name'
+        />
       </div>
     )
   }

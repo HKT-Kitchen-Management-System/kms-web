@@ -31,6 +31,10 @@ export function useMenuListView(props: MenuListViewProps) {
   const $styles = useStyles()
   const router = useRouter()
 
+  function onSeePreviewClick() {
+    router.push(`/orders/${order.id}/quote`)
+  }
+
   function handleMenuClick(menu: Menu) {
     if (!editing) {
       router.push(`/orders/${order.id}/menus/${menu.id}`)
@@ -145,6 +149,7 @@ export function useMenuListView(props: MenuListViewProps) {
     selectedMenuIds,
     setSelectedMenus,
     orderId: props.order.id,
+    onSeePreviewClick,
   }
 
 }

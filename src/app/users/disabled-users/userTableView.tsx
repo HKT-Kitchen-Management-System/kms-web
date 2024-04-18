@@ -128,6 +128,7 @@ export function UserTableView(props: UserTableProps) {
       {
         userOpen && selectedUser && (
           <EditUserModal
+            hasActiveShifts={false}
             onEnable={handleEnableUser}
             isCurrentUser={selectedUser.id === props.currentUserId}
             onDisable={handleDisableUser}

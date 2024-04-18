@@ -26,7 +26,6 @@ export function EventsView(props: EventViewProps) {
         type: 'ORDER',
       })
     })()
-
   }
 
   function handleCreateEvent(params: EventParams) {

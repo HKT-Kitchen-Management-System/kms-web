@@ -1,7 +1,5 @@
 'use client'
 import { Customer, Event } from "@prisma/client";
-import { useState, useEffect } from "react";
-import { DateUtils } from '@/utils';
 import { Order } from '@/components/templates/order';
 import { OrderWithMenuOptionsAndShifts } from '@/types';
 import { useOrder } from './useOrder';
@@ -14,12 +12,7 @@ export interface OrderViewProps {
 }
 
 export function OrderView({ order, customer, event }: OrderViewProps) {
-  const [dateString, setDateString] = useState<string>('')
   const ord = useOrder(order)
-
-  useEffect(() => {
-    setDateString(`Due date: ${event.start.toLocaleDateString("en-au")}  -  ${DateUtils.getRelativeTimeString(event.start)}`)
-  }, [event.start])
 
   if (!order || !customer || !event) return <LoadingScreen />
 

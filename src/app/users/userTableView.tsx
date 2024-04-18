@@ -118,7 +118,6 @@ export function UserTableView(props: UserTableProps) {
     console.log('creating meal artist')
     const orders = await Services.Order.getOrdersByStatus(['WAITING', 'READY'])
     for (const order of orders) {
-      await sendAvailabilityQueries(order)
       const shift = await Services.Shift.createShiftForMealArtist(order, user)
       if (!shift) {
         console.error('Failed to create shift for meal artist')

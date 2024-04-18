@@ -120,3 +120,12 @@ export async function createShifts(orderId: number) {
     return await prisma.shift.create({ data: input })
   }))
 }
+
+export async function deleteShifts(orderId: number) {
+  console.log('deleteShifts', orderId)
+  return prisma.shift.deleteMany({
+    where: {
+      orderId
+    }
+  })
+}

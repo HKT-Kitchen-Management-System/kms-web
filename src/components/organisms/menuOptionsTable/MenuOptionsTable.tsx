@@ -75,6 +75,11 @@ React.useEffect(() => {
         name: '',
         selector: (row: Menu) => row.id,
         cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add to options' />
+      },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} text='Edit' />
       }
     ];
 
@@ -93,7 +98,7 @@ React.useEffect(() => {
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuToOptions(row)} text='Remove from options' />
+        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} text='Edit' />
       }
     ];
 

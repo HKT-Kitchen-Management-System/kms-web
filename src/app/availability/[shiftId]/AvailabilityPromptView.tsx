@@ -1,7 +1,6 @@
 'use client'
 import { AvailabilityPrompt } from '@/components/molecules/availabilityPrompt'
 import { Services } from '@/services'
-import { onSetMealArtistAvailable } from '@/utils/order'
 import { Prisma } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
@@ -16,9 +15,6 @@ export function AvailabilityPromptView(props: AvailabilityPromptProps) {
   function handleOnSubmit(accept: boolean) {
     (async () => {
       await Services.Request.updateRequestStatus(props.shift.requestId, accept ? 'APPROVED' : 'REJECTED')
-      if (accept) {
-        await onSetMealArtistAvailable(props.shift.id, props.shift.orderId)
-      }
       router.push('/availability')
     })()
   }

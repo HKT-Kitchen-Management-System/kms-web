@@ -34,6 +34,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ status: 'ok' });
   } catch (error) {
     console.error('Error handling request:', error);
-    return NextResponse.error()
+    return new Response("Authentication Required!", {
+      status: 401,
+    });
   }
 }

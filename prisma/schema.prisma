@@ -175,6 +175,7 @@ model Order {
   MenuOptionPositions    MenuOptionPosition[]
   minMealArtistsRequired Int                  @default(2)
   notes                  String?
+  lastCheckedEpoch_ms    Int?
 }
 
 model Menu {

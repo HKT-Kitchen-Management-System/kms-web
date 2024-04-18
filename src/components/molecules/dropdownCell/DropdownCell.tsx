@@ -41,7 +41,6 @@ export function DropdownCellWithCb(handleAvailabilityChange: (row: Shift, status
           options={options}
           value={value}
           setValue={(v) => { handleAvailabilityChange(row, statusMapReverse[v]); setValue(v) }}
-
           fullWidth={true}
           name='name'
         />

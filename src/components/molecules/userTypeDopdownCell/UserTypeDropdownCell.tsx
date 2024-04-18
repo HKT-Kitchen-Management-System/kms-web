@@ -26,8 +26,8 @@ export function UserTypeDropdownCellWithCb(handleChange: (row: User, type: User[
     const [value, setValue] = React.useState(roleMap[row.type])
 
     useEffect(() => {
-      handleChange(row, roleMapReverse[value])
-    }, [value, row])
+      setValue(roleMap[row.type])
+    }, [row])
 
     const options = useMemo(() => {
       return [{ label: 'MEAL ARTIST', value: '1', bg: colors.gray }, { label: 'SYSTEM', value: '2', bg: colors.gray }, { label: 'USER', value: '3', bg: colors.gray }]
@@ -35,7 +35,13 @@ export function UserTypeDropdownCellWithCb(handleChange: (row: User, type: User[
 
     return (
       <div className='p-2 w-full'>
-        <SelectInput options={options} value={value} setValue={setValue} fullWidth={true} name='name' />
+        <SelectInput
+          options={options}
+          value={value}
+          setValue={(v) => { handleChange(row, roleMapReverse[v]); setValue(v) }}
+          fullWidth={true}
+          name='name'
+        />
       </div>
     )
   }

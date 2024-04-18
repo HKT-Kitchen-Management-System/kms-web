@@ -58,9 +58,6 @@ export async function sendAvailabilityQuerySmsMessages(order: OrderProps['order'
     console.log('sendAvailabilityQuerySmsMessages: order is null')
     return
   }
-  console.log('createMessage')
-  console.log('order', order)
-  console.log("shifts", order.shifts)
   for (const shift of order.shifts) {
     sendAvailabilityQueriesToMealArtist(shift)
   }

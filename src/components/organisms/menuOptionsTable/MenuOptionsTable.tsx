@@ -31,12 +31,27 @@ export interface MenuOptionsTableProps {
   orderId: number
 }
 
-function handleAddMenu(menu: Menu) {
-
-}
-
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
+  const [selectedOption, setSelectedOption] = React.useState<Menu[]>(props.selectedMenuIds ? props.selectedMenus.filter((ma) => props.selectedMenuIds?.includes(ma.id)) : [])
+
+React.useEffect(() => {
+  setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
+}, [props.selectedMenuIds, props.selectedMenus])
+
+  function addMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+    setSelectedOption((prev) => {
+      if (prev.includes(menu)) return prev
+      return [...prev, menu]
+    })
+  }
+
+  function removeMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+    setSelectedOption((prev) => {
+      return prev.filter((mo) => mo.id !== menu.id)
+    })
+  }
+  
   const $styles = useStyles()
   const columns: TableColumn<Menu>[] = React.useMemo(() => {
     const cols: TableColumn<Menu>[] = [
@@ -51,7 +66,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <Button onClick={() => handleAddMenu(row)} text='Add to options' />
+        cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add to options' />
       }
     ];
 
@@ -109,9 +124,9 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={props.onRowClicked}
+          onRowClicked={removeMenuToOptions}
           columns={columns}
-          data={props.selectedMenus}
+          data={selectedOption}
           pagination
           customStyles={$styles.selectedMenuTableHead}
         />
@@ -125,9 +140,9 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={props.onRowClicked}
+          onRowClicked={addMenuToOptions}
           columns={columns}
-          data={searchedItems}
+          data={searchedItems.filter((ma) => !selectedOption.includes(ma))}
           pagination
           customStyles={$styles.availableMenuTableHead}
         />

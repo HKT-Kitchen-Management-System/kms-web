@@ -25,7 +25,7 @@ export interface EventFulfillmentProps {
 }
 
 export function EventFulfillment(props: EventFulfillmentProps) {
-  const [notes, setNotes] = React.useState<string>(props.order.notes ?? '')
+  const [notes, setNotes] = React.useState<string>(props.order?.event?.notes ?? '')
   const start = useDate(props.order?.event?.start)
   const end = useDate(props.order?.event?.end ?? undefined)
   const mealArtists = useMemo(() => {

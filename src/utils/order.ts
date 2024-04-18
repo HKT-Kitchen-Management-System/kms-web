@@ -101,3 +101,4 @@ export async function userHasActiveShifts(clerkId: string | null): Promise<boole
   console.log('shifts', shifts)
   return shifts.length > 0
 }
+

@@ -13,6 +13,7 @@ import { uniqBy } from '@/utils/array';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
 import { Services } from "@/services"
+import { removeMenuFromOrder } from '@/services/OrderService';
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -72,14 +73,18 @@ React.useEffect(() => {
         selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
       },
       {
-        name: '',
-        selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add to options' />
+        name: 'Price PP',
+        selector: (row: Menu) => `${row.price ?? nanoid()}`,
       },
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} text='Edit' />
+        cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add' />
+      },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} iconRight="OpenInNew" text='Edit' />
       }
     ];
 
@@ -98,7 +103,12 @@ React.useEffect(() => {
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} text='Edit' />
+        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuToOptions(row)} text='Remove' />
+      },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} iconRight="OpenInNew" text='Edit' />
       }
     ];
 

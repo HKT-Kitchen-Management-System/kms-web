@@ -4,6 +4,7 @@ import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateM
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
 import { Prisma } from '@prisma/client';
+import { Services } from '.';
 
 export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
@@ -284,3 +285,18 @@ export async function getOrdersByStatus(statuses: Prisma.OrderGetPayload<{}>['st
     }
   });
 }
+export async function onSetMealArtistAvailable(orderId: number) {
+  console.log('onSetMealArtistAvailable', orderId)
+  const order = await Services.Order.getById(orderId)
+  if (!order) {
+    console.error('Order not found')
+    return
+  }
+  const availableMealArtists = order.shifts.filter(shift => shift.request?.status === 'APPROVED').map(shift => shift.mealArtist)
+  const numAvailableMealArtists = availableMealArtists.length
+  const enoughMealArtists = numAvailableMealArtists >= order.minMealArtistsRequired
+  if (enoughMealArtists) {
+    await updateOrderState(orderId, 'READY')
+  }
+}
+

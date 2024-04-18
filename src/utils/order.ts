@@ -102,4 +102,3 @@ export async function userHasActiveShifts(clerkId: string | null): Promise<boole
   return shifts.length > 0
 }
 
-export async function onSetMealArtistAvailable(shiftId: number, orderId: number) { }

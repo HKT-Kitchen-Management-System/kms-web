@@ -80,10 +80,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       // ignoreFieldNorm: false,
       // fieldNormWeight: 1,
       keys: [
-        "firstName",
-        "lastName",
-        "specialty",
-        "email"
+        "name",
       ]
     };
 

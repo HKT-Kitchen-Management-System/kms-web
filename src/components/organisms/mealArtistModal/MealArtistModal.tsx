@@ -37,14 +37,6 @@ export interface MealArtistModalProps {
   specialty?: string
 }
 
-
-// let phone: string | undefined = undefined
-// if (isValidPhoneNumber(`${clerkPhone?.phoneNumber}`)) {
-//   const parsedPhone = parsePhoneNumber(`${clerkPhone?.phoneNumber}`, 'AU')
-//   if (parsedPhone) {
-//     phone = parsedPhone.formatInternational()
-//   }
-// }
 export function MealArtistModal(props: MealArtistModalProps) {
   const [firstName, setFirstName] = React.useState<string>(props.firstName ?? '')
   const [lastName, setLastName] = React.useState<string>(props.lastName ?? '')

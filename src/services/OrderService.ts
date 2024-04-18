@@ -1,12 +1,11 @@
 "use server"
-import { generateKeyBetween } from 'fractional-indexing';
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
+import ActionRequiredEmail from '@/components/templates/ActionRequiredEmail';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
-import { Services } from '.';
 import { Menu, Prisma } from '@prisma/client';
+import { generateKeyBetween } from 'fractional-indexing';
 import { Services } from '.';
-import ActionRequiredEmail from '@/components/templates/ActionRequiredEmail';
 
 export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
@@ -338,6 +337,7 @@ export async function checkMealArtistAvailabilityResponses() {
     }
   }
 }
+
 export async function onSetMealArtistAvailable(orderId: number) {
   console.log('onSetMealArtistAvailable', orderId)
   const order = await Services.Order.getById(orderId)

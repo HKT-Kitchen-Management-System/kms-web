@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { OrderProps } from "../../../components/templates/order";
-import { Completed, InProgress, New, Terminated, selectedMenu } from "@/utils/order";
+import { Completed, InProgress, New, Terminated, selectedMenu, sendAvailabilityQueries } from "@/utils/order";
 import { Services } from "@/services";
 import { useRouter } from 'next/navigation';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
@@ -191,37 +191,8 @@ function onAccept(id: number, order: OrderProps['order']) {
   (async () => {
     console.log("onAccept")
     await Services.Order.updateOrderState(id, 'WAITING')
-    await Services.Shift.createShifts(id)
-    const newOrder = await Services.Order.getById(order.id)
-    if (!newOrder) return
-    await createMessage(newOrder)
+    await sendAvailabilityQueries(order)
   })()
-}
-
-async function createMessage(order: OrderProps['order']) {
-  console.log('createMessage')
-  console.log('order', order)
-  console.log("shifts", order.shifts)
-  for (const shift of order.shifts) {
-    const mealArtist = shift.mealArtist
-    console.log('mealArtist', mealArtist)
-    if (process.env.NEXT_PUBLIC_TEST_PHONE && process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID) {
-      if (mealArtist.id !== parseInt(process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID)) continue
-      mealArtist.internationalPhone = process.env.NEXT_PUBLIC_TEST_PHONE
-    }
-    if (mealArtist.internationalPhone) {
-      const magicLink = await generateMagicLink(mealArtist, shift.id)
-      console.log('magicLink', magicLink)
-      if (process.env.NEXT_PUBLIC_SMS_DISABLED) {
-        console.log('SMS_DISABLED')
-        return
-      } else {
-        console.log('SMS_ENABLED')
-        const message = `Hi ${mealArtist.firstName}, you have a new availability request. Please respond here: ${magicLink} Thanks, Her Kitchen Table`
-        await sendMessage(mealArtist.internationalPhone, message)
-      }
-    }
-  }
 }
 
 function onReject(id: number, order: OrderProps['order']) {

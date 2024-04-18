@@ -9,7 +9,7 @@ import { Modal } from "@/components/molecules/modal";
 import { Prisma } from "@prisma/client";
 import { useWindowSize } from "@uidotdev/usehooks";
 import { nanoid } from 'nanoid';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { MealTable } from "../mealTable";
 export type MealArtistParams = {
   description: string;
@@ -37,14 +37,6 @@ export interface MealArtistModalProps {
   specialty?: string
 }
 
-
-// let phone: string | undefined = undefined
-// if (isValidPhoneNumber(`${clerkPhone?.phoneNumber}`)) {
-//   const parsedPhone = parsePhoneNumber(`${clerkPhone?.phoneNumber}`, 'AU')
-//   if (parsedPhone) {
-//     phone = parsedPhone.formatInternational()
-//   }
-// }
 export function MealArtistModal(props: MealArtistModalProps) {
   const [firstName, setFirstName] = React.useState<string>(props.firstName ?? '')
   const [lastName, setLastName] = React.useState<string>(props.lastName ?? '')
@@ -54,6 +46,11 @@ export function MealArtistModal(props: MealArtistModalProps) {
   const [specialty, setSpecialty] = React.useState<string>(props.specialty ?? '')
   const [image, setImage] = React.useState<string>(props.picture ?? '')
   const ws = useWindowSize()
+
+  useEffect(() => {
+    setSelectedMeals(props.selectedMealIds ? props.meals.filter((m) => props.selectedMealIds?.includes(m.id)) : [])
+  }, [props.selectedMealIds, props.meals])
+
   const formattedPhone = useMemo(() => {
     try {
       if (phone.length === 0) return ''

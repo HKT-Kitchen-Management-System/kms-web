@@ -16,7 +16,17 @@ export type OrderWithMenuOptionsAndShifts = Prisma.OrderGetPayload<{
     customer: true,
     event: true,
     MenuOptionPositions: true,
-    selectedMenus: true,
+    selectedMenus: {
+      include: {
+        items: {
+          include: {
+            mealArtists: true,
+            MealPosition: true
+          }
+        },
+        request: true
+      }
+    },
     menuOptions: {
       include: {
         items: {

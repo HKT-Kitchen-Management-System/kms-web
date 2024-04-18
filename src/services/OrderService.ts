@@ -16,7 +16,17 @@ export async function getOrders() {
     include: {
       event: true,
       MenuOptionPositions: true,
-      selectedMenus: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
       customer: true,
       menuOptions: {
         include: {
@@ -101,7 +111,17 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
     include: {
       event: true,
       MenuOptionPositions: true,
-      selectedMenus: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
       customer: true,
       menuOptions: {
         include: {
@@ -238,3 +258,50 @@ export async function updateOrderState(orderId: number, state: Prisma.OrderGetPa
   });
 }
 
+export async function getOrdersByStatus(statuses: Prisma.OrderGetPayload<{}>['status'][]) {
+  return await prisma.order.findMany({
+    where: {
+      status: {
+        in: statuses
+      }
+    },
+    include: {
+      event: true,
+      MenuOptionPositions: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
+      customer: true,
+      menuOptions: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
+      shifts: {
+        include: {
+          request: true,
+          event: true,
+          mealArtist: {
+            include: {
+              meals: true
+            }
+          },
+        }
+      },
+    }
+  });
+}

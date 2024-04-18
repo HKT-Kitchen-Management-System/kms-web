@@ -63,6 +63,10 @@ async function sendAvailabilityQuerySmsMessages(order: OrderProps['order'] | nul
   console.log("shifts", order.shifts)
   for (const shift of order.shifts) {
     const mealArtist = shift.mealArtist
+    if (!mealArtist.active) {
+      console.log('mealArtist is not active, skipping', mealArtist)
+      continue
+    }
     console.log('mealArtist', mealArtist)
     if (process.env.NEXT_PUBLIC_TEST_PHONE && process.env.NEXT_PUBLIC_TEST_MEAL_ARTIST_ID) {
       console.log('Test phone and meal artist id detected')

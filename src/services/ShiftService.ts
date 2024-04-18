@@ -86,10 +86,17 @@ export async function createShifts(orderId: number) {
   if (!order) {
     throw new Error('Order not found')
   }
-  const mealArtists = await Services.User.getMealArtists()
+  let mealArtists = await Services.User.getMealArtists()
   if (!mealArtists) {
     return []
   }
+  mealArtists = mealArtists.filter((mealArtist) => {
+    if (!mealArtist.active) {
+      console.log('mealArtist is not active, skipping', mealArtist)
+      return false
+    }
+    return true
+  })
   return await Promise.all(mealArtists.map(async (mealArtist) => {
     const orderEventStartDate = new Date(order?.event?.start ?? new Date());
     const twoHoursBeforeStartDate = new Date(orderEventStartDate.getTime() - (2 * 60 * 60 * 1000));

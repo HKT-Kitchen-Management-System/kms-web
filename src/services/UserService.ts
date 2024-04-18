@@ -356,3 +356,28 @@ export async function getOrCreateOrUpdateUser() {
     throw new ApplicationError({ name: 'PARAM_ERROR', errorMessage: 'userId is required to get user from clerk' })
   }
 }
+
+export async function getCoordinators() {
+  return await prisma.user.findMany({
+    where: {
+      AND: [
+        {
+          type: 'USER',
+        },
+        {
+          OR: [
+            {
+              role: 'ADMINISTRATOR',
+            },
+            {
+              role: 'MANAGER',
+            },
+          ]
+        },
+        {
+          active: true
+        }
+      ]
+    }
+  });
+}

@@ -1,10 +1,11 @@
 "use server"
-import { generateKeyBetween } from 'fractional-indexing';
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
+import ActionRequiredEmail from '@/components/templates/ActionRequiredEmail';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
-import { Services } from '.';
 import { Menu, Prisma } from '@prisma/client';
+import { generateKeyBetween } from 'fractional-indexing';
+import { Services } from '.';
 
 export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
@@ -306,6 +307,37 @@ export async function getOrdersByStatus(statuses: Prisma.OrderGetPayload<{}>['st
     }
   });
 }
+
+export async function checkMealArtistAvailabilityResponses() {
+  const orders = await getOrdersByStatus(['WAITING'])
+  if (!orders) {
+    return
+  }
+  for (const order of orders) {
+    let lastCheckEpoch_ms = order.lastCheckedEpoch_ms
+    if (!lastCheckEpoch_ms) {
+      lastCheckEpoch_ms = 0
+    }
+    const dt = Date.now() - lastCheckEpoch_ms
+    const twoDays_ms = 2 * 24 * 60 * 60 * 1000
+    const lessThanTwoDays = dt < twoDays_ms
+    if (lessThanTwoDays) {
+      continue
+    }
+    lastCheckEpoch_ms = Date.now()
+    const availableMealArtists = order.shifts.filter(shift => shift.request.status === 'APPROVED').map(shift => shift.mealArtist)
+    const numAvailableMealArtists = availableMealArtists.length
+    const notEnoughMealArtists = numAvailableMealArtists < order.minMealArtistsRequired
+    if (notEnoughMealArtists) {
+      const coordinators = await Services.User.getCoordinators()
+      for (const coordinator of coordinators) {
+        if (!coordinator.email) continue
+        await Services.Email.send(ActionRequiredEmail({ order, name: coordinator.firstName }), 'Email', coordinator.email)
+      }
+    }
+  }
+}
+
 export async function onSetMealArtistAvailable(orderId: number) {
   console.log('onSetMealArtistAvailable', orderId)
   const order = await Services.Order.getById(orderId)

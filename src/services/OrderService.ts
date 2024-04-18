@@ -16,7 +16,17 @@ export async function getOrders() {
     include: {
       event: true,
       MenuOptionPositions: true,
-      selectedMenus: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
       customer: true,
       menuOptions: {
         include: {
@@ -80,7 +90,17 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
     include: {
       event: true,
       MenuOptionPositions: true,
-      selectedMenus: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
       customer: true,
       menuOptions: {
         include: {

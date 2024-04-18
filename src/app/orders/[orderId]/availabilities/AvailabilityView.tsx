@@ -4,6 +4,7 @@ import { OrderWithMenuOptionsAndShifts } from "@/types"
 import { MealArtistAvailabilityTable } from '@/components/organisms/mealArtistAvailabilityTable'
 import { Prisma } from '@prisma/client'
 import { Services } from '@/services'
+import { onSetMealArtistAvailable } from '@/utils/order'
 
 type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 export interface AvailabilityViewProps {
@@ -36,6 +37,9 @@ export function AvailabilityView(props: AvailabilityViewProps) {
   function handleAvailabilityChange(row: Shift, status: Shift['request']['status']) {
     (async () => {
       await Services.Request.updateRequestStatus(row.request.id, status)
+      if (status === 'APPROVED') {
+        await onSetMealArtistAvailable(row.id, row.orderId)
+      }
     })()
   }
 

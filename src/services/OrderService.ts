@@ -365,3 +365,13 @@ export async function updateCookEvent(orderId: number, location: string, startTi
   });
 }
 
+export async function clearSelectedMenus(orderId: number) {
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      selectedMenus: {
+        set: []
+      }
+    }
+  });
+}

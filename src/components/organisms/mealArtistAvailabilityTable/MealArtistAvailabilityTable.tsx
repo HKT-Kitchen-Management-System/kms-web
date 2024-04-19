@@ -16,7 +16,7 @@ import { useRouter } from 'next/navigation';
 type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 export interface MealArtistAvailabilityTableProps {
   shifts: Shift[]
-  orders: OrderWithMenuOptionsAndShifts[]
+  orders?: OrderWithMenuOptionsAndShifts[]
   onRowClicked: (row: Shift) => void
   onCreate?: () => void
   disableSearch?: boolean
@@ -67,7 +67,7 @@ const options = {
 
 function getNumberOfPeople(orders: OrderWithMenuOptionsAndShifts[], shift: Shift) {
   const order = orders.find(o => o.id === shift.orderId)
-  return order?.numberOfPeople
+  return order?.numberOfPeople ?? "Not Specified"
 }
 
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
@@ -90,7 +90,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
       cols.push(
         {
           name: 'Number Of People',
-          selector: (row: Shift) => `${getNumberOfPeople(props.orders, row)}`,
+          selector: (row: Shift) => `${getNumberOfPeople(props.orders ?? [], row)}`,
         }
       )
       cols.push({

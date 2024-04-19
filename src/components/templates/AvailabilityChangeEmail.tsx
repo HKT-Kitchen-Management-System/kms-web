@@ -40,7 +40,7 @@ const AvailabilityChangeEmail = ({ order, name, mealArtistName, status }: Availa
               <strong>Hello {name}</strong>
             </Heading>
             <Text className='text-black text-[14px] leading-[24px]'>
-              {mealArtistName} has just updated their availability to '{status}' on order <Link href={`${process.env.NEXT_PUBLIC_BASE_URL}/orders/${order.id}`}>ORD{order.id}</Link> in the Kitchen Management System
+              {mealArtistName} has just updated their availability to &apos;{status}&apos; on order <Link href={`${process.env.NEXT_PUBLIC_BASE_URL}/orders/${order.id}`}>ORD{order.id}</Link> in the Kitchen Management System
             </Text>
 
             <Text className='text-black text-[14px] leading-[24px]'>— The Her Kitchen Management System</Text>

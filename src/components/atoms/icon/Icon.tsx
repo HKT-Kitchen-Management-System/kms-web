@@ -29,6 +29,8 @@ import MenuIcon from '@mui/icons-material/Menu';
 import HelpIcon from '@mui/icons-material/Help';
 import React from 'react';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { ButtonWrapper } from '../buttonWrapper';
 
 export type IconSizeType = 'small' | 'medium' | 'large' | 'inherit';
@@ -61,6 +63,8 @@ export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconPr
     SearchIcon: <SearchIcon sx={{ color }} fontSize={size} />,
     Close: <CloseIcon sx={{ color }} fontSize={size} />,
     HelpIcon: <HelpIcon sx={{ color }} fontSize={size} />,
+    ExpandMoreIcon: <ExpandMoreIcon sx={{ color }} fontSize={size} />,
+    ExpandLessIcon: <ExpandLessIcon sx={{ color }} fontSize={size} />
   };
 
   const selectedIcon = iconComponents[icon];
@@ -97,5 +101,7 @@ export const iconRegistry = [
   "SearchIcon",
   "LocalDiningIcon",
   "MenuIcon",
+  'ExpandLessIcon',
+  'ExpandMoreIcon'
 
 ] as const;

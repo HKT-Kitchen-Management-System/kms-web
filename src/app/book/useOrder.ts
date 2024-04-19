@@ -25,8 +25,8 @@ function validateName(input: string): boolean {
 
 function validateTime(input: Dayjs | null): boolean {
   return !(input === null ||
-  input.hour() > maxStart.hour() ||
-  input.hour() < minStart.hour())
+    input.hour() > maxStart.hour() ||
+    input.hour() < minStart.hour())
 }
 
 function validateEmail(input: string): boolean {
@@ -89,7 +89,7 @@ export function useOrder() {
   const [mealTimeCat, setMealTimeCat] = useState("");
   const [date, setDate] = useState<Dayjs | null>(null);
   const [time, setTime] = useState<Dayjs | null>(null);
-  const isTimeValid = useMemo(() => {return validateTime(time) }, [time])
+  const isTimeValid = useMemo(() => { return validateTime(time) }, [time])
   const isNameValid = useMemo(() => { return validateName(name) }, [name])
   const isEmailValid = useMemo(() => { return validateEmail(email) }, [email])
   const isQuantityValid = useMemo(() => { return validateQuantity(quantity) }, [quantity])
@@ -194,7 +194,7 @@ export function useOrder() {
     if (!time) return false;
     if (!isNameValid || !isTimeValid || !isEmailValid || !isLocationValid || !isQuantityValid || !isMealCatValid || !isCuisineValid || !isDietaryRequirementsValid || !isMessageValid || !orderValid || !isEventDescriptionValid) return false;
     return true;
-  }, [isTimeValid, dateTime, isDietaryRequirementsValid, isLocationValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time,isEventDescriptionValid])
+  }, [isTimeValid, dateTime, isDietaryRequirementsValid, isLocationValid, isEmailValid, isMealCatValid, isCuisineValid, isMessageValid, isNameValid, orderValid, isQuantityValid, time, isEventDescriptionValid])
 
   function submit() {
     (async () => {
@@ -203,6 +203,8 @@ export function useOrder() {
         if (!canSubmit) throw new Error("canSubmit is false");
         if (!dateTime) return false;
         console.log(mealTimeCat)
+        const tMinus3Hours = dateTime.subtract(3, 'hour');
+        console.log(tMinus3Hours.toDate());
         const order: Prisma.OrderCreateInput = {
           numberOfPeople: parseInt(quantity),
           status: 'NEW',
@@ -210,6 +212,8 @@ export function useOrder() {
           event: { create: { type: 'ORDER', start: dateTime?.toDate() } },
           message: message,
           preferedCuisine: cuisine,
+          cookStartTime: tMinus3Hours.toDate(),
+          cookEndTime: dateTime.toDate(),
           mealTimeCategory: mealTimeCat,
           dietaryRequirements,
           eventDescription,
@@ -222,7 +226,6 @@ export function useOrder() {
         }
         if (!canSubmit) throw new Error("canSubmit is false");
         if (!order) throw new Error("Order is null or undefined");
-        // await prisma.order.create({ data: order })
         await Services.Order.addOrder(order);
         setSuccess(true);
         reset();

@@ -12,6 +12,7 @@ export type EventParams = {
   start: Date
   end: Date
   notes: string
+  location: string
 }
 
 
@@ -28,6 +29,7 @@ export function EventFulfillment(props: EventFulfillmentProps) {
   const [notes, setNotes] = React.useState<string>(props.order?.event?.notes ?? '')
   const start = useDate(props.order?.event?.start)
   const end = useDate(props.order?.event?.end ?? undefined)
+  const [location, setLocation] = React.useState<string>(props.order?.cookLocation ?? '')
   const mealArtists = useMemo(() => {
     return props.order?.shifts?.
       filter(shift => shift?.request.status === 'APPROVED')
@@ -61,14 +63,16 @@ export function EventFulfillment(props: EventFulfillmentProps) {
       props.handleSave({
         start: start.date,
         end: end.date,
-        notes
+        notes,
+        location: location
       })
     }
     else {
       props.handleCreateEvent({
         start: start.date,
         end: end.date,
-        notes
+        notes,
+        location: location
       })
     }
   }
@@ -82,6 +86,7 @@ export function EventFulfillment(props: EventFulfillmentProps) {
         <DateTimeInput value={start.get} fullWidth label="Date From" onChange={start.handleChange} type="modal" />
         <DateTimeInput value={end.get} fullWidth label="Date To" onChange={end.handleChange} type="modal" />
       </div>
+      <TextInput fullWidth label="Location" value={location} setValue={setLocation} variant="outlined" isValid={true} placeholder="Enter kitchen location here" />
       <TextInput fullWidth label="Notes" value={notes} setValue={setNotes} variant="outlined" isValid={true} placeholder="Enter notes here" multiline rows={2} />
       <MealArtistTable users={mealArtists} onRowClicked={handleRowClick} />
       <div className="w-full flex justify-center items-center">

@@ -190,9 +190,11 @@ export async function deleteShifts(orderId: number) {
 }
 
 export async function handleMealAristAvailabilityChange(orderId: number, status: string) {
-  const currentUserIsMealArtist = Services.User.currentUserIsMealArtist()
+  const currentUserIsMealArtist = await Services.User.currentUserIsMealArtist()
+  console.log('currentUserIsMealArtist', currentUserIsMealArtist)
   const order = await Services.Order.getById(orderId)
   if (!currentUserIsMealArtist) {
+    console.log('Not a meal artist, skipping availability change')
     return
   }
   if (!order) {

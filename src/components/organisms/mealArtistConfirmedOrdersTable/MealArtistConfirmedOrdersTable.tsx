@@ -45,11 +45,15 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
       },
       {
         name: 'Cook Date',
-        selector: (row: Order) => `${DateUtils.getDateTimeString(row.event?.start) ?? 'Unknown'}`,
+        selector: (row: Order) => `${DateUtils.getDateTimeString(row.cookStartTime) ?? 'Unknown'}`,
+      },
+      {
+        name: 'Number Of People',
+        selector: (row: Order) => `${row.numberOfPeople}`,
       },
       {
         name: 'Cook Location',
-        selector: (row: Order) => `${row?.location}`,
+        selector: (row: Order) => `${row?.cookLocation ?? "No Kitchen Specified"}`,
       },
       {
         name: 'Chosen Menu',
@@ -58,7 +62,7 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
       },
       {
         name: 'Withdraw',
-        selector: (row: Order) => `${row?.location}`,
+        selector: (row: Order) => `${row}`,
         cell: WithdrawButton
       },
     ];

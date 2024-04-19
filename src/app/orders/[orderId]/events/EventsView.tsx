@@ -21,16 +21,11 @@ export function EventsView(props: EventViewProps) {
   function handleSave(params: EventParams) {
     (async () => {
       if (!event) return
-      await Services.Event.updateEvent(event.id, {
-        start: params.start,
-        end: params.end,
-        notes: params.notes,
-        type: 'ORDER',
-      })
-      // only resend availability queries if the event start or end time has changed
+      await Services.Order.updateCookEvent(props.order.id, params.location, params.start, params.end)
       const newOrder = await Services.Order.getById(props.order.id)
       if (!newOrder) return
       if (params.start.getTime() !== event.start.getTime() || params.end.getTime() !== event.end?.getTime()) {
+        await Services.Order.clearSelectedMenus(props.order.id)
         await sendAvailabilityQueries(newOrder)
       }
       setOrder(newOrder)

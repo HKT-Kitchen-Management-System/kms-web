@@ -29,7 +29,7 @@ export function EventFulfillment(props: EventFulfillmentProps) {
   const [notes, setNotes] = React.useState<string>(props.order?.event?.notes ?? '')
   const start = useDate(props.order?.event?.start)
   const end = useDate(props.order?.event?.end ?? undefined)
-  const [location, setLocation] = React.useState<string>('')
+  const [location, setLocation] = React.useState<string>(props.order?.cookLocation ?? '')
   const mealArtists = useMemo(() => {
     return props.order?.shifts?.
       filter(shift => shift?.request.status === 'APPROVED')

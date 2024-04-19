@@ -15,4 +15,7 @@ module.exports = {
       bodySizeLimit: '900mb',
     },
   },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production",
+  },
 }

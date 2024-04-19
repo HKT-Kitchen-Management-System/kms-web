@@ -7,9 +7,8 @@ import Fuse from 'fuse.js';
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
-import { ChipCell } from '../../molecules/chipCell/ChipCell';
-import { MealArtistAvailabilityCell } from '../../molecules/mealArtistAvailabilityCell/MealArtistAvailabilityCell';
 import { OrderStatusCell } from "@/components/molecules/orderStatusCell"
+import { getAvailableCounts } from '@/utils/order';
 
 export interface OrderTableProps {
   orders: OrderWithMenuOptionsAndShifts[]
@@ -46,7 +45,7 @@ export function OrderTable(props: OrderTableProps) {
     if (props.type === 'Past' || props.type === 'New') {
       cols.push({
         name: 'Created',
-        selector: (row: OrderWithMenuOptionsAndShifts) => `${row.customer.lastModified?.toLocaleTimeString('en-AU', { hour12: false, hour: 'numeric', minute: 'numeric' } as any)} ${row.event?.start.toLocaleDateString('en-AU')}`,
+        selector: (row: OrderWithMenuOptionsAndShifts) => `${row.customer.lastModified?.toLocaleTimeString('en-AU', { hour12: false, hour: 'numeric', minute: 'numeric' } as any)} ${row.customer?.lastModified.toLocaleDateString('en-AU')}`,
       })
       cols.push({
         name: 'Delivery Date',
@@ -58,9 +57,16 @@ export function OrderTable(props: OrderTableProps) {
         selector: (row: OrderWithMenuOptionsAndShifts) => `${row.event?.start.toLocaleTimeString('en-AU', { hour12: false, hour: 'numeric', minute: 'numeric' } as any)} ${row.event?.start.toLocaleDateString('en-AU')}`,
       })
       cols.push({
-        name: 'Meal Artist Availability',
-        selector: (row: OrderWithMenuOptionsAndShifts) => row.id,
-        cell: MealArtistAvailabilityCell,
+        name: 'No Response',
+        selector: (row: OrderWithMenuOptionsAndShifts) => `${getAvailableCounts(row).noResponse}`,
+      })
+      cols.push({
+        name: 'Available',
+        selector: (row: OrderWithMenuOptionsAndShifts) => `${getAvailableCounts(row).available}`,
+      })
+      cols.push({
+        name: 'Unavailable',
+        selector: (row: OrderWithMenuOptionsAndShifts) => `${getAvailableCounts(row).unavailable}`,
       })
     }
     return cols

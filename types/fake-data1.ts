@@ -1,30 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { EventType, OrderStatus, RequestType, Role, State, Status, UserType } from '@prisma/client';
+import { EventType, OrderStatus, RequestType, Role, Status, UserType } from '@prisma/client';
 
-export function fakeLocation() {
-  return {
-    description: faker.lorem.words(5),
-    city: faker.lorem.words(5),
-    postCode: faker.number.int(),
-    state: faker.helpers.arrayElement([State.ACT, State.NSW] as const),
-    street: faker.lorem.words(5),
-    lat: faker.number.float(),
-    lng: faker.number.float(),
-  };
-}
-export function fakeLocationComplete() {
-  return {
-    id: faker.number.int(),
-    description: faker.lorem.words(5),
-    city: faker.lorem.words(5),
-    postCode: faker.number.int(),
-    state: faker.helpers.arrayElement([State.ACT, State.NSW] as const),
-    street: faker.lorem.words(5),
-    lat: faker.number.float(),
-    lng: faker.number.float(),
-    lastModified: new Date(),
-  };
-}
 export function fakeNotification() {
   return {
     message: faker.lorem.words(5),
@@ -83,6 +59,7 @@ export function fakeUser() {
 }
 export function fakeUserWithMeals() {
   return {
+    active: true,
     id: faker.number.int(),
     clerkId: faker.lorem.words(5),
     firstName: faker.person.firstName(),
@@ -99,6 +76,7 @@ export function fakeUserWithMeals() {
 }
 export function fakeUserComplete() {
   return {
+    active: true,
     id: faker.number.int(),
     clerkId: faker.lorem.words(5),
     firstName: faker.person.firstName(),
@@ -129,7 +107,7 @@ export function fakeEventComplete() {
     orderId: faker.number.int(),
     lastModified: new Date(),
     type: faker.helpers.arrayElement([EventType.ORDER, EventType.SHIFT] as const),
-    location: fakeLocationComplete(),
+    location: faker.location.streetAddress(),
   };
 }
 export function fakeMeal() {
@@ -199,6 +177,7 @@ export function fakeOrderComplete() {
 }
 export function fakeOrderCompleteWithEventAndShifts() {
   return {
+    mealTimeCategory: faker.helpers.arrayElement(['Breakfast', 'Lunch', 'Dinner', 'Morning Tea', 'Afternoon Tea'] as const),
     notes: faker.lorem.words(5),
     shifts: [fakeShiftComplete(), fakeShiftComplete(), fakeShiftComplete()],
     id: faker.number.int({ max: 1000 }),

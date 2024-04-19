@@ -17,7 +17,7 @@ export interface CreateMenuModalProps {
   setOpen: (open: boolean) => void
   onSubmit: (params: SubmitMenuParams) => void
   loading: boolean
-  meals: PossibleMeals
+  meals: Set<PossibleMeals>
 }
 export function CreateMenuModal(props: CreateMenuModalProps) {
   const [name, setName] = React.useState<string>('')
@@ -25,6 +25,7 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
   const [selectedMeals, setSelectedMeals] = React.useState<number[]>([])
   const [search, setSearch] = React.useState<string>('')
   const ws = useWindowSize()
+  const mealsArray: PossibleMeals[] = Array.from(props.meals);
 
   function handleSubmit() {
     props.onSubmit({ name, description, mealIds: selectedMeals })
@@ -54,9 +55,9 @@ export function CreateMenuModal(props: CreateMenuModalProps) {
         <div className={`flex flex-col ${ws.width < 800 ? 'w-full' : 'w-1/2'} flex-1 overflow-scroll mt-4 rounded-2xl gap-2 p-2`}>
           {
 
-            props.meals
+            mealsArray
             &&
-            props.meals
+            mealsArray
               .filter((meal) => (
                 meal.name.toLowerCase().includes(search.toLowerCase())
                 || meal.description.toLowerCase().includes(search.toLowerCase())

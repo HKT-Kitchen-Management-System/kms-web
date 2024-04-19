@@ -15,7 +15,7 @@ export function CreateNewListItem(props: CreateNewListItemProps) {
   return (
     <ButtonWrapper fullWidth onClick={handleClick}>
       <div style={$styles.root}>
-        <Text text={'+ Create New Menu'} color={colors.teal} variant="body1" />
+        <Text text={'+ Create New Menu'} color={colors.neutralGrey[900]} variant="body1" />
       </div>
     </ButtonWrapper>
   )

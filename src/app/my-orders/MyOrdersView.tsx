@@ -4,18 +4,15 @@ import { MealArtistConfirmedOrdersTable } from "@/components/organisms/mealArtis
 import { Prisma } from "@prisma/client";
 import { LoadingScreen } from "@/components/molecules/loadingScreen";
 import { Services } from "@/services";
-import { useRouter } from "next/navigation";
-import {OrderProps} from "@/components/templates/order";
 
 export interface MyOrdersViewProps {
   orders: Order[]
 }
 
-export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: { include: { location: true } } } }>
+export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: true } }>
 export function MyOrdersView(props: MyOrdersViewProps) {
   const [isClient, setIsClient] = React.useState(false)
   const [orders, setOrders] = React.useState<Order[]>(props.orders)
-  const router = useRouter()
   React.useEffect(() => { setIsClient(true) }, [])
   if (!isClient) return <LoadingScreen />
   return (

@@ -9,16 +9,38 @@ import { Prisma } from "@prisma/client"
 import { nanoid } from "nanoid"
 import * as React from "react"
 
+
+type MealArtist = Prisma.UserGetPayload<{
+  include: { meals: true },
+  where: {
+    AND: [
+      {
+        type: 'MEAL_ARTIST',
+      },
+      {
+        clerkId: {
+          not: { contains: ' ' }
+        }
+      },
+      {
+        clerkId: {
+          startsWith: 'user_'
+        }
+      }
+    ]
+  }
+}>
 export interface MealArtistsViewProps {
   meals: Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]
-  mealArtists: Prisma.UserGetPayload<{ include: { meals: true } }>[]
+  mealArtists: MealArtist[]
 }
 export default function MealsArtistsView(props: MealArtistsViewProps) {
   const [isClient, setIsClient] = React.useState(false)
   const [mealArtistOpen, setMealOpen] = React.useState(false)
   const [selectedMealArtist, setSelectedMealArtist] = React.useState<Prisma.UserGetPayload<{ include: { meals: true } }> | null>(null)
   const [createOpen, setCreateOpen] = React.useState(false)
-  const [mealArtists, setMealArtists] = React.useState<Prisma.UserGetPayload<{ include: { meals: true } }>[]>(props.mealArtists)
+  const [mealArtists, setMealArtists] = React.useState<MealArtist[]>(props.mealArtists)
+  const [meals, setMeals] = React.useState<Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]>(props.meals)
   React.useEffect(() => {
     setIsClient(true)
   }, [])
@@ -44,7 +66,7 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
         email: params.email,
       })
       await Services.User.addMealsToUser(mealArtist.id, params.mealIds)
-      const userWithMeals = await Services.User.getMealArtistById(mealArtist.id)
+      const userWithMeals: MealArtist | null = await Services.User.getMealArtistById(mealArtist.id)
       if (!userWithMeals) return
       setMealArtists([...mealArtists, userWithMeals])
     })()
@@ -52,7 +74,6 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
 
   function handleUpdateMealArtist(params: MealArtistParams, id: number) {
     (async () => {
-      console.log(params)
       setMealOpen(false)
       await Services.User.updateUser({
         firstName: params.firstName,
@@ -66,6 +87,9 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
       const userWithMeals = await Services.User.getMealArtistById(id)
       if (!userWithMeals) return
       setMealArtists([...mealArtists.filter((m) => m.id !== userWithMeals.id), userWithMeals])
+      const newMeals = await Services.Meal.getAll()
+      setMeals(newMeals)
+      setSelectedMealArtist(null)
     })()
   }
 
@@ -93,7 +117,7 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
             mealArtist={selectedMealArtist}
             open={mealArtistOpen}
             setOpen={setMealOpen}
-            meals={props.meals}
+            meals={meals}
             onSubmit={handleUpdateMealArtist}
             loading={false}
           />

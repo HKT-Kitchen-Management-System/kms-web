@@ -1,5 +1,6 @@
 'use client'
 import { Text } from '@/components/atoms/text';
+import { z } from 'zod'
 import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { UserListSummary } from "@/types"
 import Fuse from 'fuse.js';
@@ -9,33 +10,32 @@ import { FilterComponent } from '../filterComponent/FilterComponent';
 import { UserRoleDropdownCellWithCb } from '@/components/molecules/userRoleDopdownCell';
 import { UserTypeDropdownCellWithCb } from '@/components/molecules/userTypeDopdownCell';
 import { Services } from '@/services';
+import { validateClerkId } from '@/utils/validation';
+import { User } from '@prisma/client';
 
 export interface UserTableProps {
   title?: string
   users: UserListSummary[]
-  onRowClicked: (row: UserListSummary) => void
-  onCreate: () => void
+  onRowClicked?: (row: UserListSummary) => void
+  onCreate?: () => void
+  handleRoleChange: (row: User, type: User['role']) => void
+  handleTypeChange: (row: User, role: User['type']) => void
 }
 
-function handleRoleChange(row: UserListSummary, role: UserListSummary['role']) {
-  (async () => {
-    await Services.User.updateUser({
-      role: role,
-    }, row.id)
-  })()
-}
-function handleTypeChange(row: UserListSummary, type: UserListSummary['type']) {
-  (async () => {
-    await Services.User.updateUser({
-      type: type,
-    }, row.id)
-  })()
+function getClerkId(id: string): string {
+  const valid = validateClerkId(id)
+
+  if (valid) {
+    return id
+  }
+
+  return 'Unregistered'
 }
 
 export function UserTable(props: UserTableProps) {
   const [filterText, setFilterText] = React.useState('');
-  const UserRoleDropdownCell = UserRoleDropdownCellWithCb(handleRoleChange)
-  const UserTypeDropdownCell = UserTypeDropdownCellWithCb(handleTypeChange)
+  const UserRoleDropdownCell = UserRoleDropdownCellWithCb(props.handleRoleChange)
+  const UserTypeDropdownCell = UserTypeDropdownCellWithCb(props.handleTypeChange)
   console.log(props.users)
 
   const columns: TableColumn<UserListSummary>[] = React.useMemo(() => {
@@ -52,6 +52,10 @@ export function UserTable(props: UserTableProps) {
       {
         name: 'Last Name',
         selector: (row: UserListSummary) => `${row.lastName ?? 'Unknown'}`
+      },
+      {
+        name: 'Clerk ID',
+        selector: (row: UserListSummary) => `${getClerkId(`${row.clerkId}`)}`
       },
       {
         name: 'Role',

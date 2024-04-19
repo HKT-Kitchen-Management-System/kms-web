@@ -15,8 +15,10 @@ import graphic9 from '@/../public/graphic9.svg';
 import graphic10 from '@/../public/graphic10.svg';
 import graphic11 from '@/../public/graphic11.svg';
 import addPicture from '@/../public/addPicture.png';
+import placeholderAvatar from '@/../public/placeholderAvatar.svg';
 
 import { sizing } from '@/theme/sizing';
+import { validateImageUrl } from '@/utils/validation';
 
 export interface ImageProps {
   image?: ImageType;
@@ -28,9 +30,10 @@ export interface ImageProps {
   height?: string;
   objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
   url?: string;
+  placeholder?: ImageType
 }
 
-export function Image({ image, size = 'normal', alt, fill = false, width, height, objectFit, url }: ImageProps) {
+export function Image({ image, size = 'normal', alt, fill = false, width, height, objectFit, url, placeholder }: ImageProps) {
   return (
     <div style={{
       position: 'relative',
@@ -39,7 +42,7 @@ export function Image({ image, size = 'normal', alt, fill = false, width, height
     }}>
       <NextImage
         alt={alt ?? image ?? ''}
-        src={url ?? imageRegistry[image ?? 'hktLogo']}
+        src={validateImageUrl(url) ? url : imageRegistry[image ? image : placeholder ? placeholder : 'placeholder']}
         fill={fill}
         style={{ objectFit: objectFit ?? 'contain', backgroundRepeat: 'no-repeat' }}
 
@@ -65,6 +68,7 @@ const imageRegistry = {
   graphic10,
   graphic11,
   addPicture,
+  placeholderAvatar,
 } as const;
 
 

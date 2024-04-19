@@ -1,8 +1,10 @@
 "use server"
 import { prisma } from '@/prisma'
-import { Prisma } from '@prisma/client'
+import { Prisma, User } from '@prisma/client'
 import { Services } from '.'
 import { auth } from '@clerk/nextjs'
+import { OrderWithMenuOptionsAndShifts } from '@/types'
+import AvailabilityChangeEmail, { AvailabilityChangeEmailProps } from '@/components/templates/AvailabilityChangeEmail'
 
 export async function getShiftsByOrderId(orderId: number) {
   return prisma.shift.findMany({
@@ -29,6 +31,44 @@ export async function withdrawCurrentUserFromOrder(orderId: number) {
     throw new Error('Shift not found')
   }
   await Services.Request.updateRequestStatus(shift?.requestId, 'WITHDRAWN')
+}
+
+export async function getActiveShiftsByMealArtistId(clerkId: string) {
+  return prisma.shift.findMany({
+    where: {
+      mealArtist: {
+        clerkId: clerkId
+      },
+      AND: {
+        order: {
+          status: {
+            notIn: ['COMPLETED', 'TERMINATED', 'NEW']
+          },
+          AND: {
+            selectedMenus: {
+              none: {
+                items: {
+                  some: {
+                    mealArtists: {
+                      some: {
+                        clerkId: clerkId
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+      },
+    },
+    include: {
+      request: true,
+      event: true,
+      mealArtist: true,
+    }
+
+  })
 }
 
 export async function getShiftsByMealArtistId(clerkId: string) {
@@ -75,11 +115,7 @@ export async function getById(id: number) {
       id
     },
     include: {
-      event: {
-        include: {
-          location: true
-        }
-      },
+      event: true
 
     }
   })
@@ -90,37 +126,97 @@ export async function createShifts(orderId: number) {
   if (!order) {
     throw new Error('Order not found')
   }
-  const mealArtists = await Services.User.getMealArtists()
+  let mealArtists = await Services.User.getMealArtists()
   if (!mealArtists) {
     return []
   }
+  mealArtists = mealArtists.filter((mealArtist) => {
+    if (!mealArtist.active) {
+      console.log('mealArtist is not active, skipping', mealArtist)
+      return false
+    }
+    return true
+  })
   return await Promise.all(mealArtists.map(async (mealArtist) => {
-    const orderEventStartDate = new Date(order?.event?.start ?? new Date());
-    const twoHoursBeforeStartDate = new Date(orderEventStartDate.getTime() - (2 * 60 * 60 * 1000));
-    const event = await prisma.event.create({
-      data: {
-        start: twoHoursBeforeStartDate,
-        end: new Date(),
-        type: 'SHIFT',
-      },
-    });
-    if (!event) {
-      throw new Error('Failed to create event')
-    }
-
-    const request = await prisma.request.create({
-      data: {
-        type: 'SHIFT',
-        status: 'PENDING',
-      }
-    })
-    const input: Prisma.ShiftCreateInput = {
-      event: { connect: { id: event.id } },
-      request: { connect: { id: request.id } },
-      order: { connect: { id: orderId } },
-      mealArtist: { connect: { id: mealArtist.id } },
-      maxResponseTime: 10
-    }
-    return await prisma.shift.create({ data: input })
+    return await createShiftForMealArtist(order, mealArtist)
   }))
 }
+
+export async function createShiftForMealArtist(order: OrderWithMenuOptionsAndShifts, mealArtist: User) {
+  const orderId = order.id
+  const orderEventStartDate = new Date(order?.event?.start ?? new Date());
+  const twoHoursBeforeStartDate = new Date(orderEventStartDate.getTime() - (2 * 60 * 60 * 1000));
+  const event = await prisma.event.create({
+    data: {
+      start: twoHoursBeforeStartDate,
+      end: new Date(),
+      type: 'SHIFT',
+    },
+  });
+  if (!event) {
+    throw new Error('Failed to create event')
+  }
+
+  const request = await prisma.request.create({
+    data: {
+      type: 'SHIFT',
+      status: 'PENDING',
+    }
+  })
+  const input: Prisma.ShiftCreateInput = {
+    event: { connect: { id: event.id } },
+    request: { connect: { id: request.id } },
+    order: { connect: { id: orderId } },
+    mealArtist: { connect: { id: mealArtist.id } },
+    maxResponseTime: 10
+  }
+  const newShift = await prisma.shift.create({ data: input })
+  const newOrder = await Services.Order.getById(newShift.orderId)
+  if (!newOrder) {
+    throw new Error('Failed to create shift')
+  }
+  return newOrder.shifts.find((shift) => shift.id === newShift.id)
+
+}
+
+export async function deleteShifts(orderId: number) {
+  console.log('deleteShifts', orderId)
+  return prisma.shift.deleteMany({
+    where: {
+      orderId
+    }
+  })
+}
+
+export async function handleMealAristAvailabilityChange(orderId: number) {
+  const currentUserIsMealArtist = Services.User.currentUserIsMealArtist()
+  const order = await Services.Order.getById(orderId)
+  if (!currentUserIsMealArtist) {
+    return
+  }
+  if (!order) {
+    return
+  }
+  const currentUserName = await Services.User.currentUserName()
+  if (!currentUserName) {
+    return
+  }
+  const coordinators = await Services.User.getCoordinators()
+  for (const coordinator of coordinators) {
+    const emailProps: AvailabilityChangeEmailProps = {
+      order,
+      name: coordinator.firstName,
+      mealArtistName: currentUserName,
+      status
+    }
+    const emailTemplate = AvailabilityChangeEmail(emailProps)
+    const subject = `Meal Artist Availability Change: ${currentUserName}`
+    const to = coordinator.email
+    if (!to) {
+      console.error('Coordinator does not have email', coordinator)
+      continue
+    }
+    await Services.Email.send(emailTemplate, subject, to, 'HKT Kitchen Management System')
+  }
+}
+

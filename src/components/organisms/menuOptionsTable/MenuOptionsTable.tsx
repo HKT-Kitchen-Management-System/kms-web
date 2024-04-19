@@ -4,6 +4,7 @@ import { Text } from '@/components/atoms/text';
 import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { Prisma, Menu } from '@prisma/client';
 import Fuse from 'fuse.js';
+import { useStyles } from "./styles";
 import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
@@ -11,6 +12,8 @@ import { nanoid } from 'nanoid';
 import { uniqBy } from '@/utils/array';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { CreateNewListItem } from '@/components/molecules/createNewListItem';
+import { Services } from "@/services"
+import { removeMenuFromOrder } from '@/services/OrderService';
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -32,24 +35,77 @@ export interface MenuOptionsTableProps {
 
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
-  const columns: TableColumn<Prisma.MenuGetPayload<{}>>[] = React.useMemo(() => {
-    const cols: TableColumn<Prisma.MenuGetPayload<{}>>[] = [
-      {
-        name: 'Menu',
-        selector: (row: Prisma.MenuGetPayload<{}>) => `ORD${row.id}${nanoid()}`,
-      },
+  const [selectedOption, setSelectedOption] = React.useState<Menu[]>(props.selectedMenuIds ? props.selectedMenus.filter((ma) => props.selectedMenuIds?.includes(ma.id)) : [])
+
+React.useEffect(() => {
+  setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
+}, [props.selectedMenuIds, props.selectedMenus])
+
+  function addMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+    (async () => {
+    await Services.Order.addProposedMenuOptionToOrder(menu, props.orderId)
+    await setSelectedOption((prev) => {
+      if (prev.includes(menu)) return prev
+      return [...prev, menu]
+    })
+    })()
+  }
+
+  function removeMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+    (async () => {
+    await Services.Order.removeProposedMenuFromOrder(menu, props.orderId)
+    await setSelectedOption((prev) => {
+      return prev.filter((mo) => mo.id !== menu.id)
+    })
+    })()
+
+  }
+  
+  const $styles = useStyles()
+  const columnsAvailable: TableColumn<Menu>[] = React.useMemo(() => {
+    const cols: TableColumn<Menu>[] = [
       {
         name: 'Name',
         selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
       },
       {
-        name: '',
-        selector: (row: Menu) => `${row.lastModified ?? nanoid()}`
+        name: 'Price PP',
+        selector: (row: Menu) => `${row.price ?? nanoid()}`,
       },
       {
-        name: 'Last Modified',
-        selector: (row: Menu) => `${row.lastModified ?? nanoid()}`
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button onClick={() => addMenuToOptions(row)} text='Add' />
       },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} iconRight="OpenInNew" text='Edit' />
+      }
+    ];
+
+    return cols
+  }, []);
+  const columnsSelected: TableColumn<Menu>[] = React.useMemo(() => {
+    const cols: TableColumn<Menu>[] = [
+      {
+        name: 'Name',
+        selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
+      },
+      {
+        name: 'Price PP',
+        selector: (row: Menu) => `${row.price ?? nanoid()}`,
+      },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuToOptions(row)} text='Remove' />
+      },
+      {
+        name: '',
+        selector: (row: Menu) => row.id,
+        cell: (row: Menu) => <Button type="tertiary" onClick={() => props.onRowClicked(row)} iconRight="OpenInNew" text='Edit' />
+      }
     ];
 
     return cols
@@ -77,10 +133,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       // ignoreFieldNorm: false,
       // fieldNormWeight: 1,
       keys: [
-        "firstName",
-        "lastName",
-        "specialty",
-        "email"
+        "name",
       ]
     };
 
@@ -101,29 +154,35 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
               <Text text={props.title ?? `Meal Artist Profiles`} variant='h5' />
-              {props.onCreate && <Button onClick={props.onCreate} type='tertiary' text='Create Menu' />}
+              {props.handleCreateNewClick && <Button onClick={props.handleCreateNewClick} type='tertiary' text='Create Menu' />}
             </div>
           </div>
         </div>
-        {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       </div>
-      <CreateNewListItem onClick={props.handleCreateNewClick} />
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={props.onRowClicked}
-          columns={columns}
-          data={searchedItems}
+          onRowClicked={removeMenuToOptions}
+          columns={columnsSelected}
+          data={selectedOption}
           pagination
+          customStyles={$styles.selectedMenuTableHead}
         />
       </div>
+      <div className='flex gap-2 my-8'>
+        <div className='flex gap-4 w-full justify-between items-center'>
+          <Text text="Available Menus" variant='h5' />
+        </div>
+      </div>
+      {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={props.onRowClicked}
-          columns={columns}
-          data={searchedItems}
+          onRowClicked={addMenuToOptions}
+          columns={columnsAvailable}
+          data={searchedItems.filter((mo) => !selectedOption.includes(mo))}
           pagination
+          customStyles={$styles.availableMenuTableHead}
         />
       </div>
     </div>

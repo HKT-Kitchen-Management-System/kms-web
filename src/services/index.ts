@@ -12,9 +12,11 @@ import * as PdfService from './PdfService';
 import * as Auth from './AuthService';
 import * as Image from './ImageService';
 import * as URLShortener from './URLShortenerService';
+import * as Email from './EmailService';
 
 export const Services = {
   Location,
+  Email,
   Notification,
   Request,
   Customer,

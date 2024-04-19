@@ -7,6 +7,8 @@ import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 import { DateUtils } from '@/utils';
+import { CustomDropdownCellWithCb } from '@/components/molecules/customDropdownCell';
+import { colors } from '@/theme';
 
 type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 export interface MealArtistAvailabilityTableProps {
@@ -20,9 +22,20 @@ export interface MealArtistAvailabilityTableProps {
   viewer: "mealArtist" | "admin"
 }
 
+const statusMap: { [key: string]: string } = {
+  'APPROVED': '3',
+  'REJECTED': '2',
+  'PENDING': '1',
+}
+const statusMapReverse: { [key: string]: Shift['request']['status'] } = {
+  '3': 'APPROVED',
+  '2': 'REJECTED',
+  '1': 'PENDING'
+}
+const options = [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }]
 
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
-  const DropdownCell = DropdownCellWithCb(props.handleAvailabilityChange)
+  const DropdownCell = CustomDropdownCellWithCb<Prisma.RequestGetPayload<{}>['status']>(props.handleAvailabilityChange, statusMapReverse, statusMap, options)
   const [filterText, setFilterText] = React.useState('');
   const columns: TableColumn<Shift>[] = React.useMemo(() => {
     const cols: TableColumn<Shift>[] = [

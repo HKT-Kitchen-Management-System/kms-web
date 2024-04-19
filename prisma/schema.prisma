@@ -70,23 +70,10 @@ enum EventType {
   SHIFT
 }
 
-model Location {
-  id           Int      @id @default(autoincrement())
-  description  String
-  city         String
-  postCode     Int
-  state        State
-  street       String
-  lat          Float
-  lng          Float
-  lastModified DateTime @default(now()) @updatedAt
-  events       Event[]
-}
-
 model Notification {
   id           Int      @id @default(autoincrement())
   message      String
-  to           User     @relation(fields: [toId], references: [id])
+  to           User     @relation(fields: [toId], references: [id], onDelete: Cascade)
   toId         Int
   lastModified DateTime @default(now()) @updatedAt
 }
@@ -123,15 +110,14 @@ model User {
   meals              Meal[]
   picture            String?
   shifts             Shift[]
-  specialty          String?
+  specialty          String? 
   type               UserType
+  active             Boolean        @default(true)
 }
 
 model Event {
   id           Int       @id @default(autoincrement())
   end          DateTime?
-  location     Location? @relation(fields: [locationId], references: [id])
-  locationId   Int?
   start        DateTime
   notes        String?
   order        Order?    @relation(fields: [orderId], references: [id])
@@ -158,7 +144,7 @@ model Shift {
   id              Int      @id @default(autoincrement())
   event           Event    @relation(fields: [eventId], references: [id])
   maxResponseTime Int
-  mealArtist      User     @relation(fields: [mealArtistId], references: [id]) // Add these lines
+  mealArtist      User     @relation(fields: [mealArtistId], references: [id], onDelete: Cascade) // Add these lines
   order           Order    @relation(fields: [orderId], references: [id])
   orderId         Int
   request         Request  @relation(fields: [requestId], references: [id])
@@ -184,10 +170,12 @@ model Order {
   dietaryRequirements    String?
   eventDescription       String?
   preferedCuisine        String?
+  location               String?
   mealTimeCategory       String?
   MenuOptionPositions    MenuOptionPosition[]
   minMealArtistsRequired Int                  @default(2)
   notes                  String?
+  lastCheckedEpoch_ms    Int?
 }
 
 model Menu {
@@ -228,6 +216,6 @@ model MealPosition {
 model URL {
   id          Int      @id @default(autoincrement())
   originalURL String   @unique
-  shortURL    String      @unique
+  shortURL    String   @unique
   createdAt   DateTime @default(now())
 }

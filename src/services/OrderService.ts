@@ -1,9 +1,11 @@
 "use server"
-import { generateKeyBetween } from 'fractional-indexing';
 import { SubmitMenuParams } from '@/components/organisms/createMenuModal/CreateMenuModal';
+import ActionRequiredEmail from '@/components/templates/ActionRequiredEmail';
 import { prisma } from '@/prisma';
 import type * as Types from '@/types';
-import { Prisma } from '@prisma/client';
+import { Menu, Prisma } from '@prisma/client';
+import { generateKeyBetween } from 'fractional-indexing';
+import { Services } from '.';
 
 export async function addOrder(params: Prisma.OrderCreateInput) {
   return await prisma.order.create({
@@ -16,7 +18,17 @@ export async function getOrders() {
     include: {
       event: true,
       MenuOptionPositions: true,
-      selectedMenus: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
       customer: true,
       menuOptions: {
         include: {
@@ -48,7 +60,28 @@ export async function getOrders() {
     }
   });
 }
-
+export async function addProposedMenuOptionToOrder(menu: Menu, orderId: number) {
+  return await prisma.menu.update({
+    where: {
+      id: menu.id
+    },
+    data: {
+      ordersProposedIn: {
+        connect: [{ id: orderId }]
+      },
+    },
+  });
+}
+export async function removeProposedMenuFromOrder(menu: Menu, orderId: number) {
+  return await prisma.menu.update({
+    where: { id: menu.id },
+    data: {
+      ordersProposedIn: {
+        disconnect: [{ id: orderId }]
+      }
+    }
+  });
+}
 export async function removeMenuFromOrder(menuId: number, orderId: number) {
   return await prisma.order.update({
     where: { id: orderId },
@@ -80,7 +113,17 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
     include: {
       event: true,
       MenuOptionPositions: true,
-      selectedMenus: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
       customer: true,
       menuOptions: {
         include: {
@@ -109,7 +152,7 @@ export async function getById(id: number): Promise<Types.OrderWithMenuOptionsAnd
   });
 }
 
-export async function addMenuToOrder(params: SubmitMenuParams, orderId: number) {
+export async function addNewMenuToOrder(params: SubmitMenuParams, orderId: number) {
   return await prisma.menu.create({
     data: {
       name: params.name,
@@ -216,25 +259,98 @@ export async function updateOrderState(orderId: number, state: Prisma.OrderGetPa
     }
   });
 }
-export async function sendConfirmationEmail(order: any) {
-  const type = 'confirmation';
-  // @ts-ignore
-  await fetch('/api/send', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
 
-    body: JSON.stringify({
-      name: order.name,
-      email: order.email,
-      date: order.date?.format('DD/MM/YYYY'),
-      time: order.time?.format('h:mm a'),
-      quantity: order.quantity,
-      dietary_requirements: order.dietaryRequirements,
-      message: order.message,
-      type: type,
-    }),
+export async function getOrdersByStatus(statuses: Prisma.OrderGetPayload<{}>['status'][]) {
+  return await prisma.order.findMany({
+    where: {
+      status: {
+        in: statuses
+      }
+    },
+    include: {
+      event: true,
+      MenuOptionPositions: true,
+      selectedMenus: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
+      customer: true,
+      menuOptions: {
+        include: {
+          items: {
+            include: {
+              mealArtists: true,
+              MealPosition: true
+            }
+          },
+          request: true
+        }
+      },
+      shifts: {
+        include: {
+          request: true,
+          event: true,
+          mealArtist: {
+            include: {
+              meals: true
+            }
+          },
+        }
+      },
+    }
   });
+}
+
+export async function checkMealArtistAvailabilityResponses() {
+  const orders = await getOrdersByStatus(['WAITING'])
+  if (!orders) {
+    return
+  }
+  for (const order of orders) {
+    let lastCheckEpoch_ms = order.lastCheckedEpoch_ms
+    if (!lastCheckEpoch_ms) {
+      lastCheckEpoch_ms = 0
+    }
+    const dt = Date.now() - lastCheckEpoch_ms
+    const twoDays_ms = 2 * 24 * 60 * 60 * 1000
+    const lessThanTwoDays = dt < twoDays_ms
+    if (lessThanTwoDays) {
+      continue
+    }
+    lastCheckEpoch_ms = Date.now()
+    const availableMealArtists = order.shifts.filter(shift => shift.request.status === 'APPROVED').map(shift => shift.mealArtist)
+    const numAvailableMealArtists = availableMealArtists.length
+    const notEnoughMealArtists = numAvailableMealArtists < order.minMealArtistsRequired
+    if (notEnoughMealArtists) {
+      const coordinators = await Services.User.getCoordinators()
+      for (const coordinator of coordinators) {
+        if (!coordinator.email) continue
+        const subject = 'Action Required: Not enough meal artists available'
+        await Services.Email.send(ActionRequiredEmail({ order, name: coordinator.firstName }), subject, coordinator.email, 'HKT Kitchen Management System')
+      }
+    }
+  }
+}
+
+export async function onSetMealArtistAvailable(orderId: number) {
+  console.log('onSetMealArtistAvailable', orderId)
+  const order = await Services.Order.getById(orderId)
+  if (!order) {
+    console.error('Order not found')
+    return
+  }
+  const availableMealArtists = order.shifts.filter(shift => shift.request?.status === 'APPROVED').map(shift => shift.mealArtist)
+  const numAvailableMealArtists = availableMealArtists.length
+  const enoughMealArtists = numAvailableMealArtists >= order.minMealArtistsRequired
+  if (enoughMealArtists) {
+    await updateOrderState(orderId, 'READY')
+  }
 }
 

@@ -31,6 +31,10 @@ export function useMenuListView(props: MenuListViewProps) {
   const $styles = useStyles()
   const router = useRouter()
 
+  function onSeePreviewClick() {
+    router.push(`/orders/${order.id}/quote`)
+  }
+
   function handleMenuClick(menu: Menu) {
     if (!editing) {
       router.push(`/orders/${order.id}/menus/${menu.id}`)
@@ -66,12 +70,11 @@ export function useMenuListView(props: MenuListViewProps) {
       const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
       const possibleMenusRes = await Services.Menu.getPossibleMenus(availableMealArtists?.map(m => m.id) ?? [])
       const possibleMenus = possibleMenusRes.filter((menu) => menus.find((m) => m.id === menu.id) == null)
-      const possibleMeals: PossibleMeals = []
+      const possibleMeals: Set<PossibleMeals> = new Set();
       if (availableMealArtists) {
         for (let mealArtist of availableMealArtists) {
           for (let meal of mealArtist.meals) {
-            if (possibleMeals.find((m) => m.id === meal.id) == null)
-              possibleMeals.push(meal)
+            possibleMeals.add(meal)
           }
         }
       }
@@ -98,7 +101,7 @@ export function useMenuListView(props: MenuListViewProps) {
     (async () => {
       try {
         setLoading(true)
-        const menu = await Services.Order.addMenuToOrder(params, order.id)
+        const menu = await Services.Order.addNewMenuToOrder(params, order.id)
         const fullOrder: OrderWithMenuOptionsAndShifts | null = await Services.Order.getById(order.id)
         if (!fullOrder) return
         const fullMenu = fullOrder.menuOptions.find((m) => m.id === menu.id)
@@ -146,6 +149,7 @@ export function useMenuListView(props: MenuListViewProps) {
     selectedMenuIds,
     setSelectedMenus,
     orderId: props.order.id,
+    onSeePreviewClick,
   }
 
 }

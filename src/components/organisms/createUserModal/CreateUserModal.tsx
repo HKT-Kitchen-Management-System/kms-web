@@ -15,6 +15,8 @@ export function CreateUserModal(props: CreateUserModalProps) {
   if (!ws.width || !ws.height) return null
   return (
     <UserModal
+      active={true}
+      isCurrentUser={false}
       title="Create User"
       open={props.open}
       setOpen={props.setOpen}

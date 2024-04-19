@@ -32,6 +32,7 @@ export interface MenuOptionsTableProps {
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
   const [selectedOption, setSelectedOption] = React.useState<Menu[]>(props.selectedMenuIds ? props.selectedMenus.filter((ma) => props.selectedMenuIds?.includes(ma.id)) : [])
+  const [menus, setMenus] = React.useState<Menu[]>(props.menus)
 
   React.useEffect(() => {
     setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
@@ -47,12 +48,16 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
     })()
   }
 
-  function removeMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+  function removeMenuFromOptions(menu: Prisma.MenuGetPayload<{}>) {
     (async () => {
-      await Services.Order.removeProposedMenuFromOrder(menu, props.orderId)
-      await setSelectedOption((prev) => {
+      await Services.Order.removeMenuFromOrder(menu.id, props.orderId)
+      setSelectedOption((prev) => {
         return prev.filter((mo) => mo.id !== menu.id)
       })
+      setMenus((prev) => {
+        return [...prev, menu]
+      })
+
     })()
 
   }
@@ -99,7 +104,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuToOptions(row)} text='Remove' />
+        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuFromOptions(row)} text='Remove' />
       },
       {
         name: '',
@@ -113,10 +118,10 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
-      return props.menus;
+      return menus;
     }
     if (filterText === '') {
-      return props.menus;
+      return menus;
     }
     const fuseOptions = {
       isCaseSensitive: false,
@@ -137,7 +142,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       ]
     };
 
-    const fuse = new Fuse(props.menus, fuseOptions);
+    const fuse = new Fuse(menus, fuseOptions);
 
     // Change the pattern
 
@@ -162,7 +167,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={removeMenuToOptions}
+          onRowClicked={removeMenuFromOptions}
           columns={columnsSelected}
           data={selectedOption}
           pagination

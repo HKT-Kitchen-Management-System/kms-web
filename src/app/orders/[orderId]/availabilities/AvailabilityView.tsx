@@ -35,7 +35,7 @@ export function AvailabilityView(props: AvailabilityViewProps) {
   function handleShiftClick(row: Shift) { }
   function handleAvailabilityChange(row: Shift, status: Shift['request']['status']) {
     (async () => {
-      await Services.Request.updateRequestStatus(row.request.id, status)
+      await Services.Request.updateRequestStatus(row.request.id, status, row.orderId)
     })()
   }
 

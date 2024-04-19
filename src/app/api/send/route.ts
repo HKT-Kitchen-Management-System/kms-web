@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import ConfirmationEmail from '@/components/templates/confirmation-email';
 import ConfirmationOfOrderRequestEmail from "@/components/templates/confirmation-of-order-request-email";
 import RejectionOfOrderRequestEmail from "@/components/templates/rejection-of-order-request-email";
+import WithdrawFromOrderEmail from "@/components/templates/withdraw-from-order-email";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 

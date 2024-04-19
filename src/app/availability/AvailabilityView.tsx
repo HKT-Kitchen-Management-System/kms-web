@@ -19,7 +19,7 @@ export function AvailabilityView(props: AvailabilityViewProps) {
 
   function handleAvailabilityChange(shift: Shift, status: Shift['request']['status']) {
     (async () => {
-      await Services.Request.updateRequestStatus(shift.requestId, status)
+      await Services.Request.updateRequestStatus(shift.requestId, status, shift.orderId)
     })()
   }
 

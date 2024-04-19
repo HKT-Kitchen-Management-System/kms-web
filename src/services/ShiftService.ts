@@ -30,7 +30,7 @@ export async function withdrawCurrentUserFromOrder(orderId: number) {
   if (!shift) {
     throw new Error('Shift not found')
   }
-  await Services.Request.updateRequestStatus(shift?.requestId, 'WITHDRAWN')
+  await Services.Request.updateRequestStatus(shift?.requestId, 'WITHDRAWN', orderId)
 }
 
 export async function getActiveShiftsByMealArtistId(clerkId: string) {
@@ -161,6 +161,7 @@ export async function createShiftForMealArtist(order: OrderWithMenuOptionsAndShi
     data: {
       type: 'SHIFT',
       status: 'PENDING',
+      order: { connect: { id: orderId } },
     }
   })
   const input: Prisma.ShiftCreateInput = {
@@ -188,7 +189,7 @@ export async function deleteShifts(orderId: number) {
   })
 }
 
-export async function handleMealAristAvailabilityChange(orderId: number) {
+export async function handleMealAristAvailabilityChange(orderId: number, status: string) {
   const currentUserIsMealArtist = Services.User.currentUserIsMealArtist()
   const order = await Services.Order.getById(orderId)
   if (!currentUserIsMealArtist) {

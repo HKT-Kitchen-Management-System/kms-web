@@ -72,7 +72,6 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
     });
   }
 
-
   const currentlyAvailableMealArtists = useMemo(() => {
     return order.shifts.filter(t => t.request.status === 'APPROVED')
   }, [order])
@@ -223,7 +222,6 @@ function onCompleteOrder(id: number) {
 function onTerminateOrder(id: number) {
   (async () => {
     console.log("onTerminateOrder")
-
     await Services.Order.updateOrderState(id, 'TERMINATED')
   })()
 }

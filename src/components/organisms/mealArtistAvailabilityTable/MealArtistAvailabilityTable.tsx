@@ -9,6 +9,7 @@ import { FilterComponent } from '../filterComponent/FilterComponent';
 import { DateUtils } from '@/utils';
 import { CustomDropdownCellWithCb } from '@/components/molecules/customDropdownCell';
 import { colors } from '@/theme';
+import { uniqBy } from '@/utils/array';
 
 type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 export interface MealArtistAvailabilityTableProps {
@@ -56,6 +57,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
 
     return cols
   }, [DropdownCell, props.viewer])
+  console.log("pprops.shifts", props.shifts)
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
@@ -110,7 +112,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
           highlightOnHover
           onRowClicked={props.onRowClicked}
           columns={columns}
-          data={searchedItems}
+          data={uniqBy(searchedItems, (i) => i.mealArtistId)}
           pagination
         />
       </div>

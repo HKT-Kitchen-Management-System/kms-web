@@ -36,6 +36,7 @@ export function MenuDetails(props: MenuDetailsProps) {
   async function deleteMenu(menuId: number) {
     await Services.Menu.deleteMenu(menuId)
     router.back()
+    router.refresh()
   }
   const $styles = useStyles()
   return (

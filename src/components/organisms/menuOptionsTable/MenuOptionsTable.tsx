@@ -144,7 +144,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
 
     return fuse.search(filterText).map((i) => i.item)
 
-  }, [props.menus, filterText]);
+  }, [menus, filterText]);
 
 
 

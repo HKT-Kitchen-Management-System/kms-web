@@ -34,8 +34,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const data = await resend.emails.send({
-      from: `Her Kitchen Table ${process.env.NEXT_PUBLIC_EMAIL_DOMAIN}`
-            to: `${email}`,
+      from: `Her Kitchen Table ${process.env.NEXT_PUBLIC_EMAIL_DOMAIN}`,
+      to: `${email}`,
       subject: subject,
       react: emailTemplate,
     });

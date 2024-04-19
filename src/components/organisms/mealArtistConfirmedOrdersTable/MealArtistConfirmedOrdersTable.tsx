@@ -93,7 +93,7 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
         setOpen={setShowWithdrawConfirmation}
         prompt="Are you sure you want to withdraw from this order?"
         content={<Text text='You will no longer be able to participate in this opportunity.' variant='body1' />}
-        actions={[{ text: 'Yes', onClick: () => { props.onWithdraw && currentRow && props.onWithdraw(currentRow) }, type: 'danger' }, { text: 'No', type: 'secondary', onClick: () => { setShowWithdrawConfirmation(false) } }]}
+        actions={[{ text: 'Yes', onClick: () => { props.onWithdraw && currentRow && props.onWithdraw(currentRow); setShowWithdrawConfirmation(false) }, type: 'danger' }, { text: 'No', type: 'secondary', onClick: () => { setShowWithdrawConfirmation(false) } }]}
       />
     </div>
   )

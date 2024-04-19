@@ -10,10 +10,13 @@ import { DateUtils } from '@/utils';
 import { CustomDropdownCellWithCb } from '@/components/molecules/customDropdownCell';
 import { colors } from '@/theme';
 import { uniqBy } from '@/utils/array';
+import { OrderWithMenuOptionsAndShifts } from '@/types';
+import { useRouter } from 'next/navigation';
 
 type Shift = Prisma.ShiftGetPayload<{ include: { mealArtist: true, request: true, event: true } }>
 export interface MealArtistAvailabilityTableProps {
   shifts: Shift[]
+  orders: OrderWithMenuOptionsAndShifts[]
   onRowClicked: (row: Shift) => void
   onCreate?: () => void
   disableSearch?: boolean
@@ -61,9 +64,16 @@ const options = {
   mealArtist: [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }],
   admin: [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }, { label: 'Withdrawn', value: '4', bg: colors.red }]
 }
+
+function getNumberOfPeople(orders: OrderWithMenuOptionsAndShifts[], shift: Shift) {
+  const order = orders.find(o => o.id === shift.orderId)
+  return order?.numberOfPeople
+}
+
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
   const DropdownCell = CustomDropdownCellWithCb<Prisma.RequestGetPayload<{}>['status']>(props.handleAvailabilityChange, smr[props.viewer], m[props.viewer], options[props.viewer])
   const [filterText, setFilterText] = React.useState('');
+
   const columns: TableColumn<Shift>[] = React.useMemo(() => {
     const cols: TableColumn<Shift>[] = [
       {
@@ -74,12 +84,28 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
         name: props.viewer === 'mealArtist' ? 'Cook Date' : 'Specialty',
         selector: (row: Shift) => props.viewer === 'mealArtist' ? `${DateUtils.getDateTimeString(row.event.start)}` : `${row.mealArtist.specialty ?? 'Unknown'}`
       },
-      {
+    ];
+
+    if (props.viewer === 'mealArtist') {
+      cols.push(
+        {
+          name: 'Number Of People',
+          selector: (row: Shift) => `${getNumberOfPeople(props.orders, row)}`,
+        }
+      )
+      cols.push({
         name: 'Availability',
         selector: (row: Shift) => `${row.request.id}`,
         cell: DropdownCell
-      },
-    ];
+      })
+    }
+    if (props.viewer === 'admin') {
+      cols.push({
+        name: 'Availability',
+        selector: (row: Shift) => `${row.request.id}`,
+        cell: DropdownCell
+      })
+    }
 
     return cols
   }, [DropdownCell, props.viewer])

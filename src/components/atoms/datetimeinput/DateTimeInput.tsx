@@ -29,6 +29,7 @@ function DateTimeInput(props: DateTimeInputProps) {
         value={value}
         sx={{ width: '100%' }}
         onChange={props.onChange}
+        format="HH:mm DD/MM/YYYY"
         label={label} />
     </LocalizationProvider>
   );

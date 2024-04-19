@@ -1,7 +1,6 @@
 'use client'
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
-import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { Prisma, Menu } from '@prisma/client';
 import Fuse from 'fuse.js';
 import { useStyles } from "./styles";
@@ -9,11 +8,8 @@ import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 import { nanoid } from 'nanoid';
-import { uniqBy } from '@/utils/array';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
-import { CreateNewListItem } from '@/components/molecules/createNewListItem';
 import { Services } from "@/services"
-import { removeMenuFromOrder } from '@/services/OrderService';
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -37,30 +33,30 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
   const [selectedOption, setSelectedOption] = React.useState<Menu[]>(props.selectedMenuIds ? props.selectedMenus.filter((ma) => props.selectedMenuIds?.includes(ma.id)) : [])
 
-React.useEffect(() => {
-  setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
-}, [props.selectedMenuIds, props.selectedMenus])
+  React.useEffect(() => {
+    setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
+  }, [props.selectedMenuIds, props.selectedMenus])
 
   function addMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
     (async () => {
-    await Services.Order.addProposedMenuOptionToOrder(menu, props.orderId)
-    await setSelectedOption((prev) => {
-      if (prev.includes(menu)) return prev
-      return [...prev, menu]
-    })
+      await Services.Order.addSelectedMenuOptionToOrder(menu.id, props.orderId)
+      setSelectedOption((prev) => {
+        if (prev.includes(menu)) return prev
+        return [...prev, menu]
+      })
     })()
   }
 
   function removeMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
     (async () => {
-    await Services.Order.removeProposedMenuFromOrder(menu, props.orderId)
-    await setSelectedOption((prev) => {
-      return prev.filter((mo) => mo.id !== menu.id)
-    })
+      await Services.Order.removeProposedMenuFromOrder(menu, props.orderId)
+      await setSelectedOption((prev) => {
+        return prev.filter((mo) => mo.id !== menu.id)
+      })
     })()
 
   }
-  
+
   const $styles = useStyles()
   const columnsAvailable: TableColumn<Menu>[] = React.useMemo(() => {
     const cols: TableColumn<Menu>[] = [

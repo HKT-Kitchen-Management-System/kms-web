@@ -6,7 +6,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export async function send(template: ReactElement, subject: string, to: string) {
   console.log('sending email')
   const config = {
-    from: 'Her Kitchen Table <onboarding@resend.dev>',
+    from: `Her Kitchen Table ${process.env.NEXT_PUBLIC_EMAIL_DOMAIN}`,
     to: `${to}`,
     subject: subject,
     react: template,

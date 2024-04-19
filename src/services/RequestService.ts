@@ -31,4 +31,5 @@ export async function updateRequestStatus(requestId: number, status: Prisma.Requ
   if (request.type === 'ORDER' && request.status === 'APPROVED') {
     await Services.Order.onSetMealArtistAvailable(request.orderId)
   }
+  await Services.Shift.handleMealAristAvailabilityChange(request.orderId)
 }

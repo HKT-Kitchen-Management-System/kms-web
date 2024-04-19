@@ -332,7 +332,8 @@ export async function checkMealArtistAvailabilityResponses() {
       const coordinators = await Services.User.getCoordinators()
       for (const coordinator of coordinators) {
         if (!coordinator.email) continue
-        await Services.Email.send(ActionRequiredEmail({ order, name: coordinator.firstName }), 'Email', coordinator.email)
+        const subject = 'Action Required: Not enough meal artists available'
+        await Services.Email.send(ActionRequiredEmail({ order, name: coordinator.firstName }), subject, coordinator.email, 'HKT Kitchen Management System')
       }
     }
   }

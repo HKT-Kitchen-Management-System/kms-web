@@ -292,6 +292,24 @@ export async function getCurrentUserType() {
   return null
 }
 
+export async function currentUserIsMealArtist() {
+  const { userId } = auth()
+  if (userId) {
+    const user = await getUserByClerkId(userId)
+    if (user && user.type)
+      return user.type === 'MEAL_ARTIST'
+  }
+  return false
+}
+export async function currentUserName() {
+  const { userId } = auth()
+  if (userId) {
+    const user = await getUserByClerkId(userId)
+    if (user)
+      return `${user?.firstName} ${user?.lastName}`
+  }
+}
+
 export async function getCurrentUserRole() {
   const { userId } = auth()
   if (userId) {

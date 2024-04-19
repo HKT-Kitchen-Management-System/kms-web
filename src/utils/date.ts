@@ -1,3 +1,4 @@
+'use client'
 import dayjs from "dayjs";
 
 export function getRelativeTimeString(date: Date): string {

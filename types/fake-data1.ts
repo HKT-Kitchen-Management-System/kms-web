@@ -177,6 +177,7 @@ export function fakeOrderComplete() {
 }
 export function fakeOrderCompleteWithEventAndShifts() {
   return {
+    mealTimeCategory: faker.helpers.arrayElement(['Breakfast', 'Lunch', 'Dinner', 'Morning Tea', 'Afternoon Tea'] as const),
     notes: faker.lorem.words(5),
     shifts: [fakeShiftComplete(), fakeShiftComplete(), fakeShiftComplete()],
     id: faker.number.int({ max: 1000 }),

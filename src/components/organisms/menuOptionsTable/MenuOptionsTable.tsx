@@ -69,10 +69,6 @@ React.useEffect(() => {
         selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
       },
       {
-        name: 'Last Modified',
-        selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
-      },
-      {
         name: 'Price PP',
         selector: (row: Menu) => `${row.price ?? nanoid()}`,
       },
@@ -97,8 +93,8 @@ React.useEffect(() => {
         selector: (row: Menu, rowIndex) => `${row.name ?? nanoid()}`
       },
       {
-        name: 'Last Modified',
-        selector: (row: Menu) => `${row.lastModified.toLocaleString() ?? nanoid()}`
+        name: 'Price PP',
+        selector: (row: Menu) => `${row.price ?? nanoid()}`,
       },
       {
         name: '',

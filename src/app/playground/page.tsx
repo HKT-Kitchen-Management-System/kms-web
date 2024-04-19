@@ -5,6 +5,7 @@ import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { NextRequest } from "next/server";
 import { prisma } from "@/prisma";
 import ActionRequiredEmail from "@/components/templates/ActionRequiredEmail";
+import AvailabilityChangeEmail, { AvailabilityChangeEmailProps } from "@/components/templates/AvailabilityChangeEmail";
 
 export default async function Page() {
 
@@ -45,8 +46,16 @@ export default async function Page() {
   console.log('order', order)
   console.log('coordinator', coordinator)
 
-  const template = ActionRequiredEmail({ order, name: coordinator.firstName })
-  await Services.Email.send(template, 'Email', coordinator.email)
+  // const template = ActionRequiredEmail({ order, name: coordinator.firstName })
+  const emailProps: AvailabilityChangeEmailProps = {
+    order,
+    name: coordinator.firstName,
+    mealArtistName: 'John Doe',
+    status: 'No Response'
+  }
+  const template = AvailabilityChangeEmail(emailProps)
+  const subject = `Meal Artist Availability Change: 'John Doe'`
+  await Services.Email.send(template, subject, coordinator.email, 'HKT Kitchen Management System')
   return (
     <div>
     </div>

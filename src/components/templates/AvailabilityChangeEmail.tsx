@@ -13,14 +13,14 @@ import {
 } from '@react-email/components';
 import * as React from 'react';
 
-type ActionRequiredEmailProps = {
+export type AvailabilityChangeEmailProps = {
   order: OrderWithMenuOptionsAndShifts
   name: string | null;
   mealArtistName: string;
   status: string;
 };
 
-const ActionRequiredEmail = ({ order, name, mealArtistName, status }: ActionRequiredEmailProps) => {
+const AvailabilityChangeEmail = ({ order, name, mealArtistName, status }: AvailabilityChangeEmailProps) => {
   const previewText = `Your action is required on order ORD${order.id}`;
 
   return (
@@ -57,4 +57,4 @@ const ActionRequiredEmail = ({ order, name, mealArtistName, status }: ActionRequ
   );
 };
 
-export default ActionRequiredEmail;
+export default AvailabilityChangeEmail;

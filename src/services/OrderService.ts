@@ -354,3 +354,14 @@ export async function onSetMealArtistAvailable(orderId: number) {
   }
 }
 
+export async function updateCookEvent(orderId: number, location: string, startTime: Date, endTime: Date) {
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      cookLocation: location,
+      cookStartTime: startTime,
+      cookEndTime: endTime
+    }
+  });
+}
+

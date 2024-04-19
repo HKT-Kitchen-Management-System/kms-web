@@ -4,6 +4,7 @@ import { Prisma, User } from '@prisma/client'
 import { Services } from '.'
 import { auth } from '@clerk/nextjs'
 import { OrderWithMenuOptionsAndShifts } from '@/types'
+import AvailabilityChangeEmail, { AvailabilityChangeEmailProps } from '@/components/templates/AvailabilityChangeEmail'
 
 export async function getShiftsByOrderId(orderId: number) {
   return prisma.shift.findMany({
@@ -186,3 +187,36 @@ export async function deleteShifts(orderId: number) {
     }
   })
 }
+
+export async function handleMealAristAvailabilityChange(orderId: number) {
+  const currentUserIsMealArtist = Services.User.currentUserIsMealArtist()
+  const order = await Services.Order.getById(orderId)
+  if (!currentUserIsMealArtist) {
+    return
+  }
+  if (!order) {
+    return
+  }
+  const currentUserName = await Services.User.currentUserName()
+  if (!currentUserName) {
+    return
+  }
+  const coordinators = await Services.User.getCoordinators()
+  for (const coordinator of coordinators) {
+    const emailProps: AvailabilityChangeEmailProps = {
+      order,
+      name: coordinator.firstName,
+      mealArtistName: currentUserName,
+      status
+    }
+    const emailTemplate = AvailabilityChangeEmail(emailProps)
+    const subject = `Meal Artist Availability Change: ${currentUserName}`
+    const to = coordinator.email
+    if (!to) {
+      console.error('Coordinator does not have email', coordinator)
+      continue
+    }
+    await Services.Email.send(emailTemplate, subject, to, 'HKT Kitchen Management System')
+  }
+}
+

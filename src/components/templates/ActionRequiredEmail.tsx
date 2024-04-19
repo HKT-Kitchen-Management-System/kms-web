@@ -38,7 +38,7 @@ const ActionRequiredEmail = ({ order, name }: ActionRequiredEmailProps) => {
               <strong>Hello {name}</strong>
             </Heading>
             <Text className='text-black text-[14px] leading-[24px]'>
-              Your action is required on order <Link href={`http://localhost:3000/orders/${order.id}`}>ORD{order.id}</Link> in the Kitchen Management System
+              Your action is required on order <Link href={`${process.env.NEXT_PUBLIC_BASE_URL}/orders/${order.id}`}>ORD{order.id}</Link> in the Kitchen Management System
             </Text>
 
             <Text className='text-black text-[14px] leading-[24px]'>2 days have elapsed since this order was created and the minimum available meal artists reqiured for the order has not been reached yet</Text>

@@ -48,6 +48,10 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
         selector: (row: Order) => `${DateUtils.getDateTimeString(row.cookStartTime) ?? 'Unknown'}`,
       },
       {
+        name: 'Number Of People',
+        selector: (row: Order) => `${row.numberOfPeople}`,
+      },
+      {
         name: 'Cook Location',
         selector: (row: Order) => `${row?.cookLocation ?? "No Kitchen Specified"}`,
       },

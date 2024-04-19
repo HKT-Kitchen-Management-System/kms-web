@@ -16,7 +16,7 @@ export function AvailabilityPromptView(props: AvailabilityPromptProps) {
   if (!isClient) return null
   function handleOnSubmit(accept: boolean) {
     (async () => {
-      await Services.Request.updateRequestStatus(props.shift.requestId, accept ? 'APPROVED' : 'REJECTED')
+      await Services.Request.updateRequestStatus(props.shift.requestId, accept ? 'APPROVED' : 'REJECTED', props.order.id)
       router.push('/availability')
     })()
   }

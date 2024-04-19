@@ -9,8 +9,9 @@ export async function addRequest(params: any) {
   });
 }
 
-export async function updateRequestStatus(requestId: number, status: Prisma.RequestGetPayload<{}>['status']) {
+export async function updateRequestStatus(requestId: number, status: Prisma.RequestGetPayload<{}>['status'], orderId?: number) {
   console.log('updateRequestStatus', status)
+  console.log('requestId', requestId)
   await prisma.request.update({
     where: {
       id: requestId
@@ -19,17 +20,17 @@ export async function updateRequestStatus(requestId: number, status: Prisma.Requ
       status: `${status}`
     }
   })
+  if (!orderId) {
+    return
+  }
   const request = await prisma.request.findUnique({ where: { id: requestId } })
   if (!request) {
     console.error('Request not found', requestId)
     return
   }
-  if (!request.orderId) {
-    console.error('Request does not have orderId', request)
-    return
-  }
+
   if (request.type === 'ORDER' && request.status === 'APPROVED') {
-    await Services.Order.onSetMealArtistAvailable(request.orderId)
+    await Services.Order.onSetMealArtistAvailable(orderId)
   }
-  await Services.Shift.handleMealAristAvailabilityChange(request.orderId)
+  await Services.Shift.handleMealAristAvailabilityChange(orderId, status)
 }

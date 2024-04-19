@@ -28,15 +28,41 @@ const statusMap: { [key: string]: string } = {
   'REJECTED': '2',
   'PENDING': '1',
 }
+const statusMapWithdraw: { [key: string]: string } = {
+  'WITHDRAWN': '4',
+  'APPROVED': '3',
+  'REJECTED': '2',
+  'PENDING': '1',
+}
 const statusMapReverse: { [key: string]: Shift['request']['status'] } = {
   '3': 'APPROVED',
   '2': 'REJECTED',
   '1': 'PENDING'
 }
-const options = [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }]
+const statusMapReverseWithdraw: { [key: string]: Shift['request']['status'] } = {
+  '4': 'WITHDRAWN',
+  '3': 'APPROVED',
+  '2': 'REJECTED',
+  '1': 'PENDING'
+}
 
+const smr = {
+  mealArtist: statusMapReverse,
+  admin: statusMapReverseWithdraw
+}
+const m = {
+  mealArtist: statusMap,
+  admin: statusMapWithdraw
+}
+
+
+
+const options = {
+  mealArtist: [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }],
+  admin: [{ label: 'No Response', value: '1', bg: colors.gray }, { label: 'Not Available', value: '2', bg: colors.red }, { label: 'Available', value: '3', bg: colors.success }, { label: 'Withdrawn', value: '4', bg: colors.red }]
+}
 export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTableProps) {
-  const DropdownCell = CustomDropdownCellWithCb<Prisma.RequestGetPayload<{}>['status']>(props.handleAvailabilityChange, statusMapReverse, statusMap, options)
+  const DropdownCell = CustomDropdownCellWithCb<Prisma.RequestGetPayload<{}>['status']>(props.handleAvailabilityChange, smr[props.viewer], m[props.viewer], options[props.viewer])
   const [filterText, setFilterText] = React.useState('');
   const columns: TableColumn<Shift>[] = React.useMemo(() => {
     const cols: TableColumn<Shift>[] = [
@@ -101,7 +127,7 @@ export function MealArtistAvailabilityTable(props: MealArtistAvailabilityTablePr
         <div>
           <div className='flex gap-2 my-8'>
             <div className='flex gap-4 w-full justify-between items-center'>
-              <Text text={props.title ?? `Meal Artist Availablities for ORD_${props.orderId}`} variant='h5' />
+              <Text text={props.title ?? `Meal Artist Availabilities for ORD_${props.orderId}`} variant='h5' />
             </div>
           </div>
         </div>

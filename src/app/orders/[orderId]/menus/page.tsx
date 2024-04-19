@@ -13,7 +13,7 @@ export default async function Page({ params }: { params: { orderId: string } }) 
   const orderId = parseInt(params.orderId)
 
   const order = await Services.Order.getById(orderId)
-  const menus = order?.menuOptions ?? []
+  const menus = order?.selectedMenus ?? []
   const availableMealArtists = order?.shifts.filter((shift) => shift.request.status == 'APPROVED').map((shift) => shift.mealArtist)
   const possibleMenusRes = await Services.Menu.getPossibleMenus(availableMealArtists?.map(m => m.id) ?? [])
   const possibleMenus = possibleMenusRes.filter((menu) => menus.find((m) => m.id === menu.id) == null)
@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: { orderId: string } }) 
       }
     }
   }
-  
+
   const mealsArray: PossibleMeals[] = Array.from(possibleMeals.values());
 
   if (!order) {

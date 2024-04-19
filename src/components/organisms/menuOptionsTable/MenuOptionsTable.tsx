@@ -1,7 +1,6 @@
 'use client'
 import { Button } from '@/components/atoms/button';
 import { Text } from '@/components/atoms/text';
-import { AvatarCell } from '@/components/molecules/avatarCell/AvatarCell';
 import { Prisma, Menu } from '@prisma/client';
 import Fuse from 'fuse.js';
 import { useStyles } from "./styles";
@@ -9,11 +8,8 @@ import * as React from 'react';
 import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 import { nanoid } from 'nanoid';
-import { uniqBy } from '@/utils/array';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
-import { CreateNewListItem } from '@/components/molecules/createNewListItem';
 import { Services } from "@/services"
-import { removeMenuFromOrder } from '@/services/OrderService';
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -36,31 +32,36 @@ export interface MenuOptionsTableProps {
 export function MenuOptionsTable(props: MenuOptionsTableProps) {
   const [filterText, setFilterText] = React.useState('');
   const [selectedOption, setSelectedOption] = React.useState<Menu[]>(props.selectedMenuIds ? props.selectedMenus.filter((ma) => props.selectedMenuIds?.includes(ma.id)) : [])
+  const [menus, setMenus] = React.useState<Menu[]>(props.menus)
 
-React.useEffect(() => {
-  setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
-}, [props.selectedMenuIds, props.selectedMenus])
+  React.useEffect(() => {
+    setSelectedOption(props.selectedMenuIds ? props.selectedMenus.filter((mo) => props.selectedMenuIds?.includes(mo.id)) : [])
+  }, [props.selectedMenuIds, props.selectedMenus])
 
   function addMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
     (async () => {
-    await Services.Order.addProposedMenuOptionToOrder(menu, props.orderId)
-    await setSelectedOption((prev) => {
-      if (prev.includes(menu)) return prev
-      return [...prev, menu]
-    })
+      await Services.Order.addSelectedMenuOptionToOrder(menu.id, props.orderId)
+      setSelectedOption((prev) => {
+        if (prev.includes(menu)) return prev
+        return [...prev, menu]
+      })
     })()
   }
 
-  function removeMenuToOptions(menu: Prisma.MenuGetPayload<{}>) {
+  function removeMenuFromOptions(menu: Prisma.MenuGetPayload<{}>) {
     (async () => {
-    await Services.Order.removeProposedMenuFromOrder(menu, props.orderId)
-    await setSelectedOption((prev) => {
-      return prev.filter((mo) => mo.id !== menu.id)
-    })
+      await Services.Order.removeMenuFromOrder(menu.id, props.orderId)
+      setSelectedOption((prev) => {
+        return prev.filter((mo) => mo.id !== menu.id)
+      })
+      setMenus((prev) => {
+        return [...prev, menu]
+      })
+
     })()
 
   }
-  
+
   const $styles = useStyles()
   const columnsAvailable: TableColumn<Menu>[] = React.useMemo(() => {
     const cols: TableColumn<Menu>[] = [
@@ -99,7 +100,7 @@ React.useEffect(() => {
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuToOptions(row)} text='Remove' />
+        cell: (row: Menu) => <Button type="danger" onClick={() => removeMenuFromOptions(row)} text='Remove' />
       },
       {
         name: '',
@@ -113,10 +114,10 @@ React.useEffect(() => {
 
   const searchedItems = React.useMemo(() => {
     if (!filterText) {
-      return props.menus;
+      return menus;
     }
     if (filterText === '') {
-      return props.menus;
+      return menus;
     }
     const fuseOptions = {
       isCaseSensitive: false,
@@ -137,13 +138,13 @@ React.useEffect(() => {
       ]
     };
 
-    const fuse = new Fuse(props.menus, fuseOptions);
+    const fuse = new Fuse(menus, fuseOptions);
 
     // Change the pattern
 
     return fuse.search(filterText).map((i) => i.item)
 
-  }, [props.menus, filterText]);
+  }, [menus, filterText]);
 
 
 
@@ -162,7 +163,7 @@ React.useEffect(() => {
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={removeMenuToOptions}
+          onRowClicked={removeMenuFromOptions}
           columns={columnsSelected}
           data={selectedOption}
           pagination

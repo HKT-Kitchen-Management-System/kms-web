@@ -58,7 +58,7 @@ export function UserModal(props: UserModalProps) {
   }, [props.onDelete, props.isCurrentUser, props.active, props.hasActiveShifts])
 
   const canDisable = useMemo(() => {
-    if (props.hasActiveShifts) return false
+    if (props.hasActiveShifts) return true
     if (!props.active) return false
     if (props.isCurrentUser) return false
     if (!props.onDisable) return false

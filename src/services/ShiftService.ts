@@ -161,7 +161,7 @@ export async function createShiftForMealArtist(order: OrderWithMenuOptionsAndShi
     data: {
       type: 'SHIFT',
       status: 'PENDING',
-      order: { connect: { id: orderId } },
+      // order: { connect: { id: orderId } },
     }
   })
   const input: Prisma.ShiftCreateInput = {

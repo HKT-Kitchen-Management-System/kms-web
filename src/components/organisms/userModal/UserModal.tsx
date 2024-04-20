@@ -58,7 +58,7 @@ export function UserModal(props: UserModalProps) {
   }, [props.onDelete, props.isCurrentUser, props.active, props.hasActiveShifts])
 
   const canDisable = useMemo(() => {
-    if (props.hasActiveShifts) return false
+    if (props.hasActiveShifts) return true
     if (!props.active) return false
     if (props.isCurrentUser) return false
     if (!props.onDisable) return false
@@ -143,8 +143,8 @@ export function UserModal(props: UserModalProps) {
         </div>
         <div className={`${ws.width < 800 ? 'w-full' : 'w-1/2'} p-8 flex flex-col gap-8`}>
           {canEdit && <Button disabled={firstName === '' || !isEmailValid || !isValidPhone} loading={props.loading} text="Submit" fullWidth onClick={handleSubmit} />}
-          {canDelete && <Button type='danger' loading={props.loading} text="Delete" fullWidth onClick={() => setShowConfirmDelete(true)} />}
-          {canDisable && <Button type='warning' loading={props.loading} text="Disable" fullWidth onClick={() => setShowConfirmDisable(true)} />}
+          {canDelete && <Button type='danger' loading={props.loading} text="Delete Account" fullWidth onClick={() => setShowConfirmDelete(true)} />}
+          {canDisable && <Button type='warning' loading={props.loading} text="Disable Account" fullWidth onClick={() => setShowConfirmDisable(true)} />}
           {canEnable && <Button loading={props.loading} text="Enable" fullWidth onClick={() => setShowConfirmEnable(true)} />}
         </div>
       </div>

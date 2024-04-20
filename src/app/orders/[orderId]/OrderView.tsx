@@ -17,7 +17,6 @@ export function OrderView({ order, customer, event }: OrderViewProps) {
   const ord = useOrder(order)
   React.useEffect(() => { setIsClient(true) }, [])
 
-
   if (!order || !customer || !event) return <LoadingScreen />
   if (!isClient) return null
 

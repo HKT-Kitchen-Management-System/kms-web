@@ -68,7 +68,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       justifyContent: 'flex-start',
       alignItems: 'center',
       width: '100%',
-      gap: 20,
+      gap: 30,
     } as React.CSSProperties,
     bottomContainer: {
       display: 'flex',
@@ -97,7 +97,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       borderRadius: "0.25rem",
     } as React.CSSProperties,
     normalBorder: {
-      border: '2px solid ' + colors.neutralGrey[200],
+      border: '2px solid ' + colors.primary,
       borderRadius: "0.25rem",
     } as React.CSSProperties,
   };

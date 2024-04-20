@@ -120,7 +120,7 @@ export function UserTable(props: UserTableProps) {
             </div>
           </div>
         </div>
-        <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
+        <FilterComponent placeholder='Search by first name or last name' onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
       </div>
       <div>
         <DataTable

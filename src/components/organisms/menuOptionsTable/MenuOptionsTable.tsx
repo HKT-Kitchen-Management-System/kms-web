@@ -175,7 +175,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
           <Text text="Available Menus" variant='h5' />
         </div>
       </div>
-      {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
+      {!props.disableSearch && <FilterComponent placeholder='Search by name' onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       <div>
         <DataTable
           highlightOnHover

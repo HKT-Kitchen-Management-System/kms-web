@@ -158,7 +158,7 @@ export function OrderTable(props: OrderTableProps) {
             }
           </div>
         </div>
-        <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
+        <FilterComponent placeholder='Search by id, email, name or status' onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />
       </div>
       <div>
         <DataTable

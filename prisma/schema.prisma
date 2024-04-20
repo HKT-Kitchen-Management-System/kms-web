@@ -178,6 +178,7 @@ model Order {
   selectedMenus          Menu[]
   customerId             Int
   lastModified           DateTime             @default(now()) @updatedAt
+  createdAt             DateTime             @default(now())
   menuOptions            Menu[]               @relation("OrderMenuOptions")
   status                 OrderStatus
   substatus              SubStatus            @default(NONE)

@@ -6,7 +6,7 @@ import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { DateUtils } from "@/utils";
 import { ToolTip } from "@/components/molecules/toolTip";
 import { useStyles } from "./styles";
-import { Completed, Terminated } from "@/utils/order";
+import { Completed, Terminated, substatusMap } from "@/utils/order";
 import { OrderStatusCell } from "@/components/molecules/orderStatusCell";
 import TextInput from "@/components/atoms/textinput/TextInput";
 import DateTimeInput from "@/components/atoms/datetimeinput/DateTimeInput";
@@ -73,7 +73,7 @@ export function Order(props: OrderProps) {
         </div>
         <div className="w-full justify-between flex flex-col gap-4">
           <SelectInput
-            options={props.substatusOptions.map((substatus) => ({ label: substatus, value: substatus }))}
+            options={props.substatusOptions.map((substatus) => ({ label: substatusMap[substatus], value: substatus }))}
             value={props.selectedSubstatus.value}
             setValue={(v) => props.selectedSubstatus.setValue(v as any)}
             fullWidth={true}

@@ -1,9 +1,8 @@
 'use client';
 import { OrderWithMenuOptionsAndShifts } from '@/types';
-import { OrderStatusToolTip } from '@/components/molecules/orderStatusToolTip';
 import * as React from 'react';
 import { useOrder } from "./useOrder";
-import { ChipCell } from "@/components/molecules/chipCell";
+import { SubStatusChipCell } from '../subStatusChipCell';
 
 export interface OrderSubStatusDropDownProps {
   row: OrderWithMenuOptionsAndShifts,
@@ -17,9 +16,7 @@ export function OrderSubStatusDropDown(props: OrderSubStatusDropDownProps) {
   const order = useOrder(props)
   return (
     <div key={`${props.id}-${props.rowIndex}-chip`}>
-      <OrderStatusToolTip key={`${props.id}-${props.rowIndex}-tooltip`} minMealArtistsRequired={props.row.minMealArtistsRequired} currentlyAvailableMealArtists={order.currentlyAvailableMealArtists.length} status={order.order.status} totalMealArtists={order.totalMealArtists}>
-        <ChipCell left={props.left} key={`${props.id}-${props.rowIndex}-chipcell`} row={props.row} rowIndex={props.rowIndex} column={props.column} id={props.id} />
-      </OrderStatusToolTip>
+      <SubStatusChipCell left={props.left} key={`${props.id}-${props.rowIndex}-chipcell`} row={props.row} rowIndex={props.rowIndex} column={props.column} id={props.id} />
     </div>
   );
 }

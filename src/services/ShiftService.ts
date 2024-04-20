@@ -222,4 +222,3 @@ export async function handleMealAristAvailabilityChange(orderId: number, status:
     await Services.Email.send(emailTemplate, subject, to, 'HKT Kitchen Management System')
   }
 }
-

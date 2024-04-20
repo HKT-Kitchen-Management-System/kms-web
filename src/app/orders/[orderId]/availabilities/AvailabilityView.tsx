@@ -11,6 +11,22 @@ export interface AvailabilityViewProps {
 }
 export function AvailabilityView(props: AvailabilityViewProps) {
   const [isClient, setIsClient] = React.useState(false)
+  const [order, setOrder] = React.useState<OrderWithMenuOptionsAndShifts>(props.order)
+
+  useEffect(() => {
+    (async () => {
+      if (!isClient) {
+        return
+      }
+      setOrder(props.order)
+      const latestOrder = await Services.Order.getById(props.order.id)
+      if (!latestOrder) {
+        console.error('Order not found')
+        return
+      }
+      setOrder(latestOrder)
+    })()
+  }, [props.order, isClient])
 
   useEffect(() => {
     setIsClient(true)
@@ -19,7 +35,7 @@ export function AvailabilityView(props: AvailabilityViewProps) {
   function handleShiftClick(row: Shift) { }
   function handleAvailabilityChange(row: Shift, status: Shift['request']['status']) {
     (async () => {
-      await Services.Request.updateRequestStatus(row.request.id, status)
+      await Services.Request.updateRequestStatus(row.request.id, status, row.orderId)
     })()
   }
 
@@ -29,7 +45,7 @@ export function AvailabilityView(props: AvailabilityViewProps) {
 
   return (
     <div className='w-full h-full p-4'>
-      <MealArtistAvailabilityTable viewer='admin' handleAvailabilityChange={handleAvailabilityChange} orderId={`${props.order.id}`} shifts={props.order.shifts} onRowClicked={handleShiftClick} />
+      <MealArtistAvailabilityTable viewer='admin' handleAvailabilityChange={handleAvailabilityChange} orderId={`${props.order.id}`} shifts={order.shifts} onRowClicked={handleShiftClick} />
     </div>
   )
 }

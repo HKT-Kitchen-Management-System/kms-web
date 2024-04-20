@@ -6,7 +6,10 @@ import TextInput from "@/components/atoms/textinput/TextInput";
 import { MealList } from "@/components/organisms/mealList/MealList";
 import { MenuWithItems } from "@/types";
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { useStyles } from "./styles";
+import { Services } from "@/services";
+import { ConfirmationModal } from '@/components/organisms/confirmationModal';
 
 export interface MenuDetailsProps {
   menu: MenuWithItems,
@@ -27,8 +30,14 @@ export interface MenuDetailsProps {
 }
 
 
-
 export function MenuDetails(props: MenuDetailsProps) {
+  const router = useRouter()
+  const [showConfirmDelete, setShowConfirmDelete] = React.useState<boolean>(false)
+  async function deleteMenu(menuId: number) {
+    await Services.Menu.deleteMenu(menuId)
+    router.back()
+    router.refresh()
+  }
   const $styles = useStyles()
   return (
     <div style={$styles.listWrapper}>
@@ -61,8 +70,16 @@ export function MenuDetails(props: MenuDetailsProps) {
         />
         <div style={$styles.buttonOverlayContainer}>
           <Button onClick={props.handleButtonClick} text={props.editing ? 'Save' : "Add Or Remove Meals"} iconLeft={props.editing ? 'Save' : 'Edit'} />
+          {props.editing ? 'Save' && <div></div> : <div className='flex justify-center'><Button type="danger" onClick={() => setShowConfirmDelete(true)} text="Delete" /></div>}
         </div>
       </div>
+      <ConfirmationModal
+        open={showConfirmDelete}
+        setOpen={setShowConfirmDelete}
+        prompt="Are you sure you want to delete this menu"
+
+        actions={[{ text: 'Yes', onClick: () => { deleteMenu(props.menu.id) }, type: 'danger' }, { text: 'No', type: 'secondary', onClick: () => { setShowConfirmDelete(false) } }]}
+      />
     </div>
   )
 }

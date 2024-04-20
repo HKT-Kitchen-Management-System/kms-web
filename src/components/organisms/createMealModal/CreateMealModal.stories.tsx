@@ -4,6 +4,7 @@ import { CreateMealModal, CreateMealModalProps } from './CreateMealModal';
 import { Button } from '@/components/atoms/button';
 import { CreateMenuModal } from '../createMenuModal/CreateMenuModal';
 import { fakeMealComplete } from '../../../../types/fake-data1';
+import { PossibleMeals } from '@/types';
 
 export default {
   title: 'Organisms/CreateMealModal',
@@ -26,7 +27,7 @@ const Template: StoryFn<CreateMealModalProps> = (args) => {
 }
 
 
-const meals = Array.from({ length: 10 }, () => fakeMealComplete())
+const meals: PossibleMeals[] = Array.from({ length: 10 }, () => fakeMealComplete())
 
 export const Primary = Template.bind({});
 Primary.args = {

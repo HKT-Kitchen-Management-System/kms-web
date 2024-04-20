@@ -15,6 +15,11 @@ export async function addMenu(description: string, name: string, lowPrice: numbe
     }
   });
 }
+export async function deleteMenu(menuId: number) {
+  return await prisma.menu.delete({
+    where: { id: menuId }
+  });
+}
 
 
 

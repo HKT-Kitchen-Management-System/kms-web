@@ -6,6 +6,7 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 import { DateUtils } from '@/utils';
 import { ButtonCellWithCb } from '@/components/molecules/buttonCell';
 import { useRouter } from 'next/navigation';
+import { ConfirmationModal } from '../confirmationModal';
 
 export type Order = Prisma.OrderGetPayload<{ include: { shifts: true, event: true } }>
 export interface MealArtistConfirmedOrdersTableProps {
@@ -19,6 +20,8 @@ export interface MealArtistConfirmedOrdersTableProps {
 }
 
 export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersTableProps) {
+  const [showWithdrawConfirmation, setShowWithdrawConfirmation] = React.useState(false)
+  const [currentRow, setCurrentRow] = React.useState<Order | null>(null)
   const router = useRouter()
 
   const MenuButton = React.useMemo(() => {
@@ -28,7 +31,10 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
   }, [router])
 
   const WithdrawButton = React.useMemo(() => {
-    return ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { props.onWithdraw } }, (row: Order) => { if (props.onWithdraw) props.onWithdraw(row) })
+    return ButtonCellWithCb({ type: 'danger', text: 'Withdraw', iconRight: 'OpenInNew', onClick: () => { props.onWithdraw } }, (row: Order) => {
+      setCurrentRow(row)
+      setShowWithdrawConfirmation(true)
+    })
   }, [props.onWithdraw])
 
   const columns: TableColumn<Order>[] = React.useMemo(() => {
@@ -39,11 +45,15 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
       },
       {
         name: 'Cook Date',
-        selector: (row: Order) => `${DateUtils.getDateTimeString(row.event?.start) ?? 'Unknown'}`,
+        selector: (row: Order) => `${DateUtils.getDateTimeString(row.cookStartTime) ?? 'Unknown'}`,
+      },
+      {
+        name: 'Number Of People',
+        selector: (row: Order) => `${row.numberOfPeople}`,
       },
       {
         name: 'Cook Location',
-        selector: (row: Order) => `${row?.location}`,
+        selector: (row: Order) => `${row?.cookLocation ?? "No Kitchen Specified"}`,
       },
       {
         name: 'Chosen Menu',
@@ -52,7 +62,7 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
       },
       {
         name: 'Withdraw',
-        selector: (row: Order) => `${row?.location}`,
+        selector: (row: Order) => `${row}`,
         cell: WithdrawButton
       },
     ];
@@ -82,6 +92,13 @@ export function MealArtistConfirmedOrdersTable(props: MealArtistConfirmedOrdersT
           pagination
         />
       </div>
+      <ConfirmationModal
+        open={showWithdrawConfirmation}
+        setOpen={setShowWithdrawConfirmation}
+        prompt="Are you sure you want to withdraw from this order?"
+        content={<Text text='You will no longer be able to participate in this opportunity.' variant='body1' />}
+        actions={[{ text: 'Yes', onClick: () => { props.onWithdraw && currentRow && props.onWithdraw(currentRow); setShowWithdrawConfirmation(false) }, type: 'danger' }, { text: 'No', type: 'secondary', onClick: () => { setShowWithdrawConfirmation(false) } }]}
+      />
     </div>
   )
 }

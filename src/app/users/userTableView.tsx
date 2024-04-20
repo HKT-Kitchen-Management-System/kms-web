@@ -3,12 +3,13 @@ import * as React from "react"
 import { UserTable } from "@/components/organisms/userTable";
 import { useEffect, useState } from "react";
 import { UserListSummary } from "@/types";
-import { Prisma } from "@prisma/client";
+import { Prisma, User } from "@prisma/client";
 import { Services } from "@/services";
 import { UserParams } from "@/components/organisms/userModal";
 import { nanoid } from "nanoid";
 import { EditUserModal } from "@/components/organisms/editUserModal";
 import { CreateUserModal } from "@/components/organisms/createUserModal";
+import { sendAvailabilityQueries, sendAvailabilityQueriesToMealArtist, userHasActiveShifts } from "@/utils/order";
 
 
 export interface UserTableProps {
@@ -20,11 +21,27 @@ export function UserTableView(props: UserTableProps) {
   const [isClient, setIsClient] = useState(false)
   const [userOpen, setUserOpen] = React.useState(false)
   const [selectedUser, setSelectedUser] = React.useState<Prisma.UserGetPayload<{}> | null>(null)
+  const [selectedUserHasActiveShifts, setSelectedUserHasActiveShifts] = React.useState(false)
   const [users, setUsers] = React.useState<Prisma.UserGetPayload<{}>[]>(props.users)
   const [createOpen, setCreateOpen] = React.useState(false)
+
   useEffect(() => {
     setIsClient(true)
   }, [])
+
+  useEffect(() => {
+    (async () => {
+      if (!selectedUser) return
+      if (!selectedUser.clerkId) {
+        console.error('Selected user does not have a clerkId')
+        return
+      }
+      const activeShifts = await userHasActiveShifts(selectedUser.clerkId)
+      console.log('activeShifts', activeShifts)
+      setSelectedUserHasActiveShifts(activeShifts)
+    })()
+  }, [selectedUser])
+
   if (!isClient) {
     return null
   }
@@ -97,11 +114,27 @@ export function UserTableView(props: UserTableProps) {
     })()
   }
 
+  async function handleOnCreateMealArtist(user: User) {
+    console.log('creating meal artist')
+    const orders = await Services.Order.getOrdersByStatus(['WAITING', 'READY'])
+    for (const order of orders) {
+      const shift = await Services.Shift.createShiftForMealArtist(order, user)
+      if (!shift) {
+        console.error('Failed to create shift for meal artist')
+        return
+      }
+      await sendAvailabilityQueriesToMealArtist(shift)
+    }
+  }
+
   function handleTypeChange(row: UserListSummary, type: UserListSummary['type']) {
     (async () => {
-      await Services.User.updateUser({
+      const updatedUser = await Services.User.updateUser({
         type: type,
       }, row.id)
+      if (type === 'MEAL_ARTIST') {
+        await handleOnCreateMealArtist(updatedUser)
+      }
     })()
   }
 
@@ -118,6 +151,7 @@ export function UserTableView(props: UserTableProps) {
       {
         userOpen && selectedUser && (
           <EditUserModal
+            hasActiveShifts={selectedUserHasActiveShifts}
             isCurrentUser={selectedUser.id === props.currentUserId}
             onDisable={handleDisableUser}
             onDelete={handleDeleteUser}

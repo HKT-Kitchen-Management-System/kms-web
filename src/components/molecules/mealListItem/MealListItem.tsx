@@ -7,7 +7,7 @@ import { MenuWithItems, PossibleMeals } from "@/types";
 import { useStyles } from "./styles";
 
 export interface MealListItemProps {
-  meal: PossibleMeals[0]
+  meal: PossibleMeals
   checked: boolean
   onClick: (meal: MenuWithItems['items']['0']) => void;
   editing: boolean

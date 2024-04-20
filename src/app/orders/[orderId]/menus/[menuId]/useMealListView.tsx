@@ -5,6 +5,7 @@ import { useWindowSize } from "@uidotdev/usehooks";
 import { useRouter } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { MealListViewProps } from './MealListView';
+import { PossibleMeals } from '@/types';
 
 function sortMeals(meals: MenuWithItems['items'], menu: MenuWithItems) {
   return meals.sort((a, b) => {
@@ -16,15 +17,16 @@ function sortMeals(meals: MenuWithItems['items'], menu: MenuWithItems) {
 }
 
 export function useMealListView(props: MealListViewProps) {
+  const mealsArray: PossibleMeals[] = Array.from(props.possibleMeals);
   const [menu, setMenu] = React.useState<MenuWithItems>(props.menu)
   const [selectedMealIds, setSelectedMealIds] = React.useState<number[]>(props.menu.items.map((item) => item.id))
   const [editing, setEditing] = React.useState<boolean>(false)
   const [loading, setLoading] = React.useState<boolean>(false)
-  const [meals, setMeals] = React.useState<MenuWithItems['items']>([...sortMeals(menu.items, props.menu), ...props.possibleMeals].filter((meal, index, self) => self.findIndex((m) => m.id === meal.id) === index))
+  const [meals, setMeals] = React.useState<MenuWithItems['items']>([...sortMeals(menu.items, props.menu), ...mealsArray].filter((meal, index, self) => self.findIndex((m) => m.id === meal.id) === index))
   const [menuName, setMenuName] = React.useState<string>(menu.name)
   const [menuDescription, setMenuDescription] = React.useState<string>(menu.description)
   const [menuPrice, setMenuPrice] = React.useState<number>(menu.price)
-  const [meal, setMeal] = React.useState<MenuWithItems['items']['0'] | null>(props.possibleMeals[0])
+  const [meal, setMeal] = React.useState<MenuWithItems['items']['0'] | null>(mealsArray[0])
   const [showEditMealModal, setShowEditMealModal] = React.useState<boolean>(false)
   const [menuItems, setMenuItems] = React.useState<MenuWithItems['items']>(menu.items)
   const ws = useWindowSize()

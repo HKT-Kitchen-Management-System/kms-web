@@ -29,6 +29,7 @@ export interface UserModalProps {
   onDisable?: () => void
   onEnable?: () => void
   active: boolean
+  hasActiveShifts?: boolean
 }
 
 export function UserModal(props: UserModalProps) {
@@ -49,18 +50,20 @@ export function UserModal(props: UserModalProps) {
   }, [props.firstName, props.lastName, props.email, props.phone])
 
   const canDelete = useMemo(() => {
+    if (props.hasActiveShifts) return false
     if (!props.active) return false
     if (props.isCurrentUser) return false
     if (!props.onDelete) return false
     return true
-  }, [props.onDelete, props.isCurrentUser, props.active])
+  }, [props.onDelete, props.isCurrentUser, props.active, props.hasActiveShifts])
 
   const canDisable = useMemo(() => {
+    if (props.hasActiveShifts) return false
     if (!props.active) return false
     if (props.isCurrentUser) return false
     if (!props.onDisable) return false
     return true
-  }, [props.onDisable, props.isCurrentUser, props.active])
+  }, [props.onDisable, props.isCurrentUser, props.active, props.hasActiveShifts])
 
   const canEnable = useMemo(() => {
     if (props.active) return false

@@ -17,6 +17,14 @@ export default async function Home({ params }: { params: { shiftId: string } }) 
       </div>
     )
   }
+  const order = await Services.Order.getById(shift.orderId)
+  if (!order) {
+    return (
+      <div>
+        Order not found
+      </div>
+    )
+  }
 
   const mealArtist = await Services.User.getUserById(shift.mealArtistId)
 
@@ -38,6 +46,6 @@ export default async function Home({ params }: { params: { shiftId: string } }) 
 
 
   return (
-    <AvailabilityPromptView shift={shift} />
+    <AvailabilityPromptView order={order} shift={shift} />
   )
 }

@@ -12,6 +12,7 @@ export interface EditUserModalProps {
   onDisable?: (userId: number) => void
   onEnable?: (userId: number) => void
   isCurrentUser: boolean
+  hasActiveShifts: boolean
 }
 
 export function EditUserModal(props: EditUserModalProps) {
@@ -20,6 +21,7 @@ export function EditUserModal(props: EditUserModalProps) {
   if (!ws.width || !ws.height) return null
   return (
     <UserModal
+      hasActiveShifts={props.hasActiveShifts}
       active={props.user.active}
       onEnable={props.onEnable ? () => props.onEnable && props.onEnable(props.user.id) : undefined}
       onDelete={props.onDelete ? () => props.onDelete && props.onDelete(props.user.id) : undefined}

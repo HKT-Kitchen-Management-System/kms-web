@@ -172,6 +172,9 @@ model Order {
   numberOfPeople         Int
   request                Request?
   shifts                 Shift[]
+  cookLocation           String?
+  cookStartTime          DateTime?
+  cookEndTime            DateTime?
   selectedMenus          Menu[]
   customerId             Int
   lastModified           DateTime             @default(now()) @updatedAt
@@ -187,6 +190,7 @@ model Order {
   MenuOptionPositions    MenuOptionPosition[]
   minMealArtistsRequired Int                  @default(2)
   notes                  String?
+  lastCheckedEpoch_ms    Int?
 }
 
 model Menu {

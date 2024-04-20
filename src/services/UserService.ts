@@ -96,10 +96,19 @@ export async function getMealArtists(): Promise<Prisma.UserGetPayload<{ include:
 }
 
 export async function generateMagicLink(mealArtist: Prisma.UserGetPayload<{}>, shiftId: number) {
-  const token = await clerkClient.signInTokens.createSignInToken({
+  console.log("Generating magic link")
+  console.log('clerkClient.signInTokens.createSignInToken', clerkClient.signInTokens.createSignInToken)
+  const params = {
     userId: `${mealArtist.clerkId}`,
     expiresInSeconds: 2592000,
+  }
+  console.log('params', params)
+  const token = await clerkClient.signInTokens.createSignInToken(params).catch((error) => {
+    console.error('Error creating sign in token, It is likely that the clerk id doesnt match the id in clerk', error)
   })
+  if (!token) {
+    return null
+  }
   const longUrl = `/verify?token=${token.token}&shiftId=${shiftId}`
   try {
     if (process.env.NEXT_PUBLIC_URL_SHORTENER_DISABLED) {
@@ -235,6 +244,7 @@ export async function updateUser(params: Prisma.UserUpdateInput, userId: number 
 }
 
 export async function updateMealsAttachedToUser(userId: number, mealIds: number[]) {
+  console.log('mealIds', mealIds)
   return await prisma.user.update({
     where: { id: userId },
     data: {
@@ -280,6 +290,24 @@ export async function getCurrentUserType() {
       return user?.type
   }
   return null
+}
+
+export async function currentUserIsMealArtist() {
+  const { userId } = auth()
+  if (userId) {
+    const user = await getUserByClerkId(userId)
+    if (user && user.type)
+      return user.type === 'MEAL_ARTIST'
+  }
+  return false
+}
+export async function currentUserName() {
+  const { userId } = auth()
+  if (userId) {
+    const user = await getUserByClerkId(userId)
+    if (user)
+      return `${user?.firstName} ${user?.lastName}`
+  }
 }
 
 export async function getCurrentUserRole() {
@@ -345,4 +373,29 @@ export async function getOrCreateOrUpdateUser() {
   } else {
     throw new ApplicationError({ name: 'PARAM_ERROR', errorMessage: 'userId is required to get user from clerk' })
   }
+}
+
+export async function getCoordinators() {
+  return await prisma.user.findMany({
+    where: {
+      AND: [
+        {
+          type: 'USER',
+        },
+        {
+          OR: [
+            {
+              role: 'ADMINISTRATOR',
+            },
+            {
+              role: 'MANAGER',
+            },
+          ]
+        },
+        {
+          active: true
+        }
+      ]
+    }
+  });
 }

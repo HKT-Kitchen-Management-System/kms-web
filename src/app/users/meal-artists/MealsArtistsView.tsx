@@ -40,6 +40,7 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
   const [selectedMealArtist, setSelectedMealArtist] = React.useState<Prisma.UserGetPayload<{ include: { meals: true } }> | null>(null)
   const [createOpen, setCreateOpen] = React.useState(false)
   const [mealArtists, setMealArtists] = React.useState<MealArtist[]>(props.mealArtists)
+  const [meals, setMeals] = React.useState<Prisma.MealGetPayload<{ include: { mealArtists: true } }>[]>(props.meals)
   React.useEffect(() => {
     setIsClient(true)
   }, [])
@@ -73,7 +74,6 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
 
   function handleUpdateMealArtist(params: MealArtistParams, id: number) {
     (async () => {
-      console.log(params)
       setMealOpen(false)
       await Services.User.updateUser({
         firstName: params.firstName,
@@ -87,6 +87,9 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
       const userWithMeals = await Services.User.getMealArtistById(id)
       if (!userWithMeals) return
       setMealArtists([...mealArtists.filter((m) => m.id !== userWithMeals.id), userWithMeals])
+      const newMeals = await Services.Meal.getAll()
+      setMeals(newMeals)
+      setSelectedMealArtist(null)
     })()
   }
 
@@ -114,7 +117,7 @@ export default function MealsArtistsView(props: MealArtistsViewProps) {
             mealArtist={selectedMealArtist}
             open={mealArtistOpen}
             setOpen={setMealOpen}
-            meals={props.meals}
+            meals={meals}
             onSubmit={handleUpdateMealArtist}
             loading={false}
           />

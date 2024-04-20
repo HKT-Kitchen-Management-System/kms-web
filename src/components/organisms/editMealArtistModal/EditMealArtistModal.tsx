@@ -24,7 +24,7 @@ export function EditMealArtistModal(props: EditMealArtistModalProps) {
       onSubmit={(params) => props.onSubmit(params, props.mealArtist.id)}
       loading={props.loading}
       picture={`${props.mealArtist.picture}`}
-      selectedMealIds={props.meals.map((ma: any) => ma.id)}
+      selectedMealIds={props.meals.filter(m => m.mealArtists.map(ma => ma.id).includes(props.mealArtist.id)).map((ma: any) => ma.id)}
       firstName={`${props.mealArtist.firstName}`}
       lastName={`${props.mealArtist.lastName}`}
       specialty={`${props.mealArtist.specialty}`}

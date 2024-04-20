@@ -84,7 +84,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       alignItems: 'center',
     } as React.CSSProperties,
     submitButton: {
-      width: 'auto',
+      width: '50%',
     } as React.CSSProperties,
     submitButtonHelperText: {
       display: 'flex',
@@ -93,7 +93,7 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       color: colors.error[500],
     } as React.CSSProperties,
     errorBorder: {
-      border: '2px solid '+colors.error[500],
+      border: '2px solid ' + colors.error[500],
       borderRadius: "0.25rem",
     } as React.CSSProperties,
     normalBorder: {

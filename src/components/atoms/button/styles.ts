@@ -19,6 +19,7 @@ const bgMap = {
   secondary: colors.gray,
   tertiary: colors.teal,
   warning: colors.warning,
+  dark: colors.background,
 }
 
 export function useStyles(props: ButtonProps) {

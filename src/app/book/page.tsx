@@ -153,7 +153,7 @@ export default function Page() {
           </FormControl>
           <div style={$styles.submitButtonContainer}>
             <div style={$styles.submitButton}>
-              <Button fullWidth loading={order.loading} text="Submit" onClick={submitOrder} />
+              <Button fullWidth loading={order.loading} text="Submit" type='tertiary' bold fullHeight onClick={submitOrder} />
             </div>
           </div>
           <div style={$styles.submitButtonHelperText}>

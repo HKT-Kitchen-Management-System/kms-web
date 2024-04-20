@@ -1,3 +1,4 @@
+import { Dayjs } from 'dayjs';
 import { z } from 'zod';
 export function isEmtpyStr(str: string) {
   return str === '' || str === null || str === undefined;
@@ -24,4 +25,29 @@ export function validateImageUrl(url: any): boolean {
   }
   const imageUrlSchema = z.string().url();
   return imageUrlSchema.safeParse(url).success
+}
+
+export function validateEmail(email: any): boolean {
+  const emailSchema = z.string().email();
+  return emailSchema.safeParse(email).success
+}
+
+export function validateQuantity(quantity: any): boolean {
+  const quantitySchema = z.number().int().positive();
+  return quantitySchema.safeParse(quantity).success
+}
+
+export function validateRequiredTextInput(text: any): boolean {
+  const textSchema = z.string().nonempty().min(1).max(255);
+  return textSchema.safeParse(text).success
+}
+
+export function validateOptionalTextInput(text: any): boolean {
+  const textSchema = z.string().max(255);
+  return textSchema.safeParse(text).success
+}
+
+export function validateDate(date: Dayjs): boolean {
+  const dateSchema = z.date();
+  return dateSchema.safeParse(date.toDate()).success
 }

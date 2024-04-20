@@ -350,7 +350,7 @@ export async function onSetMealArtistAvailable(orderId: number) {
   const numAvailableMealArtists = availableMealArtists.length
   const enoughMealArtists = numAvailableMealArtists >= order.minMealArtistsRequired
   if (enoughMealArtists) {
-    await updateOrderState(orderId, 'IN_PROGRESS')
+    await updateOrderState(orderId, 'READY')
   }
 }
 

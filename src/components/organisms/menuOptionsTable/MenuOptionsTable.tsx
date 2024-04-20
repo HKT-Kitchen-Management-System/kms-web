@@ -100,7 +100,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <div className='p-4'><Button type="danger" onClick={() => removeMenuFromOptions(row)} text='Remove' /></div>
+        cell: (row: Menu) => <div className='p-2'><Button type="danger" onClick={() => removeMenuFromOptions(row)} text='Remove' /></div>
       },
       {
         name: '',

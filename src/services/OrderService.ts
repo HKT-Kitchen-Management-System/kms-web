@@ -351,6 +351,8 @@ export async function onSetMealArtistAvailable(orderId: number) {
   const enoughMealArtists = numAvailableMealArtists >= order.minMealArtistsRequired
   if (enoughMealArtists) {
     await updateOrderState(orderId, 'READY')
+  } else {
+    await updateOrderState(orderId, 'WAITING')
   }
 }
 

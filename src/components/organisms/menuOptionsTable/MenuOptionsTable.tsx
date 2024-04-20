@@ -10,6 +10,8 @@ import { FilterComponent } from '../filterComponent/FilterComponent';
 import { nanoid } from 'nanoid';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
 import { Services } from "@/services"
+import { Icon } from '@/components/atoms/icon';
+import { uniqBy } from '@/utils/array';
 
 export interface MenuOptionsTableProps {
   menus: Prisma.MenuGetPayload<{}>[]
@@ -73,22 +75,14 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
         name: 'Price Per Person',
         selector: (row: Menu) => `$${row.price ?? nanoid()}`,
       },
-      // {
-      //   name: '',
-      // selector: (row: Menu) => row.id,
-      //
-      // // cell: (row: Menu) =>
-      // //   <div className="p-4">
-      // //     <Button onClick={() => addMenuToOptions(row)} text='Add' />
-      // //   </div>
-      // },
       {
         name: '',
         selector: (row: Menu) => row.id,
         cell: (row: Menu) =>
-            <div className="p-4">
-              <Button type="tertiary" onClick={() => props.onRowClicked(row)} iconRight="OpenInNew" text='Edit' />
-            </div>
+          <div className="p-4 flex justify-start items-center w-full">
+            <Icon icon='Edit' onClick={() => addMenuToOptions(row)} color='black' />
+            <Icon icon='PostAddIcon' onClick={() => addMenuToOptions(row)} color='black' />
+          </div>
       }
     ];
 
@@ -107,16 +101,11 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
       {
         name: '',
         selector: (row: Menu) => row.id,
-        cell: (row: Menu) => (
-            <div className="p-4">
-              <Button type="tertiary" onClick={() => props.onRowClicked(row)} iconRight="OpenInNew" text='Edit' />
-            </div>
-        )
-      },
-      {
-        name: '',
-        selector: (row: Menu) => row.id,
-        cell: (row: Menu) => <div className='p-2'><Button type="danger" onClick={() => removeMenuFromOptions(row)} text='Remove' /></div>
+        cell: (row: Menu) =>
+          <div className="p-4 flex justify-start items-center w-full">
+            <Icon icon='Edit' onClick={() => props.onRowClicked(row)} color='black' />
+            <Icon icon='PlaylistRemoveIcon' onClick={() => removeMenuFromOptions(row)} color='black' />
+          </div>
       },
     ];
 
@@ -160,51 +149,37 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
 
 
   return (
+    <div>
       <div>
         <div>
-          <div>
-            <div className='flex gap-2 my-8'>
-              <div className='flex gap-4 w-full justify-between items-center'>
-                <Text text={props.title ?? `Meal Artist Profiles`} variant='h5' />
-                {props.handleCreateNewClick && <Button onClick={props.handleCreateNewClick} type='tertiary' text='Create Menu' />}
-              </div>
+          <div className='flex gap-2 my-8'>
+            <div className='flex gap-4 w-full justify-between items-center'>
+              <Text text={props.title ?? `Meal Artist Profiles`} variant='h5' />
+              {props.handleCreateNewClick && <Button onClick={props.handleCreateNewClick} type='tertiary' text='Create Menu' />}
             </div>
           </div>
         </div>
-        <div>
-          <DataTable
-              highlightOnHover
-              onRowClicked={removeMenuFromOptions}
-              columns={columnsSelected}
-              data={selectedOption}
-              pagination
-              customStyles={$styles.selectedMenuTableHead}
-          />
-        </div>
-        <div className='flex gap-2 my-8'>
-          <div className='flex gap-4 w-full justify-between items-center'>
-            <Text text="Menu Options" variant='h5' />
-          </div>
-        </div>
-        {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
-        <div>
-          <DataTable
-              highlightOnHover
-              onRowClicked={addMenuToOptions}
-              columns={columnsAvailable}
-              data={searchedItems.filter((mo) => !selectedOption.includes(mo))}
-              pagination
-              customStyles={$styles.availableMenuTableHead}
-          />
-        </div>
       </div>
-      {!props.disableSearch && <FilterComponent placeholder='Search by name' onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
       <div>
         <DataTable
           highlightOnHover
-          onRowClicked={addMenuToOptions}
+          columns={columnsSelected}
+          data={selectedOption}
+          pagination
+          customStyles={$styles.selectedMenuTableHead}
+        />
+      </div>
+      <div className='flex gap-2 my-8'>
+        <div className='flex gap-4 w-full justify-between items-center'>
+          <Text text="Menu Options" variant='h5' />
+        </div>
+      </div>
+      {!props.disableSearch && <FilterComponent onFilter={(text: string) => setFilterText(text)} onClear={() => setFilterText('')} filterText={filterText} />}
+      <div>
+        <DataTable
+          highlightOnHover
           columns={columnsAvailable}
-          data={searchedItems.filter((mo) => !selectedOption.includes(mo))}
+          data={uniqBy(searchedItems.filter((mo) => !selectedOption.includes(mo)), (mo) => mo.id)}
           pagination
           customStyles={$styles.availableMenuTableHead}
         />

@@ -1,0 +1,20 @@
+'use client';
+import { OrderWithMenuOptionsAndShifts } from '@/types';
+import * as React from 'react';
+import { SubStatusChipCell } from '../subStatusChipCell';
+
+export interface OrderStatusCellProps {
+  row: OrderWithMenuOptionsAndShifts,
+  rowIndex: number,
+  column: any,
+  id: any,
+  left?: boolean
+}
+
+export function OrderSubStatusCell(props: OrderStatusCellProps) {
+  return (
+    <div key={`${props.id}-${props.rowIndex}-chip`}>
+      <SubStatusChipCell left={props.left} key={`${props.id}-${props.rowIndex}-chipcell`} row={props.row} rowIndex={props.rowIndex} column={props.column} id={props.id} />
+    </div>
+  );
+}

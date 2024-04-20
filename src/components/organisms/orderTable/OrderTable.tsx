@@ -9,6 +9,7 @@ import DataTable, { TableColumn } from 'react-data-table-component';
 import { FilterComponent } from '../filterComponent/FilterComponent';
 import { OrderStatusCell } from "@/components/molecules/orderStatusCell"
 import { getAvailableCounts } from '@/utils/order';
+import { OrderSubStatusCell } from '@/components/molecules/orderSubStatusCell';
 
 export interface OrderTableProps {
   orders: OrderWithMenuOptionsAndShifts[]
@@ -39,7 +40,7 @@ export function OrderTable(props: OrderTableProps) {
       {
         name: 'SubStatus',
         selector: (row: OrderWithMenuOptionsAndShifts) => row.id,
-        cell: (row: OrderWithMenuOptionsAndShifts, rowIndex: number, column: any, id: string | number) => <OrderStatusCell row={row} rowIndex={rowIndex} column={column} id={row.id} />,
+        cell: (row: OrderWithMenuOptionsAndShifts, rowIndex: number, column: any, id: string | number) => <OrderSubStatusCell row={row} rowIndex={rowIndex} column={column} id={row.id} />,
       },
       {
         name: 'Name',

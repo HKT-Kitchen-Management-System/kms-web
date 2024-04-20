@@ -102,7 +102,7 @@ export default function Page() {
               {!isRequiredFieldValid(order.isCuisineValid, order.firstSubmit, order.cuisine) ? <FormHelperText error>Please give a valid cuisine *</FormHelperText> : <FormHelperText>The preferred cuisine/s</FormHelperText>}
             </FormControl>
             <FormControl>
-              <FormLabel error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} id="meal-time-cat-label">Meal Time - REQUIRED *</FormLabel>
+              <FormLabel error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} id="meal-time-cat-label">Meal Type - REQUIRED *</FormLabel>
               <Select error={!isRequiredSelectValid(order.isMealCatValid, order.firstSubmit)} required fullWidth id="meal-time-cat" labelId="meal-time-cat-label" onChange={order.handleSelect} value={order.mealTimeCat} variant="outlined" >
                 <MenuItem value="">
                   <em>Please Select...</em>
@@ -114,7 +114,7 @@ export default function Page() {
                 <MenuItem value={"Afternoon Tea"}>Afternoon Tea</MenuItem>
                 <MenuItem value={"Other"}>Other</MenuItem>
               </Select>
-              {!isRequiredFieldValid(order.isMealCatValid, order.firstSubmit, order.mealTimeCat) ? <FormHelperText error>Please select an option *</FormHelperText> : <FormHelperText>The time of meal</FormHelperText>}
+              {!isRequiredFieldValid(order.isMealCatValid, order.firstSubmit, order.mealTimeCat) ? <FormHelperText error>Please select an option *</FormHelperText> : <FormHelperText>The type of meal</FormHelperText>}
             </FormControl>
             <FormControl>
               <TextInput fullWidth type='number' label="Estimated Quantity of People - REQUIRED *" value={order.quantity} setValue={order.setQuantity} variant="outlined" isValid={order.isQuantityValid || (order.firstSubmit && order.quantity !== '0')} required placeholder="Enter the quantity." />

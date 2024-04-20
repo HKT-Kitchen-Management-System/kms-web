@@ -15,7 +15,7 @@ export function Text(props: TextProps) {
   if (props.variant === 'body3') {
     return (
       <span className={`${props.disabled && 'opacity-60'}`}>
-        <Typography fontSize={8} align={props.align} color={props.color} fontWeight={props.fontWeight} variant={'inherit'}>
+        <Typography fontSize={12} align={props.align} color={props.color} fontWeight={props.fontWeight} variant={'inherit'}>
           {props.text}
         </Typography>
       </span>

@@ -1,6 +1,12 @@
 import TextInput from "@/components/atoms/textinput/TextInput";
 
-export function FilterComponent({ filterText, onFilter, onClear, placeholder }: any) {
+export interface FilterComponentProps {
+  filterText: string
+  onFilter: (value: string) => void
+  onClear: () => void
+  placeholder?: string
+}
+export function FilterComponent({ filterText, onFilter, onClear, placeholder }: FilterComponentProps) {
   return (
     <>
       <TextInput
@@ -10,7 +16,7 @@ export function FilterComponent({ filterText, onFilter, onClear, placeholder }: 
         iconLeft='SearchIcon'
         type='text'
         variant='standard'
-        placeholder={placeholder ?? 'Search by Number, Status, or Customer'}
+        placeholder={placeholder ?? ''}
         value={filterText}
         setValue={onFilter}
         isValid={true} />

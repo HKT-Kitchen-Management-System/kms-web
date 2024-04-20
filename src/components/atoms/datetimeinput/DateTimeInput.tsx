@@ -5,7 +5,6 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { Dayjs } from 'dayjs'; // Import dayjs for date formatting
-import { useStyles } from "./styles";
 
 export interface DateTimeInputProps {
   label: string;
@@ -21,7 +20,6 @@ export interface DateTimeInputProps {
 
 function DateTimeInput(props: DateTimeInputProps) {
   const { label, name, register, value, onChange, type, setValue, fullWidth } = props;
-  const $styles = useStyles(fullWidth);
 
   if (type == 'modal') return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>

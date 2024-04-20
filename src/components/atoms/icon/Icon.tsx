@@ -14,12 +14,15 @@ import InfoIcon from '@mui/icons-material/Info';
 import LaunchIcon from '@mui/icons-material/Launch';
 import LocalDiningIcon from '@mui/icons-material/LocalDining';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
+import DeleteIcon from '@mui/icons-material/Delete';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
 import Cancel from '@mui/icons-material/Cancel';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
+import PostAddIcon from '@mui/icons-material/PostAdd';
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
+import PlaylistRemoveIcon from '@mui/icons-material/PlaylistRemove';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import SaveIcon from '@mui/icons-material/Save';
@@ -43,6 +46,8 @@ export interface IconProps {
 export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconProps) {
   const iconComponents: Record<IconType, JSX.Element> = {
     MenuIcon: <MenuIcon sx={{ color }} fontSize={size} />,
+    DeleteIcon: <DeleteIcon sx={{ color }} fontSize={size} />,
+    PlaylistRemoveIcon: <PlaylistRemoveIcon sx={{ color }} fontSize={size} />,
     SaveAlt: <SaveAltIcon sx={{ color }} fontSize={size} />,
     WarningAmber: <WarningAmberIcon sx={{ color }} fontSize={size} />,
     Edit: <EditIcon sx={{ color }} fontSize={size} />,
@@ -64,7 +69,9 @@ export function Icon({ icon, size = 'medium', color = 'white', onClick }: IconPr
     Close: <CloseIcon sx={{ color }} fontSize={size} />,
     HelpIcon: <HelpIcon sx={{ color }} fontSize={size} />,
     ExpandMoreIcon: <ExpandMoreIcon sx={{ color }} fontSize={size} />,
-    ExpandLessIcon: <ExpandLessIcon sx={{ color }} fontSize={size} />
+    ExpandLessIcon: <ExpandLessIcon sx={{ color }} fontSize={size} />,
+    PostAddIcon: <PostAddIcon sx={{ color }} fontSize={size} />,
+
   };
 
   const selectedIcon = iconComponents[icon];
@@ -83,6 +90,7 @@ export const iconRegistry = [
   'HelpIcon',
   'SaveAlt',
   'Close',
+  "PostAddIcon",
   'Edit',
   'WarningAmber',
   'Save',
@@ -95,6 +103,7 @@ export const iconRegistry = [
   'ListAltIcon',
   "DragIndicatorIcon",
   "LaunchIcon",
+  "DeleteIcon",
   "CheckBoxOutlineBlankIcon",
   "CheckBoxIcon",
   "InfoIcon",
@@ -102,6 +111,6 @@ export const iconRegistry = [
   "LocalDiningIcon",
   "MenuIcon",
   'ExpandLessIcon',
-  'ExpandMoreIcon'
-
+  'ExpandMoreIcon',
+  'PlaylistRemoveIcon',
 ] as const;

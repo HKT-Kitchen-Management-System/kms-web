@@ -59,6 +59,17 @@ enum OrderStatus {
   READY
 }
 
+enum SubStatus {
+  AWAITING_MEALS
+  AWAITING_MEAL_ARTISTS
+  AWAITING_CUSTOMER
+  AWAITING_HKT
+  BLOCKED
+  DELIVERY_UNCONFIRMED
+  DELIVERY_CONFIRMED
+  NONE
+}
+
 enum RequestType {
   ORDER
   SHIFT
@@ -110,7 +121,7 @@ model User {
   meals              Meal[]
   picture            String?
   shifts             Shift[]
-  specialty          String? 
+  specialty          String?
   type               UserType
   active             Boolean        @default(true)
 }
@@ -167,8 +178,10 @@ model Order {
   selectedMenus          Menu[]
   customerId             Int
   lastModified           DateTime             @default(now()) @updatedAt
+  createdAt             DateTime             @default(now())
   menuOptions            Menu[]               @relation("OrderMenuOptions")
   status                 OrderStatus
+  substatus              SubStatus            @default(NONE)
   message                String?
   dietaryRequirements    String?
   eventDescription       String?

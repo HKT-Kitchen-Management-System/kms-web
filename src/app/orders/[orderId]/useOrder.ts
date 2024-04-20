@@ -4,12 +4,77 @@ import { Completed, InProgress, New, Terminated, selectedMenu, sendAvailabilityQ
 import { Services } from "@/services";
 import { useRouter } from 'next/navigation';
 import { OrderWithMenuOptionsAndShifts } from "@/types";
-import { sendMessage } from "@/services/TwilioService";
-import { generateMagicLink } from "@/services/UserService";
+import { validateEmail, validateOptionalTextInput, validateQuantity, validateRequiredTextInput } from "@/utils/validation";
+import dayjs, { Dayjs } from "dayjs";
+import { SubStatus } from "@prisma/client";
 
 export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
   const [order, setOrder] = useState<OrderProps['order']>(orderInitial)
+  const [customerName, setCustomerName] = useState<string>(order.customer.name)
+  const [customerEmail, setCustomerEmail] = useState<string>(order.customer.email)
+  const [eventName, setEventName] = useState<string>(order.event?.type ?? '')
+  const [quantity, setQuantity] = useState<number>(order.numberOfPeople)
+  const [deliveryLocation, setDeliveryLocation] = useState<string>(order.location ?? '')
+  const [mealType, setMealType] = useState<string>(order.mealTimeCategory ?? '')
+  const [quisinePreference, setQuisinePreference] = useState<string>(order.preferedCuisine ?? '')
+  const [dietaryRequirements, setDietaryRequirements] = useState<string>(order.dietaryRequirements ?? '')
+  const [hktNotes, setHktNotes] = useState<string>(order.notes ?? '')
+  const [deliveryDate, setDeliveryDate] = useState<Dayjs | null>(dayjs(order.event?.start) ?? null)
+  const [message, setMessage] = useState<string>(order.message ?? '')
+  const [selectedSubstatus, setSelectedSubstatus] = useState<SubStatus>(order.substatus)
+  const substatusOptions: SubStatus[] = useMemo(() => {
+    const options: SubStatus[] = ['NONE']
+    if (order.status === 'NEW') return options
+    if (order.status === 'COMPLETED') return options
+    if (order.status === 'TERMINATED') return options
+    if (order.status === 'WAITING') {
+      options.push('AWAITING_MEALS')
+      options.push('AWAITING_MEAL_ARTISTS')
+    } else if (order.status === 'IN_PROGRESS') {
+      options.push('BLOCKED')
+      options.push('DELIVERY_UNCONFIRMED')
+      options.push('DELIVERY_CONFIRMED')
+    } else if (order.status === 'READY') {
+      options.push('AWAITING_CUSTOMER')
+      options.push('AWAITING_HKT')
+    }
+    return options
+  }, [order])
   const router = useRouter()
+
+  const showSave = useMemo(() => {
+    if (
+      order.customer.name === customerName
+      && order.customer.email === customerEmail
+      && order.event?.type === eventName
+      && order.numberOfPeople === quantity
+      && order.location === deliveryLocation
+      && order.mealTimeCategory === mealType
+      && order.preferedCuisine === quisinePreference
+      && order.dietaryRequirements === dietaryRequirements
+      && order.notes === hktNotes
+      && dayjs(order.event?.start).isSame(dayjs(deliveryDate))
+      && order.message === message
+      && order.substatus === selectedSubstatus
+    ) return false
+    return true
+
+  }, [customerName, customerEmail, eventName, quantity, deliveryLocation, mealType, quisinePreference, dietaryRequirements, hktNotes, deliveryDate, message, order, selectedSubstatus])
+  const canSave = useMemo(() => {
+    if (!validateRequiredTextInput(customerName)) return false
+    if (!validateEmail(customerEmail)) return false
+    if (!validateRequiredTextInput(eventName)) return false
+    if (!validateQuantity(quantity)) return false
+    if (!validateRequiredTextInput(deliveryLocation)) return false
+    if (!validateRequiredTextInput(mealType)) return false
+    if (!validateRequiredTextInput(quisinePreference)) return false
+    if (!validateOptionalTextInput(dietaryRequirements)) return false
+    if (!validateOptionalTextInput(hktNotes)) return false
+    if (!deliveryDate) return false
+    if (!validateOptionalTextInput(message)) return false
+    return true
+
+  }, [customerName, customerEmail, eventName, quantity, deliveryLocation, mealType, quisinePreference, dietaryRequirements, hktNotes, deliveryDate, message, order, selectedSubstatus])
 
   useEffect(() => {
     (async () => {
@@ -103,7 +168,52 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
     }
   }
 
-  return {
+  function handleSave() {
+    (async () => {
+      await Services.Order.updateOrder(order.id, {
+        customer: {
+          update: {
+            name: customerName,
+            email: customerEmail
+          }
+        },
+        event: {
+          update: {
+            start: deliveryDate?.toISOString()
+          }
+        },
+        numberOfPeople: quantity,
+        location: deliveryLocation,
+        message,
+        mealTimeCategory: mealType,
+        substatus: selectedSubstatus,
+        preferedCuisine: quisinePreference,
+        dietaryRequirements,
+        notes: hktNotes
+      })
+      const newOrder = await Services.Order.getById(order.id)
+      if (!newOrder) return
+      setOrder(newOrder)
+    })()
+  }
+
+  const ord: OrderProps = {
+    substatusOptions,
+    selectedSubstatus: { value: selectedSubstatus, setValue: setSelectedSubstatus, isValid: () => true },
+    showSave,
+    canSave,
+    handleSave,
+    customerName: { value: customerName, setValue: setCustomerName, isValid: () => validateRequiredTextInput(customerName) },
+    customerEmail: { value: customerEmail, setValue: setCustomerEmail, isValid: () => validateEmail(customerEmail) },
+    eventName: { value: eventName, setValue: setEventName, isValid: () => validateRequiredTextInput(eventName) },
+    quantity: { value: quantity, setValue: setQuantity, isValid: () => validateQuantity(quantity) },
+    deliveryLocation: { value: deliveryLocation, setValue: setDeliveryLocation, isValid: () => validateRequiredTextInput(deliveryLocation) },
+    mealType: { value: mealType, setValue: setMealType, isValid: () => validateRequiredTextInput(mealType) },
+    quisinePreference: { value: quisinePreference, setValue: setQuisinePreference, isValid: () => validateRequiredTextInput(quisinePreference) },
+    dietaryRequirements: { value: dietaryRequirements, setValue: setDietaryRequirements, isValid: () => validateOptionalTextInput(dietaryRequirements) },
+    hktNotes: { value: hktNotes, setValue: setHktNotes, isValid: () => validateOptionalTextInput(hktNotes) },
+    deliveryDate: { value: deliveryDate, setValue: setDeliveryDate, isValid: () => true },
+    message: { value: message, setValue: setMessage, isValid: () => validateOptionalTextInput(message) },
     order,
     onOpenMenuOptions,
     currentlyAvailableMealArtists,
@@ -144,6 +254,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
       }
     }
   };
+  return ord
 }
 
 function isSeeMenuOptionsDisabled(order: OrderProps['order']) {

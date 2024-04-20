@@ -43,6 +43,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
   const router = useRouter()
 
   const showSave = useMemo(() => {
+    if (order.status === 'NEW') return false
     if (
       order.customer.name === customerName
       && order.customer.email === customerEmail

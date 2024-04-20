@@ -51,6 +51,7 @@ export function Order(props: OrderProps) {
   const $styles = useStyles(props, props.order)
 
   React.useEffect(() => { setIsClient(true) }, [])
+  console.log(DateUtils.getDateTimeString(props.order.createdAt ?? props.order.lastModified))
   if (!isClient) return null
   return (
     <div className="w-full flex flex-col gap-4">
@@ -79,7 +80,7 @@ export function Order(props: OrderProps) {
             fullWidth={true}
             name='name'
           />
-          <TextInput isValid={true} disabled fullWidth label="Created" value={DateUtils.getDateTimeString(props.order.createdAt ?? props.order.lastModified)} variant="outlined" setValue={() => { }} type="date" />
+          <TextInput isValid={true} disabled fullWidth label="Created" value={DateUtils.getDateTimeString(props.order.createdAt)} variant="outlined" setValue={() => { }} type="text" />
           <DateTimeInput value={props.deliveryDate.value ?? new Dayjs()} fullWidth label="Delivery Date" onChange={props.deliveryDate.setValue} type="modal" />
           <TextInput disabled={Terminated(props.order) || Completed(props.order)} isValid={props.quisinePreference.isValid()} fullWidth label="Cuisine Preference" value={props.quisinePreference.value} variant="outlined" setValue={(v: string) => props.quisinePreference.setValue(v)} />
           <TextInput disabled={Terminated(props.order) || Completed(props.order)} isValid={props.mealType.isValid()} fullWidth label="Meal Type" value={props.mealType.value} variant="outlined" setValue={(v: string) => props.mealType.setValue(v)} />

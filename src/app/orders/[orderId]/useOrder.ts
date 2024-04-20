@@ -42,19 +42,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
   }, [order])
   const router = useRouter()
 
-  const canSave = useMemo(() => {
-    if (!validateRequiredTextInput(customerName)) return false
-    if (!validateEmail(customerEmail)) return false
-    if (!validateRequiredTextInput(eventName)) return false
-    if (!validateQuantity(quantity)) return false
-    if (!validateRequiredTextInput(deliveryLocation)) return false
-    if (!validateRequiredTextInput(mealType)) return false
-    if (!validateRequiredTextInput(quisinePreference)) return false
-    if (!validateRequiredTextInput(dietaryRequirements)) return false
-    if (!validateOptionalTextInput(hktNotes)) return false
-    if (!deliveryDate) return false
-    if (!validateOptionalTextInput(message)) return false
-    // if no changes have been made, return false
+  const showSave = useMemo(() => {
     if (
       order.customer.name === customerName
       && order.customer.email === customerEmail
@@ -69,6 +57,21 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
       && order.message === message
       && order.substatus === selectedSubstatus
     ) return false
+    return true
+
+  }, [customerName, customerEmail, eventName, quantity, deliveryLocation, mealType, quisinePreference, dietaryRequirements, hktNotes, deliveryDate, message, order, selectedSubstatus])
+  const canSave = useMemo(() => {
+    if (!validateRequiredTextInput(customerName)) return false
+    if (!validateEmail(customerEmail)) return false
+    if (!validateRequiredTextInput(eventName)) return false
+    if (!validateQuantity(quantity)) return false
+    if (!validateRequiredTextInput(deliveryLocation)) return false
+    if (!validateRequiredTextInput(mealType)) return false
+    if (!validateRequiredTextInput(quisinePreference)) return false
+    if (!validateOptionalTextInput(dietaryRequirements)) return false
+    if (!validateOptionalTextInput(hktNotes)) return false
+    if (!deliveryDate) return false
+    if (!validateOptionalTextInput(message)) return false
     return true
 
   }, [customerName, customerEmail, eventName, quantity, deliveryLocation, mealType, quisinePreference, dietaryRequirements, hktNotes, deliveryDate, message, order, selectedSubstatus])
@@ -197,6 +200,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
   const ord: OrderProps = {
     substatusOptions,
     selectedSubstatus: { value: selectedSubstatus, setValue: setSelectedSubstatus, isValid: () => true },
+    showSave,
     canSave,
     handleSave,
     customerName: { value: customerName, setValue: setCustomerName, isValid: () => validateRequiredTextInput(customerName) },
@@ -206,7 +210,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
     deliveryLocation: { value: deliveryLocation, setValue: setDeliveryLocation, isValid: () => validateRequiredTextInput(deliveryLocation) },
     mealType: { value: mealType, setValue: setMealType, isValid: () => validateRequiredTextInput(mealType) },
     quisinePreference: { value: quisinePreference, setValue: setQuisinePreference, isValid: () => validateRequiredTextInput(quisinePreference) },
-    dietaryRequirements: { value: dietaryRequirements, setValue: setDietaryRequirements, isValid: () => validateRequiredTextInput(dietaryRequirements) },
+    dietaryRequirements: { value: dietaryRequirements, setValue: setDietaryRequirements, isValid: () => validateOptionalTextInput(dietaryRequirements) },
     hktNotes: { value: hktNotes, setValue: setHktNotes, isValid: () => validateOptionalTextInput(hktNotes) },
     deliveryDate: { value: deliveryDate, setValue: setDeliveryDate, isValid: () => true },
     message: { value: message, setValue: setMessage, isValid: () => validateOptionalTextInput(message) },

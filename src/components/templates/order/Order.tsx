@@ -41,6 +41,7 @@ export interface OrderProps {
   message: State<string>
   hktNotes: State<string>
   deliveryDate: State<Dayjs | null>
+  showSave: boolean
   canSave: boolean
   handleSave: () => void
 }
@@ -57,7 +58,7 @@ export function Order(props: OrderProps) {
     <div className="w-full flex flex-col gap-4">
       <div className="w-full flex justify-between">
         <Text text={`ORD${props.order.id}`} variant='h5' fontWeight={700} color='black' />
-        {props.canSave && <Button text="Save" onClick={props.handleSave} />}
+        {props.showSave && <Button disabled={!props.canSave} text="Save" onClick={props.handleSave} />}
       </div>
       <div className="flex w-full gap-8 h-full">
         <div className="w-full flex flex-col gap-4 justify-between">

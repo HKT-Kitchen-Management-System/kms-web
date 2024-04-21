@@ -80,7 +80,7 @@ export function MenuOptionsTable(props: MenuOptionsTableProps) {
         selector: (row: Menu) => row.id,
         cell: (row: Menu) =>
           <div className="p-4 flex justify-start items-center w-full">
-            <Icon icon='Edit' onClick={() => addMenuToOptions(row)} color='black' />
+            <Icon icon='Edit' onClick={() => props.onRowClicked(row)} color='black' />
             <Icon icon='PostAddIcon' onClick={() => addMenuToOptions(row)} color='black' />
           </div>
       }

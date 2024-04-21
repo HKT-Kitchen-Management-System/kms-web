@@ -154,8 +154,10 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
     return meals
   }, [currentlyAvailableMealArtists])
 
-  function isDisabled(button: 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder') {
+  function isDisabled(button: 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder' | 'startOrder') {
     switch (button) {
+      case 'startOrder':
+        return isStartOrderDisabled(order)
       case 'seeMealArtists':
         return isSeeMealArtistsDisabled(order)
       case 'seeMenuOptions':
@@ -167,6 +169,19 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
       case 'terminateOrder':
         return isTerminateOrderDisabled(order)
     }
+  }
+
+  function isStartOrderDisabled() {
+    return false
+  }
+
+  function handleStartOrder() {
+    (async () => {
+      await Services.Order.updateOrderState(order.id, 'IN_PROGRESS')
+      const newOrder = await Services.Order.getById(order.id)
+      if (!newOrder) return
+      setOrder(newOrder)
+    })()
   }
 
   function handleSave() {
@@ -250,6 +265,9 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
           onTerminateOrder(order.id)
           sendCancellationOfOrderEmail(order)
           setOrder({ ...order, status: 'TERMINATED' })
+        case 'startOrder':
+          handleStartOrder()
+          break
         default:
           break
       }
@@ -286,7 +304,6 @@ function isAddEventDisabled(order: OrderProps['order']): boolean {
 }
 
 function isCompleteOrderDisabled(order: OrderProps['order']): boolean {
-  if (!selectedMenu(order)) return true
   return false
 }
 

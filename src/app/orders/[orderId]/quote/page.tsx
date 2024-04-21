@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: { orderId: string } }) 
 
 
   return (
-    <div className="h-full w-full bg-whx
+    <div className="h-full w-full bg-background">
       <QuotePreview
         order={order}
         event={order.event}

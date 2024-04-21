@@ -1,5 +1,5 @@
 import { OrderProps } from ".";
-import { Completed, New, Terminated, Waiting } from "@/utils/order";
+import { Completed, InProgress, New, Terminated, Waiting } from "@/utils/order";
 
 export function useStyles(props: OrderProps, order: OrderProps['order']) {
   return {
@@ -44,6 +44,13 @@ export function useStyles(props: OrderProps, order: OrderProps['order']) {
     } as React.CSSProperties,
     completeOrderButton: {
       display: New(order) || Waiting(order) || Completed(order) || Terminated(order) ? 'none' : 'block',
+      gridColumnStart: 2,
+      gridColumnEnd: 3,
+      gridRowStart: 2,
+      gridRowEnd: 3,
+    } as React.CSSProperties,
+    startOrderButton: {
+      display: New(order) || Completed(order) || Terminated(order) || InProgress(order) ? 'none' : 'block',
       gridColumnStart: 2,
       gridColumnEnd: 3,
       gridRowStart: 2,

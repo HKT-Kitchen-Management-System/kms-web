@@ -27,9 +27,9 @@ export interface OrderProps {
   onOpenMenuOptions: () => void
   currentlyAvailableMealArtists: OrderWithMenuOptionsAndShifts['shifts']
   availabeMeals: OrderWithMenuOptionsAndShifts['menuOptions']
-  isDisabled: (button: 'seeMenuOptions' | 'completeOrder') => boolean
+  isDisabled: (button: 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder' | 'startOrder') => boolean
   totalMealArtists: number
-  onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder') => void
+  onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder' | 'startOrder') => void
   customerName: State<string>
   customerEmail: State<string>
   eventName: State<string>
@@ -114,8 +114,13 @@ export function Order(props: OrderProps) {
           <Button type="tertiary" fullHeight iconRight="OpenInNew" fullWidth text="Add Event Order Fulfilment" onClick={() => props.onButtonPress('addEvent')} />
         </div>
         <div style={$styles.completeOrderButton}>
-          <ToolTip idNoSpaces="completeOrderButton" fullHeight disabled={!props.isDisabled('completeOrder')} fullWidth text={[`You must first select a menu to`, 'finalise the order with']}>
+          <ToolTip idNoSpaces="completeOrderButton" fullHeight disabled={!props.isDisabled('completeOrder')} fullWidth text={[`You must first select a menu on behalf`, ' of the customer to finalise start the order']}>
             <Button fullWidth type="tertiary" disabled={props.isDisabled('completeOrder')} iconRight="OpenInNew" text="Complete Order" onClick={() => props.onButtonPress('completeOrder')} />
+          </ToolTip>
+        </div>
+        <div style={$styles.startOrderButton}>
+          <ToolTip idNoSpaces="startOrderButton" fullHeight disabled={!props.isDisabled('startOrder')} fullWidth text={[`You must first select a menu on behalf`, ' of the customer to finalise start the order']}>
+            <Button fullWidth type="tertiary" disabled={props.isDisabled('startOrder')} text="Start Order" onClick={() => props.onButtonPress('startOrder')} />
           </ToolTip>
         </div>
         <div style={$styles.terminateOrderButton}>

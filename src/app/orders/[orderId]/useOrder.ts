@@ -171,7 +171,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
     }
   }
 
-  function isStartOrderDisabled() {
+  function isStartOrderDisabled(order: OrderProps['order']) {
     return false
   }
 
@@ -236,7 +236,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
     availabeMeals,
     isDisabled,
     totalMealArtists: order.shifts.length,
-    onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder') => {
+    onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder' | 'startOrder') => {
       switch (button) {
         case 'accept':
           onAccept(order.id, order)

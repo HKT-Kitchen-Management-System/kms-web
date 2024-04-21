@@ -29,7 +29,7 @@ export interface OrderProps {
   availabeMeals: OrderWithMenuOptionsAndShifts['menuOptions']
   isDisabled: (button: 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder' | 'startOrder') => boolean
   totalMealArtists: number
-  onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'startOrder' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder') => void
+  onButtonPress: (button: 'accept' | 'reject' | 'seeMealArtists' | 'seeMenuOptions' | 'addEvent' | 'completeOrder' | 'terminateOrder' | 'startOrder') => void
   customerName: State<string>
   customerEmail: State<string>
   eventName: State<string>

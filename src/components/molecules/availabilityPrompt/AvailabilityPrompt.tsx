@@ -21,29 +21,30 @@ function noPeople(numberOfPeople: number) {
 function prompt(mealType: string | null, numberOfPeople: number) {
   const numberOfPeopleString = noPeople(numberOfPeople) ? '' : ` for ${numberOfPeople} people`
   if (mealType === 'Breakfast') {
-    return `Are you available to help prepare a breakfast for${numberOfPeopleString} on`
+    return `Are you available to work to prepare a breakfast${numberOfPeopleString} on`
   }
   if (mealType === 'Lunch') {
-    return `Are you available to help prepare a lunch for${numberOfPeopleString} on`
+    return `Are you available to work to prepare a lunch${numberOfPeopleString} on`
   }
   if (mealType === 'Dinner') {
-    return `Are you available to help prepare a dinner for${numberOfPeopleString} on`
+    return `Are you available to work to prepare a dinner${numberOfPeopleString} on`
   }
   if (mealType === 'Morning Tea') {
-    return `Are you available to help prepare a morning tea for${numberOfPeopleString} on`
+    return `Are you available to work to prepare a morning tea ${numberOfPeopleString} on`
   }
   if (mealType === 'Afternoon Tea') {
-    return `Are you available to help prepare an afternoon tea for${numberOfPeopleString} on`
+    return `Are you available to work to prepare an afternoon tea${numberOfPeopleString} on`
   }
-  return `Are you available to help prepare a meal for${numberOfPeopleString} on`
+  return `Are you available to work to prepare a meal${numberOfPeopleString} on`
 }
 
 export function AvailabilityPrompt(props: AvailabilityPromptProps) {
   return (
     <div className='w-full h-full flex justify-center items-center flex-col gap-8'>
-      <div className='flex justify-center items-center flex-col'>
+      <div className='flex justify-center items-center flex-col text-center'>
         <Text text={`${prompt(props.order.mealTimeCategory, props.order.numberOfPeople)}`} variant='h5' />
         <Text text={getFullDateTimeString(props.shift.event.start)} variant='h5' fontWeight={800} />
+
       </div>
       <div className='flex w-1/2 justify-evenly gap-4 items-center'>
         <Button type='primary' fullWidth onClick={() => { props.onSubmit(true) }} text='Yes' />

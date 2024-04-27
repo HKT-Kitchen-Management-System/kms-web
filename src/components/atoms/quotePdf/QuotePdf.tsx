@@ -17,7 +17,7 @@ export interface QuotePdfProps {
 }
 
 export function QuotePdf(props: QuotePdfProps) {
-  const [isClient, setIsClient] = useState<boolean>(false)
+  const [isClient, setIsClient] = useState<boolean>(true)
   const [mergedPdfUrl, setMergedPdfUrl] = useState('');
 
   const MenuOptions = useMemo(() => {

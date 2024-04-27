@@ -61,7 +61,7 @@ export function QuotePdf(props: QuotePdfProps) {
       const whoAreWeBlob = b64ToBlob(await Services.PdfService.getPdf('whoAreWe'))
       const finalBlob = b64ToBlob(await Services.PdfService.getPdf('finalPage'))
       const menuOptionsBlob = await pdf(MenuOptions).toBlob();
-      const url = await getMergedPdfUrl([titleBlob, whoAreWeBlob, finalBlob])
+      const url = await getMergedPdfUrl([titleBlob, menuOptionsBlob, whoAreWeBlob, finalBlob])
       return setMergedPdfUrl(url);
     })()
   }, [props.menus, props.customer, props.event, props.order, MenuOptions])

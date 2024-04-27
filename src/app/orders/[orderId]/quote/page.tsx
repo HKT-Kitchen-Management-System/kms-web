@@ -1,4 +1,4 @@
-'use client'
+
 import { Prisma } from "@prisma/client";
 import { Services } from "@/services";
 import { HandlePageError } from "@/components/molecules/handlePageError";

@@ -7,6 +7,7 @@ export function useStyles() {
   return StyleSheet.create({
     mealArtistInfo: {
       height: '100%',
+      width: '100%',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'center',

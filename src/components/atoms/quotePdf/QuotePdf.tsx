@@ -50,7 +50,7 @@ export function QuotePdf(props: QuotePdfProps) {
             </React.Fragment>
           ))
         }
-        {/* <MealArtistsAboutPdf users={mealArtists.filter((v, i, a) => a.findIndex(t => (t.id === v.id)) === i)} /> */}
+        <MealArtistsAboutPdf users={mealArtists.filter((v, i, a) => a.findIndex(t => (t.id === v.id)) === i)} />
       </Document>
     )
   }, [props.menus, props.customer, props.event, props.order])

@@ -7,10 +7,27 @@ import { handlePage } from "@/services/AuthService";
 import { redirect } from 'next/navigation'
 
 export default async function Home() {
-  const { authorized, authenticated, user } = await handlePage('users')
-  if (!authorized || !authenticated) {
+  const { userId } = auth()
+  let user: User | null = null
+  if (userId) {
+    try {
+      user = await Services.User.getOrCreateOrUpdateUser()
+    } catch (error) {
+      const e = new ApplicationError({ name: 'AUTHENTICATION_ERROR', errorMessage: 'Authentication error occurred, could not load user', cause: error })
+      console.error("application error", e);
+    }
+  }
+  if (!user) {
     redirect('/book')
   }
-  
-  redirect('/home')
+  if (user.role === "MEMBER") {
+    redirect('/availability')
+  }
+  if (user.role === "ADMINISTRATOR") {
+    redirect('/orders')
+  }
+  if (user.role === "MANAGER") {
+    redirect('/orders')
+  }
+  redirect('/book')
 }

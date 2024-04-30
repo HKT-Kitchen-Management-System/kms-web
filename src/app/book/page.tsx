@@ -167,7 +167,7 @@ export default function Page() {
         </SignedIn>
         <SignedOut>
           <Text color={'white'} text="Are you a coordinator or meal artist?" variant={'body1'} />
-          <SignInButton />
+          <SignInButton afterSignInUrl='/' />
         </SignedOut>
       </div>
     </div>

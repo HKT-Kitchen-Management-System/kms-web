@@ -265,6 +265,7 @@ export function useOrder(orderInitial: OrderWithMenuOptionsAndShifts) {
           onTerminateOrder(order.id)
           sendCancellationOfOrderEmail(order)
           setOrder({ ...order, status: 'TERMINATED' })
+          break
         case 'startOrder':
           handleStartOrder()
           break

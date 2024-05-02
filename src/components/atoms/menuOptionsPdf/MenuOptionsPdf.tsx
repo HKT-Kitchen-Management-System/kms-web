@@ -38,7 +38,6 @@ export function MenuOptionsPdf(props: MenuOptionsPdfProps) {
     setIsClient(true)
   }, [])
 
-  if (!isClient) return null
 
   return (
     <Document style={$styles.document}>

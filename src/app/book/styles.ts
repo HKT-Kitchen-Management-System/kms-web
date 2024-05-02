@@ -100,5 +100,13 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       border: '2px solid ' + colors.primary,
       borderRadius: "0.25rem",
     } as React.CSSProperties,
+    signin: {
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      color: 'white',
+      paddingTop: '30px',
+    } as React.CSSProperties,
   };
 }

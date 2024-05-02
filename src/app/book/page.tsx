@@ -14,6 +14,7 @@ import { SelectChangeEvent } from '@mui/material/Select';
 import { Services } from "@/services";
 import { Input, inputClasses } from '@mui/base/Input';
 import { isNonCheckedFieldValid, isRequiredFieldValid, isRequiredSelectValid } from '@/utils/validation'
+import { SignInButton, UserButton, SignedIn, SignedOut, } from "@clerk/nextjs";
 
 export default function Page() {
   const order = useOrder()
@@ -55,7 +56,6 @@ export default function Page() {
         <div style={$styles.headerContainer}>
           <Image image='hktLogo' alt="Her Kitchen Table Logo" size='lg' />
         </div>
-
         <div style={$styles.titleImageContainer}>
           <Image image='hktLogo' alt="Her Kitchen Table Logo" size={order.imageSize} />
         </div>
@@ -160,6 +160,15 @@ export default function Page() {
             <p>{(order.loading || !order.canSubmit) && !order.firstSubmit ? "* Please fill in the required fields with valid information" : "* indicates required fields"}</p>
           </div>
         </div>
+      </div>
+      <div style={$styles.signin}>
+        <SignedIn>
+          <UserButton />
+        </SignedIn>
+        <SignedOut>
+          <Text color={'white'} text="Are you a coordinator or meal artist?" variant={'body1'} />
+          <SignInButton afterSignInUrl='/' />
+        </SignedOut>
       </div>
     </div>
   );

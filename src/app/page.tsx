@@ -2,6 +2,9 @@ import ApplicationError from "@/error";
 import { Services } from "@/services";
 import { auth } from "@clerk/nextjs";
 import { User } from "@prisma/client";
+import { HandlePageError } from "@/components/molecules/handlePageError";
+import { handlePage } from "@/services/AuthService";
+import { redirect } from 'next/navigation'
 
 export default async function Home() {
   const { userId } = auth()
@@ -14,19 +17,17 @@ export default async function Home() {
       console.error("application error", e);
     }
   }
-
   if (!user) {
-    return (
-      <div>
-        Something went wrong
-      </div>
-    )
+    redirect('/book')
   }
-
-
-  return (
-    <div>
-      Landing page
-    </div>
-  )
+  if (user.role === "MEMBER") {
+    redirect('/availability')
+  }
+  if (user.role === "ADMINISTRATOR") {
+    redirect('/orders')
+  }
+  if (user.role === "MANAGER") {
+    redirect('/orders')
+  }
+  redirect('/book')
 }

@@ -90,6 +90,11 @@ export function useStyles(isMobile: boolean, windowSize: WindowSize) {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
+    } as React.CSSProperties,
+    submitErrorButtonHelperText: {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
       color: colors.error[500],
     } as React.CSSProperties,
     errorBorder: {

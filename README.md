@@ -82,12 +82,10 @@ WATCHTOWER_NOTIFICATIONS
 NGROK_AUTHTOKEN
 ```
 
-3. Run and include secrets:
+3. Run docker compose up:
 
 ```bash
 docker-compose --profile application up -d --build
 ## IF YOU WOULD LIKE EXPOSE THE WEBSITE TO NGROK
 docker-compose --profile application-exposed up -d --build
 ```
-
-4. Run docker compose up

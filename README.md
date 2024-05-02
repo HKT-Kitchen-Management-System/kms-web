@@ -56,7 +56,36 @@ npm run init:db
 
 This will intilise a new database in a docker container.
 
+## Starting the application through docker
 
+If you would like to run the entire application, you must follow these steps:
 
+1. Ensure the .env has NODE_ENV=development.
 
-Hello
+2. Ensure all of the below ENV variables are set:
+
+```yaml
+DATABASE_URL
+UPLOADTHING_SECRET
+COMPOSE_DATABASE_URL
+RESEND_API_KEY
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+CLERK_SECRET_KEY
+POSTGRES_USER
+POSTGRES_PASSWORD
+POSTGRES_DB
+POSTGRES_PORT
+POSTGRES_HOST
+## INCLUDE THE BELOW ENV IF YOU CHOOSE THE EXPOSED PROFILE
+WATCHTOWER_NOTIFICATION_URL
+WATCHTOWER_NOTIFICATIONS
+NGROK_AUTHTOKEN
+```
+
+3. Run docker compose up:
+
+```bash
+docker-compose --profile application up -d --build
+## IF YOU WOULD LIKE EXPOSE THE WEBSITE TO NGROK
+docker-compose --profile application-exposed up -d --build
+```

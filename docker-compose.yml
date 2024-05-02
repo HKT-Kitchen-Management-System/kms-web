@@ -14,11 +14,16 @@ services:
       - db-data:/var/lib/postgresql/data
 
   frontend:
-    profiles: [application]
-    image: localhost:5000/kms:latest
+    profiles: [application, application-exposed]
+    build:
+      context: .
+      args:
+        - UPLOADTHING_SECRET=$UPLOADTHING_SECRET
+        - RESEND_API_KEY=$RESEND_API_KEY
+    image: localapplication
     restart: always
     ports:
-      - 3001:3000
+      - 3000:3000
     environment:
       - NODE_ENV=$NODE_ENV
       - NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=$NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
@@ -30,7 +35,7 @@ services:
       - "com.centurylinklabs.watchtower.enable=true"
 
   watchtower:
-    profiles: [application]
+    profiles: [application-exposed]
     image: containrrr/watchtower:latest
     restart: always
     volumes:
@@ -42,7 +47,7 @@ services:
     command: --label-enable --cleanup --interval 30
 
   ngrok:
-    profiles: [application]
+    profiles: [application-exposed]
     image: ngrok/ngrok:latest
     restart: always
     environment:

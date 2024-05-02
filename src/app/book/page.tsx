@@ -157,7 +157,7 @@ export default function Page() {
             </div>
           </div>
           <div style={$styles.submitButtonHelperText}>
-            <p>{(order.loading || !order.canSubmit) && !order.firstSubmit ? "* Please fill in the required fields with valid information" : "* indicates required fields"}</p>
+            <Text text={(order.loading || !order.canSubmit) && !order.firstSubmit ? "* Please fill in the required fields with valid information" : "* indicates required fields"} variant={'body3'} />
           </div>
         </div>
       </div>
